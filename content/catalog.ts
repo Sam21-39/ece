@@ -1,0 +1,33 @@
+// Semesters and subjects: light metadata only, safe to use in the browser.
+// Chapter content lives in content/sem-N/<subject>/ and is loaded per page on the server (content/load.ts).
+
+export type SubjectMeta = {
+  sem: number;
+  key: string; // url segment, e.g. 'maths'
+  name: string; // full paper name, as on the question paper
+  short: string; // menu label
+  code: string; // MAKAUT paper code
+  blurb: string;
+  papers: string[]; // ids of the 70-mark papers kept in Firestore (questions only)
+  icon: string; // one emoji for cards
+};
+
+export type Semester = { n: number; subjects: SubjectMeta[]; upcoming?: string[]; note?: string };
+
+const sem1: SubjectMeta[] = [
+  { sem: 1, key: 'maths', name: 'Mathematics-I', short: 'Maths-I', code: '26-BS-M101', icon: '∑', blurb: 'Calculus refresher, integrals, matrices and partial derivatives, with live graphs.', papers: ['paper-1', 'paper-2', 'paper-3'] },
+  { sem: 1, key: 'chemistry', name: 'Chemistry', short: 'Chemistry', code: '26-BS-CH101', icon: '⚗', blurb: 'Atomic structure, thermodynamics, kinetics, electrochemistry, water and instrumental methods.', papers: ['paper-1', 'paper-2', 'paper-3'] },
+  { sem: 1, key: 'electrical', name: 'Basic Electrical and Electronics Engineering', short: 'Electrical', code: '26-ES-EE101', icon: '⚡', blurb: 'Safety and wiring, DC and AC circuits, machines, diodes, transistors and op-amps.', papers: ['paper-1', 'paper-2', 'paper-3'] },
+  { sem: 1, key: 'english', name: 'English for Communication Skills', short: 'English', code: '26-AEC-101', icon: '✎', blurb: 'Grammar, vocabulary, reading, technical writing, speaking and careers.', papers: ['paper-1', 'paper-2', 'paper-3'] },
+];
+
+export const semesters: Semester[] = [
+  { n: 1, subjects: sem1, upcoming: ['Indian Knowledge System notes'] },
+  { n: 2, subjects: [], upcoming: ['Mathematics-II', 'Physics', 'Programming in C with Intro to AI', 'Biology for Engineers', 'Environmental Science', 'Indian Constitution'], note: 'Being written now. Each subject appears here as soon as it is checked.' },
+  ...[3, 4, 5, 6, 7, 8].map((n) => ({ n, subjects: [], note: 'Built shortly before the semester starts, from the scheme MAKAUT publishes then.' })),
+];
+
+export const allSubjects = semesters.flatMap((s) => s.subjects);
+export const subjectId = (s: { sem: number; key: string }) => `sem-${s.sem}/${s.key}`;
+export const findSubject = (sem: string, key: string) => allSubjects.find((s) => `sem-${s.sem}` === sem && s.key === key);
+export const subjectHref = (s: SubjectMeta) => `/sem-${s.sem}/${s.key}`;

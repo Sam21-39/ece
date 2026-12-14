@@ -1,0 +1,117 @@
+'use client';
+// 70-mark papers live in Firestore, not in the site's files. A student can open one only after
+// the admin unlocks it (see firestore.rules). Answer keys are never stored anywhere on the site.
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import type { Paper } from '@/content/types';
+import Tex from './Tex';
+import { useAuth } from '@/lib/auth';
+import { fb, firebaseReady, fs, paperDocId } from '@/lib/firebase';
+
+type Loaded = { state: 'open'; paper: Paper; marks?: number } | { state: 'locked' } | { state: 'missing' } | { state: 'error'; msg: string };
+
+async function loadPaper(uid: string, subject: string, id: string): Promise<Loaded> {
+  const { db } = await fb();
+  const { doc, getDoc } = await fs();
+  const key = paperDocId(subject, id);
+  try {
+    const d = await getDoc(doc(db, 'papers', key));
+    if (!d.exists()) return { state: 'missing' };
+    let marks: number | undefined;
+    try { const m = await getDoc(doc(db, 'users', uid, 'marks', key)); if (m.exists()) marks = m.data().marks as number; } catch { /* no marks yet */ }
+    return { state: 'open', paper: d.data() as Paper, marks };
+  } catch (e) {
+    const code = (e as { code?: string }).code;
+    if (code === 'permission-denied') return { state: 'locked' };
+    return { state: 'error', msg: (e as Error).message };
+  }
+}
+
+// Shown instead of papers until she is signed in and has been given access.
+function Gate({ children }: { children: React.ReactNode }) {
+  const { ready, user, role, signIn, error } = useAuth();
+  if (!firebaseReady) return <p className="locked">Papers open once sign-in is set up on this site.</p>;
+  if (!ready) return <p className="muted">Checking sign-in…</p>;
+  if (!user) return (
+    <div className="intro-card">
+      <p>The 70-mark papers are kept online. Sign in with Google to see the ones your teacher has opened.</p>
+      <button className="primary" onClick={signIn}>Sign in with Google</button>
+      {error && <p className="error small">{error}</p>}
+    </div>
+  );
+  if (!role) return <p className="locked">You are signed in as {user.email}. Papers appear once the admin gives this account access.</p>;
+  return <>{children}</>;
+}
+
+export default function PaperList({ subject, name, base, papers }: { subject: string; name: string; base: string; papers: string[] }) {
+  return (
+    <main className="page">
+      <h1>70-mark papers <span className="muted">· {name}</span></h1>
+      <p className="lead">Full papers in the MAKAUT pattern: Group A objective, Group B short answers, Group C long answers. Print one or keep it open, write your answers on paper in 3 hours, then hand them over for marking.</p>
+      <Gate><List subject={subject} base={base} papers={papers} /></Gate>
+    </main>
+  );
+}
+
+function List({ subject, base, papers }: { subject: string; base: string; papers: string[] }) {
+  const { user } = useAuth();
+  const [items, setItems] = useState<Record<string, Loaded>>({});
+  useEffect(() => {
+    if (!user) return;
+    papers.forEach((id) => loadPaper(user.uid, subject, id).then((l) => setItems((x) => ({ ...x, [id]: l }))));
+  }, [user, subject, papers]);
+  return (
+    <ul className="paper-list">
+      {papers.map((id, i) => {
+        const l = items[id];
+        return (
+          <li key={id} className={'tool-card' + (l?.state === 'open' ? '' : ' dim')}>
+            <b>Paper {i + 1}{l?.state === 'open' ? `: ${l.paper.title}` : ''}</b>
+            <span className="muted">
+              {!l ? 'Loading…' : l.state === 'open' ? `${l.paper.minutes / 60} hours · ${l.paper.fullMarks} marks` : l.state === 'locked' ? '🔒 Not opened yet' : l.state === 'missing' ? 'Not uploaded yet' : l.msg}
+            </span>
+            {l?.state === 'open' && l.marks !== undefined && <span className="badge ok">Your marks: {l.marks} / {l.paper.fullMarks}</span>}
+            {l?.state === 'open' && <Link className="button primary" href={`${base}/papers/${id}`}>Open paper</Link>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function PaperView({ subject, name, code, base, paper }: { subject: string; name: string; code: string; base: string; paper: string }) {
+  return (
+    <main className="page paper">
+      <div className="no-print toolbar"><Link href={`${base}/papers`}>← All papers</Link></div>
+      <Gate><Sheet subject={subject} name={name} code={code} paper={paper} /></Gate>
+    </main>
+  );
+}
+
+function Sheet({ subject, name, code, paper }: { subject: string; name: string; code: string; paper: string }) {
+  const { user } = useAuth();
+  const [l, setL] = useState<Loaded | null>(null);
+  useEffect(() => { if (user) loadPaper(user.uid, subject, paper).then(setL); }, [user, subject, paper]);
+  if (!l) return <p className="muted">Loading the paper…</p>;
+  if (l.state === 'locked') return <p className="locked">🔒 This paper hasn&apos;t been opened yet.</p>;
+  if (l.state === 'missing') return <p className="locked">This paper hasn&apos;t been uploaded yet.</p>;
+  if (l.state === 'error') return <p className="error">{l.msg}</p>;
+  const p = l.paper;
+  return (
+    <>
+      <div className="no-print toolbar right"><button className="primary" onClick={() => window.print()}>Print this paper</button></div>
+      <header className="paper-head">
+        <h1>{name} · {p.title}</h1>
+        <div className="paper-meta"><span>Paper code: {code}</span><span>Time allotted: {p.minutes / 60} hours</span><span>Full marks: {p.fullMarks}</span></div>
+        <p className="muted">Figures in the margin show full marks. Candidates are required to give their answers in their own words as far as practicable.</p>
+      </header>
+      {p.sections.map((s) => (
+        <section key={s.title} className="paper-section">
+          <h2>{s.title}</h2>
+          <Tex text={s.instructions} className="instructions" />
+          <ol>{s.questions.map((q, i) => <li key={i}><span className="marks">[{q.marks}]</span><Tex text={q.text} /></li>)}</ol>
+        </section>
+      ))}
+    </>
+  );
+}
