@@ -84,6 +84,18 @@ export function chapterScore(cp: ChapterProgress | undefined, total: number) {
 export const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 export const runScore = (r: RunState) => avg(r.ids.map((id) => r.results[id] ?? 0));
 export const today = () => new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd, local time
+// Days in a row with a finished daily test in any of these subjects, counting back from today,
+// or from yesterday while today's test is still to do (so the streak doesn't read 0 every morning).
+export function dailyStreak(ps: (SubjectProgress | undefined)[]) {
+  const done = (d: Date) => ps.some((p) => p?.daily[d.toLocaleDateString('en-CA')]?.finished);
+  const d = new Date();
+  if (!done(d)) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (done(d)) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+// Practice questions answered at least once, across a subject's chapters.
+export const answeredCount = (p?: SubjectProgress) => Object.values(p?.chapters ?? {}).reduce((a, c) => a + Object.keys(c.results).length, 0);
 export const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
 // Progress codes: one subject, base64 JSON. Also reads codes from the old one-subject sites.

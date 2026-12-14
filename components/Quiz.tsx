@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isWritten, LEVELS, type Answer, type Question } from '@/content/types';
 import { checkAnswer, preview } from '@/lib/check';
 import Tex from './Tex';
+import Icon from './Icon';
 
 function ExprInput({ a, value, onChange, onEnter, autoFocus }: { a: Answer; value: string; onChange: (v: string) => void; onEnter: () => void; autoFocus?: boolean }) {
   const p = value && !a.text ? preview(value) : null;
@@ -70,8 +71,10 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
   }, [q, done]);
 
   const score = res && (!written || saved) ? res.reduce((a, b) => a + b, 0) / res.length : checked;
+  // Animate only a fresh check, not when looking back at an answered question.
+  const fresh = res !== null && (!written || saved);
   return (
-    <div className="qcard">
+    <div className={'qcard' + (fresh ? (score === 1 ? ' good' : score === 0 ? ' shake' : '') : '')}>
       <div className="qtype">
         {q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}
         <span className={'lvl ' + q.level}>{LEVELS.find((l) => l.key === q.level)?.label}</span>
@@ -86,6 +89,8 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
                 onClick={() => !done && setPick(i)}
               >
                 <span className="key">{i + 1}</span><Tex text={c} />
+                {done && res && i === q.answer && <span className="choice-mark ok"><Icon name="check" size={18} stroke={3} /></span>}
+                {done && res && pick === i && i !== q.answer && <span className="choice-mark bad"><Icon name="x" size={18} stroke={3} /></span>}
               </button>
             </li>
           ))}
@@ -119,11 +124,12 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
           <ExprInput a={p} autoFocus={i === 0} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
         </div>
       ))}
-      {!done && <button className="primary" onClick={check}>Check <kbd>Enter</kbd></button>}
+      {!done && <button className="primary check-btn" onClick={check}><Icon name="check" size={18} /> Check <kbd className="hide-sm">Enter</kbd></button>}
       {res && written && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
       {done && score !== undefined && (
-        <div className={'verdict ' + (score === 1 ? 'right' : score > 0 ? 'partial' : 'wrong')}>
-          {score === 1 ? 'Correct!' : score > 0 ? `Partly correct (${Math.round(score * 100)}%)` : 'Not quite.'}
+        <div className={'verdict ' + (score === 1 ? 'right' : score > 0 ? 'partial' : 'wrong')} role="status">
+          <span className="verdict-icon" aria-hidden><Icon name={score === 1 ? 'check' : score > 0 ? 'trend' : 'x'} size={18} stroke={3} /></span>
+          <b>{score === 1 ? 'Correct!' : score > 0 ? `Partly correct (${Math.round(score * 100)}%)` : 'Not quite.'}</b>
           {q.type === 'short' && score < 1 && <> Expected: <Tex text={expected(q)} className="inline" /></>}
           {q.type === 'long' && score < 1 && (
             <ul>{q.parts.map((p, i) => <li key={i}>({String.fromCharCode(97 + i)}) {isWritten(p) ? 'see the model answer above' : <Tex text={expected(p)} className="inline" />}</li>)}</ul>
@@ -164,15 +170,15 @@ export default function Quiz({ questions, results, onResult, index, setIndex }: 
     <div className="quiz">
       <div className="dots">
         {questions.map((x, i) => (
-          <button key={x.id} title={`Question ${i + 1}`} onClick={() => setIndex(i)}
+          <button key={x.id} title={`Question ${i + 1}`} aria-label={`Question ${i + 1}`} onClick={() => setIndex(i)}
             className={['dot', i === index && 'current', results[x.id] === 1 && 'right', results[x.id] !== undefined && results[x.id] < 1 && 'wrong'].filter(Boolean).join(' ')} />
         ))}
       </div>
-      <p className="muted">Question {index + 1} of {questions.length}</p>
+      <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>
       <QuestionCard key={q.id} q={q} checked={results[q.id]} onDone={(s) => onResult(q.id, s)} />
       <div className="nav">
-        <button disabled={index === 0} onClick={() => setIndex(index - 1)}>← Back</button>
-        <button className={answered ? 'primary' : ''} disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next <kbd>Space</kbd></button>
+        <button disabled={index === 0} onClick={() => setIndex(index - 1)} aria-label="Previous question"><Icon name="arrow-left" size={18} /><span className="hide-sm">Back</span></button>
+        <button className={answered ? 'primary' : ''} disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next <Icon name="arrow-right" size={18} /></button>
       </div>
     </div>
   );

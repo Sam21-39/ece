@@ -322,6 +322,7 @@ At low substrate ($[\ce{S}] \ll K_m$) rate $\approx (V_{\max}/K_m)[\ce{S}]$: fir
           text: String.raw`How much does a lower barrier help? If a catalyst lowers $E_a$ by $20\ \text{kJ mol}^{-1}$ at $298$ K (same $A$):
 $$\frac{k_{\text{cat}}}{k} = e^{\Delta E_a/RT} = e^{\frac{20000}{8.314\times 298}} = e^{8.07} \approx 3.2\times10^{3}$$
 About 3200 times faster at the same temperature.`,
+          graph: { kind: 'chem', preset: 'profile', values: { Ea: 75, dH: -40, drop: 20, T: 298 }, caption: String.raw`$E_a$ and $\Delta H$ here are only for the picture; the speed-up depends on the $20\ \text{kJ mol}^{-1}$ drop: $k_{\text{cat}}/k \approx 3.2 \times 10^3$ at $298$ K.` },
         },
         {
           text: String.raw`Everyday example: the catalytic converter in a petrol vehicle's exhaust uses platinum, palladium and rhodium to turn $\ce{CO}$, unburnt hydrocarbons and nitrogen oxides into $\ce{CO2}$, $\ce{H2O}$ and $\ce{N2}$.`,

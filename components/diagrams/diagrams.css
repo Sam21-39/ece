@@ -1,0 +1,57 @@
+/* Interactive lesson diagrams. Colours come from the theme variables so light and dark both work. */
+.dg { display: flex; flex-direction: column; gap: 8px; }
+.dg svg { width: 100%; height: auto; display: block; overflow: visible; font: 12px system-ui, sans-serif; }
+.dg-wire { stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
+.dg-part { stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.dg-part.hot { stroke: var(--warn); }
+.dg-mask { fill: var(--surface); stroke: none; }
+.dg-node { fill: var(--ink); }
+.dg-dot { fill: var(--accent); }
+.dg-dot.neg, .dg-e { fill: var(--accent); }
+.dg-h { fill: none; stroke: var(--bad); stroke-width: 1.5; }
+.dg-label { fill: var(--ink); font-size: 12px; }
+.dg-label.muted, .dg-muted { fill: var(--muted); }
+.dg-label.small { font-size: 10.5px; }
+.dg-label.b { font-weight: 700; }
+.dg-sign { fill: var(--muted); font-size: 11px; font-weight: 700; }
+.dg-arrow line, .dg-arrow polyline { stroke: var(--accent); stroke-width: 2; }
+.dg-arrow.ok line, .dg-arrow.ok polyline { stroke: var(--ok); }
+.dg-arrow.warn line, .dg-arrow.warn polyline { stroke: var(--warn); }
+.dg-arrow.bad line, .dg-arrow.bad polyline { stroke: var(--bad); }
+.dg-arrow.ink line, .dg-arrow.ink polyline { stroke: var(--ink); }
+.dg-grid { stroke: var(--g-grid); stroke-width: 1; }
+.dg-axis { stroke: var(--g-axis); stroke-width: 1; }
+.dg-c1 { stroke: var(--accent); fill: none; stroke-width: 2.2; }
+.dg-c2 { stroke: var(--bad); fill: none; stroke-width: 2.2; }
+.dg-c3 { stroke: var(--ok); fill: none; stroke-width: 2.2; }
+.dg-c4 { stroke: var(--warn); fill: none; stroke-width: 2.2; }
+.dg-dash { stroke-dasharray: 5 4; }
+.dg-fill-1 { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.dg-fill-2 { fill: color-mix(in srgb, var(--bad) 14%, transparent); }
+.dg-fill-3 { fill: color-mix(in srgb, var(--ok) 16%, transparent); }
+.dg-fill-4 { fill: color-mix(in srgb, var(--warn) 18%, transparent); }
+.dg-box { fill: var(--surface-2); stroke: var(--line); }
+.dg-text { fill: var(--ink); }
+.dg-text-1 { fill: var(--accent); } .dg-text-2 { fill: var(--bad); } .dg-text-3 { fill: var(--ok); } .dg-text-4 { fill: var(--warn); }
+
+.dg-controls { display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.dg-slider { display: flex; flex-direction: column; gap: 2px; font-size: .88rem; color: var(--ink-2); }
+.dg-slider b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dg-slider input { width: 100%; padding: 0; accent-color: var(--accent); }
+.dg-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dg-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.dg-toggle button { border: 0; border-radius: 0; font-size: .85rem; padding: .35em .8em; background: var(--surface); }
+.dg-toggle button + button { border-left: 1px solid var(--line); }
+.dg-toggle button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink, #fff); font-weight: 600; }
+.dg-play { margin-left: auto; }
+.dg-readout { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin: 0; }
+.dg-readout > div { background: var(--surface-2); border-radius: 8px; padding: 5px 9px; border-left: 3px solid var(--line); }
+.dg-readout dt { font-size: .74rem; color: var(--muted); }
+.dg-readout dd { margin: 0; font: 600 .92rem ui-monospace, monospace; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dg-readout .tone-ok { border-left-color: var(--ok); }
+.dg-readout .tone-bad { border-left-color: var(--bad); }
+.dg-readout .tone-warn { border-left-color: var(--warn); }
+.dg-note { font-size: .82rem; color: var(--muted); margin: 0; }
+.dg-hit { cursor: pointer; }
+.dg-hit:focus-visible { outline: none; }
+.dg-hit:focus-visible rect, .dg-hit:hover rect { stroke: var(--accent); stroke-width: 2; }

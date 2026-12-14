@@ -116,6 +116,7 @@ $\Delta S = 75.3 \ln(348/298) = 75.3 \times 0.1551 = 11.68$ J/K.`,
           text: String.raw`Heat engines: a Carnot (ideal reversible) engine working between a hot source $T_h$ and a cold sink $T_c$ has the highest possible efficiency
 $$\eta = 1 - \frac{T_c}{T_h}$$
 Example: $T_h = 500$ K, $T_c = 300$ K: $\eta = 1 - 0.6 = 0.4$, i.e. $40\%$. No real engine does better.`,
+          graph: { kind: 'chem', preset: 'carnot', values: { Th: 500, Tc: 300 }, caption: String.raw`$T_h = 500$ K, $T_c = 300$ K: $\eta = 40\%$, so $400$ J of work from every $1000$ J of heat.` },
         },
         {
           text: String.raw`Third law: the entropy of a perfectly crystalline pure substance is zero at $0$ K. This gives a true zero, so we can find absolute entropies $S^\circ$ of substances (unlike $H$ and $U$, where only changes are known).`,
@@ -290,6 +291,7 @@ The "2" stands for temperature and pressure. It comes from equating the chemical
 - One phase (an area): $F = 2$, bivariant. Choose $T$ and $p$ freely.
 - Two phases (a curve): $F = 1$, univariant. Choose $T$, then $p$ is fixed.
 - Three phases (a point): $F = 0$, invariant.`,
+          graph: { kind: 'chem', preset: 'phase', values: { T: 25, p: 1 }, caption: String.raw`Drag the point: in an area $F = 2$, on a curve $F = 1$, at O $F = 0$. The buttons jump to the special points.` },
         },
         {
           text: String.raw`Phase diagram of water:

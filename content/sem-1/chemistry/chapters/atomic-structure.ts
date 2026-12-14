@@ -136,6 +136,7 @@ $$\lambda = \frac{8 \times 9.109 \times 10^{-31} \times 3.0 \times 10^{8} \times
         {
           text: String.raw`Principal quantum number $n = 1, 2, 3, \ldots$ sets the shell, its size and (for H) its energy:
 $$E_n = -\frac{13.6}{n^2}\ \text{eV}$$`,
+          graph: { kind: 'chem', preset: 'hydrogen', values: { n1: 2, n2: 3 }, caption: String.raw`Fall from $n = 3$ to $n = 2$: $\Delta E = 1.89\ \text{eV}$, $\lambda \approx 656\ \text{nm}$ (red).` },
         },
         {
           text: String.raw`Azimuthal quantum number $l = 0, 1, \ldots, n - 1$ sets the subshell and the shape.
@@ -179,6 +180,7 @@ It peaks exactly at $r = a_0$, the Bohr radius.`,
         {
           text: String.raw`Filling order (Aufbau): lower $(n + l)$ first; for equal $(n + l)$, lower $n$ first. Hund's rule: in a set of equal-energy orbitals, electrons go singly with parallel spins before pairing.
 Example N ($Z = 7$): $1s^2\,2s^2\,2p^3$, with three unpaired 2p electrons.`,
+          graph: { kind: 'chem', preset: 'bohr', values: { Z: 7 }, caption: String.raw`Nitrogen: $1s^2\,2s^2\,2p^3$ with three unpaired 2p electrons. Slide $Z$ to fill the shells.` },
         },
       ],
     },
@@ -228,6 +230,7 @@ $N_b = 10$, $N_a = 4$. B.O. $= (10 - 4)/2 = 3$ (triple bond). All electrons pair
           text: String.raw`$\ce{O2}$ ($16$ electrons): $\ldots\,\sigma 2p_z^2\,\pi 2p_x^2\,\pi 2p_y^2\,\pi^* 2p_x^1\,\pi^* 2p_y^1$.
 $N_b = 10$, $N_a = 6$. B.O. $= (10 - 6)/2 = 2$.
 The two $\pi^*$ electrons sit singly (Hund's rule), so $\ce{O2}$ has $2$ unpaired electrons: it is paramagnetic. Liquid oxygen is attracted by a magnet; simple Lewis structures cannot explain this, MO theory can.`,
+          graph: { kind: 'chem', preset: 'mo', values: { e: 16 }, caption: String.raw`$\ce{O2}$ (16 electrons): bond order 2 and two unpaired $\pi^*$ electrons. Try 15, 17 and 18 for the ions in the next step.` },
         },
         {
           text: String.raw`Oxygen ions (remove or add $\pi^*$ electrons):
@@ -262,6 +265,7 @@ Bond length: $\ce{O2+} < \ce{O2} < \ce{O2^-} < \ce{O2^2-}$. Only $\ce{O2^2-}$ is
 - Conductor (metals like Cu, Na): partly filled band, or valence and conduction bands overlap. No gap.
 - Semiconductor: small gap, about $1$ eV (Si $1.1$ eV, Ge $0.67$ eV). A few electrons jump across at room temperature.
 - Insulator: large gap, above about $3$ eV (diamond about $5.5$ eV). Almost no electrons can cross.`,
+          graph: { kind: 'chem', preset: 'bands', values: { Eg: 1.1, T: 300 }, caption: String.raw`Pick Cu, Si or diamond, then raise $T$: more electrons cross the gap and leave holes behind.` },
         },
         {
           text: String.raw`Temperature: heating a semiconductor lifts more electrons into the conduction band, so its conductivity rises with temperature. In a metal, heating makes atoms vibrate more and scatter electrons, so conductivity falls.`,
@@ -323,6 +327,7 @@ Example $d^3$ (like $\ce{Cr^3+}$): $t_{2g}^3$. CFSE $= 3(-0.4\Delta_o) = -1.2\,\
           text: String.raw`For $d^4$ to $d^7$ there is a choice. The 4th electron can enter $e_g$ (costs $\Delta_o$) or pair in $t_{2g}$ (costs the pairing energy $P$).
 - Weak-field ligand, $\Delta_o < P$: high spin (as many unpaired as possible).
 - Strong-field ligand, $\Delta_o > P$: low spin (fill $t_{2g}$ first).`,
+          graph: { kind: 'chem', preset: 'cfs', values: { d: 6 }, caption: String.raw`$d^6$: switch between weak and strong field to compare the high-spin and low-spin cases of the next step.` },
         },
         {
           text: String.raw`Example $d^6$ ($\ce{Fe^2+}$):

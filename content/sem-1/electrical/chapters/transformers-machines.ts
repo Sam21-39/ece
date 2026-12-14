@@ -79,6 +79,7 @@ If the flux of coil 1 also links coil 2, a changing current in coil 1 induces an
       steps: [
         {
           text: String.raw`A single-phase transformer has two coils wound on one laminated iron core. The coil connected to the AC supply is the primary ($N_1$ turns). The coil connected to the load is the secondary ($N_2$ turns). The two coils are not connected by wire; energy passes through the magnetic flux.`,
+          graph: { kind: 'device', preset: 'transformer', values: { V1: 230, N1: 460, N2: 24 }, caption: String.raw`Change the turns: the secondary voltage follows $V_2 = V_1 N_2/N_1$. The core carries the flux from one coil to the other.` },
         },
         {
           text: String.raw`Working, step by step:
@@ -124,6 +125,7 @@ $$= \frac{230}{102120} = 2.25 \times 10^{-3} \text{ Wb} = 2.25 \text{ mWb}$$`,
           text: String.raw`Turns ratio. Divide the two EMF equations: $4.44f\Phi_m$ cancels.
 $$\frac{E_2}{E_1} = \frac{N_2}{N_1} = K$$
 $K$ is the transformation ratio. $K > 1$: step-up. $K < 1$: step-down (like the 230 V to 12 V adapter of a phone charger).`,
+          graph: { kind: 'device', preset: 'transformer', values: { V1: 230, N1: 460, N2: 24 }, caption: String.raw`$460$ to $24$ turns steps $230\ \text{V}$ down to $12\ \text{V}$ ($K = 0.0522$). The readout also gives $\Phi_m = 2.25\ \text{mWb}$, the earlier example.` },
         },
         {
           text: String.raw`In an ideal transformer, power in = power out, so $V_1 I_1 = V_2 I_2$:
@@ -138,6 +140,7 @@ Check: $I_2/I_1 = 10 = V_1/V_2$. ✓`,
         {
           text: String.raw`Worked example. A 2200/220 V transformer has 1000 primary turns. Secondary turns:
 $$N_2 = N_1 \times \frac{V_2}{V_1} = 1000 \times \frac{220}{2200} = 100 \text{ turns}$$`,
+          graph: { kind: 'device', preset: 'transformer', values: { V1: 2200, N1: 1000, N2: 100 }, caption: String.raw`$2200/220\ \text{V}$ with $N_1 = 1000$: $N_2 = 100$ turns.` },
         },
         {
           text: String.raw`Construction notes:
@@ -237,6 +240,7 @@ With a leading (capacitive) power-factor load, the voltage can actually rise wit
 - Field poles with field winding: produce the main flux $\Phi$ per pole.
 - Armature: rotating slotted iron core with conductors (total $Z$).
 - Commutator with brushes: a split copper ring that connects the rotating armature to the outside circuit. In a generator it turns the AC induced in the armature into DC at the brushes.`,
+          graph: { kind: 'device', preset: 'dcmotor', values: { V: 230, Ia: 20, Ra: 0.5 }, caption: String.raw`The labelled parts. The sliders use $E_b = V - I_aR_a$ from later in this lesson: $230 - 20 \times 0.5 = 220\ \text{V}$.` },
         },
         {
           text: String.raw`EMF equation. Let $P$ = number of poles, $\Phi$ = flux per pole (Wb), $Z$ = total armature conductors, $N$ = speed (rpm), $A$ = number of parallel paths.
@@ -297,6 +301,7 @@ Weaker field means higher speed.`,
           text: String.raw`Three-phase currents in three windings placed $120^\circ$ apart produce a magnetic field of constant size that rotates. Its speed is the synchronous speed:
 $$N_s = \frac{120 f}{P} \ \text{rpm}$$
 Example: 4-pole, 50 Hz: $N_s = \frac{120 \times 50}{4} = 1500$ rpm.`,
+          graph: { kind: 'device', preset: 'rotating', values: { f: 50, P: 4 }, caption: String.raw`Three fields that only pulse add up to one field of constant size that turns. 4 poles at $50\ \text{Hz}$: $N_s = 1500$ rpm.` },
         },
         {
           text: String.raw`Working:

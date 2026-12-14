@@ -46,6 +46,7 @@ $$\begin{array}{l|r} \text{Half-reaction} & E^\circ\ (\text{V}) \\ \hline \ce{Li
 - Cathode (positive): $\ce{Cu^2+ + 2e- -> Cu}$
 - Overall: $\ce{Zn + Cu^2+ -> Zn^2+ + Cu}$
 Electrons flow in the wire from zinc to copper.`,
+          graph: { kind: 'chem', preset: 'cell', values: { zn: 1, cu: 1 }, caption: String.raw`Standard Daniell cell, both solutions $1$ M: $E = 1.10\ \text{V}$.` },
         },
         {
           text: String.raw`Salt bridge: a U-tube of $\ce{KCl}$ or $\ce{KNO3}$ in agar jelly. It
@@ -115,6 +116,7 @@ $$E_{\text{cell}} = 1.10 - \frac{0.0591}{2}\log\frac{[\ce{Zn^2+}]}{[\ce{Cu^2+}]}
 $$Q = \frac{1.0}{0.01} = 100, \qquad \log 100 = 2$$
 $$E_{\text{cell}} = 1.10 - 0.02955 \times 2 = 1.10 - 0.0591 = 1.041\ \text{V}$$
 Less $\ce{Cu^2+}$ (the reactant) means a smaller push, so a lower EMF.`,
+          graph: { kind: 'chem', preset: 'cell', values: { zn: 1, cu: 0.01 }, caption: String.raw`$[\ce{Cu^2+}] = 0.01$ M: $E = 1.041\ \text{V}$. Raise $[\ce{Cu^2+}]$ or lower $[\ce{Zn^2+}]$ and the EMF rises.` },
         },
         {
           text: String.raw`EMF and free energy. The electrical work a cell can do equals the decrease in Gibbs energy:

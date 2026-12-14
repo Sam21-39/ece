@@ -195,6 +195,7 @@ Example: $250$ ppm $= 250 \times 0.1 = 25\ ^\circ$Fr $= 250 \times 0.07 = 17.5\ 
 - Add Eriochrome Black T (EBT). It forms a wine-red complex with $\ce{Ca^2+}$/$\ce{Mg^2+}$.
 - Titrate with EDTA. EDTA grabs the metal ions more strongly. At the end point the colour turns from wine red to blue.
 1 mol EDTA reacts with 1 mol $\ce{Ca^2+}$, i.e. 1 mol (100 g) $\ce{CaCO3}$ equivalent.`,
+          graph: { kind: 'chem', preset: 'edta', values: { ppm: 300, Vs: 50, M: 0.01 }, caption: String.raw`The next step's sample: $50$ mL needs $15$ mL of $0.01$ M EDTA. Add EDTA until the colour turns blue.` },
         },
         {
           text: String.raw`Example: $50$ mL of water needs $15$ mL of $0.01$ M EDTA.

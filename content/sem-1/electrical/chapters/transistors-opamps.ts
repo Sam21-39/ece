@@ -29,6 +29,7 @@ const chapter: Chapter = {
           text: String.raw`By KCL, all the current entering the transistor leaves it:
 $$I_E = I_B + I_C$$
 $I_B$ is small, so $I_C$ is almost equal to $I_E$.`,
+          graph: { kind: 'device', preset: 'bjt', values: { IB: 20, beta: 150, Vcc: 12, Rc: 2000 }, caption: String.raw`This lesson's worked example: $I_B = 20\ \mu\text{A}$, $\beta = 150$ gives $I_C = 3\ \text{mA}$ and $I_E = 3.02\ \text{mA}$.` },
         },
         {
           text: String.raw`Two current gains:
@@ -109,6 +110,7 @@ Two end points: $V_{CE} = V_{CC}$ when $I_C = 0$ (cut-off), and $I_C = V_{CC}/R_
         {
           text: String.raw`Worked example (fixed bias). $V_{CC} = 12$ V, base resistor $R_B = 300$ kΩ from $V_{CC}$ to the base, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V.
 $$I_B = \frac{V_{CC} - V_{BE}}{R_B} = \frac{12 - 0.7}{300 \times 10^3} = 37.67\ \mu\text{A}$$`,
+          graph: { kind: 'device', preset: 'bjt', values: { IB: 37.667, beta: 100, Vcc: 12, Rc: 2000 }, caption: String.raw`$I_B = 37.67\ \mu\text{A}$ set by $R_B$: the readout gives $I_C = 3.767\ \text{mA}$ and $V_{CE} = 4.467\ \text{V}$ (next step).` },
         },
         {
           text: String.raw`Continue:
@@ -168,6 +170,7 @@ A 10 mV input gives a 2 V output, upside down.`,
           text: String.raw`Worked example. A transistor switches a load $R_C = 1$ kΩ from $V_{CC} = 5$ V. $V_{CE(sat)} = 0.2$ V, $\beta = 100$.
 $$I_{C(sat)} = \frac{5 - 0.2}{1000} = 4.8 \text{ mA}$$
 To make sure it saturates: $I_B \ge \frac{I_{C(sat)}}{\beta} = \frac{4.8 \text{ mA}}{100} = 48\ \mu\text{A}$. In practice give 2–5 times more.`,
+          graph: { kind: 'device', preset: 'bjt', values: { IB: 48, beta: 100, Vcc: 5, Rc: 1000 }, caption: String.raw`At $I_B = 48\ \mu\text{A}$ it just saturates. Raise $I_B$ further and $I_C$ stays at $4.8\ \text{mA}$.` },
         },
       ],
     },
@@ -258,6 +261,7 @@ A real 741 is close: $A_{OL} \approx 2 \times 10^5$, $R_i \approx 2$ MΩ, $R_o \
         },
         {
           text: String.raw`Inverting amplifier, in words: input $V_{in}$ through $R_1$ to the $-$ input; feedback resistor $R_f$ from the output to the $-$ input; $+$ input grounded. Since $V_+ = 0$, the virtual short gives $V_- = 0$. The $-$ input is a virtual ground.`,
+          graph: { kind: 'device', preset: 'inverting', values: { Vin: 0.2, R1: 10, Rf: 100 }, caption: String.raw`Values of the worked example two steps on: gain $-10$, so $0.2\ \text{V}$ in gives $-2\ \text{V}$ out.` },
         },
         {
           text: String.raw`Current in $R_1$: $\dfrac{V_{in} - 0}{R_1}$. No current enters the op-amp, so the same current goes through $R_f$: $\dfrac{0 - V_o}{R_f}$. Set them equal:
@@ -281,6 +285,7 @@ The output cannot go beyond the supply: it saturates near $\pm V_{CC}$ (a little
           text: String.raw`Non-inverting amplifier, in words: input $V_{in}$ to the $+$ input; $R_f$ from the output to the $-$ input; $R_1$ from the $-$ input to ground. Virtual short: $V_- = V_{in}$. $R_f$ and $R_1$ form a divider from $V_o$:
 $$V_- = V_o\frac{R_1}{R_1 + R_f} = V_{in} \quad\Rightarrow\quad V_o = \left(1 + \frac{R_f}{R_1}\right)V_{in}$$
 No phase reversal, very high input resistance.`,
+          graph: { kind: 'device', preset: 'noninverting', values: { Vin: 0.3, R1: 10, Rf: 90 }, caption: String.raw`Gain $1 + 90/10 = 10$: $0.3\ \text{V}$ in gives $3\ \text{V}$ out, with no sign change.` },
         },
         {
           text: String.raw`Example. $R_1 = 10$ kΩ, $R_f = 90$ kΩ: gain $= 1 + 90/10 = 10$. $V_{in} = 0.3$ V gives $V_o = 3$ V.`,

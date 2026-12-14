@@ -2,15 +2,16 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import TopBar from '@/components/TopBar';
+import BottomNav from '@/components/BottomNav';
 import { AuthProvider } from '@/lib/auth';
-import { semesters } from '@/content/catalog';
+import { allSubjects, semesters } from '@/content/catalog';
 
 export const metadata: Metadata = {
   title: { default: 'ECE Study', template: '%s · ECE Study' },
   description: 'B.Tech ECE (MAKAUT) study site: lessons in small steps, practice at three levels, revision cards, tests and exam papers for every semester.',
 };
 export const viewport: Viewport = {
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f8fafc' }, { media: '(prefers-color-scheme: dark)', color: '#0b1120' }],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f5f6fa' }, { media: '(prefers-color-scheme: dark)', color: '#0a0f1d' }],
 };
 
 // Sets the colour theme before the first paint, so dark mode never flashes white.
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>ECE Study · B.Tech Electronics and Communication Engineering, MAKAUT</span>
             <nav><Link href="/">Home</Link><Link href="/dashboard">Dashboard</Link><Link href="/search">Search</Link></nav>
           </footer>
+          <BottomNav subjects={allSubjects.map((x) => ({ href: `/sem-${x.sem}/${x.key}`, short: x.short, icon: x.icon }))} />
         </AuthProvider>
       </body>
     </html>

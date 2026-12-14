@@ -24,6 +24,42 @@ export type Graph =
       m: [[number, number], [number, number]];
       showEigen?: boolean;
       caption?: string;
+    }
+  // Interactive diagrams (components/diagrams). Each takes a preset, optional starting values and a caption.
+  | {
+      kind: 'circuit';
+      // ohm: V, R1. series: V, R1, R2, R3. parallel: V, R1, R2. source: E = V, internal r = R1, load = R2.
+      // thevenin: Vth = V, Rth = R1, load RL = R2. rc: V, R1 (Ω), C (µF).
+      preset: 'ohm' | 'series' | 'parallel' | 'source' | 'thevenin' | 'rc';
+      values?: { V?: number; R1?: number; R2?: number; R3?: number; C?: number };
+      caption?: string;
+    }
+  | {
+      kind: 'phasor';
+      // Series AC circuit with these elements. V (RMS volts), f (Hz), R (Ω), L (H), C (µF).
+      preset: 'R' | 'L' | 'C' | 'RL' | 'RC' | 'RLC';
+      values?: { V?: number; f?: number; R?: number; L?: number; C?: number };
+      caption?: string;
+    }
+  | {
+      kind: 'device';
+      // Starting values by preset (all optional):
+      // pn: V (bias, volts). bridge: Vrms. zener: Vin, Vz, Rs, RL. led: Eg (eV). transformer: V1, N1, N2.
+      // dcmotor: V, Ia, Ra. rotating: f, P (poles). bjt: IB (µA), beta, Vcc, Rc (Ω).
+      // inverting / noninverting: Vin, R1, Rf (kΩ). staircase: none. rccb: leak (mA), rating (mA). earthing: Rbody (Ω).
+      preset: 'pn' | 'bridge' | 'zener' | 'led' | 'transformer' | 'dcmotor' | 'rotating' | 'bjt' | 'inverting' | 'noninverting' | 'staircase' | 'rccb' | 'earthing';
+      values?: Record<string, number>;
+      caption?: string;
+    }
+  | {
+      kind: 'chem';
+      // Starting values by preset (all optional):
+      // hydrogen: n1 (lower), n2 (upper). bohr: Z. bands: Eg (eV), T (K). mo: e (electrons, 2 to 20). cfs: d (electrons), strong (1 = low spin).
+      // ph: H (mol/L). cell: zn, cu (mol/L). cuvette: c (mol/L), l (cm), eps (L/mol/cm). tlc: front (cm).
+      // profile: Ea, dH, drop (kJ/mol), T (K). carnot: Th, Tc (K). phase: T (°C), p (atm). edta: ppm, Vs (mL), M (mol/L).
+      preset: 'hydrogen' | 'bohr' | 'bands' | 'mo' | 'cfs' | 'ph' | 'cell' | 'cuvette' | 'tlc' | 'profile' | 'carnot' | 'phase' | 'edta';
+      values?: Record<string, number>;
+      caption?: string;
     };
 
 export type Step = {

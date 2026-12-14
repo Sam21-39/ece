@@ -3,6 +3,11 @@ import { useMemo, useState } from 'react';
 import type { Graph as G } from '@/content/types';
 import { compileFn } from '@/lib/check';
 import Tex from './Tex';
+import Circuit from './diagrams/Circuit';
+import Phasor from './diagrams/Phasor';
+import Device from './diagrams/Device';
+import Chem from './diagrams/ChemDiagram';
+import './diagrams/diagrams.css';
 
 const W = 560, H = 420, PAD = 28;
 const COLORS = ['#2563eb', '#dc2626', '#059669', '#9333ea'];
@@ -154,7 +159,12 @@ function Matrix({ g }: { g: Extract<G, { kind: 'matrix' }> }) {
 export default function Graph({ g }: { g: G }) {
   return (
     <div className="graph-wrap">
-      {g.kind === 'plot' ? <Plot g={g} /> : <Matrix g={g} />}
+      {g.kind === 'plot' ? <Plot g={g} />
+        : g.kind === 'matrix' ? <Matrix g={g} />
+        : g.kind === 'circuit' ? <Circuit g={g} />
+        : g.kind === 'phasor' ? <Phasor g={g} />
+        : g.kind === 'device' ? <Device g={g} />
+        : <Chem g={g} />}
       {g.caption && <Tex text={g.caption} className="caption" />}
     </div>
   );

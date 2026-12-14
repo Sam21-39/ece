@@ -132,6 +132,7 @@ $$I = \frac{V}{R} \quad \text{(RMS values)}$$`,
           text: String.raw`Pure inductor: it opposes change of current. The current lags the voltage by $90^\circ$. Its opposition is the inductive reactance
 $$X_L = \omega L = 2\pi f L \quad (\Omega)$$
 It grows with frequency (at DC, $f = 0$, $X_L = 0$).`,
+          graph: { kind: 'phasor', preset: 'L', values: { V: 230, f: 50, L: 0.1 }, caption: String.raw`Pure $L$: the current arrow is $90^\circ$ behind $V$. Raise $f$ and $X_L$ grows, so $I$ shrinks. $L = 0.1\ \text{H}$ is the next step's example.` },
         },
         {
           text: String.raw`Example: $L = 0.1\ \text{H}$ at $50\ \text{Hz}$.
@@ -142,6 +143,7 @@ On $230\ \text{V}$: $I = \dfrac{230}{31.42} = 7.32\ \text{A}$, lagging by $90^\c
           text: String.raw`Pure capacitor: current leads the voltage by $90^\circ$. Its opposition is the capacitive reactance
 $$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C} \quad (\Omega)$$
 It falls as frequency rises (at DC, $X_C$ is infinite: open circuit). In $j$ form, $Z_C = -jX_C$.`,
+          graph: { kind: 'phasor', preset: 'C', values: { V: 230, f: 50, C: 100 }, caption: String.raw`Pure $C$: the current is $90^\circ$ ahead of $V$. Raise $f$ and $X_C$ falls, so $I$ grows.` },
         },
         {
           text: String.raw`Example: $C = 100\ \mu\text{F}$ at $50\ \text{Hz}$.
@@ -165,6 +167,7 @@ Current lags voltage by $\phi$ (between $0^\circ$ and $90^\circ$).`,
           text: String.raw`Example: $R = 30\ \Omega$, $X_L = 40\ \Omega$, $230\ \text{V}$.
 $$|Z| = \sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50\ \Omega$$
 $$I = \frac{230}{50} = 4.6\ \text{A}, \qquad \phi = \tan^{-1}\frac{40}{30} = 53.13^\circ \text{ lagging}$$`,
+          graph: { kind: 'phasor', preset: 'RL', values: { V: 230, f: 50, R: 30, L: 0.12732 }, caption: String.raw`$L = 127.3\ \text{mH}$ gives $X_L = 40\ \Omega$ at $50\ \text{Hz}$. $V_R = 138\ \text{V}$ and $V_L = 184\ \text{V}$ add at right angles to $230\ \text{V}$.` },
         },
         {
           text: String.raw`Voltages: $V_R = IR = 4.6 \times 30 = 138\ \text{V}$, $V_L = IX_L = 4.6 \times 40 = 184\ \text{V}$. They do not add to $230$ directly; they are at $90^\circ$:
@@ -172,6 +175,7 @@ $$\sqrt{138^2 + 184^2} = \sqrt{19044 + 33856} = \sqrt{52900} = 230\ \text{V} \;�
         },
         {
           text: String.raw`Series RC: $Z = R - jX_C$, $|Z| = \sqrt{R^2 + X_C^2}$, current leads by $\phi = \tan^{-1}(X_C/R)$.`,
+          graph: { kind: 'phasor', preset: 'RC', values: { V: 230, f: 50, R: 30, C: 79.577 }, caption: String.raw`Same numbers as the RL example but with $X_C = 40\ \Omega$: now the current leads by $53.13^\circ$.` },
         },
         {
           text: String.raw`Series RLC: $L$ and $C$ reactances act in opposite directions, so they subtract:
@@ -184,6 +188,7 @@ $$Z = R + j(X_L - X_C), \qquad |Z| = \sqrt{R^2 + (X_L - X_C)^2}, \qquad \phi = \
           text: String.raw`Example: $R = 8\ \Omega$, $X_L = 10\ \Omega$, $X_C = 4\ \Omega$, supply $100\ \text{V}$.
 $$X_L - X_C = 10 - 4 = 6\ \Omega, \qquad |Z| = \sqrt{8^2 + 6^2} = 10\ \Omega$$
 $$I = \frac{100}{10} = 10\ \text{A}, \qquad \phi = \tan^{-1}\frac{6}{8} = 36.87^\circ \text{ lagging}$$`,
+          graph: { kind: 'phasor', preset: 'RLC', values: { V: 100, f: 50, R: 8, L: 0.031831, C: 795.77 }, caption: String.raw`$X_L = 10\ \Omega$ and $X_C = 4\ \Omega$ at $50\ \text{Hz}$. The element voltages $80$, $100$ and $40\ \text{V}$ add head to tail to $100\ \text{V}$.` },
         },
         {
           text: String.raw`Element voltages: $V_R = 80\ \text{V}$, $V_L = 100\ \text{V}$, $V_C = 40\ \text{V}$. Notice $V_L$ equals the whole supply! Check:
@@ -231,6 +236,7 @@ $$S^2 = P^2 + Q^2, \qquad \cos\phi = \frac{P}{S}$$`,
           text: String.raw`Example: series RLC from before, $V = 100\ \text{V}$, $I = 10\ \text{A}$, $\phi = 36.87^\circ$, so $\cos\phi = 0.8$, $\sin\phi = 0.6$.
 $$P = 100 \times 10 \times 0.8 = 800\ \text{W}, \quad Q = 100 \times 10 \times 0.6 = 600\ \text{VAR}, \quad S = 1000\ \text{VA}$$
 Check: $P = I^2R = 10^2 \times 8 = 800\ \text{W}$ ✓. $\sqrt{800^2 + 600^2} = 1000$ ✓.`,
+          graph: { kind: 'phasor', preset: 'RLC', values: { V: 100, f: 50, R: 8, L: 0.031831, C: 795.77 }, caption: String.raw`Same circuit: $P = 800\ \text{W}$, $Q = 600\ \text{VAR}$, $S = 1000\ \text{VA}$, power factor $0.8$ lagging.` },
         },
         {
           text: String.raw`Why low power factor is bad: for the same real power $P$ at voltage $V$,
@@ -263,6 +269,7 @@ Below $f_0$ the circuit is capacitive; above $f_0$ it is inductive.`,
           text: String.raw`Example: $L = 0.1\ \text{H}$, $C = 10\ \mu\text{F}$, $R = 10\ \Omega$, $V = 10\ \text{V}$.
 $$LC = 0.1 \times 10 \times 10^{-6} = 10^{-6}, \quad \sqrt{LC} = 10^{-3}$$
 $$f_0 = \frac{1}{2\pi \times 10^{-3}} = 159.2\ \text{Hz}, \qquad I_0 = \frac{10}{10} = 1\ \text{A}$$`,
+          graph: { kind: 'phasor', preset: 'RLC', values: { V: 10, f: 159.155, R: 10, L: 0.1, C: 10 }, caption: String.raw`Set at resonance, $f_0 = 159.2\ \text{Hz}$: $V$ and $I$ in phase and $I_0 = 1\ \text{A}$. Move $f$ away and the current falls.` },
         },
         {
           text: String.raw`The resonance curve: current against frequency. It has a sharp peak at $f_0$. Move the slider to change $R$: smaller $R$ gives a taller, narrower peak (more selective).`,

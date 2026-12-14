@@ -2,6 +2,10 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { allSubjects } from '@/content/catalog';
+import Icon from './Icon';
+
+const iconFor = (href: string) => allSubjects.find((s) => href.startsWith(`/sem-${s.sem}/${s.key}`))?.icon ?? 'book';
 
 type Item = { t: string; w: string; h: string; x: string };
 let cache: Promise<Item[]> | null = null;
@@ -23,11 +27,18 @@ export default function Search() {
   }, [items, q]);
   return (
     <>
-      <form role="search" onSubmit={(e) => { e.preventDefault(); router.replace(`/search?q=${encodeURIComponent(q)}`); }}>
+      <form role="search" className="search-page-box" onSubmit={(e) => { e.preventDefault(); router.replace(`/search?q=${encodeURIComponent(q)}`); }}>
+        <Icon name="search" size={18} className="search-icon" />
         <input type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chapters, lessons and revision cards, e.g. transformer, eigenvalue, Nernst" aria-label="Search" />
       </form>
-      {!items ? <p className="muted">Loading…</p> : q.trim() && !hits.length ? <p className="empty">Nothing matches “{q}”. Try a shorter word.</p> : (
-        <ul className="hits">{hits.map((h, i) => <li key={i}><Link href={h.h}><b>{h.t}</b><span className="muted small">{h.w}</span><span className="small">{h.x}</span></Link></li>)}</ul>
+      {!items ? <ul className="hits" aria-hidden>{[0, 1, 2].map((i) => <li key={i}><span className="hit-skel skeleton" /></li>)}</ul> : q.trim() && !hits.length ? <p className="empty"><Icon name="search" size={28} />Nothing matches “{q}”. Try a shorter word.</p> : (
+        <ul className="hits">{hits.map((h, i) => (
+          <li key={i}><Link href={h.h} className={'s-' + (h.h.split('/')[2] ?? '')}>
+            <span className="subject-icon" aria-hidden><Icon name={iconFor(h.h)} size={18} /></span>
+            <span className="hit-text"><b>{h.t}</b><span className="muted small">{h.w}</span><span className="small">{h.x}</span></span>
+            <Icon name="chevron-right" size={18} className="hit-go" />
+          </Link></li>
+        ))}</ul>
       )}
     </>
   );
