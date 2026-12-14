@@ -11,7 +11,7 @@ import { fb, firebaseReady, fs, paperDocId } from '@/lib/firebase';
 
 type Loaded = { state: 'open'; paper: Paper; marks?: number } | { state: 'locked' } | { state: 'missing' } | { state: 'error'; msg: string };
 
-async function loadPaper(uid: string, subject: string, id: string): Promise<Loaded> {
+async function loadPaper(uid: string, subject: string, id: string, withMarks: boolean): Promise<Loaded> {
   const { db } = await fb();
   const { doc, getDoc } = await fs();
   const key = paperDocId(subject, id);
@@ -19,7 +19,7 @@ async function loadPaper(uid: string, subject: string, id: string): Promise<Load
     const d = await getDoc(doc(db, 'papers', key));
     if (!d.exists()) return { state: 'missing' };
     let marks: number | undefined;
-    try { const m = await getDoc(doc(db, 'users', uid, 'marks', key)); if (m.exists()) marks = m.data().marks as number; } catch { /* no marks yet */ }
+    if (withMarks) try { const m = await getDoc(doc(db, 'users', uid, 'marks', key)); if (m.exists()) marks = m.data().marks as number; } catch { /* no marks yet */ }
     return { state: 'open', paper: d.data() as Paper, marks };
   } catch (e) {
     const code = (e as { code?: string }).code;
@@ -30,7 +30,7 @@ async function loadPaper(uid: string, subject: string, id: string): Promise<Load
 
 // Shown instead of papers until she is signed in and has been given access.
 function Gate({ children }: { children: React.ReactNode }) {
-  const { ready, user, role, signIn, error } = useAuth();
+  const { ready, user, access, signIn, error } = useAuth();
   if (!firebaseReady) return <p className="locked">Papers open once sign-in is set up on this site.</p>;
   if (!ready) return <p className="muted">Checking sign-in…</p>;
   if (!user) return (
@@ -41,7 +41,7 @@ function Gate({ children }: { children: React.ReactNode }) {
       {error && <p className="error small">{error}</p>}
     </div>
   );
-  if (!role) return <p className="locked">You are signed in as {user.email}. Papers appear once the admin gives this account access.</p>;
+  if (access === 'none') return <p className="locked">You are signed in as {user.email}. Papers appear once the admin gives this account access.</p>;
   return <>{children}</>;
 }
 
@@ -62,12 +62,12 @@ export default function PaperList({ subject, name, base, papers }: { subject: st
 }
 
 function List({ subject, base, papers }: { subject: string; base: string; papers: string[] }) {
-  const { user } = useAuth();
+  const { user, canSeeProgress } = useAuth();
   const [items, setItems] = useState<Record<string, Loaded>>({});
   useEffect(() => {
     if (!user) return;
-    papers.forEach((id) => loadPaper(user.uid, subject, id).then((l) => setItems((x) => ({ ...x, [id]: l }))));
-  }, [user, subject, papers]);
+    papers.forEach((id) => loadPaper(user.uid, subject, id, canSeeProgress).then((l) => setItems((x) => ({ ...x, [id]: l }))));
+  }, [user, subject, papers, canSeeProgress]);
   return (
     <ul className="paper-list">
       {papers.map((id, i) => {
@@ -100,7 +100,7 @@ export function PaperView({ subject, name, code, base, paper }: { subject: strin
 function Sheet({ subject, name, code, paper }: { subject: string; name: string; code: string; paper: string }) {
   const { user } = useAuth();
   const [l, setL] = useState<Loaded | null>(null);
-  useEffect(() => { if (user) loadPaper(user.uid, subject, paper).then(setL); }, [user, subject, paper]);
+  useEffect(() => { if (user) loadPaper(user.uid, subject, paper, false).then(setL); }, [user, subject, paper]);
   if (!l) return <p className="muted">Loading the paper…</p>;
   if (l.state === 'locked') return <p className="locked"><Icon name="lock" size={18} /> This paper hasn&apos;t been opened yet.</p>;
   if (l.state === 'missing') return <p className="locked">This paper hasn&apos;t been uploaded yet.</p>;

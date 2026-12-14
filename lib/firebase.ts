@@ -1,5 +1,5 @@
 'use client';
-// Firebase is loaded only when needed (sign-in, sync, papers, admin), so pages stay light.
+// Firebase is loaded only when needed (sign-in, lessons, answers, papers, admin), so pages stay light.
 // Config comes from NEXT_PUBLIC_FIREBASE_* environment variables set in Vercel (see .env.example).
 import type { FirebaseApp } from 'firebase/app';
 import type { Auth, User } from 'firebase/auth';
@@ -31,7 +31,6 @@ export function fb() {
 }
 export const fs = () => import('firebase/firestore/lite');
 
-export type Role = 'admin' | 'student' | null;
 // Firestore doc ids can't hold '/', so 'sem-1/maths' is stored as 'sem-1__maths'.
 export const docId = (subject: string) => subject.replace('/', '__');
 export const subjectFromDoc = (id: string) => id.replace('__', '/');

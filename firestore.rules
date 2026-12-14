@@ -1,25 +1,53 @@
 rules_version = '2';
-// ECE Study: paste into Firebase console > Firestore Database > Rules, then Publish.
-// Roles live in roles/{uid}. Add your own admin role once by hand in the console:
-//   collection "roles", document id = your uid, field role = "admin".
-// After that, give students access from the site's Admin page.
+// ECE Study rules. Paste into Firebase console > Firestore Database > Rules, then Publish.
+//
+// The admin is the Google account whose verified email is set in ADMIN below. This repo keeps a
+// placeholder so no address is published here: use the copy with the real address that Claude sent
+// you, or replace ADMIN_EMAIL yourself before publishing. Anyone who can read the published rules in
+// the Firebase console can see that address; the console is private to your Firebase project.
+//
+// Who can do what:
+//   signed out          nothing here (the site shows only semester, subject and chapter names)
+//   signed in, no role  their own profile only ("waiting for access")
+//   student             lessons and questions; answers only if roles.answers; own scores only if roles.progress
+//   admin               everything
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function roleOf(uid) { return get(/databases/$(database)/documents/roles/$(uid)).data.role; }
-    function hasRole() { return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)); }
-    function isAdmin() { return hasRole() && roleOf(request.auth.uid) == 'admin'; }
-    function isStudent() { return hasRole() && roleOf(request.auth.uid) in ['student', 'admin']; }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function roleDoc(uid) { return get(/databases/$(database)/documents/roles/$(uid)).data; }
+    function hasRoleDoc() { return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)); }
+    function emailAdmin() {
+      return signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADMIN_EMAIL';
+    }
+    function isAdmin() { return emailAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'admin'); }
+    function hasAccess() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'student'); }
+    function canAnswers() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).answers == true); }
+    function canProgress() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).progress == true); }
+    function packDoc() {
+      return request.resource.data.keys().hasOnly(['data', 'v'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 1000000
+        && request.resource.data.v is number;
+    }
 
-    // Admins can give or take away the student role, but never change an admin (their own included).
+    // Lets the site find out whether this account is the admin. The document need not exist.
+    match /adminProbe/{d} {
+      allow get: if isAdmin();
+    }
+
+    // Student access, with the two switches the admin sets. Admin role documents can't be changed here.
     match /roles/{uid} {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
       allow create, update: if isAdmin() && !isSelf(uid)
-        && (!exists(/databases/$(database)/documents/roles/$(uid)) || resource.data.role == 'student')
+        && (resource == null || resource.data.role == 'student')
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'answers', 'progress'])
         && request.resource.data.role == 'student'
-        && request.resource.data.keys().hasOnly(['role', 'name', 'email']);
+        && request.resource.data.name is string && request.resource.data.name.size() < 200
+        && request.resource.data.email is string && request.resource.data.email.size() < 200
+        && request.resource.data.answers is bool
+        && request.resource.data.progress is bool;
       allow delete: if isAdmin() && !isSelf(uid) && resource.data.role == 'student';
     }
 
@@ -34,24 +62,60 @@ service cloud.firestore {
         && request.resource.data.photo is string && request.resource.data.photo.size() < 1000
         && request.resource.data.seen is number;
 
-      // One document per subject: progress as a JSON string.
-      match /progress/{subject} {
-        allow read: if (isSelf(uid) && isStudent()) || isAdmin();
-        allow write: if isSelf(uid) && isStudent()
-          && request.resource.data.keys().hasOnly(['data', 'updated'])
-          && request.resource.data.data is string && request.resource.data.data.size() < 900000
-          && request.resource.data.updated is number;
-      }
-      // Paper marks, entered by the admin.
+      // 70-mark paper marks, entered by the admin. The student sees them only with "Show progress" on.
       match /marks/{paper} {
-        allow read: if (isSelf(uid) && isStudent()) || isAdmin();
+        allow read: if isAdmin() || (isSelf(uid) && hasAccess() && canProgress());
         allow write: if isAdmin();
       }
     }
 
-    // 70-mark papers (questions only). Students can open a paper only once it is unlocked.
+    // Lesson content and answer keys, uploaded by the admin from the content pack.
+    match /outline/{subject} {
+      allow read: if hasAccess();
+      allow write: if isAdmin() && packDoc();
+    }
+    match /content/{chapter} {
+      allow read: if hasAccess();
+      allow write: if isAdmin() && packDoc();
+    }
+    match /keys/{chapter} {
+      allow read: if hasAccess() && canAnswers();
+      allow write: if isAdmin() && packDoc();
+    }
+
+    // Every attempt is kept. The student adds her own and can't change or delete them,
+    // so a redo never replaces the first try.
+    match /attempts/{uid}/log/{id} {
+      allow read: if isAdmin() || (isSelf(uid) && hasAccess());
+      allow create: if isSelf(uid) && hasAccess()
+        && request.resource.data.keys().hasOnly(['subject', 'chapter', 'kind', 'ref', 'n', 'redo', 'at', 'data'])
+        && request.resource.data.subject is string && request.resource.data.subject.size() < 100
+        && request.resource.data.chapter is string && request.resource.data.chapter.size() < 100
+        && request.resource.data.kind in ['q', 'test', 'daily', 'mock', 'exam']
+        && request.resource.data.ref is string && request.resource.data.ref.size() < 200
+        && request.resource.data.n is int && request.resource.data.n >= 1
+        && request.resource.data.redo == (request.resource.data.n > 1)
+        && request.resource.data.at is number
+        && request.resource.data.data is string && request.resource.data.data.size() < 100000;
+      allow delete: if isAdmin();
+    }
+
+    // Marks for each attempt. Written by the admin, or by the student's own browser when answers are shown.
+    // The student reads them only with "Show progress" on.
+    match /results/{uid}/log/{id} {
+      allow read: if isAdmin() || (isSelf(uid) && hasAccess() && canProgress());
+      allow create, update: if (isAdmin() || (isSelf(uid) && hasAccess() && canAnswers()))
+        && request.resource.data.keys().hasOnly(['score', 'detail', 'at', 'by'])
+        && request.resource.data.score is number && request.resource.data.score >= 0 && request.resource.data.score <= 1
+        && request.resource.data.detail is string && request.resource.data.detail.size() < 100000
+        && request.resource.data.at is number
+        && request.resource.data.by in ['auto', 'admin'];
+      allow delete: if isAdmin();
+    }
+
+    // 70-mark papers (questions only). Students open a paper only once it is unlocked.
     match /papers/{paper} {
-      allow get: if isAdmin() || (isStudent() && resource.data.unlocked == true);
+      allow get: if isAdmin() || (hasAccess() && resource.data.unlocked == true);
       allow list, write: if isAdmin();
     }
   }

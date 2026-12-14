@@ -1,39 +1,49 @@
 'use client';
 // A run of questions with a clock: the daily test, a chapter test or a mock test.
-// The clock counts in this component and is saved every 15 seconds, on each answer and when leaving,
-// so progress sync isn't triggered every second.
+// Answers are kept in this browser while the run is open (a refresh loses nothing) and sent to
+// Firestore as one attempt when it finishes. The clock is saved every 15 seconds, on each answer and when leaving.
 import { useEffect, useRef, useState } from 'react';
-import { LEVELS, type Question } from '@/content/types';
-import Quiz from './Quiz';
+import { LEVELS, type AnyQuestion, type Question } from '@/content/types';
+import Quiz, { type Prior } from './Quiz';
 import Icon, { Burst, Ring } from './Icon';
-import { avg, fmtTime, PASS, runScore, today, update, useSubject, type RunState, type SubjectProgress } from '@/lib/store';
+import { useAuth } from '@/lib/auth';
+import { recordAttempt } from '@/lib/data';
+import { autoGrade } from '@/lib/grade';
+import { avg, fmtTime, PASS, updateLocal, useLocal, type RunState } from '@/lib/store';
 
-export type Slot = { kind: 'daily'; key: string } | { kind: 'run'; key: string };
-const get = (p: SubjectProgress, s: Slot): RunState | undefined => (s.kind === 'daily' ? p.daily[s.key] : p.runs[s.key]);
-const histKey = (s: Slot) => (s.kind === 'daily' ? 'daily' : s.key);
+// ref: 'test:<chapter>' | 'daily:<yyyy-mm-dd>' | 'mock' (the attempt's ref in Firestore)
+export type Slot = { kind: 'test' | 'daily' | 'mock'; ref: string; chapter: string };
+const keyOf = (subject: string, s: Slot) => `${subject}|${s.ref}`;
 
 export function useRun(subject: string, slot: Slot) {
-  const p = useSubject(subject);
-  return { p, run: p ? get(p, slot) : undefined };
+  const l = useLocal();
+  return { loaded: !!l, run: l?.runs[keyOf(subject, slot)] };
 }
-export function startRun(subject: string, slot: Slot, ids: string[], limit?: number) {
-  update(subject, (p) => {
-    const r: RunState = { ids, index: 0, results: {}, seconds: 0, finished: false, ...(limit ? { limit } : {}) };
-    if (slot.kind === 'daily') p.daily[slot.key] = r; else p.runs[slot.key] = r;
-  });
+// n = which attempt this is (1 = first try, 2+ = redo), shown on the run.
+export function startRun(subject: string, slot: Slot, ids: string[], n: number, limit?: number) {
+  updateLocal((l) => { l.runs[keyOf(subject, slot)] = { ids, index: 0, r: {}, results: {}, seconds: 0, finished: false, n, ...(limit ? { limit } : {}) }; });
 }
-function finish(p: SubjectProgress, slot: Slot, r: RunState) {
-  if (r.finished) return;
-  r.finished = true;
-  (p.history[histKey(slot)] ??= []).push({ at: today(), score: runScore(r), seconds: r.seconds, n: r.ids.length });
+const finish = (r: RunState) => { r.finished = true; };
+// Scores for every question, grading any answered while answers were hidden.
+function scored(run: RunState, pool: Map<string, AnyQuestion>, answers: boolean) {
+  const detail: Record<string, number> = {};
+  for (const id of run.ids) {
+    const q = pool.get(id);
+    detail[id] = run.results[id] ?? (answers && q && 'solution' in q && run.r[id] !== undefined ? autoGrade(q as Question, run.r[id]).score : 0);
+  }
+  return { detail, score: avg(run.ids.map((id) => detail[id])) };
 }
+const sending = new Set<string>();
 
 export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
-  subject: string; slot: Slot; pool: Map<string, Question>; onAgain?: () => void; againLabel?: string;
+  subject: string; slot: Slot; pool: Map<string, AnyQuestion>; onAgain?: () => void; againLabel?: string;
 }) {
+  const { user, canSeeAnswers: answers } = useAuth();
   const { run } = useRun(subject, slot);
+  const key = keyOf(subject, slot);
   const [paused, setPaused] = useState(false);
   const [secs, setSecs] = useState<number | null>(null);
+  const [sendErr, setSendErr] = useState('');
   const secsRef = useRef(0);
   const live = run && !run.finished && !paused;
   // Celebrate only when the run finishes while it is open here, not on every later visit.
@@ -47,14 +57,29 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
 
   useEffect(() => { if (run && secs === null) { setSecs(run.seconds); secsRef.current = run.seconds; } }, [run, secs]);
 
-  const save = (extra?: (r: RunState, p: SubjectProgress) => void) => update(subject, (p) => {
-    const r = get(p, slot);
+  const save = (extra?: (r: RunState) => void) => updateLocal((l) => {
+    const r = l.runs[key];
     if (!r) return;
     if (!r.finished) r.seconds = Math.max(r.seconds, secsRef.current);
-    extra?.(r, p);
+    extra?.(r);
   });
   const saveRef = useRef(save);
   saveRef.current = save;
+
+  // Send a finished run once (and again on a later visit if it failed, e.g. offline).
+  const send = () => {
+    if (!run || !run.finished || run.sent || !user || sending.has(key)) return;
+    sending.add(key);
+    setSendErr('');
+    const g = scored(run, pool, answers);
+    recordAttempt(user.uid, { subject, chapter: slot.chapter, kind: slot.kind, ref: slot.ref, data: { ids: run.ids, r: run.r, seconds: run.seconds } }, answers ? { score: g.score, detail: g.detail } : undefined)
+      .then(() => updateLocal((l) => { const r = l.runs[key]; if (r) r.sent = true; }))
+      .catch((e) => setSendErr((e as Error).message))
+      .finally(() => sending.delete(key));
+  };
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  useEffect(() => { sendRef.current(); }, [run?.finished, run?.sent, user]);
 
   useEffect(() => {
     if (!live) return;
@@ -62,7 +87,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
     const t = setInterval(() => {
       secsRef.current += 1;
       setSecs(secsRef.current);
-      if (run?.limit && secsRef.current >= run.limit) saveRef.current((r, p) => finish(p, slot, r));
+      if (run?.limit && secsRef.current >= run.limit) saveRef.current(finish);
       else if (++n % 15 === 0) saveRef.current();
     }, 1000);
     const away = () => { if (document.visibilityState === 'hidden') saveRef.current(); };
@@ -72,11 +97,13 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
   }, [live, run?.limit]);
 
   if (!run) return null;
-  const qs = run.ids.map((id) => pool.get(id)).filter(Boolean) as Question[];
+  const qs = run.ids.map((id) => pool.get(id)).filter(Boolean) as AnyQuestion[];
   const s = secs ?? run.seconds;
   const left = run.limit ? run.limit - s : null;
-  const answered = Object.keys(run.results).length;
-  const score = runScore(run);
+  const answered = Object.keys(run.r).length;
+  const g = scored(run, pool, answers), score = g.score;
+  const priors: Record<string, Prior> = Object.fromEntries(Object.entries(run.r).map(([id, r]) => [id, { r, score: run.results[id] }]));
+  const label = run.n && run.n > 1 ? `Redo · attempt ${run.n}` : '';
 
   return (
     <div className="run">
@@ -84,6 +111,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         <span className={'timer' + (left !== null && left < 120 && !run.finished ? ' low' : '')} role="timer">
           <Icon name="timer" size={18} /> {run.finished ? fmtTime(run.seconds) : left !== null ? `${fmtTime(left)} left` : fmtTime(s)}
         </span>
+        {label && <span className="redo-tag"><Icon name="refresh" size={12} /> {label}</span>}
         <span className="run-progress" aria-label={`${answered} of ${qs.length} answered`}>
           <span className="bar"><span style={{ width: `${(answered / Math.max(1, qs.length)) * 100}%` }} /></span>
           <span className="muted small">{answered}/{qs.length}</span>
@@ -91,11 +119,24 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         {!run.finished && (
           <span className="run-actions">
             <button className="small" onClick={() => { setPaused(!paused); saveRef.current(); }}><Icon name={paused ? 'play' : 'pause'} size={16} />{paused ? 'Resume' : 'Pause'}</button>
-            <button className="small" onClick={() => { if (confirm('Finish now? Questions you have not answered count as wrong.')) saveRef.current((r, p) => finish(p, slot, r)); }}>Finish</button>
+            <button className="small" onClick={() => { if (confirm(answers ? 'Finish now? Questions you have not answered count as wrong.' : 'Finish now and send your answers?')) saveRef.current(finish); }}>Finish</button>
           </span>
         )}
       </div>
-      {run.finished && (
+      {run.finished && !run.sent && (
+        <p className={sendErr ? 'error' : 'muted'} role="status">
+          {sendErr ? <>Your answers are saved on this device but not sent yet: {sendErr} <button className="small" onClick={send}>Send again</button></> : 'Sending your answers…'}
+        </p>
+      )}
+      {run.finished && !answers && (
+        <div className="intro-card start-card">
+          <span className="start-icon"><Icon name="check" size={26} /></span>
+          <b className="result-title">Test submitted.{label ? ` (${label})` : ''}</b>
+          <p>Sumit will see your answers. Time taken: {fmtTime(run.seconds)}.</p>
+          {onAgain && run.sent && <button className="primary" onClick={onAgain}><Icon name="refresh" size={16} />{againLabel ?? 'Try another'}</button>}
+        </div>
+      )}
+      {run.finished && answers && (
         <div className={'result-card' + (score >= PASS ? ' passed' : '')}>
           <div className="big-score">
             {justDone && score >= PASS && <Burst />}
@@ -105,25 +146,26 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
           </div>
           <div>
             <b className="result-title">{score >= PASS ? (score === 1 ? 'Full marks!' : 'Passed. Well done!') : 'Finished. Keep going!'}</b>
-            <p className="muted small">Time taken: {fmtTime(run.seconds)}</p>
+            <p className="muted small">Time taken: {fmtTime(run.seconds)}{label ? ` · ${label}` : ''}</p>
             <ul className="level-result">
               {LEVELS.map((l) => {
                 const ids = qs.filter((q) => q.level === l.key);
                 if (!ids.length) return null;
-                return <li key={l.key}><span className={'lvl ' + l.key}>{l.label}</span> {Math.round(avg(ids.map((q) => run.results[q.id] ?? 0)) * 100)}% ({ids.length} questions)</li>;
+                return <li key={l.key}><span className={'lvl ' + l.key}>{l.label}</span> {Math.round(avg(ids.map((q) => g.detail[q.id])) * 100)}% ({ids.length} questions)</li>;
               })}
             </ul>
             <p className="muted">Look back at every question below. Wrong ones show the worked solution.</p>
-            {onAgain && <button className="primary" onClick={onAgain}><Icon name="refresh" size={16} />{againLabel ?? 'Try another'}</button>}
+            {onAgain && run.sent && <button className="primary" onClick={onAgain}><Icon name="refresh" size={16} />{againLabel ?? 'Try another'}</button>}
           </div>
         </div>
       )}
-      {paused ? <p className="paused"><Icon name="pause" size={28} />Paused. Press Resume when you are ready.</p> : (
-        <Quiz questions={qs} results={run.results} index={Math.min(run.index, qs.length - 1)}
+      {run.finished && !answers ? null : paused ? <p className="paused"><Icon name="pause" size={28} />Paused. Press Resume when you are ready.</p> : (
+        <Quiz questions={qs} answers={answers} priors={priors} scores={answers ? run.results : {}} index={Math.min(run.index, qs.length - 1)}
           setIndex={(i) => save((r) => { r.index = i; })}
-          onResult={(id, v) => save((r, p) => {
-            r.results[id] = v;
-            if (Object.keys(r.results).length === r.ids.length) finish(p, slot, r);
+          onResult={(id, v, sc) => save((r) => {
+            r.r[id] = v;
+            if (sc !== undefined) r.results[id] = sc;
+            if (Object.keys(r.r).length === r.ids.length) finish(r);
           })} />
       )}
     </div>

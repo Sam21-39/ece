@@ -668,3 +668,31 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
   .paper-section li { break-inside: avoid; }
   .qcard, .intro-card, .dash-block { box-shadow: none; }
 }
+
+/* ---- Access: sign-in gate, saved-not-marked answers, redos, marking ---- */
+.gate { max-width: 560px; }
+.gate-perks { list-style: none; padding: 0; margin: 4px 0 6px; display: grid; gap: 6px; color: var(--ink-2); text-align: left; }
+.gate-perks li { display: flex; align-items: center; gap: 8px; }
+.gate-perks .icon { color: var(--accent); flex: none; }
+.gate-skel { min-height: 140px; }
+.chapter-names { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
+.chapter-names li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-weight: 500; }
+.chapter-names.compact { list-style: decimal; padding-left: 1.3em; gap: 2px; margin: 6px 0 0; font-size: .86rem; color: var(--ink-2); }
+.chapter-names.compact li { display: list-item; padding: 0; background: none; border: 0; font-weight: 400; }
+.ch-num .num { width: 40px; height: 40px; font-size: .95rem; }
+.hero-note { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.dot.saved { background: var(--accent-2); }
+.verdict.neutral { background: var(--surface-2); color: var(--ink-2); }
+.verdict.neutral .verdict-icon { background: var(--accent-2); }
+textarea.answer-text { margin-top: 6px; min-height: 5.5em; resize: vertical; line-height: 1.5; }
+.redo-tag { display: inline-flex; align-items: center; gap: 4px; padding: .05em .55em; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .02em; text-transform: none; margin-left: 6px; }
+.redo-btn { margin-top: 12px; }
+.score-pill.redo { background: var(--accent-soft); color: var(--accent); }
+.line-dot.redo { stroke-dasharray: 2.5 2; }
+.chart-legend i.redo-key { background: var(--surface); border: 2px dashed var(--muted); width: 8px; height: 8px; }
+.marking-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.mark-q + .mark-q { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.her-text { white-space: pre-wrap; font: inherit; font-size: .92rem; background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 12px; margin: 8px 0; }
+.mark-row .marks-row { margin-top: 12px; align-items: flex-end; }
+.mark-row .marks-row input { max-width: 110px; }
+.student-view h3 { margin-top: 24px; }

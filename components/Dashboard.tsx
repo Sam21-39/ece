@@ -1,55 +1,67 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
-import type { ChapterSummary } from '@/content/load';
-import { LEVELS } from '@/content/types';
-import { LevelBars, levelStats } from './SubjectHome';
+import type { ChapterSummary } from '@/content/types';
+import { levelStats, LevelBars } from './SubjectHome';
+import Gate from './Gate';
 import Icon, { Ring } from './Icon';
+import { totals } from './ContinueCard';
 import { useAuth } from '@/lib/auth';
-import { answeredCount, avg, dailyStreak, emptySubject, exportCode, fmtTime, importCode, PASS, putSubject, useAll, type AllProgress, type RunRecord } from '@/lib/store';
+import { chapterStats, doneCount, useOutlines, useProgress, type RunEntry, type SubjectStats } from '@/lib/data';
+import { avg, dayOf, fmtTime, PASS } from '@/lib/store';
 
-type Sub = { id: string; sem: number; name: string; icon: string; base: string; chapters: ChapterSummary[] };
+type Sub = { id: string; sem: number; name: string; icon: string; base: string; chapters: { id: string; title: string }[] };
 type Kind = 'daily' | 'test' | 'mock';
-type Entry = RunRecord & { kind: Kind; subject: string };
+type Entry = RunEntry & { name: string };
+type Graded = Entry & { score: number };
 const KINDS: { key: Kind; label: string }[] = [{ key: 'daily', label: 'Daily test' }, { key: 'test', label: 'Chapter test' }, { key: 'mock', label: 'Mock test' }];
-const kindOf = (k: string): Kind => (k === 'daily' ? 'daily' : k === 'mock' ? 'mock' : 'test');
 const dayKey = (d: Date) => d.toLocaleDateString('en-CA');
 
 export default function Dashboard({ subjects }: { subjects: Sub[] }) {
-  const all = useAll();
-  const { user, role, signIn } = useAuth();
-  if (!all) return (
-    <main className="page wide">
-      <h1>Your dashboard</h1>
-      <div className="dash-tiles">{[0, 1, 2, 3].map((i) => <div key={i} className="tile skeleton" aria-hidden />)}</div>
-      <div className="chart-grid">{[0, 1].map((i) => <div key={i} className="chart-card skeleton" aria-hidden />)}</div>
-    </main>
-  );
-  const started = subjects.filter((s) => all[s.id]?.updated);
-  const entries = allEntries(subjects, all);
-  const done = subjects.reduce((a, s) => a + s.chapters.filter((c) => all[s.id]?.chapters[c.id]?.done).length, 0);
-  const total = subjects.reduce((a, s) => a + s.chapters.length, 0);
-  const answered = subjects.reduce((a, s) => a + answeredCount(all[s.id]), 0);
-  const streak = dailyStreak(subjects.map((s) => all[s.id]));
-  const results = Object.assign({}, ...subjects.flatMap((s) => Object.values(all[s.id]?.chapters ?? {}).map((c) => c.results))) as Record<string, number>;
-  const levels = Object.assign({}, ...subjects.flatMap((s) => s.chapters.map((c) => c.levels)));
+  const { canSeeProgress } = useAuth();
   return (
     <main className="page wide dashboard">
       <h1 className="page-title"><span className="title-icon"><Icon name="chart" size={24} /></span>Your dashboard</h1>
-      <p className="muted">
-        {user && role ? 'Progress is saved online and on this device.' : user ? 'Progress is saved on this device. Online saving starts once the admin gives your account access.' : <>Progress is saved on this device. <button className="link" onClick={signIn}>Sign in</button> to keep it across phones and laptops.</>}
-      </p>
+      <Gate>
+        {canSeeProgress ? <DashboardBody subjects={subjects} /> : (
+          <p className="locked"><Icon name="lock" size={18} /> Your progress is saved but hidden. Sumit can turn it on.</p>
+        )}
+      </Gate>
+    </main>
+  );
+}
+
+// Charts and subject blocks. uid = a student's, for the admin page; omitted = the signed-in user.
+export function DashboardBody({ subjects, uid }: { subjects: Sub[]; uid?: string }) {
+  const progress = useProgress(uid);
+  const outlines = useOutlines(subjects.map((s) => s.id));
+  if (!progress || !outlines) return (
+    <>
+      <div className="dash-tiles">{[0, 1, 2, 3].map((i) => <div key={i} className="tile skeleton" aria-hidden />)}</div>
+      <div className="chart-grid">{[0, 1].map((i) => <div key={i} className="chart-card skeleton" aria-hidden />)}</div>
+    </>
+  );
+  const ids = subjects.map((s) => s.id);
+  const t = totals(progress, ids, outlines);
+  const entries: Entry[] = subjects.flatMap((s) => (progress[s.id]?.runs ?? []).map((r) => ({ ...r, name: s.name }))).sort((a, b) => a.at - b.at);
+  const graded = entries.filter((e): e is Graded => e.score !== null);
+  const total = subjects.reduce((a, s) => a + s.chapters.length, 0);
+  const first = Object.assign({}, ...ids.flatMap((id) => (outlines[id] ?? []).map((c) => chapterStats(progress[id], c).first))) as Record<string, number>;
+  const levels = Object.assign({}, ...ids.flatMap((id) => (outlines[id] ?? []).map((c) => c.levels)));
+  const waiting = entries.length - graded.length + ids.reduce((a, id) => a + Object.values(progress[id]?.q ?? {}).filter((q) => q.latest === null).length + Object.values(progress[id]?.exam ?? {}).filter((q) => q.latest === null).length, 0);
+  return (
+    <>
+      {waiting > 0 && <p className="muted small"><Icon name="timer" size={14} /> {waiting} answer{waiting > 1 ? 's' : ''} waiting for marking. Scores below count only marked answers.</p>}
       <div className="dash-tiles">
-        <div className="tile"><span className="ps-icon ok"><Icon name="layers" /></span><b>{done}<small>/{total}</small></b><span>chapters done</span></div>
-        <div className="tile"><span className="ps-icon"><Icon name="target" /></span><b>{answered}</b><span>questions answered</span></div>
-        <div className="tile"><span className={'ps-icon warm' + (streak ? ' lit' : '')}><Icon name="flame" /></span><b>{streak}<small> {streak === 1 ? 'day' : 'days'}</small></b><span>daily streak</span></div>
-        <div className="tile"><span className="ps-icon gold"><Icon name="trophy" /></span><b>{entries.length}</b><span>tests finished{entries.length ? `, ${entries.filter((e) => e.score >= PASS).length} passed` : ''}</span></div>
+        <div className="tile"><span className="ps-icon ok"><Icon name="layers" /></span><b>{t.done}<small>/{total}</small></b><span>chapters done</span></div>
+        <div className="tile"><span className="ps-icon"><Icon name="target" /></span><b>{t.answered}</b><span>questions answered</span></div>
+        <div className="tile"><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>daily streak</span></div>
+        <div className="tile"><span className="ps-icon gold"><Icon name="trophy" /></span><b>{entries.length}</b><span>tests finished{graded.length ? `, ${graded.filter((e) => e.score >= PASS).length} passed` : ''}</span></div>
       </div>
-      {!started.length ? (
+      {!Object.keys(progress).length ? (
         <div className="empty dash-empty">
           <EmptyArt />
           <b>Nothing to chart yet</b>
-          <span>Open a chapter from the <Link href="/#semesters">semester list</Link>. Your scores, streak and activity show up here as you go.</span>
+          <span>Open a chapter from the <Link href="/#semesters">semester list</Link>. Scores, streak and activity show up here as you go.</span>
         </div>
       ) : (
         <div className="chart-grid">
@@ -59,24 +71,18 @@ export default function Dashboard({ subjects }: { subjects: Sub[] }) {
           </section>
           <section className="chart-card">
             <h2><Icon name="trend" size={18} /> Scores over time</h2>
-            {entries.length ? <ScoreLine entries={entries} /> : <ChartEmpty text="Finish a daily, chapter or mock test to start this chart." />}
+            {graded.length ? <ScoreLine entries={graded} /> : <ChartEmpty text={entries.length ? 'Tests are waiting for marking.' : 'Finish a daily, chapter or mock test to start this chart.'} />}
           </section>
           <section className="chart-card">
-            <h2><Icon name="target" size={18} /> Accuracy by level <span className="muted small">practice</span></h2>
-            <LevelChart stats={levelStats(levels, results)} />
+            <h2><Icon name="target" size={18} /> Accuracy by level <span className="muted small">practice, first tries</span></h2>
+            <LevelChart stats={levelStats(levels, first)} />
           </section>
         </div>
       )}
       <h2 className="section-title"><Icon name="book" size={20} /> Subjects</h2>
-      {subjects.map((s) => <SubjectBlock key={s.id} s={s} />)}
-    </main>
+      {subjects.map((s) => <SubjectBlock key={s.id} s={s} st={progress[s.id]} chapters={outlines[s.id] ?? []} />)}
+    </>
   );
-}
-
-function allEntries(subjects: Sub[], all: AllProgress): Entry[] {
-  return subjects
-    .flatMap((s) => Object.entries(all[s.id]?.history ?? {}).flatMap(([k, list]) => list.map((r) => ({ ...r, kind: kindOf(k), subject: s.name }))))
-    .sort((a, b) => a.at.localeCompare(b.at)); // stable: same-day runs keep their order
 }
 
 function ChartEmpty({ text }: { text: string }) {
@@ -96,7 +102,7 @@ function EmptyArt() {
 // GitHub-style grid: 12 columns of weeks (Monday at the top), darker = more tests that day.
 function Heatmap({ entries }: { entries: Entry[] }) {
   const count: Record<string, number> = {};
-  entries.forEach((e) => { count[e.at] = (count[e.at] ?? 0) + 1; });
+  entries.forEach((e) => { const k = dayOf(e.at); count[k] = (count[k] ?? 0) + 1; });
   const now = new Date();
   const todayKey = dayKey(now);
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) - 11 * 7);
@@ -137,14 +143,14 @@ function Heatmap({ entries }: { entries: Entry[] }) {
 }
 
 // Every finished test in date order, last 30, coloured by kind. The dashed line is the pass mark.
-function ScoreLine({ entries }: { entries: Entry[] }) {
+function ScoreLine({ entries }: { entries: Graded[] }) {
   const pts = entries.slice(-30);
   const W = 320, H = 170, l = 34, r = 10, t = 12, b = 26;
   const x = (i: number) => l + (pts.length > 1 ? (i / (pts.length - 1)) * (W - l - r) : (W - l - r) / 2);
   const y = (v: number) => t + (1 - v) * (H - t - b);
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p.score).toFixed(1)}`).join('');
   const area = pts.length > 1 ? `${line}L${x(pts.length - 1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z` : '';
-  const fmt = (s: string) => new Date(s + 'T00:00').toLocaleDateString('en', { day: 'numeric', month: 'short' });
+  const fmt = (ms: number) => new Date(ms).toLocaleDateString('en', { day: 'numeric', month: 'short' });
   const recent = avg(pts.slice(-5).map((p) => p.score));
   return (
     <div className="line-chart">
@@ -160,8 +166,8 @@ function ScoreLine({ entries }: { entries: Entry[] }) {
         {area && <path d={area} className="line-area" />}
         <path d={line} className="line-path" />
         {pts.map((p, i) => (
-          <circle key={i} cx={x(i)} cy={y(p.score)} r={4} className={'line-dot k-' + p.kind}>
-            <title>{`${KINDS.find((k) => k.key === p.kind)!.label}, ${p.subject}, ${fmt(p.at)}: ${Math.round(p.score * 100)}%`}</title>
+          <circle key={i} cx={x(i)} cy={y(p.score)} r={4} className={'line-dot k-' + p.kind + (p.redo ? ' redo' : '')}>
+            <title>{`${KINDS.find((k) => k.key === p.kind)!.label}${p.redo ? ` (redo, attempt ${p.n})` : ''}, ${p.name}, ${fmt(p.at)}: ${Math.round(p.score * 100)}%`}</title>
           </circle>
         ))}
         <text x={l} y={H - 6} className="axis-label">{fmt(pts[0].at)}</text>
@@ -169,6 +175,7 @@ function ScoreLine({ entries }: { entries: Entry[] }) {
       </svg>
       <div className="chart-legend small">
         {KINDS.filter((k) => pts.some((p) => p.kind === k.key)).map((k) => <span key={k.key}><i className={'k-' + k.key} />{k.label}</span>)}
+        {pts.some((p) => p.redo) && <span><i className="redo-key" />Redo</span>}
         <span className="muted">Last 5 average: <b>{Math.round(recent * 100)}%</b></span>
       </div>
     </div>
@@ -201,22 +208,23 @@ function LevelChart({ stats }: { stats: ReturnType<typeof levelStats> }) {
   );
 }
 
-function SubjectBlock({ s }: { s: Sub }) {
-  const all = useAll()!;
-  const p = all[s.id];
-  const [code, setCode] = useState('');
-  const [msg, setMsg] = useState('');
-  const [tools, setTools] = useState(false);
-  const results = Object.assign({}, ...Object.values(p?.chapters ?? {}).map((c) => c.results)) as Record<string, number>;
-  const levels = Object.assign({}, ...s.chapters.map((c) => c.levels));
-  const stats = levelStats(levels, results);
-  const done = s.chapters.filter((c) => p?.chapters[c.id]?.done).length;
-  const cards = s.chapters.reduce((a, c) => a + c.cards, 0);
-  const known = Object.values(p?.chapters ?? {}).reduce((a, c) => a + Object.values(c.cards ?? {}).filter((v) => v === 1).length, 0);
-  const runs: [string, RunRecord][] = Object.entries(p?.history ?? {}).flatMap(([k, list]) => list.map((r) => [k, r] as [string, RunRecord]));
-  const recent = runs.slice(-6).reverse();
-  const label = (k: string) => (k === 'daily' ? 'Daily test' : k === 'mock' ? 'Mock test' : `Test: ${s.chapters.find((c) => `test:${c.id}` === k)?.title ?? k}`);
+// First try vs latest try over a subject's practice questions, and how many redos.
+function redoStats(st?: SubjectStats) {
+  const qs = Object.values(st?.q ?? {});
+  const first = qs.filter((q) => q.first !== null).map((q) => q.first!);
+  const latest = qs.filter((q) => q.latest !== null).map((q) => q.latest!);
+  const redos = qs.reduce((a, q) => a + q.tries - 1, 0) + (st?.runs.filter((r) => r.redo).length ?? 0);
+  return { first: first.length ? avg(first) : null, latest: latest.length ? avg(latest) : null, redos };
+}
 
+function SubjectBlock({ s, st, chapters }: { s: Sub; st?: SubjectStats; chapters: ChapterSummary[] }) {
+  const first = Object.assign({}, ...chapters.map((c) => chapterStats(st, c).first)) as Record<string, number>;
+  const levels = Object.assign({}, ...chapters.map((c) => c.levels));
+  const done = doneCount(st, chapters);
+  const rs = redoStats(st);
+  const recent = (st?.runs ?? []).slice(-6).reverse();
+  const label = (r: RunEntry) => (r.kind === 'daily' ? `Daily test ${r.ref.slice(6)}` : r.kind === 'mock' ? 'Mock test' : `Test: ${s.chapters.find((c) => c.id === r.chapter)?.title ?? r.chapter}`);
+  const pct = (x: number | null) => (x === null ? '–' : `${Math.round(x * 100)}%`);
   return (
     <section className={'dash-block s-' + s.base.split('/').pop()}>
       <header className="dash-head">
@@ -224,39 +232,28 @@ function SubjectBlock({ s }: { s: Sub }) {
           <Ring value={done / Math.max(1, s.chapters.length)} size={48} stroke={4.5} tone={done && done === s.chapters.length ? 'ok' : 'accent'} label={`${done} of ${s.chapters.length} chapters done`}><Icon name={s.icon} size={20} /></Ring>
           <span><h2><Link href={s.base}>{s.name}</Link></h2><span className="muted small">Semester {s.sem} · {done} of {s.chapters.length} chapters done</span></span>
         </span>
-        <button className="small" onClick={() => setTools(!tools)} aria-expanded={tools}><Icon name={tools ? 'x' : 'refresh'} size={15} />{tools ? 'Hide' : 'Move or reset'}</button>
       </header>
-      {p?.updated ? (
+      {st ? (
         <>
           <div className="stat-grid">
-            <div className="stat stat-levels"><span className="stat-head">Practice by level</span><LevelBars stats={stats} /></div>
-            <div className="stat"><b>{known}<span>/{cards}</span></b><span>revision cards known</span><span className="bar"><span style={{ width: `${(known / Math.max(1, cards)) * 100}%` }} /></span></div>
+            <div className="stat stat-levels"><span className="stat-head">Practice by level (first tries)</span><LevelBars stats={levelStats(levels, first)} /></div>
+            <div className="stat"><b>{pct(rs.first)}<span> first try</span></b><span>latest {pct(rs.latest)} · {rs.redos} redo{rs.redos === 1 ? '' : 's'}</span></div>
           </div>
           {recent.length > 0 && (
             <table className="history">
               <thead><tr><th>Test</th><th>Date</th><th>Score</th><th className="hide-sm">Time</th></tr></thead>
-              <tbody>{recent.map(([k, r], i) => <tr key={i}><td>{label(k)}</td><td>{r.at}</td><td><span className={'score-pill' + (r.score >= PASS ? ' ok' : '')}>{Math.round(r.score * 100)}%</span></td><td className="hide-sm">{fmtTime(r.seconds)}</td></tr>)}</tbody>
+              <tbody>{recent.map((r) => (
+                <tr key={r.id || r.at}>
+                  <td>{label(r)}{r.redo && <span className="redo-tag">Redo · attempt {r.n}</span>}</td>
+                  <td>{dayOf(r.at)}</td>
+                  <td>{r.score === null ? <span className="score-pill">waiting</span> : <span className={'score-pill' + (r.score >= PASS ? ' ok' : '')}>{Math.round(r.score * 100)}%</span>}</td>
+                  <td className="hide-sm">{fmtTime(r.seconds)}</td>
+                </tr>
+              ))}</tbody>
             </table>
           )}
         </>
       ) : <p className="muted small">Not started yet. <Link href={s.base}>Open {s.name}</Link></p>}
-      {tools && (
-        <div className="tools-box">
-          <p className="small muted">Move progress to another device without signing in: copy this code there and paste it below. Codes from the old one-subject sites work here too.</p>
-          <div className="row-btns">
-            <button onClick={() => navigator.clipboard.writeText(exportCode(p ?? emptySubject())).then(() => setMsg('Code copied.'))}><Icon name="copy" size={16} />Copy my progress code</button>
-          </div>
-          <textarea rows={3} value={code} onChange={(e) => setCode(e.target.value)} placeholder="Paste a progress code here" />
-          <div className="row-btns">
-            <button disabled={!code.trim()} onClick={() => {
-              try { putSubject(s.id, importCode(code)); setCode(''); setMsg('Progress loaded.'); } catch { setMsg('That code could not be read. Check it was copied in full.'); }
-            }}>Load this code</button>
-            <button className="danger" onClick={() => { if (confirm(`Clear all progress in ${s.name} on this device${p ? ' and online' : ''}? This can't be undone.`)) { putSubject(s.id, { ...emptySubject(), updated: Date.now() }); setMsg('Progress cleared.'); } }}>Reset {s.name}</button>
-          </div>
-          {msg && <p className="small" role="status">{msg}</p>}
-        </div>
-      )}
-      {p?.updated ? <p className="small muted">{LEVELS.length} levels: beginner questions check one idea, medium ones take a few steps, hard ones are exam length.</p> : null}
     </section>
   );
 }

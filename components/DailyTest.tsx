@@ -1,45 +1,63 @@
 'use client';
 import Link from 'next/link';
 import { useMemo } from 'react';
-import type { Question } from '@/content/types';
-import RunView, { startRun, useRun } from './Run';
-import { dailyStreak, pick, PASS, rng, today } from '@/lib/store';
+import type { AnyQuestion } from '@/content/types';
+import RunView, { startRun, useRun, type Slot } from './Run';
+import Gate from './Gate';
 import Icon from './Icon';
+import { refKey, useAttempts, useChapters, useProgress } from '@/lib/data';
+import { dailyStreak, pick, rng, today } from '@/lib/store';
 
-type Ch = { id: string; title: string; questions: Question[] };
+type Ch = { id: string; title: string };
 
 export default function DailyTest({ subject, name, base, chapters }: { subject: string; name: string; base: string; chapters: Ch[] }) {
-  const date = today();
-  const slot = { kind: 'daily' as const, key: date };
-  const { p, run } = useRun(subject, slot);
-  const pool = useMemo(() => new Map(chapters.flatMap((c) => c.questions.map((q) => [q.id, q] as const))), [chapters]);
-  if (!p) return <main className="page"><div className="intro-card skeleton" aria-hidden /></main>;
-  const done = chapters.filter((c) => p.chapters[c.id]?.done);
-  const streak = dailyStreak([p]);
-
   return (
     <main className="page">
       <h1 className="page-title"><span className="title-icon"><Icon name="sun" size={24} /></span>Daily test <span className="muted">· {name}</span></h1>
-      {!done.length ? (
-        <div className="intro-card start-card">
-          <span className="start-icon"><Icon name="lock" size={26} /></span>
-          <p>The daily test uses questions from chapters you have finished. Finish your first chapter (score {PASS * 100}% in its practice, or mark it done) and come back.</p>
-          <Link className="button primary" href={`${base}/${chapters[0]?.id}`}><Icon name="play" size={16} /> Open {chapters[0]?.title}</Link>
-        </div>
-      ) : !run ? (
-        <div className="intro-card start-card">
-          <span className="start-icon"><Icon name="calendar" size={26} /></span>
-          <p><b>{date}</b> · 12 questions from {done.map((c) => c.title).join(', ')}.</p>
-          <p>5 multiple choice, 5 short answer and 2 long answer, a fresh set every day. There is no time limit; the clock just shows how long you took. You can pause, and your place is saved.</p>
-          {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak}-day streak · keep it going today</p>}
-          <button className="primary" onClick={() => {
-            const r = rng(subject + date);
-            const qs = done.flatMap((c) => c.questions);
-            const take = (t: Question['type'], n: number) => pick(qs.filter((q) => q.type === t), n, r).map((q) => q.id);
-            startRun(subject, slot, [...take('mcq', 5), ...take('short', 5), ...take('long', 2)]);
-          }}><Icon name="play" size={16} /> Start today&apos;s test</button>
-        </div>
-      ) : <RunView subject={subject} slot={slot} pool={pool} />}
+      <Gate subject={subject}><Daily subject={subject} base={base} chapters={chapters} /></Gate>
     </main>
   );
+}
+
+function Daily({ subject, base, chapters }: { subject: string; base: string; chapters: Ch[] }) {
+  const date = today();
+  const slot: Slot = { kind: 'daily', ref: `daily:${date}`, chapter: '' };
+  const { loaded, run } = useRun(subject, slot);
+  const counts = useAttempts(subject);
+  const progress = useProgress();
+  const { data: list, error } = useChapters(subject, chapters.map((c) => c.id));
+  const pool = useMemo(() => new Map((list ?? []).flatMap((c) => c.questions.map((q) => [q.id, q as AnyQuestion] as const))), [list]);
+  if (error) return <p className="error">Could not load the questions: {error}</p>;
+  if (!loaded || !counts || !list) return <div className="intro-card skeleton" aria-hidden />;
+  // Chapters she has practised: at least half of their questions answered once.
+  const ready = list.filter((c) => c.questions.filter((q) => counts[refKey('q', q.id)]).length * 2 >= c.questions.length);
+  const tries = counts[refKey('daily', slot.ref)] ?? 0;
+  const days = new Set((progress?.[subject]?.runs ?? []).filter((r) => r.kind === 'daily').map((r) => r.ref.slice(6)));
+  const streak = progress ? dailyStreak(days) : 0;
+  const begin = () => {
+    // Same seed all day, so a redo of today's test asks the same questions.
+    const r = rng(subject + date);
+    const qs: AnyQuestion[] = ready.flatMap((c): AnyQuestion[] => c.questions);
+    const take = (t: AnyQuestion['type'], n: number) => pick(qs.filter((q) => q.type === t), n, r).map((q) => q.id);
+    startRun(subject, slot, [...take('mcq', 5), ...take('short', 5), ...take('long', 2)], tries + 1);
+  };
+  const again = `Redo today's test (attempt ${tries + 1})`;
+
+  if (!ready.length) return (
+    <div className="intro-card start-card">
+      <span className="start-icon"><Icon name="lock" size={26} /></span>
+      <p>The daily test uses questions from chapters you have practised. Answer at least half of a chapter&apos;s practice questions and come back.</p>
+      <Link className="button primary" href={`${base}/${chapters[0]?.id}#practice`}><Icon name="play" size={16} /> Open {chapters[0]?.title}</Link>
+    </div>
+  );
+  if (!run) return (
+    <div className="intro-card start-card">
+      <span className="start-icon"><Icon name="calendar" size={26} /></span>
+      <p><b>{date}</b> · 12 questions from {ready.map((c) => c.title).join(', ')}.</p>
+      <p>5 multiple choice, 5 short answer and 2 long answer, a fresh set every day. There is no time limit; the clock just shows how long you took. You can pause, and your place is saved.</p>
+      {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak}-day streak · keep it going today</p>}
+      <button className="primary" onClick={begin}><Icon name={tries ? 'refresh' : 'play'} size={16} /> {tries ? again : "Start today's test"}</button>
+    </div>
+  );
+  return <RunView subject={subject} slot={slot} pool={pool} onAgain={begin} againLabel={again} />;
 }

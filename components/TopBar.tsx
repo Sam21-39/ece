@@ -34,7 +34,7 @@ function AuthError({ msg }: { msg: string }) {
 }
 
 function Account() {
-  const { ready, user, role, syncing, signIn, signOut, error } = useAuth();
+  const { ready, user, access, signIn, signOut, error } = useAuth();
   const [open, setOpen] = useState(false);
   if (!firebaseReady) return null;
   if (!ready) return <span className="muted small">…</span>;
@@ -48,13 +48,12 @@ function Account() {
     <div className="menu-wrap">
       <button className="avatar" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account">
         {user.photoURL ? <img src={user.photoURL} alt="" width={30} height={30} referrerPolicy="no-referrer" /> : (user.displayName ?? '?')[0]}
-        {syncing && <span className="sync-dot" title="Syncing" />}
       </button>
       {open && (
         <div className="menu right" onClick={() => setOpen(false)}>
-          <div className="menu-head"><b>{user.displayName}</b><span className="muted small">{role === 'admin' ? 'Admin' : role === 'student' ? 'Progress saved online' : 'Waiting for access from the admin'}</span></div>
+          <div className="menu-head"><b>{user.displayName}</b><span className="muted small">{access === 'admin' ? 'Admin' : access === 'student' ? 'Your work is saved online' : 'Waiting for access from the admin'}</span></div>
           <Link href="/dashboard"><Icon name="chart" size={18} /> My dashboard</Link>
-          {role === 'admin' && <Link href="/admin"><Icon name="user" size={18} /> Admin</Link>}
+          {access === 'admin' && <Link href="/admin"><Icon name="user" size={18} /> Admin</Link>}
           <button className="link" onClick={signOut}>Sign out</button>
         </div>
       )}

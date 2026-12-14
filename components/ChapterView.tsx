@@ -1,14 +1,20 @@
 'use client';
+// A chapter: lessons, practice, revision cards, chapter test and exam set. Everything inside comes
+// from Firestore after sign-in (lib/data.ts); the page itself holds only the chapter's title.
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { LEVELS, type Chapter, type Level } from '@/content/types';
+import { LEVELS, type ChapterSummary, type ChapterView, type Level } from '@/content/types';
 import Tex from './Tex';
 import Icon from './Icon';
-import Quiz from './Quiz';
-import RunView, { startRun, useRun } from './Run';
+import Gate from './Gate';
+import Quiz, { type Prior } from './Quiz';
+import RunView, { startRun, useRun, type Slot } from './Run';
 import { Revise, ExamSet } from './Prep';
-import { chapterOf, chapterScore, PASS, pick, rng, update, useSubject } from '@/lib/store';
+import { useAuth } from '@/lib/auth';
+import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useChapter, useProgress, type SubjectStats } from '@/lib/data';
+import type { Resp } from '@/lib/grade';
+import { PASS, pick, rng, updateLocal, useLocal } from '@/lib/store';
 
 // The graph code (mathjs + SVG) loads only when a lesson has a graph.
 const Graph = dynamic(() => import('./Graph'), { ssr: false, loading: () => <div className="graph-loading" /> });
@@ -21,11 +27,40 @@ const TABS: { key: Tab; label: string; hint: string; icon: string }[] = [
   { key: 'test', label: 'Chapter test', hint: '10 questions, 20 minutes', icon: 'timer' },
   { key: 'exam', label: 'Exam set', hint: 'MAKAUT-style questions', icon: 'pen' },
 ];
-type Props = { subject: string; base: string; subjectName: string; n: number; chapter: Chapter; prev?: { id: string; title: string }; next?: { id: string; title: string } };
+type Props = { subject: string; base: string; subjectName: string; n: number; chapterId: string; title: string; prev?: { id: string; title: string }; next?: { id: string; title: string } };
 
-export default function ChapterView({ subject, base, subjectName, n, chapter: ch, prev, next }: Props) {
-  const p = useSubject(subject);
-  const cp = p?.chapters[ch.id];
+export default function ChapterPage({ subject, base, subjectName, n, chapterId, title, prev, next }: Props) {
+  const { access } = useAuth();
+  useEffect(() => { updateLocal((l) => { l.last = { subject, chapter: chapterId }; }); }, [subject, chapterId]);
+  return (
+    <main className="chapter">
+      {/* Signed out or waiting for access: the chapter's name only. */}
+      {access === 'none' && (
+        <header className="chapter-head">
+          <nav className="crumbs" aria-label="Breadcrumb"><Link href={base}>{subjectName}</Link><Icon name="chevron-right" size={14} /><span>Chapter {n}</span></nav>
+          <div className="title-row"><h1>{title}</h1></div>
+        </header>
+      )}
+      <Gate subject={subject}>{(outline) => {
+        const sum = outline.find((c) => c.id === chapterId);
+        return sum ? <Chapter subject={subject} base={base} subjectName={subjectName} n={n} sum={sum} /> : <p className="locked">This chapter isn&apos;t in the uploaded content yet. Upload the latest content pack.</p>;
+      }}</Gate>
+      <nav className="pager no-print" aria-label="Chapters">
+        {prev ? <Link href={`${base}/${prev.id}`} className="pager-link"><span className="muted small"><Icon name="arrow-left" size={14} /> Previous</span>{prev.title}</Link> : <span />}
+        {next ? <Link href={`${base}/${next.id}`} className="pager-link right"><span className="muted small">Next <Icon name="arrow-right" size={14} /></span>{next.title}</Link> : <Link href={`${base}/mock`} className="pager-link right"><span className="muted small">Subject finished? <Icon name="timer" size={14} /></span>Take a mock test</Link>}
+      </nav>
+    </main>
+  );
+}
+
+function Chapter({ subject, base, subjectName, n, sum }: { subject: string; base: string; subjectName: string; n: number; sum: ChapterSummary }) {
+  const { canSeeProgress } = useAuth();
+  const { data: ch, error } = useChapter(subject, sum.id);
+  const progress = useProgress();
+  const stats = progress?.[subject];
+  const cs = progress ? chapterStats(stats, sum) : null;
+  const local = useLocal();
+  const ckey = chapterKey(subject, sum.id);
   const [tab, setTabState] = useState<Tab>('learn');
 
   // The tab lives in the address (#practice), so the back button and shared links work.
@@ -37,7 +72,6 @@ export default function ChapterView({ subject, base, subjectName, n, chapter: ch
   }, []);
   const setTab = useCallback((t: Tab) => { setTabState(t); history.replaceState(null, '', t === 'learn' ? location.pathname : `#${t}`); window.scrollTo({ top: 0 }); }, []);
 
-  const score = chapterScore(cp, ch.questions.length);
   // Slide the underline to the active tab, and keep that tab in view on narrow screens.
   const tabsRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -46,50 +80,50 @@ export default function ChapterView({ subject, base, subjectName, n, chapter: ch
     box.style.setProperty('--ink-x', `${el.offsetLeft}px`);
     box.style.setProperty('--ink-w', `${el.offsetWidth}px`);
     if (el.offsetLeft < box.scrollLeft || el.offsetLeft + el.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: el.offsetLeft - 16, behavior: 'smooth' });
-  }, [tab, p]);
+  }, [tab, cs]);
+  const known = Object.values(local?.cards[ckey] ?? {}).filter((v) => v === 1).length;
   const counts = {
-    practice: `${Object.keys(cp?.results ?? {}).length}/${ch.questions.length}`,
-    revise: ch.revision ? `${Object.values(cp?.cards ?? {}).filter((v) => v === 1).length}/${ch.revision.length}` : '',
-    exam: ch.examSet ? `${Object.keys(cp?.exam ?? {}).length}/${ch.examSet.length}` : '',
+    practice: cs ? `${cs.tried}/${cs.total}` : '',
+    revise: sum.cards && local ? `${known}/${sum.cards}` : '',
+    exam: progress && sum.exam ? `${Object.keys(stats?.exam ?? {}).filter((id) => ch?.examSet?.some((e) => e.id === id)).length}/${sum.exam}` : '',
   } as Record<string, string>;
+  const answers = !!ch && hasKeys(ch);
 
   return (
-    <main className="chapter">
+    <>
       <header className="chapter-head">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href={base}>{subjectName}</Link><Icon name="chevron-right" size={14} /><span>Chapter {n}</span></nav>
         <div className="title-row">
-          <h1>{ch.title}</h1>
-          {p && (cp?.done ? <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Done</span> : <span className="badge">{Math.round(score * 100)}% of marks</span>)}
+          <h1>{sum.title}</h1>
+          {cs && (cs.done ? <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Done</span> : <span className="badge">{Math.round(cs.score * 100)}% of marks{cs.waiting ? ` · ${cs.waiting} waiting for marking` : ''}</span>)}
         </div>
-        <p className="muted">{ch.blurb}</p>
+        <p className="muted">{sum.blurb}</p>
+        {!canSeeProgress && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
         <div className="tabs" role="tablist" ref={tabsRef}>
-          {TABS.filter((t) => (t.key !== 'revise' || ch.revision?.length) && (t.key !== 'exam' || ch.examSet?.length)).map((t) => (
+          {TABS.filter((t) => (t.key !== 'revise' || sum.cards) && (t.key !== 'exam' || sum.exam)).map((t) => (
             <button key={t.key} role="tab" aria-selected={tab === t.key} className={'tab' + (tab === t.key ? ' active' : '')} onClick={() => setTab(t.key)} title={t.hint}>
-              <Icon name={t.icon} size={17} />{t.label}{p && counts[t.key] ? <span className="count">{counts[t.key]}</span> : null}
+              <Icon name={t.icon} size={17} />{t.label}{counts[t.key] ? <span className="count">{counts[t.key]}</span> : null}
             </button>
           ))}
           <span className="tab-ink" aria-hidden />
         </div>
       </header>
 
-      <div className="tab-pane" key={tab}>
-      {tab === 'learn' && <Learn subject={subject} ch={ch} onFinish={() => setTab('practice')} />}
-      {tab === 'practice' && <Practice subject={subject} ch={ch} />}
-      {tab === 'revise' && ch.revision && <Revise subject={subject} chapterId={ch.id} cards={ch.revision} />}
-      {tab === 'test' && <ChapterTest subject={subject} ch={ch} />}
-      {tab === 'exam' && ch.examSet && <ExamSet subject={subject} chapterId={ch.id} set={ch.examSet} />}
-      </div>
-
-      <nav className="pager no-print" aria-label="Chapters">
-        {prev ? <Link href={`${base}/${prev.id}`} className="pager-link"><span className="muted small"><Icon name="arrow-left" size={14} /> Previous</span>{prev.title}</Link> : <span />}
-        {next ? <Link href={`${base}/${next.id}`} className="pager-link right"><span className="muted small">Next <Icon name="arrow-right" size={14} /></span>{next.title}</Link> : <Link href={`${base}/mock`} className="pager-link right"><span className="muted small">Subject finished? <Icon name="timer" size={14} /></span>Take a mock test</Link>}
-      </nav>
-    </main>
+      {error ? <p className="error">Could not load this chapter: {error}</p> : ch === null ? <p className="locked">This chapter&apos;s lessons aren&apos;t uploaded yet.</p> : !ch ? <div className="intro-card skeleton gate-skel" aria-hidden /> : (
+        <div className="tab-pane" key={tab}>
+          {tab === 'learn' && <Learn ckey={ckey} ch={ch} onFinish={() => setTab('practice')} />}
+          {tab === 'practice' && <Practice subject={subject} ch={ch} answers={answers} stats={progress ? stats ?? { q: {}, exam: {}, runs: [], last: 0 } : undefined} sum={sum} />}
+          {tab === 'revise' && ch.revision && <Revise cardKey={ckey} cards={ch.revision} />}
+          {tab === 'test' && <ChapterTest subject={subject} ch={ch} stats={progress ? stats : undefined} />}
+          {tab === 'exam' && ch.examSet && <ExamSet subject={subject} chapterId={ch.id} set={ch.examSet} answers={answers} stats={progress ? stats?.exam ?? {} : undefined} />}
+        </div>
+      )}
+    </>
   );
 }
 
-function Learn({ subject, ch, onFinish }: { subject: string; ch: Chapter; onFinish: () => void }) {
-  const p = useSubject(subject);
+function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish: () => void }) {
+  const p = useLocal();
   const [li, setLi] = useState(0);
   const [step, setStep] = useState(0);
   const restored = useRef(false);
@@ -98,14 +132,14 @@ function Learn({ subject, ch, onFinish }: { subject: string; ch: Chapter; onFini
   useEffect(() => {
     if (!p || restored.current) return;
     restored.current = true;
-    const c = p.chapters[ch.id];
+    const c = p.pos[ckey];
     if (c) { const l = Math.min(c.lesson, ch.lessons.length - 1); setLi(l); setStep(Math.min(c.step, ch.lessons[l].steps.length - 1)); }
   }, [p, ch]);
   useEffect(() => {
     if (!restored.current) return;
-    const t = setTimeout(() => update(subject, (pr) => { const c = chapterOf(pr, ch.id); c.lesson = li; c.step = step; }), 600);
+    const t = setTimeout(() => updateLocal((l) => { l.pos[ckey] = { lesson: li, step }; }), 600);
     return () => clearTimeout(t);
-  }, [li, step, subject, ch.id]);
+  }, [li, step, ckey]);
 
   const lesson = ch.lessons[li];
   const hasGraphs = lesson.steps.some((s) => s.graph);
@@ -176,74 +210,93 @@ function Learn({ subject, ch, onFinish }: { subject: string; ch: Chapter; onFini
   );
 }
 
-function Practice({ subject, ch }: { subject: string; ch: Chapter }) {
-  const p = useSubject(subject);
-  const cp = p?.chapters[ch.id];
-  const results = cp?.results ?? {};
+function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: ChapterView; answers: boolean; stats?: SubjectStats; sum: ChapterSummary }) {
+  const { user } = useAuth();
+  const counts = useAttempts(subject);
+  // Answers given during this visit, so going back to a question shows it answered.
+  const [session, setSession] = useState<Record<string, Prior>>({});
   const [level, setLevel] = useState<Level | 'all'>('easy');
   const [idx, setIdx] = useState<Record<string, number>>({});
   const [onlyWrong, setOnlyWrong] = useState(false);
+  const tries = useMemo(() => Object.fromEntries(ch.questions.map((q) => [q.id, counts?.[refKey('q', q.id)] ?? 0])), [ch, counts]);
+  // Known marks: the latest marked try (progress shown), then this visit's checks.
+  const scores = useMemo(() => {
+    const s: Record<string, number> = {};
+    for (const q of ch.questions) { const l = stats?.q[q.id]?.latest; if (l != null) s[q.id] = l; }
+    for (const [id, p] of Object.entries(session)) if (p.score !== undefined) s[id] = p.score;
+    return s;
+  }, [ch, stats, session]);
   const qs = useMemo(() => ch.questions.filter((q) => (level === 'all' || q.level === level)), [ch, level]);
   // "Only the ones to redo" is fixed when switched on, so questions don't vanish as she gets them right.
   const [redo, setRedo] = useState<string[] | null>(null);
   const list = onlyWrong && redo ? qs.filter((q) => redo.includes(q.id)) : qs;
   const key = `${level}${onlyWrong ? '-redo' : ''}`;
+  const cs = stats ? chapterStats(stats, sum) : null;
 
-  const onResult = (qid: string, s: number) => update(subject, (pr) => {
-    const c = chapterOf(pr, ch.id);
-    c.results[qid] = s;
-    if (chapterScore(c, ch.questions.length) >= PASS) c.done = true;
-  });
-  const score = chapterScore(cp, ch.questions.length);
+  const onResult = async (id: string, r: Resp, score?: number) => {
+    if (!user) throw new Error('Signed out. Sign in again.');
+    const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: { r } }, answers && score !== undefined ? { score } : undefined);
+    setSession((s) => ({ ...s, [id]: { r, score, n: a.n } }));
+  };
 
   return (
     <div className="practice">
       <div className="level-chips" role="tablist" aria-label="Level">
         {[...LEVELS, { key: 'all' as const, label: 'All' }].map((l) => {
           const ids = ch.questions.filter((q) => l.key === 'all' || q.level === l.key);
-          const right = ids.filter((q) => results[q.id] === 1).length;
+          const right = ids.filter((q) => scores[q.id] === 1).length;
           return (
             <button key={l.key} role="tab" aria-selected={level === l.key} className={'chip ' + l.key + (level === l.key ? ' active' : '')} onClick={() => { setLevel(l.key); setOnlyWrong(false); }}>
-              {l.label} <span className="count">{p ? `${right}/${ids.length}` : ids.length}</span>
+              {l.label} <span className="count">{stats ? `${right}/${ids.length}` : ids.length}</span>
             </button>
           );
         })}
-        <label className="toggle">
-          <input type="checkbox" checked={onlyWrong} onChange={(e) => { setOnlyWrong(e.target.checked); setRedo(qs.filter((q) => results[q.id] !== undefined && results[q.id] < 1).map((q) => q.id)); }} />
-          <Icon name="refresh" size={15} /> Only ones I got wrong
-        </label>
+        {answers && (
+          <label className="toggle">
+            <input type="checkbox" checked={onlyWrong} onChange={(e) => { setOnlyWrong(e.target.checked); setRedo(qs.filter((q) => scores[q.id] !== undefined && scores[q.id] < 1).map((q) => q.id)); }} />
+            <Icon name="refresh" size={15} /> Only ones I got wrong
+          </label>
+        )}
       </div>
       <div className="ex-head">
-        <p className="muted small">Chapter marks so far: <b>{Math.round(score * 100)}%</b>. It counts as done at {PASS * 100}%, or when you mark it done.</p>
-        {p && (cp?.done ? <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span> : <button className="small" onClick={() => update(subject, (pr) => { chapterOf(pr, ch.id).done = true; })}>Mark chapter done</button>)}
+        {cs ? (
+          <p className="muted small">Chapter marks so far (first tries): <b>{Math.round(cs.score * 100)}%</b>{cs.waiting ? `, ${cs.waiting} waiting for marking` : ''}. It counts as done at {PASS * 100}%. Redos don&apos;t change it.</p>
+        ) : (
+          <p className="muted small">{answers ? 'Each answer is checked and saved.' : 'Each answer is saved for Sumit to mark.'} Answering a question again counts as a redo; your first try is kept.</p>
+        )}
+        {cs?.done && <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span>}
       </div>
       {list.length ? (
-        <Quiz key={key} questions={list} results={results} onResult={onResult} index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
+        <Quiz key={key} questions={list} answers={answers} priors={session} scores={scores} tries={tries} onResult={onResult}
+          onRedo={(id) => setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; })}
+          index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
       ) : <p className="empty">{onlyWrong ? 'Nothing to redo at this level. Well done.' : 'No questions at this level.'}</p>}
-      <p className="muted keys small">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an option, <kbd>Enter</kbd> check, <kbd>Space</kbd> next question.</p>
+      <p className="muted keys small">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an option, <kbd>Enter</kbd> {answers ? 'check' : 'save'}, <kbd>Space</kbd> next question.</p>
     </div>
   );
 }
 
-function ChapterTest({ subject, ch }: { subject: string; ch: Chapter }) {
-  const slot = { kind: 'run' as const, key: `test:${ch.id}` };
-  const { p, run } = useRun(subject, slot);
+function ChapterTest({ subject, ch, stats }: { subject: string; ch: ChapterView; stats?: SubjectStats }) {
+  const slot: Slot = { kind: 'test', ref: `test:${ch.id}`, chapter: ch.id };
+  const { loaded, run } = useRun(subject, slot);
+  const counts = useAttempts(subject);
   const pool = useMemo(() => new Map(ch.questions.map((q) => [q.id, q])), [ch]);
-  if (!p) return <div className="intro-card skeleton" aria-hidden />;
-  const past = p.history[slot.key] ?? [];
+  if (!loaded || !counts) return <div className="intro-card skeleton" aria-hidden />;
+  const tries = counts[refKey('test', slot.ref)] ?? 0;
+  const past = stats?.runs.filter((r) => r.ref === slot.ref) ?? [];
   const begin = () => {
-    const r = rng(`${ch.id}:${past.length}:${Math.floor(Date.now() / 6e4)}`);
+    const r = rng(`${ch.id}:${tries}:${Math.floor(Date.now() / 6e4)}`);
     const by = (l: Level, k: number) => pick(ch.questions.filter((q) => q.level === l), k, r).map((q) => q.id);
-    startRun(subject, slot, [...by('easy', 4), ...by('medium', 4), ...by('hard', 2)], 20 * 60);
+    startRun(subject, slot, [...by('easy', 4), ...by('medium', 4), ...by('hard', 2)], tries + 1, 20 * 60);
   };
   if (!run) return (
     <div className="intro-card start-card">
       <span className="start-icon"><Icon name="timer" size={28} /></span>
       <h2>Chapter test</h2>
       <p>10 questions picked fresh each time: 4 beginner, 4 medium and 2 hard, with a 20-minute clock. You can pause, and your place is saved.</p>
-      {past.length > 0 && <p className="past-scores"><span className="muted small">Past tries</span>{past.slice(-5).map((h, i) => <span key={i} className={'score-pill' + (h.score >= PASS ? ' ok' : '')}>{Math.round(h.score * 100)}%</span>)}</p>}
-      <button className="primary" onClick={begin}><Icon name="play" size={16} /> Start the test</button>
+      {past.length > 0 && <p className="past-scores"><span className="muted small">Past tries</span>{past.slice(-5).map((h) => <span key={h.id || h.at} className={'score-pill' + (h.score !== null && h.score >= PASS ? ' ok' : '') + (h.redo ? ' redo' : '')} title={h.redo ? `Redo, attempt ${h.n}` : 'First try'}>{h.score === null ? 'waiting' : `${Math.round(h.score * 100)}%`}</span>)}</p>}
+      <button className="primary" onClick={begin}><Icon name={tries ? 'refresh' : 'play'} size={16} /> {tries ? `Redo the test (attempt ${tries + 1})` : 'Start the test'}</button>
     </div>
   );
-  return <RunView subject={subject} slot={slot} pool={pool} onAgain={begin} againLabel="New chapter test" />;
+  return <RunView subject={subject} slot={slot} pool={pool} onAgain={begin} againLabel={`Redo the test (attempt ${tries + 1})`} />;
 }
