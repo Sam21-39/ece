@@ -326,7 +326,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
   questions: [
     // ───── MCQ ─────
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'hard',
       id: 'grammar-q01',
       prompt: String.raw`Choose the correct verb: "Neither the voltmeter nor the ammeters ___ working."`,
       choices: ['was', 'were', 'has', 'is being'],
@@ -387,7 +387,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q06',
       prompt: String.raw`Choose the indirect speech: He said, "I am testing the circuit."`,
       choices: [
@@ -403,7 +403,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q07',
       prompt: String.raw`Choose the correct sentence.`,
       choices: [
@@ -435,7 +435,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'hard',
       id: 'grammar-q09',
       prompt: String.raw`Which sentence has a dangling modifier?`,
       choices: [
@@ -451,7 +451,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q10',
       prompt: String.raw`"Although the supply failed, the UPS kept the server running." This sentence is`,
       choices: ['simple', 'compound', 'complex', 'compound-complex'],
@@ -479,7 +479,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q12',
       prompt: String.raw`Transform without changing the meaning: "The current is too small to be measured with this meter."`,
       choices: [
@@ -495,7 +495,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q13',
       prompt: String.raw`"If it ___ tomorrow, the field survey will be postponed."`,
       choices: ['will rain', 'rains', 'rained', 'would rain'],
@@ -506,7 +506,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'grammar-q14',
       prompt: String.raw`Which sentence is punctuated correctly?`,
       choices: [
@@ -535,7 +535,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s02',
       prompt: String.raw`Write the article: "The lab test took ___ hour." (one word)`,
       answer: 'an',
@@ -543,7 +543,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [String.raw`In "hour" the h is silent, so the word starts with a vowel sound. Use "an": "an hour".`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s03',
       prompt: String.raw`Fill in the preposition: "The output voltage depends ___ the load current." (one word)`,
       answer: 'on',
@@ -580,7 +580,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [String.raw`"senior", "junior", "superior" and "inferior" take "to", not "than": "senior to me".`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s07',
       prompt: String.raw`Fill in "is" or "are": "Mathematics ___ the subject Riya finds hardest."`,
       answer: 'is',
@@ -588,7 +588,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [String.raw`"Mathematics" looks plural but names one subject, so it takes a singular verb: "is".`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s08',
       prompt: String.raw`Write the past participle of "write". (one word)`,
       answer: 'written',
@@ -596,7 +596,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [String.raw`write – wrote – written. The passive uses the past participle: "The report was written by her."`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s09',
       prompt: String.raw`Name the punctuation mark that joins two closely related main clauses without a conjunction. (one word)`,
       answer: 'semicolon',
@@ -605,7 +605,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [String.raw`A semicolon (;) joins two main clauses: "The voltage dropped; the motor stalled."`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'grammar-s10',
       prompt: String.raw`Fill in the superlative of "good": "Silver is the ___ conductor of electricity among metals." (one word)`,
       answer: 'best',
@@ -775,6 +775,244 @@ the multimeter is a useful instrument it can measure voltage current and resista
       solution: [
         String.raw`(a) "the multimeter is a useful instrument" and "it can measure …" are both main clauses; a semicolon joins them (a full stop also works if you start a new sentence).`,
         String.raw`(b) "its probes" means the probes belonging to the multimeter, so no apostrophe.`,
+      ],
+    },
+    // ───── Added: harder practice ─────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'grammar-q15',
+      prompt: String.raw`Only ONE of these sentences is free of errors. Which one?`,
+      choices: [
+        'One of the transistors in these amplifiers are damaged.',
+        'The number of complaints have risen this year.',
+        'A number of students have applied for the internship.',
+        'Neither of the two circuits work properly.',
+      ],
+      answer: 2,
+      solution: [
+        String.raw`Check the head noun of each subject.`,
+        String.raw`Choice 1: "One of the transistors" → head noun "one", singular → "is damaged". Wrong.`,
+        String.raw`Choice 2: "The number of" is singular → "has risen". Wrong.`,
+        String.raw`Choice 4: "Neither of the two" is singular → "works". Wrong.`,
+        String.raw`Choice 3: "A number of" means "many", so a plural verb "have applied" is correct.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'grammar-q16',
+      prompt: String.raw`Choose the correct indirect speech: She said to me, "Why didn't you attend the lab yesterday?"`,
+      choices: [
+        'She asked me why didn\'t I attend the lab yesterday.',
+        'She asked me why I had not attended the lab the previous day.',
+        'She told me why I did not attend the lab the previous day.',
+        'She asked me that why I had not attended the lab yesterday.',
+      ],
+      answer: 1,
+      solution: [
+        String.raw`A wh-question is reported with "asked" + the wh-word + statement word order (subject before verb): "why I had not attended".`,
+        String.raw`Simple past "didn't attend" moves back to past perfect "had not attended".`,
+        String.raw`"yesterday" becomes "the previous day".`,
+        String.raw`Choice 4 is wrong because "that" is never added before "why"; choice 1 keeps question word order; choice 3 uses "told" for a question.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'grammar-l06',
+      prompt: String.raw`Each sentence below has exactly one error. Find it and correct it.
+(i) Myself Sourav, a first-year student of ECE.
+(ii) Unless you do not wear gloves, you will get a shock.
+(iii) The reason for the delay is because the transformer failed.
+(iv) Each and every components were tested before assembly.
+(v) I cannot cope up with so many assignments.
+(vi) The new software have many useful features.`,
+      parts: [
+        { prompt: String.raw`Sentence (vi): which verb should replace "have"? (one word)`, answer: 'has', text: true },
+        { prompt: String.raw`Sentence (v): which word must be removed? (one word)`, answer: 'up', text: true },
+        {
+          prompt: String.raw`Rewrite all six sentences correctly and name the rule broken in each.`,
+          model: String.raw`(i) I am Sourav, a first-year student of ECE. ("Myself" cannot be the subject.)
+(ii) Unless you wear gloves, you will get a shock. ("unless" already means "if not".)
+(iii) The reason for the delay is that the transformer failed. ("reason … because" repeats the meaning.)
+(iv) Each and every component was tested before assembly. ("each and every" takes a singular noun and verb.)
+(v) I cannot cope with so many assignments. (the verb is "cope with", not "cope up with".)
+(vi) The new software has many useful features. ("software" is uncountable, so singular.)`,
+          points: [
+            '(i) Myself → I am',
+            '(ii) "do not" removed after "unless"',
+            '(iii) because → that',
+            '(iv) components were → component was',
+            '(v) "up" removed',
+            '(vi) have → has',
+          ],
+        },
+      ],
+      solution: [
+        String.raw`(a) "Software" is uncountable and takes a singular verb: "has".`,
+        String.raw`(b) "cope with" is the correct phrase; "cope up with" is a common Indian-English error.`,
+        String.raw`(c) Go through the error checklist: agreement, tense, articles, prepositions, pronouns, repeated meaning. Each sentence breaks one of these.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'grammar-l07',
+      prompt: String.raw`Combine each pair into ONE sentence as directed.
+(i) The engineer designed the circuit. She is from Durgapur. (use "who")
+(ii) The rain was heavy. The match was not stopped. (use "in spite of")
+(iii) The signal was very weak. We could not decode it. (use "too … to")
+(iv) He repaired the radio. He also tuned it. (use "not only … but also")
+(v) I bought a soldering iron. It has stopped working. (use "that" or "which")`,
+      parts: [
+        { prompt: String.raw`Complete your answer to (iii): "The signal was too weak ___ us to decode." (one word)`, answer: 'for', text: true },
+        {
+          prompt: String.raw`Write all five combined sentences.`,
+          model: String.raw`(i) The engineer who designed the circuit is from Durgapur.
+(ii) In spite of the heavy rain, the match was not stopped.
+(iii) The signal was too weak for us to decode.
+(iv) He not only repaired the radio but also tuned it.
+(v) The soldering iron that I bought has stopped working.`,
+          points: [
+            '(i) relative clause "who designed the circuit" placed right after "the engineer"',
+            '(ii) "in spite of" + noun phrase (not a full clause)',
+            '(iii) "too weak for us to decode" with no "not"',
+            '(iv) "not only" and "but also" before matching verbs',
+            '(v) relative clause with "that/which I bought"',
+          ],
+        },
+      ],
+      solution: [
+        String.raw`(a) "too … to" already carries the negative idea, so we write "too weak for us to decode" (no "not"); "for us" names who could not decode it.`,
+        String.raw`(b) "in spite of" is a preposition, so it is followed by a noun phrase ("the heavy rain"), not by "the rain was heavy".`,
+        String.raw`(c) In "not only … but also", put both parts before the same kind of word (here both before verbs: repaired / tuned).`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Present perfect vs simple past`, back: String.raw`No present perfect with a finished time. "I met him yesterday" ✓, "I have met him yesterday" ✗.` },
+    { front: String.raw`since / for`, back: String.raw`since + a point of time (since 2022, since Monday); for + a length of time (for two years).` },
+    { front: String.raw`"If" clause about the future`, back: String.raw`Use the simple present, not "will": "If it rains, the survey will be postponed."` },
+    { front: String.raw`Head noun rule`, back: String.raw`The verb agrees with the head noun: "The list of components is on the bench." "One of the resistors is faulty."` },
+    { front: String.raw`either/neither … or/nor`, back: String.raw`The verb agrees with the nearer subject: "Neither the teacher nor the students were present."` },
+    { front: String.raw`A number of / The number of`, back: String.raw`"A number of students are absent" (plural). "The number of students is 60" (singular).` },
+    { front: String.raw`Uncountable nouns`, back: String.raw`information, equipment, advice, furniture, luggage, software: no "-s", singular verb. "The equipment is new."` },
+    { front: String.raw`a or an?`, back: String.raw`Go by the first SOUND: an hour, an LED, an MCB; a university, a PCB, a one-way street.` },
+    { front: String.raw`Verbs with no preposition`, back: String.raw`discuss, reach, emphasise, enter, order. "We discussed the result" (not "discussed about").` },
+    { front: String.raw`Passive voice formula`, back: String.raw`be (in the original tense) + past participle. will repair → will be repaired; is repairing → is being repaired.` },
+    { front: String.raw`Indirect speech: tense shift`, back: String.raw`After a past reporting verb move one step back: am → was, has done → had done, did → had done, will → would. Universal truths stay present.` },
+    { front: String.raw`Indirect speech: time words`, back: String.raw`now → then, today → that day, yesterday → the previous day, tomorrow → the next day, ago → before, here → there.` },
+    { front: String.raw`Comma splice`, back: String.raw`Two main clauses joined only by a comma ✗. Fix with a full stop, a semicolon, or ", and / but / so".` },
+    { front: String.raw`Although … but`, back: String.raw`Never together. "Although he worked hard, he failed." or "He worked hard, but he failed."` },
+  ],
+  examSet: [
+    {
+      id: 'grammar-ex1',
+      marks: 5,
+      prompt: String.raw`Correct the following sentences. (5 × 1)
+(i) He is working in this company since 2021.
+(ii) The furnitures of the new lab is expensive.
+(iii) She is more cleverer than her brother.
+(iv) We reached at the station late.
+(v) One of my friend have joined ISRO.`,
+      model: String.raw`(i) He has been working in this company since 2021. (an action continuing from a point of time needs the present perfect continuous)
+(ii) The furniture of the new lab is expensive. ("furniture" is uncountable)
+(iii) She is cleverer than her brother. (no double comparative; "more clever" is also accepted)
+(iv) We reached the station late. ("reach" takes no preposition)
+(v) One of my friends has joined ISRO. ("one of" + plural noun + singular verb)`,
+      points: [
+        '(i) is working → has been working',
+        '(ii) furnitures → furniture',
+        '(iii) "more cleverer" → "cleverer" (or "more clever")',
+        '(iv) "at" removed after "reached"',
+        '(v) friend → friends and have → has',
+      ],
+    },
+    {
+      id: 'grammar-ex2',
+      marks: 5,
+      prompt: String.raw`Change the voice of the following sentences. (5 × 1)
+(i) The lab assistant has repaired the CRO.
+(ii) Who wrote this program?
+(iii) Close the door.
+(iv) The transformer was being tested by the engineers.
+(v) They will announce the results tomorrow.`,
+      model: String.raw`(i) The CRO has been repaired by the lab assistant.
+(ii) By whom was this program written?
+(iii) Let the door be closed.
+(iv) The engineers were testing the transformer.
+(v) The results will be announced (by them) tomorrow.`,
+      points: [
+        '(i) has been repaired',
+        '(ii) "By whom was … written?" kept as a question',
+        '(iii) command turned with "Let … be closed"',
+        '(iv) passive changed back to active past continuous: "were testing"',
+        '(v) will be announced',
+      ],
+    },
+    {
+      id: 'grammar-ex3',
+      marks: 5,
+      prompt: String.raw`Change into indirect speech.
+The professor said to the students, "Light travels faster than sound."
+Ritu said, "I will finish the project tomorrow."
+The guard said to us, "Please show your ID cards."
+Amit said to me, "Are you coming to the seminar?"
+The mechanic said, "What a noisy motor this is!"`,
+      model: String.raw`The professor told the students that light travels faster than sound.
+Ritu said that she would finish the project the next day.
+The guard requested us to show our ID cards.
+Amit asked me whether I was coming to the seminar.
+The mechanic exclaimed that that was a very noisy motor.`,
+      points: [
+        'universal truth kept in the present tense',
+        'will → would; tomorrow → the next day; I → she',
+        'polite command reported with "requested … to"',
+        'yes/no question reported with "asked whether/if" and statement order',
+        'exclamation reported with "exclaimed that" and "very"',
+      ],
+    },
+    {
+      id: 'grammar-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Transform the sentences as directed. [5]
+(i) As he was tired, he went to bed early. (simple)
+(ii) No other metal is as malleable as gold. (superlative)
+(iii) He is so weak that he cannot walk. (use "too … to")
+(iv) Though the test was hard, she passed. (compound)
+(v) How beautiful the campus looks! (assertive)
+(b) Fill in the blanks with suitable articles or prepositions. [5]
+(i) She is ___ honest engineer. (ii) He was born ___ 2006. (iii) Ice is different ___ water in density. (iv) ___ Ganga flows through Bengal. (v) We will meet ___ Monday.
+(c) Write a paragraph of about 100 words on "A day in the electronics lab", using at least three sentences in the passive voice. Underline the passive verbs. [5]`,
+      model: String.raw`(a) (i) Being tired, he went to bed early. (ii) Gold is the most malleable metal. (iii) He is too weak to walk. (iv) The test was hard, but she passed. (v) The campus looks very beautiful.
+(b) (i) an (ii) in (iii) from (iv) The (v) on
+(c) Our electronics lab session starts at 10 a.m. First, the components are issued by the lab assistant and the instructions are explained by our teacher. Today we built a full-wave rectifier. The circuit was assembled on a breadboard and the output was observed on a CRO. The readings were noted in a table every few minutes. One diode was found to be faulty, so it was replaced. At the end, the equipment was returned and the bench was cleaned. Working in the lab teaches us patience and care, which no textbook can teach.
+(Passive verbs: are issued, are explained, was assembled, was observed, were noted, was found, was replaced, was returned, was cleaned.)`,
+      points: [
+        '(a) all five transformations correct, meaning unchanged',
+        '(a) no "not" in the "too … to" sentence; no "although … but"',
+        '(b) an / in / from / The / on',
+        '(c) about 100 words, on topic, in a logical order',
+        '(c) at least three correct passive verbs (be + past participle), underlined',
+        '(c) correct tense and agreement throughout',
+      ],
+    },
+    {
+      id: 'grammar-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Read the passage and correct the errors. Rewrite the passage. [8]
+"Last week our department organise a workshop on robotics. More than fifty student was attended it. The trainer, along with his assistants, were very helpful. He explained us the working of an servo motor. Although the session was long but nobody felt bored. Everyone have learnt something new."
+(b) Punctuate the following and add capital letters where needed. [4]
+"after the test we packed the equipment a multimeter a CRO and two probes its case was damaged"
+(c) Explain, with one example each, the difference between a defining and a non-defining relative clause. [3]`,
+      model: String.raw`(a) Last week our department organised a workshop on robotics. More than fifty students attended it. The trainer, along with his assistants, was very helpful. He explained to us the working of a servo motor. Although the session was long, nobody felt bored. Everyone learnt something new. (or: Everyone has learnt something new.)
+(b) After the test, we packed the equipment: a multimeter, a CRO and two probes. Its case was damaged.
+(c) A defining clause tells us WHICH one we mean and has no commas: "The resistor that is burnt must be replaced." A non-defining clause only adds extra information, sits between commas and never uses "that": "Copper, which is cheap, is used for wiring." Removing it does not change which thing we mean.`,
+      points: [
+        '(a) organise → organised; student → students; "was attended" → attended',
+        '(a) were → was (after "along with"); explained us → explained to us; an servo → a servo',
+        '(a) "but" removed after "although"; have learnt → learnt / has learnt',
+        '(b) comma after the introductory phrase; colon before the list; commas in the list',
+        '(b) capital A and I; "Its" with no apostrophe; full stops',
+        '(c) defining: identifies, no commas, that/which, with example',
+        '(c) non-defining: extra information, commas, "which" not "that", with example',
       ],
     },
   ],

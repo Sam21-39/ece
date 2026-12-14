@@ -420,7 +420,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s01',
       prompt: String.raw`A transistor has $\alpha = 0.98$. Find $\beta$.`,
       answer: '49',
@@ -428,7 +428,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$\beta = \alpha/(1 - \alpha) = 0.98/0.02 = 49$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s02',
       prompt: String.raw`A transistor has $\beta = 100$. Find $\alpha$ (to 4 decimal places).`,
       answer: '0.9901',
@@ -436,7 +436,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$\alpha = \beta/(1 + \beta) = 100/101 = 0.9901$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s03',
       prompt: String.raw`$I_B = 20\ \mu$A and $\beta = 150$. Find $I_C$ in mA.`,
       answer: '3',
@@ -454,7 +454,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$I_C = \alpha I_E = 0.99 \times 5 = 4.95$ mA.`, String.raw`$I_B = I_E - I_C = 5 - 4.95 = 0.05$ mA $= 50\ \mu$A.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s05',
       prompt: String.raw`$\beta = 99$ and $I_{CBO} = 0.1\ \mu$A. Find $I_{CEO}$ in µA.`,
       answer: '10',
@@ -472,7 +472,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$I_D = 10(1 - (-2)/(-4))^2 = 10(0.5)^2 = 2.5$ mA.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s07',
       prompt: String.raw`An E-MOSFET has $k = 0.5$ mA/V² and $V_T = 2$ V. Find $I_D$ at $V_{GS} = 5$ V.`,
       answer: '4.5',
@@ -481,7 +481,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$I_D = k(V_{GS} - V_T)^2 = 0.5 \times (5 - 2)^2 = 0.5 \times 9 = 4.5$ mA.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s08',
       prompt: String.raw`An inverting amplifier has $R_1 = 10$ kΩ and $R_f = 100$ kΩ. Find the output for an input of 0.2 V.`,
       answer: '-2',
@@ -490,7 +490,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$V_o = -(R_f/R_1)V_{in} = -10 \times 0.2 = -2$ V.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s09',
       prompt: String.raw`A non-inverting amplifier has $R_1 = 10$ kΩ and $R_f = 90$ kΩ. Find its voltage gain.`,
       answer: '10',
@@ -498,7 +498,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`Gain $= 1 + R_f/R_1 = 1 + 90/10 = 10$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s10',
       prompt: String.raw`A summing amplifier has all resistors equal to 10 kΩ and inputs 1 V, 2 V and $-0.5$ V. Find the output.`,
       answer: '-2.5',
@@ -516,7 +516,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$V_o = (R_f/R_1)(V_2 - V_1) = 5 \times 0.4 = 2$ V.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s12',
       prompt: String.raw`A CE amplifier has $h_{fe} = 100$, $h_{ie} = 2$ kΩ and load $R_L = 4$ kΩ. Using the approximate model, find the voltage gain $A_v$ (with sign).`,
       answer: '-200',
@@ -533,7 +533,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       solution: [String.raw`$I_{C(sat)} = (5 - 0.2)/1000 = 4.8$ mA.`, String.raw`$I_{B,min} = 4.8 \text{ mA}/100 = 48\ \mu$A.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transistors-opamps-s14',
       prompt: String.raw`Which BJT configuration has voltage gain close to 1, high input resistance and low output resistance? (two words)`,
       answer: 'common collector',
@@ -564,7 +564,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'transistors-opamps-l02',
       prompt: String.raw`A transistor has $\alpha = 0.995$ and is used in CE with $I_B = 10\ \mu$A.`,
       parts: [
@@ -585,7 +585,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'transistors-opamps-l03',
       prompt: String.raw`An inverting amplifier uses an ideal op-amp with $R_1 = 10$ kΩ and $R_f = 47$ kΩ.`,
       parts: [
@@ -644,6 +644,224 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
         String.raw`(c) $g_{m0} = 2I_{DSS}/|V_P| = 2 \times 12/6 = 4$ mS.`,
         String.raw`(d) See the model answer.`,
       ],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'transistors-opamps-m11',
+      prompt: String.raw`A non-inverting amplifier has $R_f = 40$ kΩ and $R_1 = 10$ kΩ. For an input of 0.3 V the output is`,
+      choices: ['1.5 V', String.raw`$-1.2$ V`, '1.2 V', '0.3 V'],
+      answer: 0,
+      solution: [String.raw`Gain $= 1 + R_f/R_1 = 1 + 4 = 5$ (not 4, and positive).`, String.raw`$V_o = 5 \times 0.3 = 1.5$ V.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'transistors-opamps-s15',
+      prompt: String.raw`A transistor has $\beta = 50$ and $I_B = 40\ \mu$A. Find the emitter current in mA.`,
+      answer: '2.04',
+      unit: 'mA',
+      tol: 0.01,
+      solution: [String.raw`$I_C = \beta I_B = 50 \times 40 = 2000\ \mu$A $= 2$ mA.`, String.raw`$I_E = I_B + I_C = 0.04 + 2 = 2.04$ mA $= (1 + \beta)I_B$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'transistors-opamps-s16',
+      prompt: String.raw`A summing amplifier has $R_f = 30$ kΩ and input resistors $R_1 = 10$ kΩ, $R_2 = 15$ kΩ, $R_3 = 30$ kΩ. Each input is 1 V. Find the output.`,
+      answer: '-6',
+      unit: 'V',
+      tol: 0.01,
+      solution: [String.raw`$V_o = -\left(\dfrac{R_f}{R_1}V_1 + \dfrac{R_f}{R_2}V_2 + \dfrac{R_f}{R_3}V_3\right)$.`, String.raw`Weights: $30/10 = 3$, $30/15 = 2$, $30/30 = 1$.`, String.raw`$V_o = -(3 + 2 + 1) \times 1 = -6$ V.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'transistors-opamps-s17',
+      prompt: String.raw`An E-MOSFET has $k = 0.5$ mA/V² and $V_T = 2$ V. What $V_{GS}$ gives $I_D = 8$ mA?`,
+      answer: '6',
+      unit: 'V',
+      tol: 0.01,
+      solution: [String.raw`$8 = 0.5(V_{GS} - 2)^2 \Rightarrow (V_{GS} - 2)^2 = 16$.`, String.raw`$V_{GS} - 2 = 4$ (take the root above threshold), so $V_{GS} = 6$ V.`],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'transistors-opamps-m12',
+      prompt: String.raw`An emitter follower has $\beta = 99$ and emitter resistor $R_E = 1$ kΩ. Its input resistance (looking into the base, ignoring the small $r_e$) is about`,
+      choices: ['1 kΩ', '99 Ω', '10 kΩ', '100 kΩ'],
+      answer: 3,
+      solution: [String.raw`The base current is $I_E/(1 + \beta)$, but the voltage at the base is about $I_ER_E$.`, String.raw`$R_{in} = \dfrac{V_b}{I_b} \approx (1 + \beta)R_E = 100 \times 1\ \text{k}\Omega = 100$ kΩ.`, String.raw`That high input resistance is why CC is used as a buffer.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'transistors-opamps-m13',
+      prompt: String.raw`A JFET has $I_{DSS} = 8$ mA and $V_P = -4$ V. Its transconductance at $V_{GS} = -2$ V is`,
+      choices: ['1 mS', '2 mS', '4 mS', '8 mS'],
+      answer: 1,
+      solution: [String.raw`$g_{m0} = \dfrac{2I_{DSS}}{|V_P|} = \dfrac{2 \times 8}{4} = 4$ mS.`, String.raw`$g_m = g_{m0}\left(1 - \dfrac{V_{GS}}{V_P}\right) = 4\left(1 - \dfrac{-2}{-4}\right) = 4 \times 0.5 = 2$ mS.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transistors-opamps-s18',
+      prompt: String.raw`A difference amplifier has unequal resistors: $R_1 = 10$ kΩ (from $V_1$ to the $-$ input), $R_f = 20$ kΩ (output to $-$ input), $R_2 = 10$ kΩ (from $V_2$ to the $+$ input) and $R_3 = 10$ kΩ ($+$ input to ground). With $V_1 = 1$ V and $V_2 = 2$ V, find the output.`,
+      answer: '1',
+      unit: 'V',
+      tol: 0.01,
+      hint: String.raw`Find $V_+$ from the $R_2$-$R_3$ divider, then use superposition: non-inverting gain on $V_+$, inverting gain on $V_1$.`,
+      solution: [
+        String.raw`$V_+ = V_2\dfrac{R_3}{R_2 + R_3} = 2 \times \dfrac{10}{20} = 1$ V.`,
+        String.raw`$V_o = V_+\left(1 + \dfrac{R_f}{R_1}\right) - \dfrac{R_f}{R_1}V_1 = 1 \times 3 - 2 \times 1 = 1$ V.`,
+        String.raw`(The simple formula $\tfrac{R_f}{R_1}(V_2 - V_1) = 2$ V would be wrong here, because $R_3/R_2 \ne R_f/R_1$.)`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transistors-opamps-s19',
+      prompt: String.raw`An n-p-n transistor ($\beta = 100$, $V_{BE} = 0.7$ V, $V_{CE(sat)} = 0.2$ V) has $V_{CC} = 10$ V, $R_C = 2$ kΩ and a 5 V input applied through $R_B = 100$ kΩ to the base. Find $V_{CE}$.`,
+      answer: '1.4',
+      unit: 'V',
+      tol: 0.01,
+      solution: [
+        String.raw`$I_B = (5 - 0.7)/100\,000 = 43\ \mu$A; $\beta I_B = 4.3$ mA.`,
+        String.raw`Saturation current would be $I_{C(sat)} = (10 - 0.2)/2000 = 4.9$ mA.`,
+        String.raw`Since $4.3 < 4.9$ mA, the transistor is still active: $I_C = 4.3$ mA.`,
+        String.raw`$V_{CE} = 10 - 4.3 \times 2 = 1.4$ V (active, but close to saturation; it is not a good switch yet).`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transistors-opamps-s20',
+      prompt: String.raw`An inverting amplifier ($R_1 = 10$ kΩ, $R_f = 100$ kΩ) has 0.5 V input and a $2$ kΩ load from the output to ground. How much current (magnitude, in mA) must the op-amp output handle?`,
+      answer: '2.55',
+      unit: 'mA',
+      tol: 0.01,
+      solution: [
+        String.raw`$V_o = -10 \times 0.5 = -5$ V.`,
+        String.raw`Load current: $5/2000 = 2.5$ mA, flowing from ground into the output terminal.`,
+        String.raw`Feedback current: from the virtual ground (0 V) through $R_f$ to $-5$ V: $5/100\,000 = 0.05$ mA, also into the output.`,
+        String.raw`The op-amp output sinks $2.5 + 0.05 = 2.55$ mA.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'transistors-opamps-l06',
+      prompt: String.raw`Voltage-divider bias. An n-p-n silicon transistor has $V_{CC} = 12$ V, $R_1 = 40$ kΩ (from $V_{CC}$ to base), $R_2 = 10$ kΩ (base to ground), $R_C = 3$ kΩ, $R_E = 1$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V. Use the approximate method (base current neglected in the divider, $I_C \approx I_E$).`,
+      parts: [
+        { prompt: String.raw`Base voltage $V_B$.`, answer: '2.4', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Emitter current in mA.`, answer: '1.7', unit: 'mA', tol: 0.01 },
+        { prompt: String.raw`$V_{CE}$.`, answer: '5.2', unit: 'V', tol: 0.01 },
+        {
+          prompt: String.raw`Why is voltage-divider bias more stable than fixed bias?`,
+          model: String.raw`In fixed bias $I_B$ is set by $R_B$, so $I_C = \beta I_B$ depends directly on $\beta$, which varies widely between transistors and with temperature; the operating point drifts and can run away thermally. In divider bias $V_B$ is fixed by $R_1$ and $R_2$ (almost independent of the transistor), so $I_E = (V_B - V_{BE})/R_E$ is nearly independent of $\beta$. The emitter resistor also gives negative feedback: if $I_C$ rises (for example with temperature), $V_E = I_ER_E$ rises, $V_{BE} = V_B - V_E$ falls, and $I_B$ and $I_C$ are pulled back down.`,
+          points: ['Fixed bias: $I_C = \\beta I_B$ depends on $\\beta$', 'Divider fixes $V_B$ independently of the transistor', '$I_E = (V_B - V_{BE})/R_E$ nearly independent of $\\beta$', 'Emitter resistor gives negative feedback against rising $I_C$'],
+        },
+      ],
+      solution: [
+        String.raw`(a) $V_B = 12 \times \dfrac{10}{40 + 10} = 2.4$ V.`,
+        String.raw`(b) $V_E = 2.4 - 0.7 = 1.7$ V; $I_E = 1.7/1000 = 1.7$ mA $\approx I_C$.`,
+        String.raw`(c) $V_{CE} = 12 - I_C(R_C + R_E) = 12 - 1.7 \times 4 = 5.2$ V: active region, near the middle of the load line.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'transistors-opamps-l07',
+      prompt: String.raw`Two inverting stages in cascade (ideal op-amps). Stage 1: $R_1 = 10$ kΩ, $R_f = 100$ kΩ. Stage 2: $R_1 = 10$ kΩ, $R_f = 20$ kΩ. The output of stage 1 feeds stage 2. Input is 0.1 V.`,
+      parts: [
+        { prompt: String.raw`Output of stage 1.`, answer: '-1', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Output of stage 2.`, answer: '2', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Overall voltage gain (with sign).`, answer: '20', tol: 0.01 },
+        { prompt: String.raw`The op-amps saturate at $\pm 10$ V. Find the final output when the input is 0.8 V.`, answer: '10', unit: 'V', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) Stage 1 gain $= -100/10 = -10$: $V_{o1} = -10 \times 0.1 = -1$ V.`,
+        String.raw`(b) Stage 2 gain $= -20/10 = -2$: $V_{o2} = -2 \times (-1) = 2$ V.`,
+        String.raw`(c) Overall gain $= (-10)(-2) = +20$: two inversions cancel.`,
+        String.raw`(d) Stage 1: $-10 \times 0.8 = -8$ V (inside $\pm 10$ V). Stage 2 would give $+16$ V, but it saturates at $+10$ V.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`BJT currents`, back: String.raw`$I_E = I_B + I_C$, $I_C = \beta I_B = \alpha I_E$.` },
+    { front: String.raw`α and β`, back: String.raw`$\alpha = \dfrac{\beta}{1 + \beta}$ (just below 1), $\beta = \dfrac{\alpha}{1 - \alpha}$ (typically 50–300).` },
+    { front: String.raw`Leakage currents`, back: String.raw`$I_{CEO} = (1 + \beta)I_{CBO}$; both roughly double every 10 °C.` },
+    { front: String.raw`BJT regions`, back: String.raw`Active: EB forward, CB reverse (amplifier). Saturation: both forward (switch ON). Cut-off: both reverse (switch OFF).` },
+    { front: String.raw`CB, CE, CC`, back: String.raw`Current gain $\alpha$, $\beta$, $1 + \beta$. Only CE inverts ($180^\circ$). CC (emitter follower): gain $\approx 1$, high $R_{in}$, low $R_{out}$.` },
+    { front: String.raw`Fixed bias and load line`, back: String.raw`$I_B = \dfrac{V_{CC} - V_{BE}}{R_B}$, $V_{CE} = V_{CC} - I_CR_C$. Load line ends: $(V_{CC}, 0)$ and $(0, V_{CC}/R_C)$.` },
+    { front: String.raw`h-parameters`, back: String.raw`$v_1 = h_ii_1 + h_rv_2$, $i_2 = h_fi_1 + h_ov_2$. CE amplifier: $A_v \approx -h_{fe}R_L/h_{ie}$.` },
+    { front: String.raw`BJT as a switch`, back: String.raw`ON needs $I_B \ge I_{C(sat)}/\beta$ with $I_{C(sat)} = (V_{CC} - V_{CE(sat)})/R_C$; give 2–5 times more in practice.` },
+    { front: String.raw`JFET (Shockley)`, back: String.raw`$I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$; $g_{m0} = 2I_{DSS}/|V_P|$. Depletion mode only; gate junction reverse biased.` },
+    { front: String.raw`E-MOSFET`, back: String.raw`Normally off; conducts for $V_{GS} > V_T$: $I_D = k(V_{GS} - V_T)^2$. Insulated (oxide) gate, very high input resistance.` },
+    { front: String.raw`Ideal op-amp`, back: String.raw`$A_{OL} = \infty$, $R_i = \infty$, $R_o = 0$, infinite bandwidth and CMRR. With negative feedback: $V_+ = V_-$, no input current.` },
+    { front: String.raw`Inverting and non-inverting`, back: String.raw`Inverting: $A_v = -R_f/R_1$, $R_{in} = R_1$. Non-inverting: $A_v = 1 + R_f/R_1$. Follower: $A_v = 1$.` },
+    { front: String.raw`Summing amplifier`, back: String.raw`$V_o = -R_f\left(\dfrac{V_1}{R_1} + \dfrac{V_2}{R_2} + \dots\right)$; equal resistors give $-(V_1 + V_2 + \dots)$.` },
+    { front: String.raw`Difference amplifier`, back: String.raw`With $R_2 = R_1$ and $R_3 = R_f$: $V_o = \dfrac{R_f}{R_1}(V_2 - V_1)$. Output saturates near the supply rails.` },
+  ],
+  examSet: [
+    {
+      id: 'transistors-opamps-ex1', marks: 5,
+      prompt: String.raw`Explain the working of an n-p-n transistor in the active region. Derive the relation between $\alpha$ and $\beta$.`,
+      model: String.raw`In the active region the emitter-base junction is forward biased and the collector-base junction is reverse biased. The heavily doped emitter injects a large number of electrons into the base. The base is thin and lightly doped, so only a few electrons (about 1–2%) recombine with holes there; this small recombination current is the base current $I_B$. The remaining electrons diffuse across the base and are swept into the collector by the strong field of the reverse-biased CB junction, forming the collector current $I_C$. So $I_E = I_B + I_C$, with $I_C$ almost equal to $I_E$.
+
+Define $\alpha = I_C/I_E$ and $\beta = I_C/I_B$.
+$I_E = I_B + I_C$; divide by $I_C$: $\dfrac{1}{\alpha} = \dfrac{1}{\beta} + 1 = \dfrac{1 + \beta}{\beta}$.
+So $\alpha = \dfrac{\beta}{1 + \beta}$ and $\beta = \dfrac{\alpha}{1 - \alpha}$. Example: $\alpha = 0.99$ gives $\beta = 99$.`,
+      points: [String.raw`EB forward, CB reverse biased`, String.raw`Emitter injects electrons; thin lightly doped base, little recombination`, String.raw`Most electrons swept into collector`, String.raw`$I_E = I_B + I_C$`, String.raw`$\alpha = \beta/(1 + \beta)$ and $\beta = \alpha/(1 - \alpha)$ derived`],
+    },
+    {
+      id: 'transistors-opamps-ex2', marks: 5,
+      prompt: String.raw`Sketch and explain the input and output characteristics of a transistor in the CE configuration, marking the active, saturation and cut-off regions.`,
+      model: String.raw`Input characteristics: $I_B$ against $V_{BE}$ for fixed $V_{CE}$. They look like a forward-biased diode curve: almost no base current below about 0.5–0.6 V, then a steep rise near 0.7 V (Si). Increasing $V_{CE}$ shifts the curve slightly to the right (base-width modulation, Early effect).
+
+Output characteristics: $I_C$ against $V_{CE}$ for fixed values of $I_B$. For each $I_B$, $I_C$ rises steeply for $V_{CE}$ below about 0.2–0.3 V and then becomes nearly flat at $I_C \approx \beta I_B$, rising slightly with $V_{CE}$.
+- Saturation region: the steep part near the $I_C$ axis ($V_{CE} < 0.2$–$0.3$ V), both junctions forward biased.
+- Active region: the flat part, EB forward and CB reverse; $I_C \approx \beta I_B$; used for amplification.
+- Cut-off region: below the $I_B = 0$ curve, only leakage $I_{CEO}$ flows; both junctions reverse biased.`,
+      points: [String.raw`Input: $I_B$ vs $V_{BE}$, diode-like with cut-in about 0.7 V`, String.raw`Output: $I_C$ vs $V_{CE}$ for several $I_B$`, String.raw`Active region: flat, $I_C \approx \beta I_B$`, String.raw`Saturation region: $V_{CE}$ below about 0.2 V`, String.raw`Cut-off: below $I_B = 0$, only $I_{CEO}$`],
+    },
+    {
+      id: 'transistors-opamps-ex3', marks: 5,
+      prompt: String.raw`Design an op-amp summing amplifier that gives $V_o = -(2V_1 + 3V_2 + V_3)$ using a feedback resistor of 60 kΩ. Find the output when $V_1 = 0.5$ V, $V_2 = 0.2$ V and $V_3 = -1$ V.`,
+      model: String.raw`For an inverting summer, $V_o = -\left(\dfrac{R_f}{R_1}V_1 + \dfrac{R_f}{R_2}V_2 + \dfrac{R_f}{R_3}V_3\right)$. This follows from the virtual ground: the input currents $V_k/R_k$ add at the $-$ input and all flow through $R_f$.
+
+With $R_f = 60$ kΩ: $\dfrac{60}{R_1} = 2 \Rightarrow R_1 = 30$ kΩ; $\dfrac{60}{R_2} = 3 \Rightarrow R_2 = 20$ kΩ; $\dfrac{60}{R_3} = 1 \Rightarrow R_3 = 60$ kΩ. The $+$ input is grounded.
+
+$V_o = -(2 \times 0.5 + 3 \times 0.2 + 1 \times (-1)) = -(1 + 0.6 - 1) = -0.6$ V.`,
+      points: [String.raw`Summing formula with virtual ground`, String.raw`$R_1 = 30$ kΩ`, String.raw`$R_2 = 20$ kΩ`, String.raw`$R_3 = 60$ kΩ`, String.raw`$V_o = -0.6$ V`],
+    },
+    {
+      id: 'transistors-opamps-ex4', marks: 15,
+      prompt: String.raw`(a) Define the four h-parameters of a transistor, write the two-port equations, and give their units. [6]
+(b) A silicon transistor in fixed-bias CE has $V_{CC} = 15$ V, $R_B = 470$ kΩ, $R_C = 3.3$ kΩ, $\beta = 120$ and $V_{BE} = 0.7$ V. Find $I_B$, $I_C$ and $V_{CE}$, and state the region of operation. Taking $h_{fe} = 120$ and $h_{ie} = 1.2$ kΩ, find the approximate voltage gain with $R_C$ as the load. [9]`,
+      model: String.raw`(a) Treating the transistor as a two-port with input $(v_1, i_1)$ and output $(v_2, i_2)$:
+$v_1 = h_ii_1 + h_rv_2$, $i_2 = h_fi_1 + h_ov_2$.
+$h_i = \dfrac{v_1}{i_1}\Big|_{v_2 = 0}$: input impedance with output shorted (Ω).
+$h_r = \dfrac{v_1}{v_2}\Big|_{i_1 = 0}$: reverse voltage ratio with input open (no unit).
+$h_f = \dfrac{i_2}{i_1}\Big|_{v_2 = 0}$: forward current gain with output shorted (no unit).
+$h_o = \dfrac{i_2}{v_2}\Big|_{i_1 = 0}$: output admittance with input open (S).
+A second subscript e, b or c names the configuration (e.g. $h_{fe}$).
+
+(b) $I_B = \dfrac{15 - 0.7}{470\,000} = 30.43\ \mu$A.
+$I_C = 120 \times 30.43\ \mu\text{A} = 3.651$ mA.
+$V_{CE} = 15 - 3.651 \times 3.3 = 15 - 12.05 = 2.95$ V.
+$V_{CE}$ is well above $V_{CE(sat)} \approx 0.2$ V, so the transistor is in the active region (though somewhat close to saturation).
+$A_v \approx -\dfrac{h_{fe}R_L}{h_{ie}} = -\dfrac{120 \times 3.3}{1.2} = -330$ (phase reversed).`,
+      points: [String.raw`Two-port equations $v_1 = h_ii_1 + h_rv_2$, $i_2 = h_fi_1 + h_ov_2$`, String.raw`Each parameter defined with the right condition (shorted / open)`, String.raw`Units: Ω, none, none, S`, String.raw`$I_B = 30.43\ \mu$A`, String.raw`$I_C = 3.651$ mA`, String.raw`$V_{CE} = 2.95$ V, active region`, String.raw`$A_v = -330$`],
+    },
+    {
+      id: 'transistors-opamps-ex5', marks: 15,
+      prompt: String.raw`(a) Describe the construction and working of an n-channel JFET. Sketch its drain characteristics and state Shockley's equation. [7]
+(b) Derive the output of an op-amp difference amplifier using superposition. For $R_1 = R_2 = 10$ kΩ, $R_f = R_3 = 40$ kΩ, $V_1 = 2.1$ V (inverting side) and $V_2 = 2.5$ V (non-inverting side), find the output. [8]`,
+      model: String.raw`(a) Construction: a bar of n-type silicon (the channel) with ohmic contacts at the ends, called source and drain. Heavily doped p-type regions on either side, joined together, form the gate, so there is a p-n junction between gate and channel.
+Working: the gate-channel junction is always reverse biased ($V_{GS} \le 0$). The depletion regions grow into the channel as $V_{GS}$ is made more negative, narrowing the channel and raising its resistance, so $I_D$ falls; at $V_{GS} = V_P$ the channel is pinched off and $I_D = 0$. It is a voltage-controlled device with very high input resistance (gate current is only leakage).
+Drain characteristics: $I_D$ against $V_{DS}$ for several $V_{GS}$; ohmic region at small $V_{DS}$, then a nearly flat saturation (pinch-off) region, the top curve at $V_{GS} = 0$ giving $I_{DSS}$, lower curves for negative $V_{GS}$, then breakdown at high $V_{DS}$.
+Shockley: $I_D = I_{DSS}\left(1 - \dfrac{V_{GS}}{V_P}\right)^2$.
+
+(b) $V_1$ through $R_1$ to the $-$ input, $R_f$ from output to $-$ input; $V_2$ through $R_2$ to the $+$ input, $R_3$ from $+$ input to ground.
+$V_1$ alone ($V_2 = 0$, so $V_+ = 0$): inverting amplifier, $V_o' = -\dfrac{R_f}{R_1}V_1$.
+$V_2$ alone: $V_+ = V_2\dfrac{R_3}{R_2 + R_3}$, amplified non-inverting: $V_o'' = \left(1 + \dfrac{R_f}{R_1}\right)\dfrac{R_3}{R_2 + R_3}V_2$.
+With $R_2 = R_1$, $R_3 = R_f$: $V_o'' = \dfrac{R_1 + R_f}{R_1}\cdot\dfrac{R_f}{R_1 + R_f}V_2 = \dfrac{R_f}{R_1}V_2$.
+Total: $V_o = \dfrac{R_f}{R_1}(V_2 - V_1)$.
+Numbers: $V_o = \dfrac{40}{10}(2.5 - 2.1) = 4 \times 0.4 = 1.6$ V.`,
+      points: [String.raw`n-channel with source, drain and p-type gate regions`, String.raw`Reverse-biased gate widens depletion and narrows the channel`, String.raw`Pinch-off at $V_{GS} = V_P$; drain characteristics with ohmic and saturation regions`, String.raw`Shockley's equation`, String.raw`Superposition: inverting part $-(R_f/R_1)V_1$`, String.raw`Non-inverting part with divider gives $(R_f/R_1)V_2$`, String.raw`$V_o = (R_f/R_1)(V_2 - V_1) = 1.6$ V`],
     },
   ],
 };

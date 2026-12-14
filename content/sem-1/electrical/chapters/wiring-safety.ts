@@ -446,7 +446,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s01',
       prompt: String.raw`A person with wet hands (body resistance $1000\ \Omega$) touches a $230\ \text{V}$ phase. Find the body current in mA.`,
       answer: '230',
@@ -455,7 +455,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`$I = V/R = 230/1000 = 0.23\ \text{A}$.`, String.raw`$0.23\ \text{A} \times 1000 = 230\ \text{mA}$. Very dangerous.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s02',
       prompt: String.raw`With dry skin the body resistance is $50\ \text{k}\Omega$. Find the current in mA at $230\ \text{V}$.`,
       answer: '4.6',
@@ -482,7 +482,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`Energy $= 0.1\ \text{kW} \times 5 \times 30 = 15\ \text{kWh}$.`, String.raw`Cost $= 15 \times 6.50 = 97.50$ rupees.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s05',
       prompt: String.raw`A fuse is rated $6\ \text{A}$. Its minimum fusing current is $9\ \text{A}$. Find the fusing factor.`,
       answer: '1.5',
@@ -490,7 +490,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`Fusing factor $= 9/6 = 1.5$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s06',
       prompt: String.raw`How much energy (in kWh) is stored in a $12\ \text{V}$, $150\ \text{Ah}$ battery?`,
       answer: '1.8',
@@ -518,7 +518,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`$L = 2 \times 30 = 60\ \text{m}$, $A = 2.5 \times 10^{-6}\ \text{m}^2$.`, String.raw`$R = \dfrac{1.72 \times 10^{-8} \times 60}{2.5 \times 10^{-6}} = 0.4128\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s09',
       prompt: String.raw`Name the device that trips when current leaks from the phase to earth (give its short name).`,
       answer: 'RCCB',
@@ -527,7 +527,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`An RCCB (RCD; often called ELCB) compares phase and neutral currents and trips on the difference.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s10',
       prompt: String.raw`Express $5$ units (kWh) of electrical energy in megajoules.`,
       answer: '18',
@@ -536,7 +536,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       solution: [String.raw`$1\ \text{kWh} = 3.6\ \text{MJ}$.`, String.raw`$5 \times 3.6 = 18\ \text{MJ}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'wiring-safety-s11',
       prompt: String.raw`Phase current is $2.045\ \text{A}$ and neutral current is $2.000\ \text{A}$. Find the leakage current in mA.`,
       answer: '45',
@@ -584,7 +584,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'wiring-safety-l03',
       prompt: String.raw`An inverter bank uses four batteries, each $12\ \text{V}$, $100\ \text{Ah}$. Two are joined in series to make a string; the two strings are joined in parallel.`,
       parts: [
@@ -622,7 +622,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'wiring-safety-l05',
       prompt: String.raw`Fuses and MCBs.`,
       parts: [
@@ -634,6 +634,208 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
         },
       ],
       solution: [String.raw`(a) $12/8 = 1.5$.`, String.raw`(b) See the model answer.`],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'wiring-safety-m13',
+      prompt: String.raw`A $2\ \text{kW}$ heater and a $1\ \text{kW}$ iron run together on one $230\ \text{V}$ circuit. The smallest standard MCB that will not trip is`,
+      choices: [String.raw`$6\ \text{A}$`, String.raw`$10\ \text{A}$`, String.raw`$16\ \text{A}$`, String.raw`$32\ \text{A}$`],
+      answer: 2,
+      solution: [String.raw`Total power $= 3000\ \text{W}$.`, String.raw`$I = P/V = 3000/230 = 13.04\ \text{A}$.`, String.raw`$6$ and $10\ \text{A}$ are too small; the next standard size is $16\ \text{A}$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'wiring-safety-s12',
+      prompt: String.raw`A $12\ \text{V}$, $150\ \text{Ah}$ battery is $40\%$ charged. The charger gives $15\ \text{A}$, but only $80\%$ of the charge put in is stored. How many hours to full charge?`,
+      answer: '7.5',
+      unit: 'h',
+      tol: 0.01,
+      solution: [String.raw`Charge still needed: $60\%$ of $150 = 90\ \text{Ah}$.`, String.raw`Effective charging current: $0.8 \times 15 = 12\ \text{A}$.`, String.raw`$t = 90/12 = 7.5\ \text{h}$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'wiring-safety-s13',
+      prompt: String.raw`A home uses $120$ units in a month. Tariff: first $100$ units ₹$5$/unit, the rest ₹$6$/unit, plus a fixed charge of ₹$50$. Find the bill in rupees.`,
+      answer: '670',
+      unit: '₹',
+      tol: 0.01,
+      solution: [String.raw`First $100$ units: $100 \times 5 = 500$.`, String.raw`Next $20$ units: $20 \times 6 = 120$.`, String.raw`Bill $= 500 + 120 + 50 = 670$ rupees.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'wiring-safety-s14',
+      prompt: String.raw`A fault current of $10\ \text{A}$ flows to ground through an earth electrode of resistance $5\ \Omega$, so the appliance body rises above ground. A person ($1000\ \Omega$) standing on the ground touches the body. Find the approximate current through the person in mA.`,
+      answer: '50',
+      unit: 'mA',
+      tol: 0.01,
+      solution: [String.raw`Body voltage above ground: $V = I R_{\text{earth}} = 10 \times 5 = 50\ \text{V}$.`, String.raw`Person current: $50/1000 = 0.05\ \text{A} = 50\ \text{mA}$.`, String.raw`That is dangerous: a low earth resistance (and an RCCB) matters.`],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'wiring-safety-m14',
+      prompt: String.raw`Two cables of equal length: copper $2.5\ \text{mm}^2$ ($\rho = 1.72 \times 10^{-8}\ \Omega\,\text{m}$) and aluminium $4\ \text{mm}^2$ ($\rho = 2.82 \times 10^{-8}\ \Omega\,\text{m}$). Which has the lower resistance?`,
+      choices: ['Copper, by about 2%', 'Aluminium, by about 2%', 'Both exactly equal', 'Aluminium, by about 60%'],
+      answer: 0,
+      solution: [String.raw`$R = \rho L/A$, so with equal $L$ compare $\rho/A$.`, String.raw`Copper: $1.72/2.5 = 0.688$. Aluminium: $2.82/4 = 0.705$.`, String.raw`Copper is lower by $\dfrac{0.705 - 0.688}{0.705} \approx 2.4\%$. Aluminium needs about $1.6$ times the area to match copper.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'wiring-safety-m15',
+      prompt: String.raw`Ten $60\ \text{W}$ bulbs are replaced by ten $9\ \text{W}$ LEDs. They run $6$ h a day for $30$ days at ₹$7$ per unit. The monthly saving is about`,
+      choices: ['₹113', '₹643', '₹756', '₹64'],
+      answer: 1,
+      solution: [String.raw`Power saved: $10 \times (60 - 9) = 510\ \text{W} = 0.51\ \text{kW}$.`, String.raw`Energy saved: $0.51 \times 6 \times 30 = 91.8\ \text{kWh}$.`, String.raw`Saving: $91.8 \times 7 = 642.6 \approx 643$ rupees.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'wiring-safety-s15',
+      prompt: String.raw`A $3\ \text{kW}$, $230\ \text{V}$ load is $40\ \text{m}$ from the DB. The voltage drop must not exceed $3\%$. Find the minimum copper cross-section in $\text{mm}^2$ ($\rho = 1.72 \times 10^{-8}\ \Omega\,\text{m}$, count phase and neutral).`,
+      answer: '2.601',
+      unit: 'mm²',
+      tol: 0.01,
+      solution: [
+        String.raw`Current: $I = 3000/230 = 13.04\ \text{A}$.`,
+        String.raw`Allowed drop: $0.03 \times 230 = 6.9\ \text{V}$, so $R_{\max} = 6.9/13.04 = 0.529\ \Omega$.`,
+        String.raw`Length out and back: $L = 80\ \text{m}$.`,
+        String.raw`$A = \dfrac{\rho L}{R} = \dfrac{1.72 \times 10^{-8} \times 80}{0.529} = 2.60 \times 10^{-6}\ \text{m}^2 = 2.60\ \text{mm}^2$.`,
+        String.raw`In practice choose the next standard size, $4\ \text{mm}^2$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'wiring-safety-s16',
+      prompt: String.raw`A $24\ \text{V}$, $200\ \text{Ah}$ battery bank feeds a $500\ \text{W}$ load through an inverter of efficiency $85\%$. Only $80\%$ of the stored energy may be used. Find the backup time in hours.`,
+      answer: '6.528',
+      unit: 'h',
+      tol: 0.01,
+      solution: [String.raw`Stored: $24 \times 200 = 4800\ \text{Wh}$.`, String.raw`Usable at the battery: $0.8 \times 4800 = 3840\ \text{Wh}$.`, String.raw`Reaching the load: $0.85 \times 3840 = 3264\ \text{Wh}$.`, String.raw`$t = 3264/500 = 6.53\ \text{h}$.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'wiring-safety-s17',
+      prompt: String.raw`A $230\ \text{V}$ house has its own earth electrode of $20\ \Omega$; the supply neutral is earthed at the substation through $5\ \Omega$. The phase touches an earthed appliance body. Find the touch voltage (body to ground) in V.`,
+      answer: '184',
+      unit: 'V',
+      tol: 0.01,
+      hint: String.raw`The fault current returns through both earth resistances in series.`,
+      solution: [
+        String.raw`Fault loop: $20 + 5 = 25\ \Omega$, so $I_f = 230/25 = 9.2\ \text{A}$.`,
+        String.raw`Body voltage $=$ drop in the house electrode: $9.2 \times 20 = 184\ \text{V}$.`,
+        String.raw`$9.2\ \text{A}$ will not trip a $16\ \text{A}$ MCB, so the body stays at a deadly voltage. Only an RCCB (it sees $9.2\ \text{A}$ of leakage) clears this fault.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'wiring-safety-l06',
+      prompt: String.raw`A kitchen circuit on $230\ \text{V}$ feeds an induction cooktop ($2\ \text{kW}$), a microwave ($1.2\ \text{kW}$) and a kettle ($1.5\ \text{kW}$), all possibly on together. The DB is $25\ \text{m}$ away and the cable is $4\ \text{mm}^2$ copper ($\rho = 1.72 \times 10^{-8}\ \Omega\,\text{m}$).`,
+      parts: [
+        { prompt: String.raw`(a) Total current with everything on.`, answer: '20.43', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(b) Choose the MCB from the standard sizes $16$, $25$, $32\ \text{A}$ (smallest that does not trip).`, answer: '25', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(c) Voltage drop in the cable (phase and neutral) at full load.`, answer: '4.393', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`(d) Drop as a percentage of $230\ \text{V}$.`, answer: '1.910', unit: '%', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) $P = 2000 + 1200 + 1500 = 4700\ \text{W}$; $I = 4700/230 = 20.43\ \text{A}$.`,
+        String.raw`(b) $16\ \text{A}$ is below $20.43\ \text{A}$, so the smallest suitable is $25\ \text{A}$ (and $4\ \text{mm}^2$ copper can carry it).`,
+        String.raw`(c) $R = \dfrac{1.72 \times 10^{-8} \times 50}{4 \times 10^{-6}} = 0.215\ \Omega$; drop $= 20.43 \times 0.215 = 4.393\ \text{V}$.`,
+        String.raw`(d) $\dfrac{4.393}{230} \times 100 = 1.91\%$, within the usual $3\%$ limit.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'wiring-safety-l07',
+      prompt: String.raw`RCCB limits. A $30\ \text{mA}$ RCCB protects a $230\ \text{V}$ circuit.`,
+      parts: [
+        { prompt: String.raw`(a) Find the smallest body resistance for which a person touching the phase (with the return through earth) would carry less than $30\ \text{mA}$. Answer in Ω.`, answer: '7666.7', unit: 'Ω', tol: 0.01 },
+        { prompt: String.raw`(b) The phase current is $5.62\ \text{A}$ and the neutral current is $5.60\ \text{A}$. Find the leakage current in mA.`, answer: '20', unit: 'mA', tol: 0.01 },
+        {
+          prompt: String.raw`(c) A person standing on a dry wooden stool touches the phase with one hand and the neutral with the other. Will the RCCB trip? Explain.`,
+          model: String.raw`No. The current goes in through the phase, through the person and back through the neutral, so phase and neutral currents stay equal. The RCCB only measures the difference $I_{\text{phase}} - I_{\text{neutral}}$ (current leaking to earth), which is zero here. To the RCCB the person looks like an ordinary load, so it does not trip; and the MCB does not trip either because the current (a few hundred mA) is far below its rating. An RCCB protects only against phase-to-earth shocks.`,
+          points: ['Current returns through the neutral, so phase and neutral currents are equal', 'RCCB senses only the difference (earth leakage)', 'Person acts like a normal load, so no trip', 'MCB does not trip on such a small current'],
+        },
+      ],
+      solution: [
+        String.raw`(a) $R = V/I = 230/0.030 = 7667\ \Omega$. Wet skin ($\approx 1000\ \Omega$) is far below this, so the RCCB must act.`,
+        String.raw`(b) $5.62 - 5.60 = 0.02\ \text{A} = 20\ \text{mA}$: below $30\ \text{mA}$, so it does not trip (but it is a warning sign).`,
+        String.raw`(c) See the model answer.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Indian domestic supply`, back: String.raw`Single phase $230\ \text{V}$, $50\ \text{Hz}$ (phase to neutral). Three-phase line voltage $400\ \text{V}$.` },
+    { front: String.raw`Phase, neutral, earth`, back: String.raw`Phase (live) carries the supply, neutral is the return path, earth is a safety path that normally carries no current. Switches and fuses go in the phase.` },
+    { front: String.raw`Wiring types`, back: String.raw`Cleat (temporary), casing-capping, batten, conduit (surface or concealed; safest, used in new buildings).` },
+    { front: String.raw`Fusing factor`, back: String.raw`$\dfrac{\text{minimum fusing current}}{\text{rated current}}$, always $> 1$.` },
+    { front: String.raw`MCB trips`, back: String.raw`Thermal (bimetal) trip: slow, for overload. Magnetic (solenoid) trip: instant, for short circuit. Reset by switching on.` },
+    { front: String.raw`RCCB / ELCB`, back: String.raw`Trips when $I_{\text{phase}} - I_{\text{neutral}}$ (leakage to earth) exceeds its rating: $30\ \text{mA}$ for people, $100$/$300\ \text{mA}$ for fire.` },
+    { front: String.raw`Effects of body current (50 Hz)`, back: String.raw`$\approx 1\ \text{mA}$ felt; $\approx 10$–$20\ \text{mA}$ cannot let go; $\approx 50$–$100\ \text{mA}$ and above, ventricular fibrillation.` },
+    { front: String.raw`Why earthing`, back: String.raw`Keeps exposed metal near earth potential and gives a low-resistance path so a fault current trips the MCB/RCCB quickly. Types: pipe and plate earthing.` },
+    { front: String.raw`Energy and units`, back: String.raw`$E = Pt$. $1\ \text{unit} = 1\ \text{kWh} = 3.6\ \text{MJ}$. Convert watts to kW before multiplying by hours.` },
+    { front: String.raw`Slab tariff`, back: String.raw`Charge each block of units at its own rate (first 100 at one rate, next 100 at the next, ...), then add fixed charges.` },
+    { front: String.raw`Battery energy`, back: String.raw`$E = V \times \text{Ah}$ (Wh). Series: volts add, Ah same. Parallel: Ah add, volts same.` },
+    { front: String.raw`Cell voltages`, back: String.raw`Lead-acid $2\ \text{V}$, Ni-Cd $1.2\ \text{V}$, dry (Leclanché) $1.5\ \text{V}$, Li-ion about $3.7\ \text{V}$ per cell.` },
+    { front: String.raw`Cable resistance and drop`, back: String.raw`$R = \rho L/A$ with $L$ = out and back ($2\times$ the run), $1\ \text{mm}^2 = 10^{-6}\ \text{m}^2$. Drop $= IR$, keep under about $3\%$.` },
+  ],
+  examSet: [
+    {
+      id: 'wiring-safety-ex1', marks: 5,
+      prompt: String.raw`Explain the working principle of an RCCB (residual current circuit breaker). Why is a $30\ \text{mA}$ RCCB used in houses?`,
+      model: String.raw`The phase and neutral wires both pass through a toroidal (ring) core. In a healthy circuit the current going out in the phase equals the current returning in the neutral, so their magnetic fields cancel and the core has no net flux.
+
+If some current leaks to earth (for example through a person or damaged insulation), the neutral current is less than the phase current. The difference (residual current) produces a net flux in the core, which induces a voltage in a sensing (search) coil wound on it. This energises a trip relay that opens both phase and neutral contacts within about $30$–$40\ \text{ms}$.
+
+$30\ \text{mA}$ is chosen because currents above roughly $30$–$50\ \text{mA}$ through the body can cause ventricular fibrillation; tripping below this, quickly, protects people. A test button creates an artificial imbalance to check that it works.`,
+      points: [String.raw`Phase and neutral pass through a toroidal core`, String.raw`Healthy circuit: equal currents, fluxes cancel`, String.raw`Leakage to earth gives a residual current and net flux`, String.raw`Sensing coil and relay trip both poles quickly`, String.raw`30 mA chosen to stay below the fibrillation level`],
+    },
+    {
+      id: 'wiring-safety-ex2', marks: 5,
+      prompt: String.raw`A household uses daily: $3$ fans of $75\ \text{W}$ for $8$ h, $6$ LED lamps of $12\ \text{W}$ for $6$ h and a $1.5\ \text{kW}$ air conditioner for $4$ h. For a $30$-day month find the units consumed and the bill. Tariff: first $100$ units ₹$5$, next $100$ units ₹$6$, above $200$ units ₹$7$, fixed charge ₹$60$.`,
+      model: String.raw`Fans: $3 \times 75 \times 8 = 1800\ \text{Wh} = 1.8\ \text{kWh}$.
+LEDs: $6 \times 12 \times 6 = 432\ \text{Wh} = 0.432\ \text{kWh}$.
+AC: $1.5 \times 4 = 6\ \text{kWh}$.
+Daily total $= 8.232\ \text{kWh}$; monthly $= 8.232 \times 30 = 246.96$ units.
+
+Bill: first $100$ units $= 500$; next $100$ units $= 600$; remaining $46.96$ units $\times 7 = 328.72$.
+Energy charge $= 1428.72$; with fixed charge, total $=$ ₹$1488.72$.`,
+      points: [String.raw`Each appliance's daily energy in kWh`, String.raw`Daily total 8.232 kWh`, String.raw`Monthly units 246.96`, String.raw`Slab-wise charges 500 + 600 + 328.72`, String.raw`Total with fixed charge ₹1488.72`],
+    },
+    {
+      id: 'wiring-safety-ex3', marks: 5,
+      prompt: String.raw`What is earthing? Why is it necessary? Briefly describe pipe earthing.`,
+      model: String.raw`Earthing means connecting the non-current-carrying metal parts of equipment (body, frame, enclosure) to the general mass of earth through a low-resistance conductor.
+
+Need: (1) if a phase wire touches the metal body, the fault current flows to earth through the earth wire instead of through a person; (2) the large fault current quickly operates the fuse/MCB/RCCB; (3) the body stays near earth potential, so touch voltage is low; (4) it also protects against lightning and static charge.
+
+Pipe earthing: a galvanised iron pipe (about $38\ \text{mm}$ diameter, $2$–$3\ \text{m}$ long) with holes is buried vertically in moist ground, surrounded by alternate layers of charcoal and salt to keep the soil moist and its resistance low. The earth wire is clamped to the top of the pipe in a small chamber, and water is poured through a funnel in dry weather. The earth resistance should be low (a few ohms).`,
+      points: [String.raw`Definition: metal parts joined to earth by a low-resistance path`, String.raw`Fault current bypasses the person`, String.raw`Large fault current operates fuse/MCB/RCCB`, String.raw`Pipe earthing: GI pipe buried vertically`, String.raw`Charcoal and salt layers, watering to keep resistance low`],
+    },
+    {
+      id: 'wiring-safety-ex4', marks: 15,
+      prompt: String.raw`(a) Compare a rewirable fuse, an MCB and an RCCB as protective devices. [6]
+(b) A $2.5\ \text{kW}$, $230\ \text{V}$ load is supplied by a sub-circuit $30\ \text{m}$ from the distribution board, using $2.5\ \text{mm}^2$ copper cable ($\rho = 1.72 \times 10^{-8}\ \Omega\,\text{m}$). Find the load current, the cable resistance (phase and neutral), the voltage drop and its percentage, and the power lost in the cable. Suggest a suitable MCB rating. [9]`,
+      model: String.raw`(a) Fuse: a thin wire that melts on overcurrent; cheap; must be rewired after a fault; operating current not precise; gives no earth-leakage protection.
+MCB: thermal (bimetal) trip for overload and magnetic trip for short circuit; accurate and fast; reset by a switch; can isolate the circuit; no earth-leakage protection.
+RCCB: senses the difference between phase and neutral current; trips at $30\ \text{mA}$ leakage to protect people from shock and fire; does not protect against overload or short circuit (so it is used together with an MCB).
+
+(b) $I = 2500/230 = 10.87\ \text{A}$.
+$L = 2 \times 30 = 60\ \text{m}$, $A = 2.5 \times 10^{-6}\ \text{m}^2$: $R = \dfrac{1.72 \times 10^{-8} \times 60}{2.5 \times 10^{-6}} = 0.4128\ \Omega$.
+Drop $= 10.87 \times 0.4128 = 4.49\ \text{V}$, i.e. $\dfrac{4.49}{230} \times 100 = 1.95\%$ (acceptable, under $3\%$).
+Loss $= I^2R = 10.87^2 \times 0.4128 = 48.8\ \text{W}$.
+MCB: next standard size above $10.87\ \text{A}$ and within the cable rating: $16\ \text{A}$.`,
+      points: [String.raw`Fuse: melts, must be replaced, imprecise`, String.raw`MCB: thermal and magnetic trips, resettable`, String.raw`RCCB: senses leakage, 30 mA, no overload protection`, String.raw`$I = 10.87$ A`, String.raw`$R = 0.4128\ \Omega$ using 60 m`, String.raw`Drop 4.49 V, 1.95%`, String.raw`Loss 48.8 W`, String.raw`16 A MCB`],
+    },
+    {
+      id: 'wiring-safety-ex5', marks: 15,
+      prompt: String.raw`(a) What is an electric shock? Describe the effects of different levels of $50\ \text{Hz}$ current through the human body and the factors that decide how severe a shock is. [5]
+(b) A $48\ \text{V}$, $9.6\ \text{kWh}$ battery bank is to be built from $12\ \text{V}$, $100\ \text{Ah}$ batteries. (i) How many batteries are needed and how are they connected? (ii) Find the Ah rating of the bank. (iii) Find the backup time for a $1.2\ \text{kW}$ load if only $80\%$ of the energy may be used and the inverter efficiency is $90\%$. [10]`,
+      model: String.raw`(a) An electric shock is the physiological effect of current passing through the body when it becomes part of a circuit. Effects (approximate): $1\ \text{mA}$ just felt; $5$–$10\ \text{mA}$ painful; $10$–$20\ \text{mA}$ muscles contract and the person cannot let go; $50$–$100\ \text{mA}$ and above may cause ventricular fibrillation and death; larger currents cause burns. Severity depends on the size of current (set by voltage and body resistance: wet skin is far lower), the path (hand to hand or hand to foot through the heart is worst), the duration, and the frequency.
+
+(b) (i) Series batteries for $48\ \text{V}$: $48/12 = 4$ in one string. One string stores $48 \times 100 = 4.8\ \text{kWh}$, so $9.6/4.8 = 2$ strings in parallel. Total $4 \times 2 = 8$ batteries.
+(ii) Parallel strings add Ah: $2 \times 100 = 200\ \text{Ah}$ (check $48 \times 200 = 9600\ \text{Wh}$).
+(iii) Energy to the load $= 9600 \times 0.8 \times 0.9 = 6912\ \text{Wh}$; time $= 6912/1200 = 5.76\ \text{h}$.`,
+      points: [String.raw`Definition of shock`, String.raw`Current levels: 1 mA felt, 10–20 mA can't let go, 50–100 mA fibrillation`, String.raw`Factors: current, path, duration, body resistance`, String.raw`4 in series per string`, String.raw`2 strings in parallel, 8 batteries`, String.raw`Bank rating 200 Ah`, String.raw`Backup 5.76 h`],
     },
   ],
 };

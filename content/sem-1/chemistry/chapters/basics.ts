@@ -266,7 +266,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       solution: [String.raw`O.N. of Mn goes from $+7$ to $+2$: a change of $5$, so $5$ electrons are gained.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'basics-q09',
       prompt: String.raw`$0.1$ M $\ce{H2SO4}$ has normality`,
       choices: ['$0.05$ N', '$0.1$ N', '$0.2$ N', '$0.4$ N'],
@@ -284,7 +284,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
 
     // ── Short ──
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q11',
       prompt: String.raw`How many moles are there in $49$ g of $\ce{H2SO4}$ ($M = 98$ g/mol)?`,
       answer: '0.5',
@@ -311,7 +311,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       solution: [String.raw`$n = 9/180 = 0.05$ mol.`, String.raw`Solvent mass $= 500$ g $= 0.5$ kg.`, String.raw`$m = 0.05/0.5 = 0.1$ mol/kg.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q14',
       prompt: String.raw`$50$ mL of $2$ M HCl is diluted to $500$ mL. Find the new molarity.`,
       answer: '0.2',
@@ -337,21 +337,21 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       solution: [String.raw`pH $= -\log(2.5 \times 10^{-4}) = -(\log 2.5 - 4) = -(0.398 - 4) = 3.60$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q17',
       prompt: String.raw`Find the oxidation number of Cr in $\ce{K2Cr2O7}$.`,
       answer: '6',
       solution: [String.raw`$2(+1) + 2x + 7(-2) = 0 \Rightarrow 2x = 12 \Rightarrow x = +6$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q18',
       prompt: String.raw`Find the oxidation number of S in $\ce{SO4^2-}$.`,
       answer: '6',
       solution: [String.raw`$x + 4(-2) = -2 \Rightarrow x = +6$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q19',
       prompt: String.raw`Convert a pressure of $2$ atm to pascal.`,
       answer: '202650',
@@ -360,7 +360,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       solution: [String.raw`$1$ atm $= 101325$ Pa, so $2$ atm $= 2 \times 101325 = 202650$ Pa.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'basics-q20',
       prompt: String.raw`The process in which a substance gains electrons is called what? (one word)`,
       answer: 'reduction',
@@ -371,7 +371,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
 
     // ── Long ──
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'basics-q21',
       prompt: String.raw`$5.3$ g of anhydrous $\ce{Na2CO3}$ ($M = 106$ g/mol) is dissolved in water and made up to $250$ mL.`,
       parts: [
@@ -433,7 +433,7 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'basics-q24',
       prompt: String.raw`$1$ mol of an ideal gas is kept at $27\,^\circ$C and $2$ atm. Use $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$.`,
       parts: [
@@ -452,6 +452,232 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
         String.raw`(c) $V = nRT/p = 8.314 \times 300/202650 = 0.01231\ \text{m}^3 = 12.31$ L.`,
         String.raw`(d) See the model answer.`,
       ],
+    },
+    // ── Added: more practice across levels ──
+    {
+      type: 'mcq', level: 'medium',
+      id: 'basics-q25',
+      prompt: String.raw`In acid medium $\ce{KMnO4}$ is reduced to $\ce{Mn^2+}$. The normality of a $0.02$ M $\ce{KMnO4}$ solution used in acid medium is`,
+      choices: ['$0.02$ N', '$0.04$ N', '$0.1$ N', '$0.14$ N'],
+      answer: 2,
+      solution: [String.raw`Mn goes from $+7$ to $+2$, so each $\ce{MnO4^-}$ takes $5$ electrons: $n$-factor $= 5$.`, String.raw`$N = 0.02 \times 5 = 0.1$ N.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'basics-q26',
+      prompt: String.raw`$0.05$ g of $\ce{CaCO3}$ is dissolved in $500$ mL of water. Express the concentration in ppm (take $1$ ppm $= 1$ mg/L).`,
+      answer: '100',
+      unit: 'ppm',
+      tol: 0.01,
+      solution: [String.raw`Mass $= 0.05$ g $= 50$ mg.`, String.raw`Volume $= 500$ mL $= 0.5$ L.`, String.raw`Concentration $= 50/0.5 = 100$ mg/L $= 100$ ppm.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'basics-q27',
+      prompt: String.raw`Find the (average) oxidation number of Fe in $\ce{Fe3O4}$. (A fraction like 5/2 is fine.)`,
+      answer: '8/3',
+      tol: 0.01,
+      solution: [String.raw`Let the average O.N. of Fe be $x$. Sum $= 0$: $3x + 4(-2) = 0$.`, String.raw`$3x = 8 \Rightarrow x = +8/3 \approx +2.67$.`, String.raw`A fraction appears because $\ce{Fe3O4}$ is really $\ce{FeO.Fe2O3}$: one Fe(II) and two Fe(III). The average of $2, 3, 3$ is $8/3$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'basics-q28',
+      prompt: String.raw`A solution has pH $4.7$. Find $[\ce{H+}]$ in mol/L. (Type like 2.0e-5.)`,
+      answer: '1.995e-5',
+      unit: 'M',
+      tol: 0.01,
+      solution: [String.raw`$[\ce{H+}] = 10^{-\text{pH}} = 10^{-4.7}$.`, String.raw`Split the power: $10^{-4.7} = 10^{0.3} \times 10^{-5}$.`, String.raw`$10^{0.3} = 1.995$ (antilog of $0.3$), so $[\ce{H+}] = 1.995 \times 10^{-5}$ M.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'basics-q29',
+      prompt: String.raw`A $3.0$ M NaOH solution ($M = 40$ g/mol) has density $1.11$ g/mL. Find its molality (2 decimal places).`,
+      hint: String.raw`Take exactly $1$ L of solution. Find its total mass, then subtract the mass of NaOH to get the mass of water.`,
+      answer: '3.03',
+      unit: 'mol/kg',
+      tol: 0.01,
+      solution: [String.raw`Take $1$ L $= 1000$ mL of solution. Mass $= 1000 \times 1.11 = 1110$ g.`, String.raw`Moles of NaOH $= 3.0$ mol, mass $= 3.0 \times 40 = 120$ g.`, String.raw`Mass of water $= 1110 - 120 = 990$ g $= 0.990$ kg.`, String.raw`Molality $= 3.0/0.990 = 3.03$ mol/kg.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'basics-q30',
+      prompt: String.raw`What mass of $\ce{KMnO4}$ ($M = 158$ g/mol) is needed to make $250$ mL of a $0.1$ N solution for titrations in acid medium?`,
+      answer: '0.79',
+      unit: 'g',
+      tol: 0.01,
+      solution: [String.raw`In acid, $\ce{MnO4^- -> Mn^2+}$: $n$-factor $= 5$.`, String.raw`Molarity $= N/n\text{-factor} = 0.1/5 = 0.02$ M.`, String.raw`Moles needed $= 0.02 \times 0.250 = 0.005$ mol.`, String.raw`Mass $= 0.005 \times 158 = 0.79$ g.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'basics-q31',
+      prompt: String.raw`Balance $\ce{Cr2O7^2- + I^- -> Cr^3+ + I2}$ in acid medium using the smallest whole numbers. The sum of all the coefficients (reactants and products, including $\ce{H+}$ and $\ce{H2O}$) is`,
+      choices: ['$27$', '$29$', '$31$', '$33$'],
+      answer: 3,
+      solution: [String.raw`Reduction half: $\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}$.`, String.raw`Oxidation half: $\ce{2I^- -> I2 + 2e-}$. Multiply by $3$: $\ce{6I^- -> 3I2 + 6e-}$.`, String.raw`Add: $\ce{Cr2O7^2- + 6I^- + 14H+ -> 2Cr^3+ + 3I2 + 7H2O}$. Charge: $-2 - 6 + 14 = +6$ and $2(+3) = +6$. ✓`, String.raw`Sum $= 1 + 6 + 14 + 2 + 3 + 7 = 33$.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'basics-q32',
+      prompt: String.raw`In basic medium, permanganate oxidises iodide: $\ce{MnO4^- + I^- -> MnO2 + I2}$. Balance it with the smallest whole numbers. How many $\ce{OH-}$ ions appear in the balanced equation?`,
+      hint: String.raw`Basic medium: balance O with $\ce{H2O}$ and H with $\ce{H2O}$ on one side and $\ce{OH-}$ on the other. Mn goes $+7 \to +4$.`,
+      answer: '8',
+      solution: [String.raw`Mn goes from $+7$ to $+4$: $3$ electrons gained. Reduction half in base: $\ce{MnO4^- + 2H2O + 3e- -> MnO2 + 4OH-}$. Check charge: $-1 - 3 = -4$ on both sides. ✓`, String.raw`Oxidation half: $\ce{2I^- -> I2 + 2e-}$.`, String.raw`Electrons: LCM of $3$ and $2$ is $6$. Multiply the Mn half by $2$ and the I half by $3$.`, String.raw`$\ce{2MnO4^- + 6I^- + 4H2O -> 2MnO2 + 3I2 + 8OH-}$. Charge: $-8 = -8$. ✓ So $8$ $\ce{OH-}$.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'basics-q33',
+      prompt: String.raw`$0.49$ g of $\ce{K2Cr2O7}$ ($M = 294$ g/mol) is dissolved to make $100$ mL of solution. $20$ mL of this exactly oxidises the $\ce{Fe^2+}$ in $25$ mL of a Mohr's salt solution (acid medium). Find the molarity of $\ce{Fe^2+}$ in the Mohr's salt solution.`,
+      answer: '0.08',
+      unit: 'M',
+      tol: 0.01,
+      solution: [String.raw`Moles of dichromate in $100$ mL $= 0.49/294 = 1.667 \times 10^{-3}$ mol.`, String.raw`In $20$ mL: $1.667 \times 10^{-3} \times 20/100 = 3.333 \times 10^{-4}$ mol.`, String.raw`From $\ce{Cr2O7^2- + 6Fe^2+ + 14H+ -> 2Cr^3+ + 6Fe^3+ + 7H2O}$: $n(\ce{Fe^2+}) = 6 \times 3.333 \times 10^{-4} = 2.0 \times 10^{-3}$ mol.`, String.raw`Molarity $= 2.0 \times 10^{-3}/0.025 = 0.08$ M.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'basics-q34',
+      prompt: String.raw`The average oxidation number of sulphur in sodium tetrathionate, $\ce{Na2S4O6}$, is`,
+      choices: ['$+2$', '$+2.5$', '$+4$', '$+6$'],
+      answer: 1,
+      solution: [String.raw`$2(+1) + 4x + 6(-2) = 0$.`, String.raw`$2 + 4x - 12 = 0 \Rightarrow 4x = 10 \Rightarrow x = +2.5$.`, String.raw`It is only an average: the two end S atoms are $+5$ and the two middle S atoms are $0$, and $(5 + 5 + 0 + 0)/4 = 2.5$.`],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'basics-q35',
+      prompt: String.raw`$100$ mL of $0.2$ M HCl is mixed with $50$ mL of $0.1$ M $\ce{H2SO4}$. Treat both acids as fully ionised.`,
+      parts: [
+        { prompt: String.raw`(a) Moles of $\ce{H+}$ from the HCl.`, answer: '0.02', unit: 'mol', tol: 0.01 },
+        { prompt: String.raw`(b) Moles of $\ce{H+}$ from the $\ce{H2SO4}$.`, answer: '0.01', unit: 'mol', tol: 0.01 },
+        { prompt: String.raw`(c) $[\ce{H+}]$ in the mixture.`, answer: '0.2', unit: 'M', tol: 0.01 },
+        { prompt: String.raw`(d) pH of the mixture (2 decimal places).`, answer: '0.699', tol: 0.01 },
+        { prompt: String.raw`(e) Volume of $0.1$ M NaOH needed to neutralise the whole mixture.`, answer: '300', unit: 'mL', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) $n = 0.2 \times 0.100 = 0.02$ mol.`,
+        String.raw`(b) $n(\ce{H2SO4}) = 0.1 \times 0.050 = 0.005$ mol; each gives $2\ \ce{H+}$, so $0.01$ mol.`,
+        String.raw`(c) Total $\ce{H+} = 0.03$ mol in $150$ mL $= 0.15$ L, so $[\ce{H+}] = 0.03/0.15 = 0.2$ M.`,
+        String.raw`(d) pH $= -\log 0.2 = -(\log 2 - 1) = 1 - 0.301 = 0.699$.`,
+        String.raw`(e) Need $0.03$ mol $\ce{OH-}$: $V = 0.03/0.1 = 0.3$ L $= 300$ mL.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'basics-q36',
+      prompt: String.raw`A $5.0$ L steel cylinder holds $8.0$ g of $\ce{O2}$ ($M = 32$ g/mol) at $27\,^\circ$C. Use $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$ and $T = 300$ K.`,
+      parts: [
+        { prompt: String.raw`(a) Moles of $\ce{O2}$.`, answer: '0.25', unit: 'mol', tol: 0.01 },
+        { prompt: String.raw`(b) Pressure in pascal.`, answer: '124710', unit: 'Pa', tol: 0.01 },
+        { prompt: String.raw`(c) Pressure in atm (2 decimal places).`, answer: '1.231', unit: 'atm', tol: 0.01 },
+        { prompt: String.raw`(d) Number of $\ce{O2}$ molecules. (Type like 1.5e23.)`, answer: '1.5055e23', unit: 'molecules', tol: 0.01 },
+        {
+          prompt: String.raw`(e) A student put $V = 5$ (litres) straight into $p = nRT/V$ with $R = 8.314$. What goes wrong and how is it fixed?`,
+          model: String.raw`$R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$ is in SI units, so volume must be in $\text{m}^3$: $5$ L $= 5 \times 10^{-3}\ \text{m}^3$. Using $5$ gives a pressure $1000$ times too small ($124.7$ instead of $124710$ Pa). Either convert $V$ to $\text{m}^3$, or use $R = 0.0821$ L atm mol$^{-1}$K$^{-1}$ with $V$ in litres to get $p$ in atm.`,
+          points: [String.raw`With $R = 8.314$, $V$ must be in $\text{m}^3$`, String.raw`$5$ L $= 5 \times 10^{-3}\ \text{m}^3$; mistake gives $p$ $1000$ times too small`, String.raw`Alternative: $R = 0.0821$ L atm mol$^{-1}$K$^{-1}$ with litres gives atm`],
+        },
+      ],
+      solution: [
+        String.raw`(a) $n = 8.0/32 = 0.25$ mol.`,
+        String.raw`(b) $V = 5.0 \times 10^{-3}\ \text{m}^3$. $p = \dfrac{0.25 \times 8.314 \times 300}{5.0 \times 10^{-3}} = 124710$ Pa.`,
+        String.raw`(c) $p = 124710/101325 = 1.23$ atm.`,
+        String.raw`(d) $N = 0.25 \times 6.022 \times 10^{23} = 1.51 \times 10^{23}$.`,
+        String.raw`(e) See the model answer.`,
+      ],
+    },
+  ],
+
+  revision: [
+    { front: String.raw`Moles from mass`, back: String.raw`$n = \dfrac{m}{M}$ (mass in g, molar mass in g/mol). Number of particles $= n \times N_A$, $N_A = 6.022 \times 10^{23}\ \text{mol}^{-1}$.` },
+    { front: String.raw`Molarity`, back: String.raw`Moles of solute per litre of solution: $\text{M} = n/V(\text{L})$. Changes slightly with temperature (volume changes).` },
+    { front: String.raw`Molality`, back: String.raw`Moles of solute per kg of solvent: $m = n/\text{kg solvent}$. Does not change with temperature. Note: kg of solvent, not of solution.` },
+    { front: String.raw`Normality`, back: String.raw`$N = \text{Molarity} \times n\text{-factor}$. $n$-factor: $\ce{H+}$ given (acid), $\ce{OH-}$ given (base), electrons per formula unit (redox, e.g. $5$ for $\ce{KMnO4}$ in acid).` },
+    { front: String.raw`Dilution formula`, back: String.raw`$M_1V_1 = M_2V_2$: moles of solute stay the same when water is added. Both volumes in the same unit.` },
+    { front: String.raw`ppm in water`, back: String.raw`For dilute water solutions, $1$ ppm $= 1$ mg of solute per litre.` },
+    { front: String.raw`Log rules`, back: String.raw`$\log ab = \log a + \log b$, $\log(a/b) = \log a - \log b$, $\log a^n = n\log a$. $\ln x = 2.303\log x$.` },
+    { front: String.raw`pH`, back: String.raw`$\text{pH} = -\log[\ce{H+}]$, so $[\ce{H+}] = 10^{-\text{pH}}$. Remember $\log 2 = 0.301$, $\log 3 = 0.477$.` },
+    { front: String.raw`Unit conversions`, back: String.raw`$T(\text{K}) = t(^\circ\text{C}) + 273.15$; $1$ atm $= 101325$ Pa; $1$ L $= 10^{-3}\ \text{m}^3$; $1$ eV $= 1.602 \times 10^{-19}$ J.` },
+    { front: String.raw`Gas constant $R$`, back: String.raw`$8.314\ \text{J mol}^{-1}\text{K}^{-1}$ (use SI: Pa, $\text{m}^3$) or $0.0821$ L atm mol$^{-1}$K$^{-1}$ (use L and atm). Common mistake: mixing litres with $8.314$.` },
+    { front: String.raw`OIL RIG`, back: String.raw`Oxidation Is Loss of electrons, Reduction Is Gain. The species reduced is the oxidising agent; the species oxidised is the reducing agent.` },
+    { front: String.raw`Oxidation number rules`, back: String.raw`Element $0$; O is $-2$ ($-1$ in peroxides); H is $+1$ ($-1$ in metal hydrides); sum $= 0$ for a molecule, $=$ charge for an ion.` },
+    { front: String.raw`Ion-electron method (acid)`, back: String.raw`Split into halves; balance atoms other than O, H; O with $\ce{H2O}$; H with $\ce{H+}$; charge with $\ce{e-}$; equalise electrons; add and check atoms and charge.` },
+    { front: String.raw`Key redox half-reactions`, back: String.raw`$\ce{MnO4^- + 8H+ + 5e- -> Mn^2+ + 4H2O}$
+$\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}$` },
+  ],
+
+  examSet: [
+    {
+      id: 'basics-ex1',
+      marks: 5,
+      prompt: String.raw`Define molarity and normality. $7.95$ g of anhydrous $\ce{Na2CO3}$ ($M = 106$ g/mol) is dissolved and made up to $500$ mL. Calculate the molarity and the normality of the solution.`,
+      model: String.raw`Molarity is the number of moles of solute present in one litre of solution (unit mol/L). Normality is the number of gram-equivalents of solute in one litre of solution; $N = \text{Molarity} \times n\text{-factor}$.
+
+Moles of $\ce{Na2CO3}$: $n = 7.95/106 = 0.075$ mol.
+Volume $= 500$ mL $= 0.5$ L, so molarity $= 0.075/0.5 = 0.15$ M.
+$\ce{Na2CO3}$ reacts with $2\ \ce{H+}$ ($\ce{CO3^2- + 2H+ -> H2O + CO2}$), so $n$-factor $= 2$.
+Normality $= 0.15 \times 2 = 0.30$ N.`,
+      points: ['Correct definition of molarity', 'Correct definition of normality (gram-equivalents per litre)', String.raw`$n = 0.075$ mol`, String.raw`Molarity $= 0.15$ M`, String.raw`$n$-factor $2$ with reason, normality $= 0.30$ N`],
+    },
+    {
+      id: 'basics-ex2',
+      marks: 5,
+      prompt: String.raw`Balance the following equation in acid medium by the ion-electron method and identify the oxidising and reducing agents:
+$$\ce{Cr2O7^2- + Fe^2+ -> Cr^3+ + Fe^3+}$$`,
+      model: String.raw`Reduction half: $\ce{Cr2O7^2- -> 2Cr^3+}$. Balance O with water: $\ce{Cr2O7^2- -> 2Cr^3+ + 7H2O}$. Balance H: $\ce{Cr2O7^2- + 14H+ -> 2Cr^3+ + 7H2O}$. Charge: left $+12$, right $+6$, so add $6\ \ce{e-}$ to the left:
+$$\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}$$
+Oxidation half: $\ce{Fe^2+ -> Fe^3+ + e-}$; multiply by $6$.
+Add: $$\ce{Cr2O7^2- + 6Fe^2+ + 14H+ -> 2Cr^3+ + 6Fe^3+ + 7H2O}$$
+Check charge: $-2 + 12 + 14 = +24$; $6 + 18 = +24$. ✓
+$\ce{Cr2O7^2-}$ is reduced (Cr $+6 \to +3$), so it is the oxidising agent; $\ce{Fe^2+}$ is oxidised, so it is the reducing agent.`,
+      points: [String.raw`Correct reduction half with $14\ \ce{H+}$, $7\ \ce{H2O}$, $6\ \ce{e-}$`, String.raw`Correct oxidation half $\ce{Fe^2+ -> Fe^3+ + e-}$`, 'Multiplies to equalise electrons', 'Correct final equation with charge check', String.raw`Oxidising agent $\ce{Cr2O7^2-}$, reducing agent $\ce{Fe^2+}$`],
+    },
+    {
+      id: 'basics-ex3',
+      marks: 5,
+      prompt: String.raw`Find the oxidation number of the atom named in each: (i) P in $\ce{H3PO4}$ (ii) N in $\ce{NH4+}$ (iii) Cl in $\ce{ClO3^-}$ (iv) C in $\ce{HCHO}$ (v) Fe in $\ce{Fe3O4}$. Explain why the answer in (v) is a fraction.`,
+      model: String.raw`(i) $3(+1) + x + 4(-2) = 0 \Rightarrow x = +5$.
+(ii) $x + 4(+1) = +1 \Rightarrow x = -3$.
+(iii) $x + 3(-2) = -1 \Rightarrow x = +5$.
+(iv) $\ce{HCHO}$: $2(+1) + x + (-2) = 0 \Rightarrow x = 0$.
+(v) $3x + 4(-2) = 0 \Rightarrow x = +8/3$.
+The fraction is an average: $\ce{Fe3O4}$ is $\ce{FeO.Fe2O3}$, containing one Fe(II) and two Fe(III); $(2 + 3 + 3)/3 = 8/3$. Real atoms carry whole-number oxidation states.`,
+      points: [String.raw`P $= +5$`, String.raw`N $= -3$`, String.raw`Cl $= +5$`, String.raw`C $= 0$`, String.raw`Fe $= +8/3$`, 'Explains average of Fe(II) and Fe(III)'],
+    },
+    {
+      id: 'basics-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Balance the reaction between permanganate and oxalate in acid medium by the ion-electron method, showing both half-reactions:
+$$\ce{MnO4^- + C2O4^2- -> Mn^2+ + CO2}$$ [7]
+(b) $25$ mL of an oxalic acid solution needs $20$ mL of $0.02$ M $\ce{KMnO4}$ for complete oxidation. Find the molarity of the oxalic acid solution. [5]
+(c) Why is this titration done in dilute $\ce{H2SO4}$ and not in HCl? [3]`,
+      model: String.raw`(a) Reduction half: $\ce{MnO4^- + 8H+ + 5e- -> Mn^2+ + 4H2O}$ (Mn $+7 \to +2$).
+Oxidation half: $\ce{C2O4^2- -> 2CO2 + 2e-}$ (each C goes $+3 \to +4$, two C lose $2$ electrons).
+LCM of $5$ and $2$ is $10$: multiply the Mn half by $2$ and the oxalate half by $5$.
+$$\ce{2MnO4^- + 5C2O4^2- + 16H+ -> 2Mn^2+ + 10CO2 + 8H2O}$$
+Check: O: $8 + 20 = 28$ left, $20 + 8 = 28$ right. Charge: $-2 - 10 + 16 = +4$ left, $+4$ right. ✓
+
+(b) $n(\ce{MnO4^-}) = 0.02 \times 0.020 = 4.0 \times 10^{-4}$ mol.
+Ratio $2 : 5$, so $n(\ce{C2O4^2-}) = \tfrac{5}{2} \times 4.0 \times 10^{-4} = 1.0 \times 10^{-3}$ mol.
+Molarity $= 1.0 \times 10^{-3}/0.025 = 0.04$ M.
+
+(c) $\ce{KMnO4}$ is a strong enough oxidising agent to oxidise $\ce{Cl-}$ of HCl to $\ce{Cl2}$, so some permanganate would be used up by HCl and the titre would be too high. $\ce{H2SO4}$ is not oxidised by permanganate, so it only supplies $\ce{H+}$. ($\ce{HNO3}$ is avoided because it is itself an oxidising agent.)`,
+      points: [String.raw`Correct Mn half-reaction with $5\ \ce{e-}$`, String.raw`Correct oxalate half-reaction with $2\ \ce{e-}$`, String.raw`Balanced equation $\ce{2MnO4^- + 5C2O4^2- + 16H+ -> 2Mn^2+ + 10CO2 + 8H2O}$ with check`, String.raw`Moles of $\ce{MnO4^-}$ $= 4.0 \times 10^{-4}$`, String.raw`Uses $2:5$ ratio, oxalate $= 1.0 \times 10^{-3}$ mol`, String.raw`Molarity $= 0.04$ M`, String.raw`HCl is oxidised to $\ce{Cl2}$ by $\ce{KMnO4}$, giving a wrong titre`],
+    },
+    {
+      id: 'basics-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Define one mole. Find the number of molecules and the total number of atoms in $4.4$ g of $\ce{CO2}$. [5]
+(b) $3.65$ g of HCl gas ($M = 36.5$ g/mol) is dissolved in water to make $500$ mL of solution. Find the molarity and the pH. [5]
+(c) Find the volume occupied by $4.4$ g of $\ce{CO2}$ at $27\,^\circ$C and $1$ atm, treating it as an ideal gas ($R = 0.0821$ L atm mol$^{-1}$K$^{-1}$). [5]`,
+      model: String.raw`(a) One mole is the amount of substance that contains $6.022 \times 10^{23}$ elementary particles (the Avogadro number).
+$M(\ce{CO2}) = 12 + 2(16) = 44$ g/mol, so $n = 4.4/44 = 0.1$ mol.
+Molecules $= 0.1 \times 6.022 \times 10^{23} = 6.022 \times 10^{22}$.
+Each $\ce{CO2}$ has $3$ atoms: atoms $= 3 \times 6.022 \times 10^{22} = 1.807 \times 10^{23}$.
+
+(b) $n = 3.65/36.5 = 0.1$ mol; $V = 0.5$ L; molarity $= 0.1/0.5 = 0.2$ M.
+HCl is a strong acid, so $[\ce{H+}] = 0.2$ M.
+pH $= -\log 0.2 = -(\log 2 - 1) = 1 - 0.301 = 0.70$.
+
+(c) $T = 27 + 273 = 300$ K, $n = 0.1$ mol.
+$V = \dfrac{nRT}{p} = \dfrac{0.1 \times 0.0821 \times 300}{1} = 2.46$ L.`,
+      points: ['Definition of mole with Avogadro number', String.raw`$n = 0.1$ mol, molecules $= 6.022 \times 10^{22}$`, String.raw`Atoms $= 1.81 \times 10^{23}$ (times 3)`, String.raw`Molarity $= 0.2$ M`, String.raw`pH $= 0.70$ using $\log 2 = 0.301$`, String.raw`Temperature converted to $300$ K`, String.raw`$V = 2.46$ L`],
     },
   ],
 };

@@ -390,7 +390,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: ['Ions moving through the salt bridge complete the internal circuit and stop charge building up in each half-cell.'],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'electrochemistry-m05',
       prompt: String.raw`On dilution, for a solution of an electrolyte,`,
       choices: [
@@ -411,7 +411,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`Cell constant $G^* = l/A$: $\text{cm}/\text{cm}^2 = \text{cm}^{-1}$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'electrochemistry-m07',
       prompt: String.raw`While a lithium-ion cell is discharging, $\ce{Li+}$ ions move`,
       choices: [
@@ -432,7 +432,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`Overall reaction $\ce{2H2 + O2 -> 2H2O}$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'electrochemistry-m09',
       prompt: String.raw`During discharge of a lead-acid battery`,
       choices: [
@@ -469,7 +469,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`$\ce{Mg}$ ($E^\circ = -2.37$ V) is more active than $\ce{Fe}$ ($-0.44$ V), so it becomes the anode and corrodes; the pipe is the cathode and is protected.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'electrochemistry-m13',
       prompt: String.raw`If a tinned iron sheet is scratched, then`,
       choices: [
@@ -483,7 +483,7 @@ Large and negative: corrosion is strongly spontaneous.`,
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s01',
       prompt: String.raw`Find $E^\circ_{\text{cell}}$ of the Daniell cell. $E^\circ(\ce{Cu^2+}/\ce{Cu}) = +0.34$ V, $E^\circ(\ce{Zn^2+}/\ce{Zn}) = -0.76$ V.`,
       answer: '1.10',
@@ -526,7 +526,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s05',
       prompt: String.raw`A hydrogen electrode ($\ce{H2}$ at 1 bar) dipped in a solution reads $-0.2364$ V against SHE at 298 K. Find the pH.`,
       answer: '4',
@@ -534,7 +534,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`$E = -0.0591\,\text{pH}$.`, String.raw`pH $= \dfrac{0.2364}{0.0591} = 4.0$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s06',
       prompt: String.raw`A conductivity cell with cell constant $1.29\ \text{cm}^{-1}$ filled with $0.1$ M $\ce{KCl}$ shows $R = 100\ \Omega$. Find the conductivity $\kappa$.`,
       answer: '0.0129',
@@ -543,7 +543,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`$\kappa = \dfrac{G^*}{R} = \dfrac{1.29}{100} = 0.0129\ \text{S cm}^{-1}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s07',
       prompt: String.raw`$0.1$ M $\ce{KCl}$ has $\kappa = 0.0129\ \text{S cm}^{-1}$. Find its molar conductivity.`,
       answer: '129',
@@ -564,7 +564,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s09',
       prompt: String.raw`An acetic acid solution has $\Lambda_m = 39.07\ \text{S cm}^2\text{mol}^{-1}$ and $\Lambda_m^\circ = 390.7\ \text{S cm}^2\text{mol}^{-1}$. Find the degree of dissociation $\alpha$.`,
       answer: '0.1',
@@ -580,7 +580,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`$\log K = \dfrac{nE^\circ}{0.0591} = \dfrac{2 \times 0.46}{0.0591}$.`, String.raw`$= \dfrac{0.92}{0.0591} = 15.57$, so $K \approx 3.7\times10^{15}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s11',
       prompt: String.raw`Which metal is coated on iron in galvanisation? (one word)`,
       answer: 'zinc',
@@ -589,7 +589,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       solution: [String.raw`Galvanising = coating with zinc. Zinc is anodic to iron, so it protects the iron even when scratched.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'electrochemistry-s12',
       prompt: String.raw`A phone battery is rated $3.85$ V, $5000$ mAh. How much energy does it store?`,
       answer: '19.25',
@@ -698,7 +698,7 @@ Large and negative: corrosion is strongly spontaneous.`,
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'electrochemistry-l05',
       prompt: String.raw`A car uses a $12$ V lead-acid battery.`,
       parts: [
@@ -715,6 +715,233 @@ Large and negative: corrosion is strongly spontaneous.`,
         },
       ],
       solution: [String.raw`(a) $12/2 = 6$ cells.`, String.raw`(b), (c) See the model answers.`],
+    },
+    // ───────── More practice ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'electrochemistry-m14',
+      prompt: String.raw`Acetic acid (a weak acid) is titrated against $\ce{NaOH}$ and the conductance is followed. How does the conductance change?`,
+      choices: [
+        'falls steeply to the end point, then rises steeply',
+        'rises slowly up to the end point, then rises more steeply',
+        'stays constant up to the end point, then falls',
+        'falls slowly all the way',
+      ],
+      answer: 1,
+      solution: [
+        String.raw`At the start, acetic acid is hardly dissociated, so there are few ions and the conductance is low.`,
+        String.raw`Adding $\ce{NaOH}$ makes sodium acetate, $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$, a strong electrolyte, so the number of ions grows and the conductance rises slowly.`,
+        String.raw`After the end point, extra $\ce{OH-}$ (very mobile) and $\ce{Na+}$ are added, so the conductance rises much more steeply. The end point is where the two lines meet.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'electrochemistry-m15',
+      prompt: String.raw`For the cell $\ce{Zn | Zn^2+ || Ag+ | Ag}$ at 298 K, which single change raises $E_{\text{cell}}$ by $0.0591$ V?`,
+      choices: [
+        String.raw`making $[\ce{Zn^2+}]$ ten times smaller`,
+        String.raw`making $[\ce{Ag+}]$ ten times larger`,
+        String.raw`making $[\ce{Ag+}]$ a hundred times larger`,
+        String.raw`making $[\ce{Zn^2+}]$ a hundred times larger`,
+      ],
+      answer: 1,
+      solution: [
+        String.raw`Cell reaction $\ce{Zn + 2Ag+ -> Zn^2+ + 2Ag}$, $n = 2$, $Q = \dfrac{[\ce{Zn^2+}]}{[\ce{Ag+}]^2}$.`,
+        String.raw`$E = E^\circ - \frac{0.0591}{2}\log Q$, so to raise $E$ by $0.0591$ V, $\log Q$ must fall by $2$.`,
+        String.raw`$[\ce{Ag+}]$ ten times larger: $[\ce{Ag+}]^2$ is $100$ times larger, $\log Q$ falls by $2$. Correct.`,
+        String.raw`(Ten times less $\ce{Zn^2+}$ changes $\log Q$ by only $1$, giving $+0.0296$ V; a hundred times more $\ce{Ag+}$ gives $+0.118$ V.)`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'electrochemistry-m16',
+      prompt: String.raw`For a cell reaction $\Delta G^\circ$ is negative. Then`,
+      choices: [
+        String.raw`$E^\circ_{\text{cell}} > 0$ and $K > 1$`,
+        String.raw`$E^\circ_{\text{cell}} > 0$ and $K < 1$`,
+        String.raw`$E^\circ_{\text{cell}} < 0$ and $K > 1$`,
+        String.raw`$E^\circ_{\text{cell}} < 0$ and $K < 1$`,
+      ],
+      answer: 0,
+      solution: [
+        String.raw`$\Delta G^\circ = -nFE^\circ$: negative $\Delta G^\circ$ means positive $E^\circ$.`,
+        String.raw`$\Delta G^\circ = -RT\ln K$: negative $\Delta G^\circ$ means $\ln K > 0$, so $K > 1$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'electrochemistry-s14',
+      prompt: String.raw`A Daniell cell has $[\ce{Zn^2+}] = 1.0$ M. To what value must $[\ce{Cu^2+}]$ fall for the EMF to drop to exactly $1.00$ V at 298 K? ($E^\circ_{\text{cell}} = 1.10$ V)`,
+      hint: String.raw`Write the Nernst equation with $Q = [\ce{Zn^2+}]/[\ce{Cu^2+}]$ and solve for $\log Q$.`,
+      answer: '4.13e-4',
+      unit: 'M',
+      tol: 0.02,
+      solution: [
+        String.raw`$1.00 = 1.10 - \frac{0.0591}{2}\log Q$, so $0.02955\log Q = 0.10$.`,
+        String.raw`$\log Q = \dfrac{0.10}{0.02955} = 3.384$.`,
+        String.raw`$Q = \dfrac{1.0}{[\ce{Cu^2+}]} = 10^{3.384}$, so $[\ce{Cu^2+}] = 10^{-3.384} = 4.13\times10^{-4}$ M.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'electrochemistry-s15',
+      prompt: String.raw`$0.05$ M acetic acid has conductivity $\kappa = 3.68\times10^{-4}\ \text{S cm}^{-1}$. Taking $\Lambda_m^\circ = 390.7\ \text{S cm}^2\text{mol}^{-1}$, find the dissociation constant $K_a$.`,
+      hint: String.raw`Go in order: $\Lambda_m$, then $\alpha$, then $K_a$.`,
+      answer: '1.81e-5',
+      tol: 0.02,
+      solution: [
+        String.raw`$\Lambda_m = \dfrac{\kappa \times 1000}{c} = \dfrac{3.68\times10^{-4}\times1000}{0.05} = 7.36\ \text{S cm}^2\text{mol}^{-1}$.`,
+        String.raw`$\alpha = \dfrac{7.36}{390.7} = 0.01884$.`,
+        String.raw`$K_a = \dfrac{c\alpha^2}{1-\alpha} = \dfrac{0.05\times(0.01884)^2}{1 - 0.01884} = \dfrac{1.775\times10^{-5}}{0.9812} = 1.81\times10^{-5}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'electrochemistry-s16',
+      prompt: String.raw`A hydrogen electrode ($\ce{H2}$ at 1 bar) dipping in a solution is the anode, and a saturated calomel electrode ($+0.24$ V) is the cathode. The cell EMF is $0.5946$ V at 298 K. Find the pH of the solution.`,
+      answer: '6',
+      tol: 0.01,
+      solution: [
+        String.raw`$E_{\text{cell}} = E_{\text{cathode}} - E_{\text{anode}}$, and the hydrogen electrode has $E_{\text{anode}} = -0.0591\,\text{pH}$.`,
+        String.raw`$0.5946 = 0.24 + 0.0591\,\text{pH}$.`,
+        String.raw`pH $= \dfrac{0.5946 - 0.24}{0.0591} = \dfrac{0.3546}{0.0591} = 6.0$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'electrochemistry-s17',
+      prompt: String.raw`$0.05$ M $\ce{NaCl}$ in a cell of constant $0.75\ \text{cm}^{-1}$ has resistance $140\ \Omega$. Find its molar conductivity.`,
+      answer: '107.14',
+      unit: 'S cm^2 mol^-1',
+      tol: 0.01,
+      solution: [
+        String.raw`$\kappa = \dfrac{G^*}{R} = \dfrac{0.75}{140} = 5.357\times10^{-3}\ \text{S cm}^{-1}$.`,
+        String.raw`$\Lambda_m = \dfrac{5.357\times10^{-3}\times1000}{0.05} = 107.1\ \text{S cm}^2\text{mol}^{-1}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'electrochemistry-s18',
+      prompt: String.raw`Given $E^\circ(\ce{Fe^3+}/\ce{Fe^2+}) = +0.77$ V and $E^\circ(\ce{Fe^2+}/\ce{Fe}) = -0.44$ V, find $E^\circ(\ce{Fe^3+}/\ce{Fe})$.`,
+      hint: String.raw`Potentials do not add, but $\Delta G^\circ = -nFE^\circ$ values do.`,
+      answer: '-0.0367',
+      unit: 'V',
+      tol: 0.02,
+      solution: [
+        String.raw`$\ce{Fe^3+ + e- -> Fe^2+}$: $\Delta G_1^\circ = -1 \times F \times 0.77 = -0.77F$.`,
+        String.raw`$\ce{Fe^2+ + 2e- -> Fe}$: $\Delta G_2^\circ = -2 \times F \times (-0.44) = +0.88F$.`,
+        String.raw`Add: $\ce{Fe^3+ + 3e- -> Fe}$, $\Delta G_3^\circ = -0.77F + 0.88F = +0.11F$.`,
+        String.raw`$E_3^\circ = -\dfrac{\Delta G_3^\circ}{3F} = -\dfrac{0.11}{3} = -0.0367$ V. (Simply adding $0.77 + (-0.44)$ would be wrong.)`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'electrochemistry-s19',
+      prompt: String.raw`A zinc sacrificial anode protecting a steel tank passes a steady current of $0.5$ A. What mass of zinc is used up in one day (24 h)? ($\ce{Zn -> Zn^2+ + 2e-}$, $\ce{Zn} = 65.4$ g/mol, $F = 96485\ \text{C mol}^{-1}$)`,
+      hint: String.raw`Charge $Q = It$; moles of electrons $= Q/F$; each $\ce{Zn}$ gives 2 electrons.`,
+      answer: '14.64',
+      unit: 'g',
+      tol: 0.01,
+      solution: [
+        String.raw`$t = 24 \times 3600 = 86400$ s, so $Q = 0.5 \times 86400 = 43200$ C.`,
+        String.raw`Moles of electrons $= \dfrac{43200}{96485} = 0.4477$ mol.`,
+        String.raw`Moles of $\ce{Zn} = 0.4477/2 = 0.2239$ mol.`,
+        String.raw`Mass $= 0.2239 \times 65.4 = 14.64$ g of zinc per day.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'electrochemistry-l06',
+      prompt: String.raw`Consider the cell $\ce{Mg | Mg^2+(0.01 M) || Cu^2+(0.1 M) | Cu}$ at 298 K. $E^\circ(\ce{Mg^2+}/\ce{Mg}) = -2.37$ V, $E^\circ(\ce{Cu^2+}/\ce{Cu}) = +0.34$ V, $F = 96485\ \text{C mol}^{-1}$.`,
+      parts: [
+        { prompt: String.raw`Find $E^\circ_{\text{cell}}$.`, answer: '2.71', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Find $E_{\text{cell}}$.`, answer: '2.7396', unit: 'V', tol: 0.005 },
+        { prompt: String.raw`Find $\Delta G$ for the cell reaction (include the sign).`, answer: '-528.7', unit: 'kJ/mol', tol: 0.01 },
+        { prompt: String.raw`Find $\log K$ for the cell reaction.`, answer: '91.71', tol: 0.01 },
+        {
+          prompt: String.raw`Give three uses of the electrochemical series, with an example of each.`,
+          model: String.raw`(1) Comparing reducing and oxidising power: the more negative $E^\circ$, the stronger the reducing agent ($\ce{Li}$, $\ce{Mg}$); the more positive, the stronger the oxidising agent ($\ce{F2}$). (2) Predicting displacement: a metal displaces a metal with higher $E^\circ$ from its salt, e.g. $\ce{Zn + CuSO4 -> ZnSO4 + Cu}$. (3) Predicting whether a metal liberates $\ce{H2}$ from dilute acid: metals with negative $E^\circ$ (Zn, Fe) do, Cu and Ag do not. (4) Finding the anode and cathode of a cell and its EMF, $E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$, and whether the reaction is spontaneous.`,
+          points: ['Reducing/oxidising strength with example', 'Displacement of one metal by another', 'Liberation of H2 from dilute acid', 'Anode, cathode and EMF of a cell; spontaneity'],
+        },
+      ],
+      solution: [
+        String.raw`(a) $\ce{Mg}$ is the anode. $E^\circ_{\text{cell}} = 0.34 - (-2.37) = 2.71$ V.`,
+        String.raw`(b) $\ce{Mg + Cu^2+ -> Mg^2+ + Cu}$, $n = 2$. $Q = \dfrac{0.01}{0.1} = 0.1$, $\log Q = -1$. $E = 2.71 - 0.02955\times(-1) = 2.7396$ V.`,
+        String.raw`(c) $\Delta G = -2 \times 96485 \times 2.7396 = -528\,650\ \text{J mol}^{-1} = -528.7\ \text{kJ mol}^{-1}$.`,
+        String.raw`(d) $\log K = \dfrac{nE^\circ}{0.0591} = \dfrac{2 \times 2.71}{0.0591} = 91.71$: the reaction goes to completion.`,
+        String.raw`(e) See the model answer.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: 'Standard hydrogen electrode (SHE)', back: String.raw`Platinised Pt in $1$ M $\ce{H+}$ with $\ce{H2}$ at $1$ bar, $298$ K. $E^\circ = 0.00$ V by agreement; every other $E^\circ$ is measured against it.` },
+    { front: String.raw`Formula for $E^\circ_{\text{cell}}$`, back: String.raw`$E^\circ_{\text{cell}} = E^\circ_{\text{cathode}} - E^\circ_{\text{anode}}$, both as reduction potentials from the table. Do not flip the sign of the anode value first. Positive means spontaneous.` },
+    { front: 'Electrochemical series: reading it', back: String.raw`More negative $E^\circ$ = stronger reducing agent (Li, Mg, Zn). More positive = stronger oxidising agent ($\ce{F2}$, $\ce{Cl2}$). Metals with negative $E^\circ$ release $\ce{H2}$ from dilute acid.` },
+    { front: 'Nernst equation at 298 K', back: String.raw`$E = E^\circ - \dfrac{0.0591}{n}\log Q$. For one electrode $\ce{M^{n+}}/\ce{M}$: $E = E^\circ + \dfrac{0.0591}{n}\log[\ce{M^{n+}}]$. Leave solids out of $Q$.` },
+    { front: 'EMF and free energy', back: String.raw`$\Delta G = -nFE$, $\Delta G^\circ = -nFE^\circ$, $F = 96485\ \text{C mol}^{-1}$. Answer comes in J; divide by 1000 for kJ.` },
+    { front: String.raw`Equilibrium constant from $E^\circ$`, back: String.raw`$\log K = \dfrac{nE^\circ}{0.0591}$ at 298 K. Large positive $E^\circ$ means huge $K$: reaction goes to completion.` },
+    { front: 'Hydrogen electrode and pH', back: String.raw`$E = -0.0591\,\text{pH}$ (with $\ce{H2}$ at 1 bar, 298 K). Concentration cell: $E = \dfrac{0.0591}{n}\log\dfrac{c_2}{c_1}$, dilute side is the anode.` },
+    { front: 'Cell constant', back: String.raw`$G^* = l/A$, unit $\text{cm}^{-1}$. Conductivity $\kappa = G^*/R$ in $\text{S cm}^{-1}$. Found using standard $\ce{KCl}$.` },
+    { front: 'Molar conductivity', back: String.raw`$\Lambda_m = \dfrac{\kappa \times 1000}{c}\ \text{S cm}^2\text{mol}^{-1}$ ($c$ in mol/L). On dilution $\kappa$ falls but $\Lambda_m$ rises.` },
+    { front: "Kohlrausch's law", back: String.raw`At infinite dilution $\Lambda_m^\circ = \nu_+\lambda_+^\circ + \nu_-\lambda_-^\circ$. Weak acid: $\Lambda^\circ(\ce{CH3COOH}) = \Lambda^\circ(\ce{HCl}) + \Lambda^\circ(\ce{CH3COONa}) - \Lambda^\circ(\ce{NaCl})$.` },
+    { front: String.raw`Degree of dissociation and $K_a$`, back: String.raw`$\alpha = \Lambda_m/\Lambda_m^\circ$, then Ostwald: $K_a = \dfrac{c\alpha^2}{1-\alpha}$.` },
+    { front: 'Lead-acid battery', back: String.raw`Pb anode, $\ce{PbO2}$ cathode, $\ce{H2SO4}$; about $2$ V per cell. Discharge: $\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}$, so acid density falls.` },
+    { front: String.raw`$\ce{H2}$–$\ce{O2}$ fuel cell`, back: String.raw`Anode $\ce{2H2 + 4OH- -> 4H2O + 4e-}$, cathode $\ce{O2 + 2H2O + 4e- -> 4OH-}$; $E^\circ = 1.23$ V. Max efficiency $\Delta G^\circ/\Delta H^\circ \approx 83\%$; only product water.` },
+    { front: 'Corrosion: which part corrodes?', back: String.raw`Always the anode. Two metals: the one with lower $E^\circ$. Differential aeration: the LESS aerated part. Zinc coat (galvanising) protects even when scratched; a scratched tin coat makes iron corrode faster.` },
+  ],
+  examSet: [
+    {
+      id: 'electrochemistry-ex1',
+      marks: 5,
+      prompt: String.raw`Calculate the EMF at 298 K of the cell $\ce{Fe | Fe^2+(0.001 M) || Cu^2+(0.1 M) | Cu}$. Write the cell reaction, find $\Delta G$ and say whether the reaction is spontaneous. $E^\circ(\ce{Fe^2+}/\ce{Fe}) = -0.44$ V, $E^\circ(\ce{Cu^2+}/\ce{Cu}) = +0.34$ V, $F = 96485\ \text{C mol}^{-1}$.`,
+      model: String.raw`Anode: $\ce{Fe -> Fe^2+ + 2e-}$; cathode: $\ce{Cu^2+ + 2e- -> Cu}$; cell reaction $\ce{Fe + Cu^2+ -> Fe^2+ + Cu}$, $n = 2$.
+$E^\circ_{\text{cell}} = 0.34 - (-0.44) = 0.78$ V.
+$Q = \dfrac{[\ce{Fe^2+}]}{[\ce{Cu^2+}]} = \dfrac{0.001}{0.1} = 0.01$, $\log Q = -2$.
+$E_{\text{cell}} = 0.78 - \dfrac{0.0591}{2}(-2) = 0.78 + 0.0591 = 0.839$ V.
+$\Delta G = -nFE = -2 \times 96485 \times 0.839 = -161\,900\ \text{J mol}^{-1} \approx -161.9\ \text{kJ mol}^{-1}$.
+$E$ is positive and $\Delta G$ is negative, so the reaction is spontaneous.`,
+      points: ['Correct electrode and cell reactions, n = 2', String.raw`$E^\circ_{\text{cell}} = 0.78$ V`, String.raw`$Q = 0.01$ set up correctly`, String.raw`$E_{\text{cell}} = 0.839$ V`, String.raw`$\Delta G \approx -161.9$ kJ/mol, spontaneous`],
+    },
+    {
+      id: 'electrochemistry-ex2',
+      marks: 5,
+      prompt: String.raw`Define cell constant. A conductivity cell filled with $0.02$ M $\ce{KCl}$ ($\kappa = 0.002768\ \text{S cm}^{-1}$) has resistance $520\ \Omega$. The same cell filled with a $0.05$ M solution of an electrolyte shows $200\ \Omega$. Find the cell constant, and the conductivity and molar conductivity of the second solution.`,
+      model: String.raw`Cell constant $G^* = l/A$: the distance between the electrodes divided by their area, unit $\text{cm}^{-1}$. Since $\kappa = G^*/R$, $G^* = \kappa R$.
+With $\ce{KCl}$: $G^* = 0.002768 \times 520 = 1.439\ \text{cm}^{-1}$.
+Second solution: $\kappa = \dfrac{G^*}{R} = \dfrac{1.439}{200} = 7.20\times10^{-3}\ \text{S cm}^{-1}$.
+$\Lambda_m = \dfrac{\kappa\times1000}{c} = \dfrac{7.20\times10^{-3}\times1000}{0.05} = 143.9\ \text{S cm}^2\text{mol}^{-1}$.`,
+      points: [String.raw`Definition $G^* = l/A$ with unit $\text{cm}^{-1}$`, String.raw`$G^* = \kappa R = 1.439\ \text{cm}^{-1}$`, String.raw`$\kappa = 7.20\times10^{-3}\ \text{S cm}^{-1}$`, String.raw`$\Lambda_m = 143.9\ \text{S cm}^2\text{mol}^{-1}$ with the factor 1000`],
+    },
+    {
+      id: 'electrochemistry-ex3',
+      marks: 5,
+      prompt: String.raw`What is differential aeration corrosion? Explain it with one example. Why is galvanised iron preferred to tinned iron for water buckets, while tin is used for food cans?`,
+      model: String.raw`Differential aeration corrosion happens when two parts of the same metal are exposed to different amounts of oxygen. The part with less oxygen becomes the anode and corrodes, $\ce{Fe -> Fe^2+ + 2e-}$; the well-aerated part is the cathode, $\ce{O2 + 2H2O + 4e- -> 4OH-}$.
+Example: an iron pole half buried in soil (or standing in water) corrodes just below the surface, where oxygen is scarce; similarly waterline corrosion of ships and pitting under a drop of water or dirt.
+Galvanising coats iron with zinc, which is anodic to iron ($E^\circ$ $-0.76$ V vs $-0.44$ V). Even when the coat is scratched, zinc corrodes first and protects the iron, so buckets last longer. Tin is cathodic to iron; at a scratch iron becomes a small anode beside a large tin cathode and corrodes fast. But zinc dissolves in food acids and forms toxic salts, while tin is non-toxic, so food cans are tinned.`,
+      points: ['Definition: different oxygen supply on one metal', 'Less aerated part is anode (with reactions)', 'A correct example', 'Zinc anodic, protects even when scratched', 'Tin cathodic, scratch speeds corrosion', 'Tin non-toxic, zinc salts toxic, so tin for food'],
+    },
+    {
+      id: 'electrochemistry-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Write the Nernst equation for a single electrode and show how it reduces to a simple form at 298 K. State two applications of the electrochemical series. [5]
+(b) For the cell $\ce{Ni | Ni^2+(0.01 M) || Ag+(0.1 M) | Ag}$ at 298 K, find $E^\circ_{\text{cell}}$, $E_{\text{cell}}$, $\Delta G$ and the equilibrium constant $K$. $E^\circ(\ce{Ni^2+}/\ce{Ni}) = -0.25$ V, $E^\circ(\ce{Ag+}/\ce{Ag}) = +0.80$ V, $F = 96485\ \text{C mol}^{-1}$. [6]
+(c) Describe the working of a lithium-ion cell during discharge and charging. [4]`,
+      model: String.raw`(a) For $\ce{M^{n+} + ne- -> M}$: $E = E^\circ - \dfrac{RT}{nF}\ln\dfrac{1}{[\ce{M^{n+}}]}$. Using $\ln x = 2.303\log x$, $R = 8.314$, $T = 298$ K, $F = 96485$: $\dfrac{2.303RT}{F} = 0.0591$ V, so $E = E^\circ + \dfrac{0.0591}{n}\log[\ce{M^{n+}}]$. Applications: (i) comparing strength of oxidising/reducing agents; (ii) predicting whether a metal displaces another from solution or liberates $\ce{H2}$ from dilute acid; (iii) finding anode, cathode and EMF of a cell.
+(b) Ni is the anode. $E^\circ_{\text{cell}} = 0.80 - (-0.25) = 1.05$ V. Reaction $\ce{Ni + 2Ag+ -> Ni^2+ + 2Ag}$, $n = 2$. $Q = \dfrac{[\ce{Ni^2+}]}{[\ce{Ag+}]^2} = \dfrac{0.01}{(0.1)^2} = 1$, $\log Q = 0$, so $E_{\text{cell}} = 1.05$ V. $\Delta G = -2 \times 96485 \times 1.05 = -202\,600\ \text{J} = -202.6\ \text{kJ mol}^{-1}$. $\log K = \dfrac{2 \times 1.05}{0.0591} = 35.53$, $K \approx 3.4\times10^{35}$.
+(c) Anode: graphite holding lithium ($\ce{Li_xC6}$); cathode: $\ce{LiCoO2}$; electrolyte: $\ce{LiPF6}$ in an organic carbonate with a separator. Discharge: $\ce{Li_xC6 -> 6C + xLi+ + xe-}$; $\ce{Li+}$ moves through the electrolyte to the cathode while electrons go through the outer circuit; $\ce{Li_{1-x}CoO2 + xLi+ + xe- -> LiCoO2}$. Charging: an outside supply drives $\ce{Li+}$ back into the graphite (rocking-chair cell). About 3.7 V, high energy density.`,
+      points: [String.raw`Nernst equation and 0.0591 factor at 298 K`, 'Two applications of the electrochemical series', String.raw`$E^\circ_{\text{cell}} = 1.05$ V and correct cell reaction`, String.raw`$Q = 1$ so $E_{\text{cell}} = 1.05$ V`, String.raw`$\Delta G = -202.6$ kJ/mol`, String.raw`$\log K = 35.5$, $K \approx 3.4\times10^{35}$`, 'Li-ion electrodes and discharge reactions', 'Charging reverses the Li+ movement (rocking chair)'],
+    },
+    {
+      id: 'electrochemistry-ex5',
+      marks: 15,
+      prompt: String.raw`(a) State Kohlrausch's law of independent migration of ions. Show how it gives $\Lambda_m^\circ$ of a weak electrolyte such as acetic acid. [5]
+(b) A $0.02$ M acetic acid solution in a cell of constant $1.0\ \text{cm}^{-1}$ shows a resistance of $4245\ \Omega$. Given $\Lambda_m^\circ(\ce{CH3COOH}) = 390.7\ \text{S cm}^2\text{mol}^{-1}$, find $\kappa$, $\Lambda_m$, $\alpha$ and $K_a$. [6]
+(c) Explain the conductometric titration of a strong acid with a strong base with a sketch of the curve. [4]`,
+      model: String.raw`(a) At infinite dilution every ion moves independently and adds its own fixed share to the molar conductivity: $\Lambda_m^\circ = \nu_+\lambda_+^\circ + \nu_-\lambda_-^\circ$. For a weak electrolyte $\Lambda_m$ keeps rising steeply near $c = 0$, so $\Lambda_m^\circ$ cannot be found by extrapolation. Instead combine strong electrolytes: $\Lambda^\circ(\ce{CH3COOH}) = \lambda^\circ_{\ce{H+}} + \lambda^\circ_{\ce{CH3COO-}} = \Lambda^\circ(\ce{HCl}) + \Lambda^\circ(\ce{CH3COONa}) - \Lambda^\circ(\ce{NaCl})$; e.g. $426.2 + 91.0 - 126.5 = 390.7\ \text{S cm}^2\text{mol}^{-1}$.
+(b) $\kappa = G^*/R = 1.0/4245 = 2.356\times10^{-4}\ \text{S cm}^{-1}$. $\Lambda_m = \dfrac{2.356\times10^{-4}\times1000}{0.02} = 11.78\ \text{S cm}^2\text{mol}^{-1}$. $\alpha = 11.78/390.7 = 0.0301$. $K_a = \dfrac{c\alpha^2}{1-\alpha} = \dfrac{0.02 \times (0.0301)^2}{0.9699} = 1.87\times10^{-5}$.
+(c) Titrate $\ce{HCl}$ with $\ce{NaOH}$, measuring conductance after each addition. Before the end point, fast $\ce{H+}$ ions are replaced by slower $\ce{Na+}$ ($\ce{H+ + Cl- + Na+ + OH- -> Na+ + Cl- + H2O}$), so conductance falls. After the end point, excess $\ce{Na+}$ and fast $\ce{OH-}$ are added, so conductance rises. The plot of conductance against volume of $\ce{NaOH}$ is a V shape; the end point is where the two straight lines meet.`,
+      points: ["Statement of Kohlrausch's law with formula", 'Why extrapolation fails for weak electrolytes', 'Combination HCl + CH3COONa − NaCl', String.raw`$\kappa = 2.356\times10^{-4}\ \text{S cm}^{-1}$`, String.raw`$\Lambda_m = 11.78\ \text{S cm}^2\text{mol}^{-1}$`, String.raw`$\alpha = 0.0301$, $K_a \approx 1.87\times10^{-5}$`, 'Conductance falls: H+ replaced by slower Na+', 'Rises after end point; V-shaped curve, end point at intersection'],
     },
   ],
 };

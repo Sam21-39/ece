@@ -221,7 +221,7 @@ const chapter: Chapter = {
       solution: [String.raw`A partial derivative in $y$ lets only $y$ change.`, String.raw`So every other variable, here $x$, is held constant.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'pd-m3',
       prompt: String.raw`What is $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{xy}{x^2 + y^2}$?`,
       choices: [String.raw`$0$`, String.raw`$1$`, String.raw`$\tfrac{1}{2}$`, String.raw`It does not exist`],
@@ -242,7 +242,7 @@ const chapter: Chapter = {
       solution: [String.raw`This is the Schwarz (Clairaut) theorem.`, String.raw`Continuous mixed partial derivatives are equal: $f_{xy} = f_{yx}$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'pd-m5',
       prompt: String.raw`For $u = x^2 - y^2$, the value of $u_{xx} + u_{yy}$ is:`,
       choices: [String.raw`$4$`, String.raw`$2x - 2y$`, String.raw`$0$`, String.raw`$-4$`],
@@ -254,7 +254,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'pd-m6',
       prompt: String.raw`The degree of the homogeneous function $f = \dfrac{x^2 + y^2}{x + y}$ is:`,
       choices: [String.raw`$0$`, String.raw`$1$`, String.raw`$2$`, String.raw`$3$`],
@@ -275,7 +275,7 @@ const chapter: Chapter = {
       solution: [String.raw`This is Euler's theorem: $x f_x + y f_y = n f$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'pd-m8',
       prompt: String.raw`For $x = r\cos\theta$, $y = r\sin\theta$, the Jacobian $\dfrac{\partial(x, y)}{\partial(r, \theta)}$ is:`,
       choices: [String.raw`$1$`, String.raw`$r^2$`, String.raw`$r$`, String.raw`$\dfrac{1}{r}$`],
@@ -327,7 +327,7 @@ const chapter: Chapter = {
     },
     // ---------- Short ----------
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'pd-s1',
       prompt: String.raw`$f = x^3 y^2 + 4xy$. Find $\dfrac{\partial f}{\partial x}$.`,
       answer: '3*x^2*y^2 + 4*y',
@@ -339,7 +339,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'pd-s2',
       prompt: String.raw`$f = x^3 y^2 + 4xy$. Find $\dfrac{\partial f}{\partial y}$.`,
       answer: '2*x^3*y + 4*x',
@@ -351,7 +351,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'pd-s3',
       prompt: String.raw`$f = e^{2x} \sin y$. Find $\dfrac{\partial f}{\partial x}$.`,
       answer: '2*e^(2*x)*sin(y)',
@@ -445,7 +445,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'pd-s11',
       prompt: String.raw`$u = x + y$, $v = x - y$. Find $\dfrac{\partial(u, v)}{\partial(x, y)}$.`,
       answer: '-2',
@@ -455,7 +455,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'pd-s12',
       prompt: String.raw`What is the degree of the homogeneous function $f = \dfrac{x^3 + y^3}{x + y}$?`,
       answer: '2',
@@ -466,7 +466,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'hard',
       id: 'pd-s13',
       prompt: String.raw`$u = \log\dfrac{x^4 + y^4}{x + y}$. Find $x u_x + y u_y$.`,
       answer: '3',
@@ -480,7 +480,7 @@ const chapter: Chapter = {
     },
     // ---------- Long ----------
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'pd-l1',
       prompt: String.raw`Let $f(x, y) = x^3 - 3xy^2$.`,
       parts: [
@@ -554,6 +554,226 @@ const chapter: Chapter = {
         String.raw`$u_x = 1$, $u_y = 1$.`,
         String.raw`$J' = 1 \cdot \dfrac{x}{(x + y)^2} - 1 \cdot \left(-\dfrac{y}{(x + y)^2}\right) = \dfrac{x + y}{(x + y)^2} = \dfrac{1}{x + y}$.`,
         String.raw`$J J' = u \cdot \dfrac{1}{x + y} = \dfrac{x + y}{x + y} = 1$, as the property says.`,
+      ],
+    },
+    // ---------- Added: more practice ----------
+    {
+      type: 'mcq', level: 'hard',
+      id: 'pd-m13',
+      prompt: String.raw`If $u = \tan^{-1}\dfrac{x^3 + y^3}{x - y}$, then $x u_x + y u_y$ equals:`,
+      choices: [String.raw`$\sin 2u$`, String.raw`$2\tan u$`, String.raw`$\tfrac{1}{2}\sin 2u$`, String.raw`$2u$`],
+      answer: 0,
+      solution: [
+        String.raw`$u$ itself is not homogeneous, but $\tan u = \dfrac{x^3 + y^3}{x - y}$ is, of degree $3 - 1 = 2$.`,
+        String.raw`Euler on $\tan u$: $x(\tan u)_x + y(\tan u)_y = 2\tan u$.`,
+        String.raw`Chain rule: $(\tan u)_x = \sec^2 u \cdot u_x$, and the same for $y$. So $\sec^2 u\,(x u_x + y u_y) = 2\tan u$.`,
+        String.raw`$x u_x + y u_y = \dfrac{2\tan u}{\sec^2 u} = 2\cdot\dfrac{\sin u}{\cos u}\cdot\cos^2 u = 2\sin u\cos u = \sin 2u$.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'pd-m14',
+      prompt: String.raw`For $u = \dfrac{x + y}{1 - xy}$ and $v = \tan^{-1}x + \tan^{-1}y$, the Jacobian $\dfrac{\partial(u, v)}{\partial(x, y)}$ is:`,
+      choices: [String.raw`$0$`, String.raw`$1$`, String.raw`$(1 + x^2)(1 + y^2)$`, String.raw`$-1$`],
+      answer: 0,
+      solution: [
+        String.raw`$u_x = \dfrac{(1 - xy)\cdot 1 - (x + y)(-y)}{(1 - xy)^2} = \dfrac{1 + y^2}{(1 - xy)^2}$. In the same way $u_y = \dfrac{1 + x^2}{(1 - xy)^2}$.`,
+        String.raw`$v_x = \dfrac{1}{1 + x^2}$ and $v_y = \dfrac{1}{1 + y^2}$.`,
+        String.raw`$J = u_x v_y - u_y v_x = \dfrac{1 + y^2}{(1 - xy)^2(1 + y^2)} - \dfrac{1 + x^2}{(1 - xy)^2(1 + x^2)} = \dfrac{1}{(1-xy)^2} - \dfrac{1}{(1-xy)^2} = 0$.`,
+        String.raw`So $u$ and $v$ are functionally dependent. Indeed $v = \tan^{-1}u$ (the $\tan(A + B)$ formula).`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'pd-s14',
+      prompt: String.raw`$u = \log(x^3 + y^3 + z^3 - 3xyz)$. Find $u_x + u_y + u_z$ in its simplest form.`,
+      answer: '3/(x + y + z)',
+      hint: String.raw`$x^3 + y^3 + z^3 - 3xyz = (x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)$.`,
+      solution: [
+        String.raw`Let $w = x^3 + y^3 + z^3 - 3xyz$. Then $u_x = \dfrac{3x^2 - 3yz}{w}$, $u_y = \dfrac{3y^2 - 3zx}{w}$, $u_z = \dfrac{3z^2 - 3xy}{w}$.`,
+        String.raw`Add: $u_x + u_y + u_z = \dfrac{3(x^2 + y^2 + z^2 - xy - yz - zx)}{w}$.`,
+        String.raw`Use the factorisation $w = (x + y + z)(x^2 + y^2 + z^2 - xy - yz - zx)$.`,
+        String.raw`Cancel the common bracket: $u_x + u_y + u_z = \dfrac{3}{x + y + z}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'pd-s15',
+      prompt: String.raw`$u = \dfrac{x^2 y^2}{x + y}$. Find $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy}$ in terms of $x$ and $y$.`,
+      answer: '6*x^2*y^2/(x + y)',
+      hint: String.raw`Find the degree, then use the second-order Euler result.`,
+      solution: [
+        String.raw`$u(tx, ty) = \dfrac{t^4 x^2 y^2}{t(x + y)} = t^3 u$, so $u$ is homogeneous of degree $n = 3$.`,
+        String.raw`Second-order Euler: $x^2 u_{xx} + 2xy u_{xy} + y^2 u_{yy} = n(n - 1)u$.`,
+        String.raw`$n(n - 1) = 3 \cdot 2 = 6$.`,
+        String.raw`So the answer is $6u = \dfrac{6x^2 y^2}{x + y}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'pd-s16',
+      prompt: String.raw`$x = u(1 - v)$, $y = uv(1 - w)$, $z = uvw$. Find $\dfrac{\partial(x, y, z)}{\partial(u, v, w)}$ in terms of $u, v, w$.`,
+      answer: 'u^2*v',
+      hint: String.raw`Add row 1 to row 2, then the new row 2 to row 3, before expanding.`,
+      solution: [
+        String.raw`Partial derivatives (rows $x, y, z$; columns $u, v, w$):`,
+        String.raw`$$J = \begin{vmatrix} 1 - v & -u & 0 \\ v(1 - w) & u(1 - w) & -uv \\ vw & uw & uv \end{vmatrix}.$$`,
+        String.raw`$R_2 \to R_2 + R_3$: row 2 becomes $[\,v,\; u,\; 0\,]$.`,
+        String.raw`$R_1 \to R_1 + R_2$: row 1 becomes $[\,1,\; 0,\; 0\,]$.`,
+        String.raw`Expand along row 1: $J = 1 \cdot \begin{vmatrix} u & 0 \\ uw & uv \end{vmatrix} = u \cdot uv - 0 = u^2 v$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'pd-l5',
+      prompt: String.raw`Let $u = \tan^{-1}\dfrac{y}{x}$ (with $x > 0$).`,
+      parts: [
+        { prompt: String.raw`(a) Find $u_x$.`, answer: '-y/(x^2 + y^2)' },
+        { prompt: String.raw`(b) Find $u_y$.`, answer: 'x/(x^2 + y^2)' },
+        { prompt: String.raw`(c) Find $u_{xx}$.`, answer: '2*x*y/(x^2 + y^2)^2' },
+        { prompt: String.raw`(d) Find $u_{xx} + u_{yy}$.`, answer: '0' },
+        { prompt: String.raw`(e) Find $x u_x + y u_y$.`, answer: '0' },
+      ],
+      solution: [
+        String.raw`(a) $u_x = \dfrac{1}{1 + y^2/x^2}\cdot\left(-\dfrac{y}{x^2}\right) = \dfrac{x^2}{x^2 + y^2}\cdot\left(-\dfrac{y}{x^2}\right) = -\dfrac{y}{x^2 + y^2}$.`,
+        String.raw`(b) $u_y = \dfrac{1}{1 + y^2/x^2}\cdot\dfrac{1}{x} = \dfrac{x^2}{x^2 + y^2}\cdot\dfrac{1}{x} = \dfrac{x}{x^2 + y^2}$.`,
+        String.raw`(c) $u_x = -y(x^2 + y^2)^{-1}$, so $u_{xx} = -y\cdot(-1)(x^2 + y^2)^{-2}\cdot 2x = \dfrac{2xy}{(x^2 + y^2)^2}$.`,
+        String.raw`$u_y = x(x^2 + y^2)^{-1}$, so $u_{yy} = x\cdot(-1)(x^2 + y^2)^{-2}\cdot 2y = -\dfrac{2xy}{(x^2 + y^2)^2}$.`,
+        String.raw`(d) $u_{xx} + u_{yy} = 0$: $u$ satisfies Laplace's equation.`,
+        String.raw`(e) $x u_x + y u_y = \dfrac{-xy + xy}{x^2 + y^2} = 0$. This fits Euler: $\dfrac{y}{x}$ is homogeneous of degree $0$, so $u$ is too.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'pd-l6',
+      prompt: String.raw`Let $u = \dfrac{x - y}{x + y}$ and $v = \dfrac{xy}{(x + y)^2}$.`,
+      parts: [
+        { prompt: String.raw`(a) Find $u_x$.`, answer: '2*y/(x + y)^2' },
+        { prompt: String.raw`(b) Find $u_y$.`, answer: '-2*x/(x + y)^2' },
+        { prompt: String.raw`(c) Find $\dfrac{\partial(u, v)}{\partial(x, y)}$.`, answer: '0' },
+        { prompt: String.raw`(d) $u$ and $v$ are functionally dependent. Write $v$ in terms of $u$.`, answer: '(1 - u^2)/4' },
+      ],
+      solution: [
+        String.raw`(a) Quotient rule in $x$: $u_x = \dfrac{(x + y)\cdot 1 - (x - y)\cdot 1}{(x + y)^2} = \dfrac{2y}{(x + y)^2}$.`,
+        String.raw`(b) In $y$: $u_y = \dfrac{(x + y)(-1) - (x - y)\cdot 1}{(x + y)^2} = \dfrac{-2x}{(x + y)^2}$.`,
+        String.raw`For $v$: $v_x = \dfrac{y(x + y)^2 - xy\cdot 2(x + y)}{(x + y)^4} = \dfrac{y(y - x)}{(x + y)^3}$, and in the same way $v_y = \dfrac{x(x - y)}{(x + y)^3}$.`,
+        String.raw`(c) $J = u_x v_y - u_y v_x = \dfrac{2xy(x - y)}{(x + y)^5} + \dfrac{2xy(y - x)}{(x + y)^5} = 0$.`,
+        String.raw`(d) $u^2 = \dfrac{(x - y)^2}{(x + y)^2} = \dfrac{(x + y)^2 - 4xy}{(x + y)^2} = 1 - 4v$.`,
+        String.raw`So $4v = 1 - u^2$, giving $v = \dfrac{1 - u^2}{4}$.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`What is $\dfrac{\partial f}{\partial x}$?`, back: String.raw`The rate of change of $f$ when only $x$ changes: differentiate in $x$ and treat every other variable as a constant.` },
+    { front: 'How do you show a two-variable limit does not exist?', back: String.raw`Approach $(0, 0)$ along two paths (e.g. $y = mx$). If the answers differ (or depend on $m$), the limit does not exist.` },
+    { front: 'Schwarz (Clairaut) theorem', back: String.raw`If $f_{xy}$ and $f_{yx}$ are continuous, then $f_{xy} = f_{yx}$: the order of mixed differentiation does not matter.` },
+    { front: "Laplace's equation", back: String.raw`$u_{xx} + u_{yy} = 0$. Examples: $x^2 - y^2$, $e^x\cos y$, $\tan^{-1}\dfrac{y}{x}$.` },
+    { front: 'Total derivative / chain rule', back: String.raw`If $z = f(x, y)$ with $x = x(t)$, $y = y(t)$: $\dfrac{dz}{dt} = \dfrac{\partial z}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial z}{\partial y}\dfrac{dy}{dt}$.` },
+    { front: String.raw`Implicit $\dfrac{dy}{dx}$ from $f(x, y) = 0$`, back: String.raw`$\dfrac{dy}{dx} = -\dfrac{f_x}{f_y}$ (when $f_y \ne 0$). Do not forget the minus sign.` },
+    { front: 'Homogeneous function of degree n', back: String.raw`$f(tx, ty) = t^n f(x, y)$ for all $t > 0$. Example: $\dfrac{x^3 + y^3}{x + y}$ has degree $3 - 1 = 2$.` },
+    { front: "Euler's theorem", back: String.raw`If $f$ is homogeneous of degree $n$: $x f_x + y f_y = n f$ (three variables: $x f_x + y f_y + z f_z = nf$).` },
+    { front: "Second-order Euler result", back: String.raw`$x^2 f_{xx} + 2xy f_{xy} + y^2 f_{yy} = n(n - 1) f$.` },
+    { front: String.raw`When $u$ is not homogeneous but $F(u)$ is (degree $n$)`, back: String.raw`$x u_x + y u_y = n\dfrac{F(u)}{F'(u)}$. E.g. $\sin u$ of degree $1$ gives $\tan u$; $e^u$ of degree $n$ gives $n$. Common mistake: applying Euler to $u$ directly.` },
+    { front: 'Jacobian of u, v with respect to x, y', back: String.raw`$\dfrac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix} = u_x v_y - u_y v_x$.` },
+    { front: 'Two Jacobian properties', back: String.raw`$JJ' = 1$, i.e. $\dfrac{\partial(u, v)}{\partial(x, y)}\cdot\dfrac{\partial(x, y)}{\partial(u, v)} = 1$. Chain: $\dfrac{\partial(u, v)}{\partial(r, s)}\cdot\dfrac{\partial(r, s)}{\partial(x, y)} = \dfrac{\partial(u, v)}{\partial(x, y)}$.` },
+    { front: 'Functional dependence test', back: String.raw`$u$ and $v$ are functionally dependent (one is a function of the other) exactly when $\dfrac{\partial(u, v)}{\partial(x, y)} = 0$ everywhere.` },
+    { front: 'Standard Jacobians', back: String.raw`Polar $x = r\cos\theta$, $y = r\sin\theta$: $J = r$. Spherical: $J = r^2\sin\theta$.` },
+  ],
+  examSet: [
+    {
+      id: 'pd-ex1', marks: 5,
+      prompt: String.raw`If $u = \log(x^2 + xy + y^2)$, show that $x\dfrac{\partial u}{\partial x} + y\dfrac{\partial u}{\partial y} = 2$.`,
+      model: String.raw`Method 1 (direct). Let $w = x^2 + xy + y^2$.
+$u_x = \dfrac{2x + y}{w}$ and $u_y = \dfrac{x + 2y}{w}$.
+$$x u_x + y u_y = \frac{2x^2 + xy + xy + 2y^2}{w} = \frac{2(x^2 + xy + y^2)}{w} = 2.$$
+Method 2 (Euler). $e^u = x^2 + xy + y^2$ is homogeneous of degree $2$, so $x(e^u)_x + y(e^u)_y = 2e^u$.
+That is $e^u(x u_x + y u_y) = 2e^u$, so $x u_x + y u_y = 2$.`,
+      points: [
+        String.raw`Correct $u_x = \frac{2x + y}{x^2 + xy + y^2}$`,
+        String.raw`Correct $u_y = \frac{x + 2y}{x^2 + xy + y^2}$`,
+        String.raw`Forms $x u_x + y u_y$ and simplifies the top to $2(x^2 + xy + y^2)$`,
+        String.raw`Concludes the value is $2$ (or uses Euler on $e^u$ of degree 2)`,
+      ],
+    },
+    {
+      id: 'pd-ex2', marks: 5,
+      prompt: String.raw`Find $\dfrac{dy}{dx}$ when $x^3 + y^3 - 3axy = 0$, where $a$ is a constant.`,
+      model: String.raw`Let $f(x, y) = x^3 + y^3 - 3axy$.
+$f_x = 3x^2 - 3ay$ and $f_y = 3y^2 - 3ax$.
+For an implicit function, $\dfrac{dy}{dx} = -\dfrac{f_x}{f_y}$:
+$$\frac{dy}{dx} = -\frac{3x^2 - 3ay}{3y^2 - 3ax} = \frac{ay - x^2}{y^2 - ax}\quad(y^2 \ne ax).$$`,
+      points: [
+        String.raw`Writes $f(x, y) = x^3 + y^3 - 3axy$`,
+        String.raw`$f_x = 3x^2 - 3ay$`,
+        String.raw`$f_y = 3y^2 - 3ax$`,
+        String.raw`Uses $\frac{dy}{dx} = -\frac{f_x}{f_y}$`,
+        String.raw`Final $\frac{dy}{dx} = \frac{ay - x^2}{y^2 - ax}$`,
+      ],
+    },
+    {
+      id: 'pd-ex3', marks: 5,
+      prompt: String.raw`For $u = \log(x^2 + y^2)$, verify that $\dfrac{\partial^2 u}{\partial x\,\partial y} = \dfrac{\partial^2 u}{\partial y\,\partial x}$.`,
+      model: String.raw`$u_x = \dfrac{2x}{x^2 + y^2}$ and $u_y = \dfrac{2y}{x^2 + y^2}$.
+Differentiate $u_x$ in $y$ ($x$ constant): $u_{xy} = 2x\cdot(-1)(x^2 + y^2)^{-2}\cdot 2y = -\dfrac{4xy}{(x^2 + y^2)^2}$.
+Differentiate $u_y$ in $x$ ($y$ constant): $u_{yx} = 2y\cdot(-1)(x^2 + y^2)^{-2}\cdot 2x = -\dfrac{4xy}{(x^2 + y^2)^2}$.
+The two are equal, so $u_{xy} = u_{yx}$ (for $(x, y) \ne (0, 0)$).`,
+      points: [
+        String.raw`Correct $u_x$ and $u_y$`,
+        String.raw`$u_{xy} = -\frac{4xy}{(x^2 + y^2)^2}$`,
+        String.raw`$u_{yx} = -\frac{4xy}{(x^2 + y^2)^2}$`,
+        'States they are equal, so the result is verified',
+      ],
+    },
+    {
+      id: 'pd-ex4', marks: 15,
+      prompt: String.raw`Let $u = \sin^{-1}\dfrac{x^2 + y^2}{x + y}$.
+(a) Prove that $x\dfrac{\partial u}{\partial x} + y\dfrac{\partial u}{\partial y} = \tan u$. [7]
+(b) Hence show that $x^2 u_{xx} + 2xy\,u_{xy} + y^2 u_{yy} = \tan^3 u$. [8]`,
+      model: String.raw`(a) $u$ is not homogeneous, but $F(u) = \sin u = \dfrac{x^2 + y^2}{x + y}$ is.
+$\sin u\,(tx, ty) = \dfrac{t^2(x^2 + y^2)}{t(x + y)} = t\sin u$, so its degree is $1$.
+Euler on $\sin u$: $x(\sin u)_x + y(\sin u)_y = 1\cdot\sin u$.
+Chain rule: $(\sin u)_x = \cos u\,u_x$, $(\sin u)_y = \cos u\,u_y$. So $\cos u\,(x u_x + y u_y) = \sin u$.
+Hence $x u_x + y u_y = \dfrac{\sin u}{\cos u} = \tan u$.
+
+(b) Write (a) as $x u_x + y u_y = G(u)$ with $G(u) = \tan u$.
+Differentiate in $x$: $u_x + x u_{xx} + y u_{yx} = G'(u)\,u_x$. Multiply by $x$.
+Differentiate in $y$: $x u_{xy} + u_y + y u_{yy} = G'(u)\,u_y$. Multiply by $y$.
+Add, using $u_{xy} = u_{yx}$:
+$$x^2 u_{xx} + 2xy\,u_{xy} + y^2 u_{yy} + (x u_x + y u_y) = G'(u)(x u_x + y u_y).$$
+So $x^2 u_{xx} + 2xy\,u_{xy} + y^2 u_{yy} = G(u)\big(G'(u) - 1\big) = \tan u(\sec^2 u - 1) = \tan u\cdot\tan^2 u = \tan^3 u$.`,
+      points: [
+        String.raw`(a) Notes $u$ is not homogeneous but $\sin u$ is, of degree $1$`,
+        String.raw`(a) Applies Euler to $\sin u$ with the chain rule factor $\cos u$`,
+        String.raw`(a) Concludes $x u_x + y u_y = \tan u$`,
+        String.raw`(b) Differentiates the result of (a) in $x$ and in $y$`,
+        String.raw`(b) Multiplies by $x$ and $y$, adds, uses $u_{xy} = u_{yx}$`,
+        String.raw`(b) Gets $G(u)(G'(u) - 1)$ with $G = \tan u$`,
+        String.raw`(b) Simplifies $\tan u(\sec^2 u - 1) = \tan^3 u$`,
+      ],
+    },
+    {
+      id: 'pd-ex5', marks: 15,
+      prompt: String.raw`(a) If $x = e^u\cos v$ and $y = e^u\sin v$, find $J = \dfrac{\partial(x, y)}{\partial(u, v)}$ and hence write down $J' = \dfrac{\partial(u, v)}{\partial(x, y)}$. [5]
+(b) Show that $u = x + y + z$, $v = x^2 + y^2 + z^2$ and $w = xy + yz + zx$ are functionally dependent, and find the relation between them. [10]`,
+      model: String.raw`(a) $x_u = e^u\cos v$, $x_v = -e^u\sin v$, $y_u = e^u\sin v$, $y_v = e^u\cos v$.
+$J = e^u\cos v\cdot e^u\cos v - (-e^u\sin v)(e^u\sin v) = e^{2u}(\cos^2 v + \sin^2 v) = e^{2u}$.
+Since $JJ' = 1$, $J' = e^{-2u}$.
+
+(b) $$\frac{\partial(u, v, w)}{\partial(x, y, z)} = \begin{vmatrix} 1 & 1 & 1 \\ 2x & 2y & 2z \\ y + z & z + x & x + y \end{vmatrix}.$$
+$C_1 \to C_1 - C_2$ and $C_2 \to C_2 - C_3$:
+$$\begin{vmatrix} 0 & 0 & 1 \\ 2(x - y) & 2(y - z) & 2z \\ y - x & z - y & x + y \end{vmatrix}.$$
+Expand along row 1: $1\cdot\big[2(x - y)(z - y) - 2(y - z)(y - x)\big]$.
+Since $(y - z)(y - x) = (x - y)(z - y)$, the bracket is $0$.
+The Jacobian is $0$ everywhere, so $u, v, w$ are functionally dependent.
+Relation: $u^2 = (x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx) = v + 2w$.`,
+      points: [
+        String.raw`(a) Four correct partial derivatives`,
+        String.raw`(a) $J = e^{2u}$ using $\cos^2 v + \sin^2 v = 1$`,
+        String.raw`(a) $J' = e^{-2u}$ from $JJ' = 1$`,
+        String.raw`(b) Correct $3\times 3$ Jacobian set up`,
+        String.raw`(b) Column operations and expansion showing it equals $0$`,
+        'States that a zero Jacobian means functional dependence',
+        String.raw`(b) Relation $u^2 = v + 2w$`,
       ],
     },
   ],

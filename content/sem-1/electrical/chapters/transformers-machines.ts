@@ -440,7 +440,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s01',
       prompt: String.raw`A 230 V, 50 Hz supply is applied to a transformer primary of 460 turns. Find the maximum core flux $\Phi_m$ in mWb. (Take $E_1 = V_1$.)`,
       answer: '2.252',
@@ -453,7 +453,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s02',
       prompt: String.raw`A 2200/220 V transformer has 1000 turns on the primary. How many turns are on the secondary?`,
       answer: '100',
@@ -462,7 +462,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       solution: [String.raw`$N_2 = N_1 \times V_2/V_1 = 1000 \times 220/2200 = 100$ turns.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s03',
       prompt: String.raw`A 10 kVA, 2000/200 V single-phase transformer. Find the full-load secondary current.`,
       answer: '50',
@@ -496,7 +496,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s06',
       prompt: String.raw`A transformer's secondary voltage is 240 V at no load and 230 V at full load. Find the % regulation using $\frac{V_{NL} - V_{FL}}{V_{NL}} \times 100$.`,
       answer: '4.167',
@@ -505,7 +505,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       solution: [String.raw`$\frac{240 - 230}{240} \times 100 = \frac{10}{240} \times 100 = 4.17\%$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s07',
       prompt: String.raw`Which transformer loss stays the same from no load to full load? (two words)`,
       answer: 'iron loss',
@@ -526,7 +526,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s09',
       prompt: String.raw`A 230 V DC shunt motor has armature resistance $0.5\ \Omega$ and takes armature current 20 A. Find the back EMF.`,
       answer: '220',
@@ -559,7 +559,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'transformers-machines-s12',
       prompt: String.raw`A stepper motor has a step angle of $1.8^\circ$. How many steps make one full revolution?`,
       answer: '200',
@@ -569,7 +569,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
     },
     // ───────── Long ─────────
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'transformers-machines-l01',
       prompt: String.raw`A 25 kVA, 2200/220 V, 50 Hz single-phase transformer has 400 turns on the primary. Treat it as ideal.`,
       parts: [
@@ -628,7 +628,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'transformers-machines-l04',
       prompt: String.raw`A 6-pole, 50 Hz three-phase induction motor runs at full load with 3% slip.`,
       parts: [
@@ -649,7 +649,7 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'transformers-machines-l05',
       prompt: String.raw`Single-phase, stepper and BLDC motors.`,
       parts: [
@@ -666,6 +666,228 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
         },
       ],
       solution: [String.raw`(a) and (c): see the model answers.`, String.raw`(b) Step angle $= 360^\circ/200 = 1.8^\circ$.`],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'transformers-machines-m11',
+      prompt: String.raw`A 4-pole, 50 Hz induction motor runs at 1470 rpm. The frequency of the rotor current is`,
+      choices: ['1 Hz', '2 Hz', '49 Hz', '0.02 Hz'],
+      answer: 0,
+      solution: [String.raw`$N_s = 120 \times 50/4 = 1500$ rpm.`, String.raw`$s = (1500 - 1470)/1500 = 0.02$.`, String.raw`$f_2 = sf = 0.02 \times 50 = 1$ Hz.`],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'transformers-machines-m12',
+      prompt: String.raw`A transformer has iron loss 400 W and full-load copper loss 900 W. Its efficiency is maximum at what fraction of full load?`,
+      choices: [String.raw`$4/9$`, String.raw`$1/2$`, String.raw`$2/3$`, String.raw`$3/4$`],
+      answer: 2,
+      solution: [String.raw`Maximum efficiency when $x^2 P_{cu,FL} = P_i$.`, String.raw`$x = \sqrt{400/900} = \sqrt{4/9} = 2/3$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'transformers-machines-s13',
+      prompt: String.raw`A DC shunt generator supplies 50 A at a terminal voltage of 220 V. Field resistance is $110\ \Omega$ and armature resistance $0.1\ \Omega$. Find the generated EMF.`,
+      answer: '225.2',
+      unit: 'V',
+      tol: 0.01,
+      solution: [
+        String.raw`Field current: $I_{sh} = 220/110 = 2$ A.`,
+        String.raw`Armature current (generator: supplies load and field): $I_a = 50 + 2 = 52$ A.`,
+        String.raw`$E = V + I_a R_a = 220 + 52 \times 0.1 = 225.2$ V.`,
+      ],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'transformers-machines-m13',
+      prompt: String.raw`A 4-pole, lap-wound DC generator gives 200 V. If it is rewound wave with the same conductors, flux and speed, the EMF becomes`,
+      choices: ['100 V', '200 V', '400 V', '800 V'],
+      answer: 2,
+      solution: [String.raw`$E = \dfrac{P\Phi ZN}{60A}$, so $E \propto 1/A$ with everything else fixed.`, String.raw`Lap: $A = P = 4$. Wave: $A = 2$.`, String.raw`$E_{\text{wave}} = 200 \times \dfrac{4}{2} = 400$ V (but the current capacity halves).`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'transformers-machines-m14',
+      prompt: String.raw`The rotor current of a 6-pole, 50 Hz induction motor has frequency 2.5 Hz. The rotor speed is`,
+      choices: ['1000 rpm', '975 rpm', '950 rpm', '900 rpm'],
+      answer: 2,
+      solution: [String.raw`$s = f_2/f = 2.5/50 = 0.05$.`, String.raw`$N_s = 120 \times 50/6 = 1000$ rpm.`, String.raw`$N = 1000(1 - 0.05) = 950$ rpm.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transformers-machines-s14',
+      prompt: String.raw`A 100 kVA transformer has iron loss 1 kW and full-load copper loss 1.5 kW. Find its efficiency (%) at three-quarter load, 0.9 power factor.`,
+      answer: '97.34',
+      unit: '%',
+      tol: 0.01,
+      solution: [
+        String.raw`$x = 0.75$: output $= 0.75 \times 100 \times 0.9 = 67.5$ kW.`,
+        String.raw`Copper loss $= x^2 P_{cu,FL} = 0.5625 \times 1.5 = 0.844$ kW; iron loss $= 1$ kW.`,
+        String.raw`$\eta = \dfrac{67.5}{67.5 + 1 + 0.844} \times 100 = \dfrac{67.5}{69.344} \times 100 = 97.34\%$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transformers-machines-s15',
+      prompt: String.raw`A 230 V DC shunt motor ($R_a = 0.5\ \Omega$) runs at 1000 rpm with armature current 20 A. The load rises and the armature current becomes 40 A. Assuming constant flux, find the new speed.`,
+      answer: '954.5',
+      unit: 'rpm',
+      tol: 0.01,
+      solution: [
+        String.raw`$E_{b1} = 230 - 20 \times 0.5 = 220$ V; $E_{b2} = 230 - 40 \times 0.5 = 210$ V.`,
+        String.raw`With $\Phi$ constant, $N \propto E_b$: $N_2 = 1000 \times \dfrac{210}{220} = 954.5$ rpm.`,
+        String.raw`Only about 4.5% drop: a shunt motor is nearly constant-speed.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transformers-machines-s16',
+      prompt: String.raw`A 220 V DC series motor (total resistance of armature and field $0.5\ \Omega$) runs at 800 rpm taking 20 A. Find its speed when it takes 40 A, assuming flux proportional to current.`,
+      answer: '380.95',
+      unit: 'rpm',
+      tol: 0.01,
+      solution: [
+        String.raw`$E_{b1} = 220 - 20 \times 0.5 = 210$ V; $E_{b2} = 220 - 40 \times 0.5 = 200$ V.`,
+        String.raw`$N \propto E_b/\Phi$ and $\Phi \propto I$: $\dfrac{N_2}{N_1} = \dfrac{E_{b2}}{E_{b1}} \times \dfrac{I_1}{I_2}$.`,
+        String.raw`$N_2 = 800 \times \dfrac{200}{210} \times \dfrac{20}{40} = 380.95$ rpm. Doubling the load current roughly halves the speed.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'transformers-machines-s17',
+      prompt: String.raw`A 10 kVA transformer has efficiency 98% at full load and also 98% at half load, both at unity power factor. Find its iron loss in watts.`,
+      answer: '68.03',
+      unit: 'W',
+      tol: 0.01,
+      hint: String.raw`Write total losses at each load as $P_i + x^2 P_c$ and solve the two equations.`,
+      solution: [
+        String.raw`Full load: losses $= \dfrac{10000}{0.98} - 10000 = 204.08$ W $= P_i + P_c$.`,
+        String.raw`Half load: losses $= \dfrac{5000}{0.98} - 5000 = 102.04$ W $= P_i + 0.25P_c$.`,
+        String.raw`Subtract: $0.75P_c = 102.04 \Rightarrow P_c = 136.05$ W.`,
+        String.raw`$P_i = 204.08 - 136.05 = 68.03$ W.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'transformers-machines-l06',
+      prompt: String.raw`On a 10 kVA single-phase transformer, the open-circuit test reads 200 W and the short-circuit test (at rated current) reads 350 W.`,
+      parts: [
+        { prompt: String.raw`Efficiency (%) at full load, 0.8 power factor.`, answer: '93.57', unit: '%', tol: 0.01 },
+        { prompt: String.raw`Efficiency (%) at half load, unity power factor.`, answer: '94.56', unit: '%', tol: 0.01 },
+        { prompt: String.raw`Load (kVA) at which efficiency is maximum.`, answer: '7.559', unit: 'kVA', tol: 0.01 },
+        {
+          prompt: String.raw`Why does the open-circuit test give the iron loss and the short-circuit test give the copper loss?`,
+          model: String.raw`Open-circuit test: rated voltage is applied to one winding with the other open. Rated voltage means rated flux, so the full iron loss occurs. The no-load current is only a few percent of rated, so the copper loss ($I_0^2R$) is negligible; the wattmeter reads iron loss. Short-circuit test: one winding is shorted and a small voltage (a few percent of rated) is raised until rated current flows. Rated current gives full-load copper loss, but the low voltage means very low flux, so the iron loss (which depends on $B_m^2$) is negligible; the wattmeter reads full-load copper loss.`,
+          points: ['OC test at rated voltage: rated flux, full iron loss', 'OC no-load current small, copper loss negligible', 'SC test at rated current: full-load copper loss', 'SC applied voltage small, flux and iron loss negligible'],
+        },
+      ],
+      solution: [
+        String.raw`$P_i = 200$ W (OC), $P_{cu,FL} = 350$ W (SC).`,
+        String.raw`(a) Output $= 10000 \times 0.8 = 8000$ W; $\eta = 8000/(8000 + 550) = 93.57\%$.`,
+        String.raw`(b) $x = 0.5$: output $5000$ W, $P_{cu} = 0.25 \times 350 = 87.5$ W; $\eta = 5000/5287.5 = 94.56\%$.`,
+        String.raw`(c) $x = \sqrt{200/350} = 0.7559$; load $= 7.559$ kVA.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'transformers-machines-l07',
+      prompt: String.raw`A 4-pole, 50 Hz three-phase induction motor delivers 7.5 kW of mechanical output at 4% slip.`,
+      parts: [
+        { prompt: String.raw`Synchronous speed.`, answer: '1500', unit: 'rpm', tol: 0.01 },
+        { prompt: String.raw`Rotor speed.`, answer: '1440', unit: 'rpm', tol: 0.01 },
+        { prompt: String.raw`Output (shaft) torque.`, answer: '49.74', unit: 'N m', tol: 0.01 },
+        { prompt: String.raw`Rotor current frequency.`, answer: '2', unit: 'Hz', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) $N_s = 120 \times 50/4 = 1500$ rpm.`,
+        String.raw`(b) $N = 1500(1 - 0.04) = 1440$ rpm.`,
+        String.raw`(c) $\omega = 2\pi \times 1440/60 = 150.8$ rad/s; $T = P/\omega = 7500/150.8 = 49.74$ N m.`,
+        String.raw`(d) $f_2 = sf = 0.04 \times 50 = 2$ Hz.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Magnetic circuit "Ohm's law"`, back: String.raw`$\Phi = \dfrac{\text{MMF}}{\text{reluctance}} = \dfrac{NI}{S}$, with $S = \dfrac{l}{\mu_0\mu_r A}$ (AT/Wb).` },
+    { front: String.raw`Faraday and Lenz`, back: String.raw`$e = -N\dfrac{d\Phi}{dt}$: a changing flux linkage induces an EMF that opposes the change.` },
+    { front: String.raw`Transformer EMF equation`, back: String.raw`$E = 4.44\,fN\Phi_m$ (RMS).` },
+    { front: String.raw`Transformation ratio`, back: String.raw`$\dfrac{V_2}{V_1} = \dfrac{N_2}{N_1} = \dfrac{I_1}{I_2} = k$. Frequency unchanged; will not work on DC.` },
+    { front: String.raw`Transformer losses`, back: String.raw`Iron (core) loss: constant, hysteresis (cut by silicon steel) + eddy (cut by laminations). Copper loss: $\propto$ load$^2$.` },
+    { front: String.raw`Efficiency at load fraction x`, back: String.raw`$\eta = \dfrac{xS\cos\phi}{xS\cos\phi + P_i + x^2P_{cu,FL}}$. Maximum when $x^2P_{cu,FL} = P_i$, i.e. $x = \sqrt{P_i/P_{cu,FL}}$.` },
+    { front: String.raw`OC and SC tests`, back: String.raw`Open-circuit test (rated voltage) gives iron loss. Short-circuit test (rated current, low voltage) gives full-load copper loss.` },
+    { front: String.raw`Voltage regulation`, back: String.raw`$\dfrac{V_{NL} - V_{FL}}{V_{NL}} \times 100\%$; small is good.` },
+    { front: String.raw`DC machine EMF`, back: String.raw`$E = \dfrac{P\Phi ZN}{60A}$; lap $A = P$, wave $A = 2$.` },
+    { front: String.raw`DC motor equations`, back: String.raw`$E_b = V - I_aR_a$; $N \propto E_b/\Phi$; $T = \dfrac{P\Phi ZI_a}{2\pi A} = \dfrac{E_bI_a}{\omega}$. Generator: $E = V + I_aR_a$.` },
+    { front: String.raw`DC motor types`, back: String.raw`Shunt: nearly constant speed (lathes, fans). Series: high starting torque, never start on no load (traction, cranes). Compound: mix.` },
+    { front: String.raw`Synchronous speed and slip`, back: String.raw`$N_s = \dfrac{120f}{P}$, $s = \dfrac{N_s - N}{N_s}$, $N = N_s(1 - s)$, rotor frequency $f_2 = sf$.` },
+    { front: String.raw`Single-phase induction motor`, back: String.raw`Not self-starting (pulsating field). Fix: auxiliary winding with phase shift (split-phase, capacitor-start), cut out by a centrifugal switch.` },
+    { front: String.raw`Stepper and BLDC`, back: String.raw`Stepper: one step per pulse, step angle $= 360^\circ/\text{steps per rev}$. BLDC: PM rotor, electronic commutation with Hall sensors.` },
+  ],
+  examSet: [
+    {
+      id: 'transformers-machines-ex1', marks: 5,
+      prompt: String.raw`Derive the EMF equation of a single-phase transformer.`,
+      model: String.raw`The applied voltage is sinusoidal, so the core flux is $\Phi = \Phi_m\sin\omega t$ with $\omega = 2\pi f$.
+
+The flux goes from $0$ to $\Phi_m$ in a quarter cycle, i.e. in $\dfrac{1}{4f}$ seconds. Average rate of change $= \dfrac{\Phi_m}{1/(4f)} = 4f\Phi_m$ Wb/s.
+
+So the average EMF per turn $= 4f\Phi_m$ V. For a sine wave, RMS $= 1.11 \times$ average (form factor), so the RMS EMF per turn $= 1.11 \times 4f\Phi_m = 4.44f\Phi_m$.
+
+For $N_1$ and $N_2$ turns: $E_1 = 4.44fN_1\Phi_m$, $E_2 = 4.44fN_2\Phi_m$, so $\dfrac{E_2}{E_1} = \dfrac{N_2}{N_1} = k$.
+
+(Alternatively $e = -N\dfrac{d\Phi}{dt} = -N\omega\Phi_m\cos\omega t$, peak $2\pi fN\Phi_m$, RMS $= \dfrac{2\pi}{\sqrt{2}}fN\Phi_m = 4.44fN\Phi_m$.)`,
+      points: [String.raw`Sinusoidal flux $\Phi_m\sin\omega t$`, String.raw`Flux changes by $\Phi_m$ in $1/(4f)$ s: average EMF per turn $4f\Phi_m$`, String.raw`Form factor 1.11 gives RMS $4.44f\Phi_m$ per turn`, String.raw`$E_1 = 4.44fN_1\Phi_m$, $E_2 = 4.44fN_2\Phi_m$`, String.raw`$E_2/E_1 = N_2/N_1$`],
+    },
+    {
+      id: 'transformers-machines-ex2', marks: 5,
+      prompt: String.raw`Classify DC motors according to their field connection. Give the speed and torque behaviour and one application of each.`,
+      model: String.raw`Separately excited: field fed from a separate DC source; speed easily controlled; used in drives needing fine control.
+
+Shunt motor: field in parallel with the armature, so field current and flux are nearly constant. Speed falls only slightly with load (nearly constant speed); moderate starting torque. Uses: lathes, fans, blowers, machine tools.
+
+Series motor: field in series with the armature, so $\Phi \propto I_a$ (unsaturated) and $T \propto I_a^2$. Very high starting torque; speed falls sharply as load rises and becomes dangerously high at no load, so it must never be started without load. Uses: electric traction, cranes, hoists, starter motors.
+
+Compound motor (cumulative): both shunt and series fields; high starting torque with a definite no-load speed. Uses: presses, shears, rolling mills, elevators.`,
+      points: [String.raw`Shunt: field across armature, nearly constant speed`, String.raw`Series: field in series, $T \propto I_a^2$, high starting torque`, String.raw`Series motor must not run on no load`, String.raw`Compound: combines both features`, String.raw`One correct application each`],
+    },
+    {
+      id: 'transformers-machines-ex3', marks: 5,
+      prompt: String.raw`A 4-pole, 50 Hz three-phase induction motor has a full-load slip of 5%. Find (i) the synchronous speed, (ii) the full-load rotor speed, (iii) the rotor current frequency, (iv) the speed of the rotor field relative to the rotor and (v) relative to the stator.`,
+      model: String.raw`(i) $N_s = \dfrac{120f}{P} = \dfrac{120 \times 50}{4} = 1500$ rpm.
+(ii) $N = N_s(1 - s) = 1500 \times 0.95 = 1425$ rpm.
+(iii) $f_2 = sf = 0.05 \times 50 = 2.5$ Hz.
+(iv) Rotor currents at $f_2$ make a field rotating relative to the rotor at $\dfrac{120f_2}{P} = \dfrac{120 \times 2.5}{4} = 75$ rpm $(= sN_s)$.
+(v) Relative to the stator: $N + 75 = 1425 + 75 = 1500$ rpm, i.e. synchronous speed, so stator and rotor fields are stationary relative to each other and give steady torque.`,
+      points: [String.raw`$N_s = 1500$ rpm`, String.raw`$N = 1425$ rpm`, String.raw`$f_2 = 2.5$ Hz`, String.raw`Rotor field 75 rpm relative to rotor`, String.raw`1500 rpm relative to stator (fields locked together)`],
+    },
+    {
+      id: 'transformers-machines-ex4', marks: 15,
+      prompt: String.raw`(a) What are the losses in a transformer? On what does each depend and how is each reduced? [5]
+(b) A 100 kVA single-phase transformer has iron loss 1.2 kW and full-load copper loss 1.8 kW. Find (i) the efficiency at full load, 0.8 power factor lagging, (ii) the efficiency at half load, 0.8 power factor, (iii) the kVA load for maximum efficiency and (iv) the maximum efficiency at unity power factor. [10]`,
+      model: String.raw`(a) Iron (core) loss: in the core because the flux alternates. Hysteresis loss $\propto B_m^{1.6}f$, reduced by using silicon steel (narrow hysteresis loop). Eddy-current loss $\propto B_m^2f^2t^2$, reduced by thin insulated laminations. Iron loss is practically constant at all loads.
+Copper loss: $I_1^2R_1 + I_2^2R_2$ in the windings, varies as the square of the load; reduced by using thick copper conductors of low resistance.
+
+(b) (i) Output $= 100 \times 0.8 = 80$ kW; losses $= 1.2 + 1.8 = 3$ kW; $\eta = \dfrac{80}{83} \times 100 = 96.39\%$.
+(ii) $x = 0.5$: output $= 40$ kW; copper loss $= 0.25 \times 1.8 = 0.45$ kW; $\eta = \dfrac{40}{40 + 1.2 + 0.45} \times 100 = 96.04\%$.
+(iii) $x = \sqrt{1.2/1.8} = 0.8165$; load $= 81.65$ kVA.
+(iv) Copper loss $=$ iron loss $= 1.2$ kW; output $= 81.65$ kW; $\eta_{\max} = \dfrac{81.65}{81.65 + 2.4} \times 100 = 97.14\%$.`,
+      points: [String.raw`Hysteresis loss reduced by silicon steel`, String.raw`Eddy loss reduced by laminations`, String.raw`Iron loss constant, copper loss $\propto$ load$^2$`, String.raw`$\eta_{FL} = 96.39\%$`, String.raw`$\eta_{1/2} = 96.04\%$`, String.raw`Max efficiency at 81.65 kVA`, String.raw`$\eta_{\max} = 97.14\%$`],
+    },
+    {
+      id: 'transformers-machines-ex5', marks: 15,
+      prompt: String.raw`(a) Derive the torque equation of a DC motor. [6]
+(b) A 220 V DC shunt motor has armature resistance $0.2\ \Omega$ and field resistance $110\ \Omega$. On no load it takes 5 A from the supply and runs at 1000 rpm. At full load it takes 52 A. Assuming constant flux, find the full-load speed and the torque developed in the armature at full load. [9]`,
+      model: String.raw`(a) Voltage equation: $V = E_b + I_aR_a$. Multiply by $I_a$: $VI_a = E_bI_a + I_a^2R_a$. Here $VI_a$ is the input to the armature, $I_a^2R_a$ the copper loss, so $E_bI_a$ is the electrical power converted to mechanical power.
+Mechanical power $= T\omega = T\dfrac{2\pi N}{60}$. So $T\dfrac{2\pi N}{60} = E_bI_a = \dfrac{P\Phi ZN}{60A}I_a$.
+Cancel $N/60$: $T = \dfrac{P\Phi ZI_a}{2\pi A} = 0.159\dfrac{P\Phi ZI_a}{A}$ N m, so $T \propto \Phi I_a$.
+
+(b) $I_{sh} = 220/110 = 2$ A.
+No load: $I_{a0} = 5 - 2 = 3$ A, $E_{b0} = 220 - 3 \times 0.2 = 219.4$ V.
+Full load: $I_a = 52 - 2 = 50$ A, $E_b = 220 - 50 \times 0.2 = 210$ V.
+$N = 1000 \times \dfrac{210}{219.4} = 957.2$ rpm.
+$T = \dfrac{E_bI_a}{\omega} = \dfrac{210 \times 50}{2\pi \times 957.2/60} = \dfrac{10500}{100.23} = 104.8$ N m.`,
+      points: [String.raw`$V = E_b + I_aR_a$, multiplied by $I_a$`, String.raw`$E_bI_a$ is the gross mechanical power`, String.raw`$T\omega = E_bI_a$ gives $T = P\Phi ZI_a/(2\pi A)$`, String.raw`Field current 2 A, armature currents 3 A and 50 A`, String.raw`$E_b$ 219.4 V and 210 V`, String.raw`Full-load speed 957.2 rpm`, String.raw`Torque 104.8 N m`],
     },
   ],
 };

@@ -163,14 +163,14 @@ const chapter: Chapter = {
       solution: [String.raw`Even means $f(-x)=f(x)$, so the graph is a mirror image about the y-axis.`, String.raw`The area from $-a$ to $0$ equals the area from $0$ to $a$.`, String.raw`So the total is $2\int_0^a f(x)\,dx$.`],
     },
     {
-      type: 'mcq', level: 'easy', id: 'int-m3',
+      type: 'mcq', level: 'medium', id: 'int-m3',
       prompt: String.raw`$\int_0^{\pi/2}\sin^6 x\,dx = $`,
       choices: [String.raw`$\frac{5\pi}{32}$`, String.raw`$\frac{15\pi}{32}$`, String.raw`$\frac{8}{15}$`, String.raw`$\frac{5\pi}{16}$`],
       answer: 0,
       solution: [String.raw`$n=6$ is even, so use Wallis with the $\frac{\pi}{2}$ at the end.`, String.raw`$I_6 = \frac{5}{6}\cdot\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2}$.`, String.raw`$\frac{5}{6}\cdot\frac{3}{4} = \frac{15}{24} = \frac{5}{8}$.`, String.raw`$\frac{5}{8}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{5\pi}{32}$.`],
     },
     {
-      type: 'mcq', level: 'easy', id: 'int-m4',
+      type: 'mcq', level: 'medium', id: 'int-m4',
       prompt: String.raw`$\int_0^{\pi/2}\cos^7 x\,dx = $`,
       choices: [String.raw`$\frac{16}{35}$`, String.raw`$\frac{35\pi}{256}$`, String.raw`$\frac{8}{15}$`, String.raw`$\frac{16\pi}{35}$`],
       answer: 0,
@@ -198,7 +198,7 @@ const chapter: Chapter = {
       solution: [String.raw`Inner: $\int_0^2 1\,dy = 2$.`, String.raw`Outer: $\int_0^1 2\,dx = 2$.`, String.raw`It is the area of a $1$ by $2$ rectangle.`],
     },
     {
-      type: 'mcq', level: 'easy', id: 'int-m8',
+      type: 'mcq', level: 'medium', id: 'int-m8',
       prompt: String.raw`Changing the order of $\int_0^1\int_0^x f(x,y)\,dy\,dx$ gives`,
       choices: [String.raw`$\int_0^1\int_y^1 f(x,y)\,dx\,dy$`, String.raw`$\int_0^1\int_0^y f(x,y)\,dx\,dy$`, String.raw`$\int_0^1\int_0^1 f(x,y)\,dx\,dy$`, String.raw`$\int_0^1\int_1^y f(x,y)\,dx\,dy$`],
       answer: 0,
@@ -212,7 +212,7 @@ const chapter: Chapter = {
       solution: [String.raw`$\int_0^t e^{-2x}\,dx = \left[-\frac{e^{-2x}}{2}\right]_0^t = \frac{1}{2}-\frac{e^{-2t}}{2}$.`, String.raw`As $t\to\infty$, $e^{-2t}\to 0$.`, String.raw`So the value is $\frac{1}{2}$.`],
     },
     {
-      type: 'mcq', level: 'easy', id: 'int-m10',
+      type: 'mcq', level: 'medium', id: 'int-m10',
       prompt: String.raw`$\int_0^1\frac{dx}{x}$`,
       choices: [String.raw`equals $1$`, String.raw`equals $0$`, String.raw`diverges`, String.raw`equals $-1$`],
       answer: 2,
@@ -234,13 +234,13 @@ const chapter: Chapter = {
     },
     // ---------- Short ----------
     {
-      type: 'short', level: 'medium', id: 'int-s1',
+      type: 'short', level: 'easy', id: 'int-s1',
       prompt: String.raw`Find $\int_0^1(3x^2+2x)\,dx$.`,
       answer: '2',
       solution: [String.raw`Antiderivative: $x^3+x^2$.`, String.raw`At $x=1$: $1+1 = 2$. At $x=0$: $0$.`, String.raw`Answer: $2-0 = 2$.`],
     },
     {
-      type: 'short', level: 'medium', id: 'int-s2',
+      type: 'short', level: 'easy', id: 'int-s2',
       prompt: String.raw`Find $\int_0^{\pi/2}\cos x\,dx$.`,
       answer: '1',
       solution: [String.raw`$\int\cos x\,dx = \sin x$.`, String.raw`$\sin\frac{\pi}{2}-\sin 0 = 1-0 = 1$.`],
@@ -253,7 +253,7 @@ const chapter: Chapter = {
       solution: [String.raw`Take $u=x$, $dv=\cos x\,dx$. Then $du=dx$, $v=\sin x$.`, String.raw`$\int x\cos x\,dx = x\sin x-\int\sin x\,dx$.`, String.raw`$\int\sin x\,dx = -\cos x$, so $-\int\sin x\,dx = +\cos x$.`, String.raw`Answer: $x\sin x+\cos x+C$.`],
     },
     {
-      type: 'short', level: 'medium', id: 'int-s4',
+      type: 'short', level: 'hard', id: 'int-s4',
       prompt: String.raw`Find $\int_0^{\pi/2}\frac{\sqrt{\sin x}}{\sqrt{\sin x}+\sqrt{\cos x}}\,dx$.`,
       answer: 'pi/4',
       hint: String.raw`Use $\int_0^a f(x)\,dx = \int_0^a f(a-x)\,dx$.`,
@@ -267,13 +267,13 @@ const chapter: Chapter = {
       solution: [String.raw`Take $u=x$, $dv=e^{-x}dx$. Then $du=dx$, $v=-e^{-x}$.`, String.raw`$\int_0^1 xe^{-x}dx = \big[-xe^{-x}\big]_0^1+\int_0^1 e^{-x}dx$.`, String.raw`$\big[-xe^{-x}\big]_0^1 = -e^{-1}-0 = -\frac{1}{e}$.`, String.raw`$\int_0^1 e^{-x}dx = \big[-e^{-x}\big]_0^1 = -\frac{1}{e}+1$.`, String.raw`Total: $-\frac{1}{e}+1-\frac{1}{e} = 1-\frac{2}{e}$.`],
     },
     {
-      type: 'short', level: 'medium', id: 'int-s6',
+      type: 'short', level: 'easy', id: 'int-s6',
       prompt: String.raw`Find $\int_0^{\pi/2}\sin^3 x\,dx$.`,
       answer: '2/3',
       solution: [String.raw`$n=3$ is odd, so Wallis gives $\frac{n-1}{n}\cdots\frac{2}{3}\cdot 1$.`, String.raw`For $n=3$ that is just $\frac{2}{3}\cdot 1 = \frac{2}{3}$.`],
     },
     {
-      type: 'short', level: 'medium', id: 'int-s7',
+      type: 'short', level: 'easy', id: 'int-s7',
       prompt: String.raw`Find $\int_0^\infty x^4e^{-x}\,dx$.`,
       answer: '24',
       solution: [String.raw`This is $\Gamma(n)$ with $n-1=4$, so $n=5$.`, String.raw`$\Gamma(5) = 4! = 24$.`],
@@ -334,7 +334,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'long', level: 'hard', id: 'int-l2',
+      type: 'long', level: 'medium', id: 'int-l2',
       prompt: String.raw`Use the reduction formula $I_n = \frac{n-1}{n}I_{n-2}$ for $I_n=\int_0^{\pi/2}\sin^n x\,dx$.`,
       parts: [
         { prompt: String.raw`Find $\int_0^{\pi/2}\sin^2 x\,dx$.`, answer: 'pi/4' },
@@ -368,7 +368,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'long', level: 'hard', id: 'int-l4',
+      type: 'long', level: 'medium', id: 'int-l4',
       prompt: String.raw`Let $D$ be the disc $x^2+y^2\le 4$. Use polar coordinates.`,
       parts: [
         { prompt: String.raw`Find the area of $D$.`, answer: '4*pi' },
@@ -415,6 +415,200 @@ const chapter: Chapter = {
         String.raw`So the middle integral is $\frac{(1-x)^2}{2}$.`,
         String.raw`(c) $V = \int_0^1\frac{(1-x)^2}{2}dx$. Put $u=1-x$, $du=-dx$; $x=0\Rightarrow u=1$, $x=1\Rightarrow u=0$.`,
         String.raw`$V = \int_1^0\frac{u^2}{2}(-du) = \int_0^1\frac{u^2}{2}du = \frac{1}{2}\cdot\frac{1}{3} = \frac{1}{6}$.`,
+      ],
+    },
+    // ---------- Added: more practice ----------
+    {
+      type: 'mcq', level: 'hard', id: 'int-m13',
+      prompt: String.raw`$\int_0^{\pi/2}\sin^4 x\cos^2 x\,dx = $`,
+      choices: [String.raw`$\frac{\pi}{32}$`, String.raw`$\frac{\pi}{16}$`, String.raw`$\frac{3\pi}{32}$`, String.raw`$\frac{1}{16}$`],
+      answer: 0,
+      solution: [
+        String.raw`Write $\cos^2 x = 1-\sin^2 x$: the integrand is $\sin^4 x-\sin^6 x$.`,
+        String.raw`So the integral is $I_4-I_6$ with $I_n = \int_0^{\pi/2}\sin^n x\,dx$.`,
+        String.raw`Wallis: $I_4 = \frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{3\pi}{16}$ and $I_6 = \frac{5}{6}\cdot\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{5\pi}{32}$.`,
+        String.raw`$I_4-I_6 = \frac{6\pi}{32}-\frac{5\pi}{32} = \frac{\pi}{32}$.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard', id: 'int-m14',
+      prompt: String.raw`$\int_0^1\int_0^{\sqrt{1-x^2}}(x^2+y^2)\,dy\,dx = $`,
+      choices: [String.raw`$\frac{\pi}{8}$`, String.raw`$\frac{\pi}{4}$`, String.raw`$\frac{\pi}{2}$`, String.raw`$\frac{1}{4}$`],
+      answer: 0,
+      solution: [
+        String.raw`The region is $0\le x\le 1$, $0\le y\le\sqrt{1-x^2}$: the quarter of the unit disc in the first quadrant.`,
+        String.raw`In polar form: $0\le r\le 1$, $0\le\theta\le\frac{\pi}{2}$, with $x^2+y^2 = r^2$ and $dy\,dx = r\,dr\,d\theta$.`,
+        String.raw`Integral $= \int_0^{\pi/2}\int_0^1 r^2\cdot r\,dr\,d\theta = \int_0^{\pi/2}\left[\frac{r^4}{4}\right]_0^1 d\theta$.`,
+        String.raw`$= \frac{1}{4}\cdot\frac{\pi}{2} = \frac{\pi}{8}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard', id: 'int-s14',
+      prompt: String.raw`By changing the order of integration, find $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$.`,
+      answer: '(e - 1)/2',
+      hint: String.raw`$e^{y^2}$ has no simple antiderivative in $y$, so integrate in $x$ first.`,
+      solution: [
+        String.raw`Region: $0\le x\le 1$, $x\le y\le 1$. This is the triangle with corners $(0,0)$, $(0,1)$, $(1,1)$.`,
+        String.raw`With horizontal strips: $y$ goes from $0$ to $1$, and $x$ goes from $0$ to $y$.`,
+        String.raw`New integral: $\int_0^1\int_0^y e^{y^2}\,dx\,dy = \int_0^1 y\,e^{y^2}\,dy$.`,
+        String.raw`Put $u=y^2$, $du = 2y\,dy$: $\frac{1}{2}\int_0^1 e^u\,du = \frac{1}{2}(e-1)$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard', id: 'int-s15',
+      prompt: String.raw`Find $\int_0^{\pi}x\sin^2 x\,dx$.`,
+      answer: 'pi^2/4',
+      hint: String.raw`Use $\int_0^a f(x)\,dx = \int_0^a f(a-x)\,dx$ with $a=\pi$.`,
+      solution: [
+        String.raw`Call it $I$. Replace $x$ by $\pi-x$: $\sin^2(\pi-x) = \sin^2 x$.`,
+        String.raw`$I = \int_0^\pi(\pi-x)\sin^2 x\,dx = \pi\int_0^\pi\sin^2 x\,dx-I$.`,
+        String.raw`So $2I = \pi\int_0^\pi\sin^2 x\,dx$.`,
+        String.raw`$\int_0^\pi\sin^2 x\,dx = 2\int_0^{\pi/2}\sin^2 x\,dx = 2\cdot\frac{\pi}{4} = \frac{\pi}{2}$.`,
+        String.raw`$2I = \pi\cdot\frac{\pi}{2}$, so $I = \frac{\pi^2}{4}$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard', id: 'int-l7',
+      prompt: String.raw`Let $R$ be the region between the curves $y=x^2$ and $y=x$ (they meet at $x=0$ and $x=1$). Use $\iint_R f\,dA = \int_0^1\int_{x^2}^{x}f\,dy\,dx$.`,
+      parts: [
+        { prompt: String.raw`Find the area of $R$.`, answer: '1/6' },
+        { prompt: String.raw`Find $\iint_R x\,dA$.`, answer: '1/12' },
+        { prompt: String.raw`Find $\iint_R y\,dA$.`, answer: '1/15' },
+        { prompt: String.raw`The centroid has $\bar x = \dfrac{\iint_R x\,dA}{\text{area}}$. Find $\bar x$.`, answer: '1/2' },
+      ],
+      solution: [
+        String.raw`For $0<x<1$, $x^2<x$, so $y$ runs from $x^2$ (bottom) to $x$ (top).`,
+        String.raw`(a) Area $= \int_0^1(x-x^2)\,dx = \frac{1}{2}-\frac{1}{3} = \frac{1}{6}$.`,
+        String.raw`(b) Inner: $\int_{x^2}^{x}x\,dy = x(x-x^2) = x^2-x^3$. Outer: $\int_0^1(x^2-x^3)\,dx = \frac{1}{3}-\frac{1}{4} = \frac{1}{12}$.`,
+        String.raw`(c) Inner: $\int_{x^2}^{x}y\,dy = \left[\frac{y^2}{2}\right]_{x^2}^{x} = \frac{x^2-x^4}{2}$.`,
+        String.raw`Outer: $\frac{1}{2}\int_0^1(x^2-x^4)\,dx = \frac{1}{2}\left(\frac{1}{3}-\frac{1}{5}\right) = \frac{1}{2}\cdot\frac{2}{15} = \frac{1}{15}$.`,
+        String.raw`(d) $\bar x = \frac{1/12}{1/6} = \frac{6}{12} = \frac{1}{2}$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard', id: 'int-l8',
+      prompt: String.raw`More beta and gamma. Use $\Gamma(n+1) = n\Gamma(n)$, $\Gamma(\frac{1}{2}) = \sqrt\pi$ and $B(m,n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$.`,
+      parts: [
+        { prompt: String.raw`Find $\Gamma\!\left(\frac{7}{2}\right)$.`, answer: '15*sqrt(pi)/8' },
+        { prompt: String.raw`Find $\int_0^\infty x^6e^{-2x}\,dx$.`, answer: '45/8' },
+        { prompt: String.raw`Find $B\!\left(\frac{1}{2},\frac{1}{2}\right) = \int_0^1\frac{dx}{\sqrt{x(1-x)}}$.`, answer: 'pi' },
+      ],
+      solution: [
+        String.raw`(a) $\Gamma(\frac{7}{2}) = \frac{5}{2}\Gamma(\frac{5}{2}) = \frac{5}{2}\cdot\frac{3}{2}\Gamma(\frac{3}{2}) = \frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\Gamma(\frac{1}{2})$.`,
+        String.raw`$= \frac{15}{8}\sqrt\pi$.`,
+        String.raw`(b) Put $t = 2x$, so $x = \frac{t}{2}$ and $dx = \frac{dt}{2}$; limits stay $0$ to $\infty$.`,
+        String.raw`$\int_0^\infty\left(\frac{t}{2}\right)^6e^{-t}\frac{dt}{2} = \frac{1}{2^7}\int_0^\infty t^6e^{-t}\,dt = \frac{\Gamma(7)}{128} = \frac{720}{128}$.`,
+        String.raw`$\frac{720}{128} = \frac{45}{8}$ (divide by $16$).`,
+        String.raw`(c) $B(\frac{1}{2},\frac{1}{2}) = \frac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{2})}{\Gamma(1)} = \frac{\sqrt\pi\cdot\sqrt\pi}{1} = \pi$.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: 'Fundamental theorem (definite integral)', back: String.raw`If $F' = f$, then $\int_a^b f(x)\,dx = F(b)-F(a)$. It is the signed area between the curve and the x-axis.` },
+    { front: String.raw`The "$a - x$" property`, back: String.raw`$\int_0^a f(x)\,dx = \int_0^a f(a-x)\,dx$. Use it when replacing $x$ by $a-x$ swaps $\sin$ and $\cos$, then add the two forms.` },
+    { front: 'Even and odd functions over [−a, a]', back: String.raw`Even: $\int_{-a}^a f = 2\int_0^a f$. Odd: $\int_{-a}^a f = 0$.` },
+    { front: String.raw`Reduction formula for $I_n = \int_0^{\pi/2}\sin^n x\,dx$`, back: String.raw`$I_n = \frac{n-1}{n}I_{n-2}$, with $I_0 = \frac{\pi}{2}$, $I_1 = 1$. The same holds for $\cos^n x$.` },
+    { front: 'Wallis formula', back: String.raw`$n$ even: $\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac{1}{2}\cdot\frac{\pi}{2}$. $n$ odd: $\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdots\frac{2}{3}\cdot 1$ (no $\pi$).` },
+    { front: 'Improper integral', back: String.raw`Infinite limit or a function that blows up: replace the bad end by $t$ and take a limit. A finite limit means it converges; otherwise it diverges. E.g. $\int_0^1\frac{dx}{x}$ diverges.` },
+    { front: 'Gamma function', back: String.raw`$\Gamma(n) = \int_0^\infty e^{-x}x^{n-1}\,dx$ ($n>0$). $\Gamma(n+1) = n\Gamma(n)$, $\Gamma(n+1) = n!$, $\Gamma(1) = 1$, $\Gamma(\frac{1}{2}) = \sqrt\pi$.` },
+    { front: 'Beta function', back: String.raw`$B(m,n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$, and $B(m,n) = B(n,m)$.` },
+    { front: 'Beta in trig form', back: String.raw`$\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta = \frac{1}{2}B(m,n)$.` },
+    { front: 'Common mistake in gamma questions', back: String.raw`$\int_0^\infty x^k e^{-x}dx = \Gamma(k+1)$, not $\Gamma(k)$. Match the power to $n-1$.` },
+    { front: 'How do you change the order of integration?', back: String.raw`Sketch the region from the given limits. Then switch strips (vertical $\leftrightarrow$ horizontal) and read the new limits off the sketch: outer limits are numbers, inner limits are curves.` },
+    { front: 'Polar double integrals', back: String.raw`$x = r\cos\theta$, $y = r\sin\theta$, $x^2+y^2 = r^2$ and $dx\,dy = r\,dr\,d\theta$. Forgetting the extra $r$ is the most common mistake.` },
+    { front: 'Volume by a triple integral', back: String.raw`$V = \iiint_V dz\,dy\,dx$. Work from the inside out: $z$ limits (surfaces), then $y$ (curves), then $x$ (numbers). Tetrahedron $x+y+z\le 1$ in the first octant: $V = \frac{1}{6}$.` },
+  ],
+  examSet: [
+    {
+      id: 'int-ex1', marks: 5,
+      prompt: String.raw`Evaluate $\displaystyle\int_0^{\pi/4}\log(1+\tan x)\,dx$.`,
+      model: String.raw`Call the integral $I$. Use $\int_0^a f(x)\,dx = \int_0^a f(a-x)\,dx$ with $a = \frac{\pi}{4}$.
+$\tan\left(\frac{\pi}{4}-x\right) = \dfrac{1-\tan x}{1+\tan x}$, so $1+\tan\left(\frac{\pi}{4}-x\right) = \dfrac{2}{1+\tan x}$.
+$$I = \int_0^{\pi/4}\log\frac{2}{1+\tan x}\,dx = \int_0^{\pi/4}\log 2\,dx-\int_0^{\pi/4}\log(1+\tan x)\,dx = \frac{\pi}{4}\log 2-I.$$
+So $2I = \frac{\pi}{4}\log 2$ and $I = \frac{\pi}{8}\log 2$.`,
+      points: [
+        String.raw`Uses the property $\int_0^a f(x)\,dx = \int_0^a f(a-x)\,dx$`,
+        String.raw`Simplifies $1+\tan(\frac{\pi}{4}-x) = \frac{2}{1+\tan x}$`,
+        String.raw`Splits the log to get $\frac{\pi}{4}\log 2 - I$`,
+        String.raw`Final answer $\frac{\pi}{8}\log 2$`,
+      ],
+    },
+    {
+      id: 'int-ex2', marks: 5,
+      prompt: String.raw`Express $\displaystyle\int_0^1 x^{3/2}(1-x)^{1/2}\,dx$ as a beta function and evaluate it.`,
+      model: String.raw`Compare with $B(m,n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx$: $m-1 = \frac{3}{2}$ gives $m = \frac{5}{2}$; $n-1 = \frac{1}{2}$ gives $n = \frac{3}{2}$.
+$$\int_0^1 x^{3/2}(1-x)^{1/2}\,dx = B\left(\tfrac{5}{2},\tfrac{3}{2}\right) = \frac{\Gamma(\frac{5}{2})\Gamma(\frac{3}{2})}{\Gamma(4)}.$$
+$\Gamma(\frac{3}{2}) = \frac{1}{2}\sqrt\pi$, $\Gamma(\frac{5}{2}) = \frac{3}{2}\cdot\frac{1}{2}\sqrt\pi = \frac{3}{4}\sqrt\pi$, $\Gamma(4) = 3! = 6$.
+Value $= \dfrac{\frac{3}{4}\sqrt\pi\cdot\frac{1}{2}\sqrt\pi}{6} = \dfrac{3\pi/8}{6} = \dfrac{\pi}{16}$.`,
+      points: [
+        String.raw`Identifies $m = \frac{5}{2}$, $n = \frac{3}{2}$`,
+        'Writes the beta–gamma relation',
+        String.raw`$\Gamma(\frac{3}{2}) = \frac{\sqrt\pi}{2}$ and $\Gamma(\frac{5}{2}) = \frac{3\sqrt\pi}{4}$`,
+        String.raw`$\Gamma(4) = 6$`,
+        String.raw`Final answer $\frac{\pi}{16}$`,
+      ],
+    },
+    {
+      id: 'int-ex3', marks: 5,
+      prompt: String.raw`By changing to polar coordinates, evaluate $\displaystyle\int_0^\infty\int_0^\infty e^{-(x^2+y^2)}\,dx\,dy$.`,
+      model: String.raw`The region $x\ge 0$, $y\ge 0$ is the whole first quadrant: $0\le r<\infty$, $0\le\theta\le\frac{\pi}{2}$.
+$x^2+y^2 = r^2$ and $dx\,dy = r\,dr\,d\theta$.
+$$I = \int_0^{\pi/2}\int_0^\infty e^{-r^2}r\,dr\,d\theta.$$
+Inner: put $u = r^2$, $du = 2r\,dr$: $\int_0^\infty e^{-r^2}r\,dr = \frac{1}{2}\int_0^\infty e^{-u}\,du = \frac{1}{2}$.
+Outer: $I = \frac{1}{2}\cdot\frac{\pi}{2} = \frac{\pi}{4}$.
+(So $\int_0^\infty e^{-x^2}dx = \frac{\sqrt\pi}{2}$, since $I$ is its square.)`,
+      points: [
+        String.raw`Polar limits $0\le r<\infty$, $0\le\theta\le\frac{\pi}{2}$`,
+        String.raw`Uses $dx\,dy = r\,dr\,d\theta$ and $x^2+y^2 = r^2$`,
+        String.raw`Inner integral equals $\frac{1}{2}$`,
+        String.raw`Final answer $\frac{\pi}{4}$`,
+      ],
+    },
+    {
+      id: 'int-ex4', marks: 15,
+      prompt: String.raw`(a) Obtain a reduction formula for $J_n = \displaystyle\int_0^{\pi/2}\cos^n x\,dx$ ($n\ge 2$) and write down $J_0$ and $J_1$. [8]
+(b) Using it with a suitable substitution, evaluate $\displaystyle\int_0^1\frac{x^6}{\sqrt{1-x^2}}\,dx$. [7]`,
+      model: String.raw`(a) Write $\cos^n x = \cos^{n-1}x\cdot\cos x$. Parts with $u = \cos^{n-1}x$, $dv = \cos x\,dx$: $du = -(n-1)\cos^{n-2}x\sin x\,dx$, $v = \sin x$.
+$$J_n = \big[\cos^{n-1}x\sin x\big]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\cos^{n-2}x\sin^2 x\,dx.$$
+The bracket is $0$ ($\cos\frac{\pi}{2} = 0$, $\sin 0 = 0$).
+With $\sin^2 x = 1-\cos^2 x$: $J_n = (n-1)J_{n-2}-(n-1)J_n$.
+So $nJ_n = (n-1)J_{n-2}$, i.e. $J_n = \dfrac{n-1}{n}J_{n-2}$.
+$J_0 = \frac{\pi}{2}$, $J_1 = \big[\sin x\big]_0^{\pi/2} = 1$.
+
+(b) Put $x = \sin\theta$, $dx = \cos\theta\,d\theta$; $x = 0\Rightarrow\theta = 0$, $x = 1\Rightarrow\theta = \frac{\pi}{2}$.
+$\sqrt{1-x^2} = \cos\theta$, so the integral becomes $\int_0^{\pi/2}\frac{\sin^6\theta}{\cos\theta}\cos\theta\,d\theta = \int_0^{\pi/2}\sin^6\theta\,d\theta$.
+This has the same value as $J_6$: $\frac{5}{6}\cdot\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2} = \frac{15}{48}\cdot\frac{\pi}{2} = \frac{5\pi}{32}$.`,
+      points: [
+        '(a) Correct choice of parts and du, v',
+        '(a) Shows the boundary term is 0',
+        String.raw`(a) Uses $\sin^2 x = 1-\cos^2 x$ and rearranges`,
+        String.raw`(a) $J_n = \frac{n-1}{n}J_{n-2}$ with $J_0 = \frac{\pi}{2}$, $J_1 = 1$`,
+        String.raw`(b) Substitution $x = \sin\theta$ with new limits`,
+        String.raw`(b) Reduces to $\int_0^{\pi/2}\sin^6\theta\,d\theta$`,
+        String.raw`(b) Final answer $\frac{5\pi}{32}$`,
+      ],
+    },
+    {
+      id: 'int-ex5', marks: 15,
+      prompt: String.raw`(a) Change the order of integration in $\displaystyle\int_0^2\int_{y/2}^{1}e^{x^2}\,dx\,dy$ and hence evaluate it. [7]
+(b) Evaluate $\displaystyle\int_0^1\int_0^{1-x}\int_0^{1-x-y}x\,dz\,dy\,dx$. [8]`,
+      model: String.raw`(a) Region: $0\le y\le 2$, $\frac{y}{2}\le x\le 1$. It is bounded by the line $y = 2x$, the line $x = 1$ and the x-axis: the triangle with corners $(0,0)$, $(1,0)$, $(1,2)$.
+With vertical strips: $x$ from $0$ to $1$, and $y$ from $0$ to $2x$.
+$$\int_0^1\int_0^{2x}e^{x^2}\,dy\,dx = \int_0^1 2x\,e^{x^2}\,dx.$$
+Put $u = x^2$, $du = 2x\,dx$: $\int_0^1 e^u\,du = e-1$.
+
+(b) Innermost: $\int_0^{1-x-y}x\,dz = x(1-x-y)$.
+Middle: with $c = 1-x$, $\int_0^{c}x(c-y)\,dy = x\left[cy-\frac{y^2}{2}\right]_0^c = \frac{xc^2}{2} = \frac{x(1-x)^2}{2}$.
+Outer: $\frac{1}{2}\int_0^1 x(1-x)^2\,dx = \frac{1}{2}B(2,3) = \frac{1}{2}\cdot\frac{1!\,2!}{4!} = \frac{1}{2}\cdot\frac{1}{12} = \frac{1}{24}$.
+(Check: $\int_0^1(x-2x^2+x^3)\,dx = \frac{1}{2}-\frac{2}{3}+\frac{1}{4} = \frac{1}{12}$.)`,
+      points: [
+        '(a) Sketches or describes the triangular region correctly',
+        String.raw`(a) New limits $0\le x\le 1$, $0\le y\le 2x$`,
+        String.raw`(a) Inner integral gives $2xe^{x^2}$`,
+        String.raw`(a) Final answer $e-1$`,
+        String.raw`(b) Innermost integral $x(1-x-y)$`,
+        String.raw`(b) Middle integral $\frac{x(1-x)^2}{2}$`,
+        String.raw`(b) Final answer $\frac{1}{24}$`,
       ],
     },
   ],

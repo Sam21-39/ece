@@ -410,7 +410,7 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
       solution: [String.raw`Ice occupies more volume than the same mass of water, so increased pressure favours the liquid and lowers the melting point.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'thermodynamics-q10',
       prompt: String.raw`For $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$, $\Delta H < 0$. The yield of $\ce{NH3}$ increases with`,
       choices: ['higher T and lower p', 'lower T and higher p', 'higher T and higher p', 'lower T and lower p'],
@@ -420,7 +420,7 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
 
     // ── Short ──
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'thermodynamics-q11',
       prompt: String.raw`A gas absorbs $500$ J of heat and does $200$ J of work on the surroundings. Find $\Delta U$.`,
       answer: '300',
@@ -447,7 +447,7 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
       solution: [String.raw`$\Delta n_g = 2 - (1 + 3) = -2$.`, String.raw`$\Delta H - \Delta U = \Delta n_g RT = -2 \times 8.314 \times 298 = -4955$ J/mol $= -4.96$ kJ/mol.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'thermodynamics-q14',
       prompt: String.raw`Find the entropy of fusion of ice. $\Delta H_{\text{fus}} = 6.01$ kJ/mol at $273$ K.`,
       answer: '22.01',
@@ -465,7 +465,7 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
       solution: [String.raw`$\Delta S = nC_p\ln(T_2/T_1) = 75.3\ln(348/298)$.`, String.raw`$= 75.3 \times 0.1551 = 11.68$ J/K.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'thermodynamics-q16',
       prompt: String.raw`A Carnot engine works between $500$ K and $300$ K. Find its efficiency as a percentage.`,
       answer: '40',
@@ -500,7 +500,7 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
       solution: [String.raw`$\Delta G^\circ = -RT\ln K = -8.314 \times 298 \times \ln 1000$.`, String.raw`$= -2477.6 \times 6.908 = -17115$ J/mol $= -17.1$ kJ/mol.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'thermodynamics-q20',
       prompt: String.raw`The relation $F = C - P + 2$ is known as the Gibbs ______. (two words)`,
       answer: 'phase rule',
@@ -593,6 +593,218 @@ At a two-component eutectic point (solid A + solid B + liquid): $F' = 2 - 3 + 1 
         String.raw`(c) $1/T_2 = 1/373 - R\ln 0.7/\Delta H = 0.0026810 + 8.314 \times 0.3567/40700 = 0.0027539$, $T_2 = 363.1$ K.`,
         String.raw`(d) See the model answer.`,
       ],
+    },
+    // ── Added: more practice across levels ──
+    {
+      type: 'mcq', level: 'medium',
+      id: 'thermodynamics-q25',
+      prompt: String.raw`A gas expands from $5$ L to $15$ L against a constant outside pressure of $2$ atm. The work done on the gas is`,
+      choices: ['$-2026.5$ J', '$+2026.5$ J', '$-1013.3$ J', '$-20.27$ J'],
+      answer: 0,
+      solution: [String.raw`$\Delta V = 15 - 5 = 10$ L $= 0.010\ \text{m}^3$; $p_{\text{ext}} = 2 \times 101325 = 202650$ Pa.`, String.raw`$w = -p_{\text{ext}}\Delta V = -202650 \times 0.010 = -2026.5$ J.`, String.raw`Negative because the gas does work on the surroundings. Check in L atm: $-2 \times 10 = -20$ L atm, and $1$ L atm $= 101.3$ J, so $-2026$ J. ✓`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'thermodynamics-q26',
+      prompt: String.raw`Enthalpies of combustion: graphite $-393.5$ kJ/mol, diamond $-395.4$ kJ/mol. Use Hess's law to find $\Delta H$ for $\ce{C(graphite) -> C(diamond)}$.`,
+      answer: '1.9',
+      unit: 'kJ/mol',
+      tol: 0.01,
+      solution: [String.raw`(1) $\ce{C(graphite) + O2 -> CO2}$, $\Delta H_1 = -393.5$. (2) $\ce{C(diamond) + O2 -> CO2}$, $\Delta H_2 = -395.4$.`, String.raw`Target = (1) minus (2): $\ce{C(graphite) -> C(diamond)}$.`, String.raw`$\Delta H = -393.5 - (-395.4) = +1.9$ kJ/mol (endothermic: graphite is the more stable form).`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'thermodynamics-q27',
+      prompt: String.raw`$\Delta_f G^\circ(\ce{NO2, g}) = 51.3$ kJ/mol and $\Delta_f G^\circ(\ce{N2O4, g}) = 97.9$ kJ/mol. Find $\Delta G^\circ$ for $\ce{2NO2(g) -> N2O4(g)}$.`,
+      answer: '-4.7',
+      unit: 'kJ/mol',
+      tol: 0.01,
+      solution: [String.raw`$\Delta G^\circ = \sum \Delta_f G^\circ(\text{products}) - \sum \Delta_f G^\circ(\text{reactants})$.`, String.raw`$= 97.9 - 2(51.3) = 97.9 - 102.6 = -4.7$ kJ/mol.`, String.raw`Negative, so the dimerisation is spontaneous under standard conditions.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'thermodynamics-q28',
+      prompt: String.raw`For $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ at $700$ K, $K_c = 0.5$ (concentrations in mol/L). Find $K_p$ (pressures in atm, $R = 0.0821$ L atm mol$^{-1}$K$^{-1}$). (Type like 1.5e-4.)`,
+      answer: '1.514e-4',
+      tol: 0.01,
+      solution: [String.raw`$\Delta n_g = 2 - 4 = -2$.`, String.raw`$RT = 0.0821 \times 700 = 57.47$.`, String.raw`$K_p = K_c(RT)^{\Delta n_g} = 0.5 \times (57.47)^{-2} = 0.5/3303 = 1.51 \times 10^{-4}$.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'thermodynamics-q29',
+      prompt: String.raw`$1$ mol of an ideal gas at $300$ K expands isothermally from $10$ atm to $1$ atm against a constant outside pressure of $1$ atm (irreversible). Find $w$ in joule.`,
+      hint: String.raw`$w = -p_{\text{ext}}(V_2 - V_1)$ with $V = nRT/p$. Pressures cancel nicely if you keep them in atm ratios.`,
+      answer: '-2244.8',
+      unit: 'J',
+      tol: 0.01,
+      solution: [String.raw`$V_1 = nRT/p_1$, $V_2 = nRT/p_2$, and $p_{\text{ext}} = p_2 = 1$ atm.`, String.raw`$w = -p_{\text{ext}}(V_2 - V_1) = -p_2\,nRT\left(\dfrac{1}{p_2} - \dfrac{1}{p_1}\right) = -nRT\left(1 - \dfrac{p_2}{p_1}\right)$.`, String.raw`$w = -1 \times 8.314 \times 300 \times (1 - 0.1) = -2244.8$ J.`, String.raw`Compare: the reversible path gives $-nRT\ln 10 = -5743$ J. Reversible expansion gets the most work out.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'thermodynamics-q30',
+      prompt: String.raw`For a process, $\Delta H = -20$ kJ/mol and $\Delta S = -80$ J K$^{-1}$mol$^{-1}$ (both constant). Which statement is correct?`,
+      choices: ['It is spontaneous at $300$ K', 'It is not spontaneous at $300$ K, but is spontaneous below $250$ K', 'It is not spontaneous at $300$ K, but is spontaneous above $250$ K', 'It is at equilibrium at $300$ K'],
+      answer: 1,
+      solution: [String.raw`At $300$ K: $\Delta G = -20000 - 300(-80) = -20000 + 24000 = +4000$ J/mol $> 0$. Not spontaneous.`, String.raw`$\Delta G = 0$ at $T = \Delta H/\Delta S = 20000/80 = 250$ K.`, String.raw`Both negative (case 3): spontaneous only at low $T$, i.e. below $250$ K.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'thermodynamics-q31',
+      prompt: String.raw`The equilibrium constant of a reaction doubles when the temperature rises from $298$ K to $308$ K. Find $\Delta H^\circ$ in kJ/mol (assume it is constant).`,
+      answer: '52.89',
+      unit: 'kJ/mol',
+      tol: 0.01,
+      solution: [String.raw`van't Hoff: $\ln\dfrac{K_2}{K_1} = -\dfrac{\Delta H^\circ}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right) = \dfrac{\Delta H^\circ}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$.`, String.raw`$\dfrac{1}{298} - \dfrac{1}{308} = 0.0033557 - 0.0032468 = 1.0895 \times 10^{-4}\ \text{K}^{-1}$.`, String.raw`$\Delta H^\circ = \dfrac{R\ln 2}{1.0895 \times 10^{-4}} = \dfrac{8.314 \times 0.6931}{1.0895 \times 10^{-4}} = 52890$ J/mol $= 52.9$ kJ/mol.`, String.raw`Positive: $K$ rises with $T$, so the reaction is endothermic.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'thermodynamics-q32',
+      prompt: String.raw`Water boils at $373$ K under $1$ atm and $\Delta H_{\text{vap}} = 40.7$ kJ/mol. Estimate the vapour pressure of water at $353$ K, in atm.`,
+      answer: '0.4754',
+      unit: 'atm',
+      tol: 0.01,
+      solution: [String.raw`Clausius–Clapeyron: $\ln\dfrac{p_2}{p_1} = \dfrac{\Delta H_{\text{vap}}}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$ with $T_1 = 373$, $p_1 = 1$ atm, $T_2 = 353$.`, String.raw`$\dfrac{1}{373} - \dfrac{1}{353} = 0.0026810 - 0.0028329 = -1.519 \times 10^{-4}$.`, String.raw`$\ln p_2 = \dfrac{40700}{8.314} \times (-1.519 \times 10^{-4}) = -0.7436$.`, String.raw`$p_2 = e^{-0.7436} = 0.475$ atm.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'thermodynamics-q33',
+      prompt: String.raw`A salt water solution is in equilibrium with ice and with water vapour (only water freezes out and evaporates). Find the number of degrees of freedom.`,
+      answer: '1',
+      solution: [String.raw`Components: water and NaCl, so $C = 2$.`, String.raw`Phases: ice (solid), the salt solution (liquid), vapour (gas): $P = 3$.`, String.raw`$F = C - P + 2 = 2 - 3 + 2 = 1$. Fix the temperature and the pressure and the salt concentration are both fixed. (Compare pure water: $C = 1$, $P = 3$, $F = 0$, the triple point.)`],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'thermodynamics-q34',
+      prompt: String.raw`$1$ mol of water vaporises at its normal boiling point, $373$ K and $1$ atm. $\Delta H_{\text{vap}} = 40.7$ kJ/mol. Assume $\Delta H$ and $\Delta S$ do not change with temperature.`,
+      parts: [
+        { prompt: String.raw`(a) $\Delta S$ of the system, in J/K.`, answer: '109.12', unit: 'J/K', tol: 0.01 },
+        { prompt: String.raw`(b) $\Delta S$ of the universe at $373$ K, in J/K.`, answer: '0' },
+        { prompt: String.raw`(c) $\Delta G$ for vaporisation at $383$ K, in kJ/mol.`, answer: '-1.091', unit: 'kJ/mol', tol: 0.02 },
+        {
+          prompt: String.raw`(d) Explain why water boils by itself above $373$ K but not below it (at $1$ atm).`,
+          model: String.raw`Vaporisation has $\Delta H > 0$ (it opposes the change) and $\Delta S > 0$ (gas is far more disordered, which favours it). $\Delta G = \Delta H - T\Delta S$. At $373$ K the two terms are equal, $\Delta G = 0$: liquid and vapour are in equilibrium and $\Delta S_{\text{univ}} = 0$. Above $373$ K, $T\Delta S > \Delta H$, so $\Delta G < 0$ and boiling is spontaneous. Below $373$ K, $\Delta G > 0$, so the liquid does not boil (the reverse, condensation, is favoured at $1$ atm).`,
+          points: [String.raw`$\Delta H > 0$ opposes, $\Delta S > 0$ favours`, String.raw`At $373$ K, $\Delta G = 0$: equilibrium`, String.raw`Above $373$ K, $T\Delta S > \Delta H$, $\Delta G < 0$`, String.raw`Below $373$ K, $\Delta G > 0$, no boiling`],
+        },
+      ],
+      solution: [
+        String.raw`(a) Reversible phase change: $\Delta S_{\text{sys}} = \Delta H/T = 40700/373 = 109.1$ J/K.`,
+        String.raw`(b) The surroundings lose the same heat at the same $T$: $\Delta S_{\text{surr}} = -40700/373 = -109.1$ J/K. Sum $= 0$ (a reversible process at equilibrium).`,
+        String.raw`(c) $\Delta G = \Delta H - T\Delta S = 40700 - 383 \times 109.12 = 40700 - 41791 = -1091$ J/mol $= -1.09$ kJ/mol.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'thermodynamics-q35',
+      prompt: String.raw`At $298$ K: $\Delta_c H(\ce{CH4, g}) = -890.3$ kJ/mol, $\Delta_f H(\ce{CO2, g}) = -393.5$ kJ/mol, $\Delta_f H(\ce{H2O, l}) = -285.8$ kJ/mol. $R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$.`,
+      parts: [
+        { prompt: String.raw`(a) Find $\Delta_f H$ of $\ce{CH4(g)}$ in kJ/mol.`, answer: '-74.8', unit: 'kJ/mol', tol: 0.01 },
+        { prompt: String.raw`(b) Find $\Delta U$ for the formation $\ce{C(s) + 2H2(g) -> CH4(g)}$, in kJ/mol.`, answer: '-72.32', unit: 'kJ/mol', tol: 0.01 },
+        { prompt: String.raw`(c) Find $\Delta U$ for the combustion $\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}$, in kJ/mol.`, answer: '-885.34', unit: 'kJ/mol', tol: 0.01 },
+        {
+          prompt: String.raw`(d) State Hess's law and say why it must be true.`,
+          model: String.raw`Hess's law: the enthalpy change of a reaction is the same whether it takes place in one step or in several steps; the overall $\Delta H$ is the sum of the $\Delta H$ values of the steps. It must hold because enthalpy is a state function: $\Delta H$ depends only on the initial and final states, not on the path. (Otherwise one could go round a cycle and create energy, breaking the first law.)`,
+          points: ['Same total ΔH for one step or many steps', 'Enthalpy is a state function, path-independent', 'Consistent with the first law (no energy from a cycle)'],
+        },
+      ],
+      solution: [
+        String.raw`(a) Combustion: $\Delta_c H = \Delta_f H(\ce{CO2}) + 2\Delta_f H(\ce{H2O}) - \Delta_f H(\ce{CH4})$ (the $\Delta_f H$ of $\ce{O2}$ is $0$). So $\Delta_f H(\ce{CH4}) = -393.5 + 2(-285.8) - (-890.3) = -393.5 - 571.6 + 890.3 = -74.8$ kJ/mol.`,
+        String.raw`(b) $\Delta n_g = 1 - 2 = -1$ (carbon is solid). $\Delta U = \Delta H - \Delta n_g RT = -74.8 - (-1)(8.314 \times 298/1000) = -74.8 + 2.48 = -72.32$ kJ/mol.`,
+        String.raw`(c) $\Delta n_g = 1 - 3 = -2$ (water is liquid). $\Delta U = -890.3 - (-2)(2.478) = -890.3 + 4.96 = -885.34$ kJ/mol.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+  ],
+
+  revision: [
+    { front: String.raw`First law`, back: String.raw`$\Delta U = q + w$. IUPAC signs: $q > 0$ heat into the system, $w > 0$ work done on the system.` },
+    { front: String.raw`Expansion work`, back: String.raw`Constant outside pressure: $w = -p_{\text{ext}}\Delta V$. Reversible isothermal ideal gas: $w = -nRT\ln(V_2/V_1)$.` },
+    { front: String.raw`$\Delta H$ and $\Delta U$`, back: String.raw`$H = U + pV$; $q_p = \Delta H$, $q_v = \Delta U$. For gas reactions $\Delta H = \Delta U + \Delta n_g RT$ (count gas moles only).` },
+    { front: String.raw`State vs path functions`, back: String.raw`State: $U, H, S, G, p, V, T$ (depend only on the state). Path: $q$ and $w$. Hess's law works because $H$ is a state function.` },
+    { front: String.raw`Entropy formulas`, back: String.raw`$\Delta S = q_{\text{rev}}/T$. Phase change: $\Delta H/T$. Isothermal gas: $nR\ln(V_2/V_1)$. Heating: $nC_p\ln(T_2/T_1)$.` },
+    { front: String.raw`Second and third laws`, back: String.raw`Second: $\Delta S_{\text{univ}} > 0$ for a spontaneous change. Third: $S = 0$ for a perfect crystal at $0$ K.` },
+    { front: String.raw`Carnot efficiency`, back: String.raw`$\eta = 1 - T_c/T_h$ (temperatures in kelvin). No real engine is more efficient.` },
+    { front: String.raw`Gibbs energy and spontaneity`, back: String.raw`$\Delta G = \Delta H - T\Delta S = -T\Delta S_{\text{univ}}$. $\Delta G < 0$ spontaneous, $= 0$ equilibrium, $> 0$ not spontaneous (constant $T$, $p$).` },
+    { front: String.raw`Crossover temperature`, back: String.raw`When $\Delta H$ and $\Delta S$ have the same sign, $\Delta G = 0$ at $T = \Delta H/\Delta S$. Common mistake: $\Delta H$ in kJ and $\Delta S$ in J; convert first.` },
+    { front: String.raw`Chemical potential`, back: String.raw`$\mu_i = (\partial G/\partial n_i)_{T,p,n_j}$, the partial molar Gibbs energy. Ideal gas: $\mu = \mu^\circ + RT\ln(p/p^\circ)$. Matter flows from high to low $\mu$.` },
+    { front: String.raw`$\Delta G$, $Q$ and $K$`, back: String.raw`$\Delta G = \Delta G^\circ + RT\ln Q$; at equilibrium $\Delta G^\circ = -RT\ln K$. $Q < K$ forward, $Q > K$ reverse.` },
+    { front: String.raw`$K_p$ and $K_c$; van't Hoff`, back: String.raw`$K_p = K_c(RT)^{\Delta n_g}$. $\ln\dfrac{K_2}{K_1} = -\dfrac{\Delta H^\circ}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.` },
+    { front: String.raw`Gibbs phase rule`, back: String.raw`$F = C - P + 2$. Water: area $F = 2$, curve $F = 1$, triple point ($0.01\,^\circ$C, $4.58$ mm Hg) $F = 0$. Condensed: $F' = C - P + 1$.` },
+    { front: String.raw`Clausius–Clapeyron`, back: String.raw`$\ln\dfrac{p_2}{p_1} = \dfrac{\Delta H_{\text{vap}}}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$. Lower pressure, lower boiling point.` },
+  ],
+
+  examSet: [
+    {
+      id: 'thermodynamics-ex1',
+      marks: 5,
+      prompt: String.raw`State the first law of thermodynamics. Derive the expression for the work done in the reversible isothermal expansion of $n$ mol of an ideal gas, and calculate $w$, $q$ and $\Delta U$ when $1$ mol expands reversibly from $2$ L to $20$ L at $300$ K.`,
+      model: String.raw`First law: energy can be neither created nor destroyed; for a closed system $\Delta U = q + w$.
+
+Reversible expansion: at every stage $p_{\text{ext}} = p = nRT/V$, so $dw = -p\,dV = -\dfrac{nRT}{V}dV$. At constant $T$,
+$$w = -nRT\int_{V_1}^{V_2}\frac{dV}{V} = -nRT\ln\frac{V_2}{V_1}$$
+
+Calculation: $w = -1 \times 8.314 \times 300 \times \ln(20/2) = -2494.2 \times 2.303 = -5743$ J.
+Ideal gas at constant $T$: $\Delta U = 0$, so $q = -w = +5743$ J.`,
+      points: [String.raw`States the first law, $\Delta U = q + w$`, String.raw`Uses $p_{\text{ext}} = nRT/V$ for a reversible path`, String.raw`Integrates to $w = -nRT\ln(V_2/V_1)$`, String.raw`$w = -5743$ J`, String.raw`$\Delta U = 0$, $q = +5743$ J`],
+    },
+    {
+      id: 'thermodynamics-ex2',
+      marks: 5,
+      prompt: String.raw`Show that $\Delta G = -T\Delta S_{\text{universe}}$ at constant temperature and pressure, and hence state the criteria of spontaneity in terms of $\Delta G$. Discuss the effect of temperature on spontaneity for the four sign combinations of $\Delta H$ and $\Delta S$.`,
+      model: String.raw`At constant $T$ and $p$ the surroundings receive heat $-\Delta H$ (of the system), so $\Delta S_{\text{surr}} = -\Delta H/T$. Then $\Delta S_{\text{univ}} = \Delta S - \Delta H/T$. Multiplying by $-T$: $-T\Delta S_{\text{univ}} = \Delta H - T\Delta S = \Delta G$ (since $G = H - TS$).
+
+Because $\Delta S_{\text{univ}} > 0$ for a spontaneous process: $\Delta G < 0$ spontaneous, $\Delta G = 0$ equilibrium, $\Delta G > 0$ non-spontaneous.
+
+(1) $\Delta H < 0$, $\Delta S > 0$: spontaneous at all $T$. (2) $\Delta H > 0$, $\Delta S < 0$: never spontaneous. (3) $\Delta H < 0$, $\Delta S < 0$: spontaneous below $T = \Delta H/\Delta S$. (4) $\Delta H > 0$, $\Delta S > 0$: spontaneous above $T = \Delta H/\Delta S$.`,
+      points: [String.raw`$\Delta S_{\text{surr}} = -\Delta H/T$`, String.raw`Derives $\Delta G = -T\Delta S_{\text{univ}}$`, String.raw`Criteria $\Delta G <, =, > 0$`, 'All four sign cases correct', String.raw`Crossover temperature $T = \Delta H/\Delta S$`],
+    },
+    {
+      id: 'thermodynamics-ex3',
+      marks: 5,
+      prompt: String.raw`Define phase, component and degree of freedom. State the Gibbs phase rule and apply it to (i) the triple point of water, (ii) a point on the vapour pressure curve of water, and (iii) $\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$ in a closed vessel.`,
+      model: String.raw`Phase: a homogeneous, physically distinct part of a system separated from others by a boundary. Component: the smallest number of independent chemical species needed to express the composition of every phase. Degree of freedom: the number of independent variables ($T$, $p$, composition) that can be changed without changing the number of phases.
+
+Phase rule: $F = C - P + 2$.
+(i) Triple point: $C = 1$, $P = 3$, $F = 0$ (invariant).
+(ii) Vapour pressure curve: $C = 1$, $P = 2$, $F = 1$ (univariant).
+(iii) Three species linked by one equilibrium: $C = 2$; two solids and a gas: $P = 3$; $F = 2 - 3 + 2 = 1$. At a given temperature the $\ce{CO2}$ pressure is fixed.`,
+      points: ['Correct definitions of phase, component, degree of freedom', String.raw`States $F = C - P + 2$`, String.raw`Triple point $F = 0$`, String.raw`Vapour pressure curve $F = 1$`, String.raw`$\ce{CaCO3}$ system $C = 2$, $P = 3$, $F = 1$`],
+    },
+    {
+      id: 'thermodynamics-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Define chemical potential. Starting from $\mu_i = \mu_i^\circ + RT\ln p_i$ for ideal gases, derive $\Delta G = \Delta G^\circ + RT\ln Q$ and hence $\Delta G^\circ = -RT\ln K$. [7]
+(b) For a gas reaction at $298$ K, $\Delta G^\circ = +5.0$ kJ/mol. Calculate $K$. Find $\Delta G$ when $Q = 0.01$ and say in which direction the reaction proceeds. [5]
+(c) State Le Chatelier's principle and predict the effect of increasing pressure on $\ce{N2O4(g) <=> 2NO2(g)}$. [3]`,
+      model: String.raw`(a) Chemical potential: $\mu_i = (\partial G/\partial n_i)_{T,p,n_j}$, the change in Gibbs energy per mole of $i$ added at constant $T$, $p$ and other amounts.
+For $a\ce{A} + b\ce{B} \ce{<=>} c\ce{C} + d\ce{D}$: $\Delta G = c\mu_C + d\mu_D - a\mu_A - b\mu_B$.
+Substitute $\mu_i = \mu_i^\circ + RT\ln p_i$:
+$\Delta G = (c\mu_C^\circ + d\mu_D^\circ - a\mu_A^\circ - b\mu_B^\circ) + RT(c\ln p_C + d\ln p_D - a\ln p_A - b\ln p_B)$
+$$\Delta G = \Delta G^\circ + RT\ln\frac{p_C^c\,p_D^d}{p_A^a\,p_B^b} = \Delta G^\circ + RT\ln Q$$
+At equilibrium $\Delta G = 0$ and $Q = K$, so $\Delta G^\circ = -RT\ln K$.
+
+(b) $\ln K = -\dfrac{5000}{8.314 \times 298} = -2.018$, $K = e^{-2.018} = 0.133$.
+$\Delta G = 5000 + 8.314 \times 298 \times \ln 0.01 = 5000 + 2477.6 \times (-4.605) = 5000 - 11410 = -6410$ J/mol $= -6.41$ kJ/mol.
+$\Delta G < 0$ (equivalently $Q < K$), so the forward reaction proceeds.
+
+(c) Le Chatelier: if a system at equilibrium is disturbed, it shifts so as to reduce the effect of the disturbance. Raising the pressure favours the side with fewer gas moles: $\ce{N2O4}$ ($1$ mol) rather than $2\ce{NO2}$ ($2$ mol), so the equilibrium shifts to the left.`,
+      points: ['Definition of chemical potential as partial molar Gibbs energy', String.raw`$\Delta G = \sum \nu_i \mu_i$ with substitution`, String.raw`Arrives at $\Delta G = \Delta G^\circ + RT\ln Q$`, String.raw`At equilibrium $\Delta G = 0$, $Q = K$: $\Delta G^\circ = -RT\ln K$`, String.raw`$K = 0.133$`, String.raw`$\Delta G = -6.41$ kJ/mol, forward reaction`, 'Le Chatelier statement', String.raw`Higher pressure shifts to $\ce{N2O4}$ (fewer gas moles)`],
+    },
+    {
+      id: 'thermodynamics-ex5',
+      marks: 15,
+      prompt: String.raw`(a) State the second law of thermodynamics in terms of entropy. Calculate $\Delta S$ when $2$ mol of an ideal gas is heated at constant pressure from $300$ K to $600$ K ($C_p = 29.1$ J K$^{-1}$mol$^{-1}$). [5]
+(b) Draw and explain the phase diagram of water, applying the phase rule to each area, curve and the triple point. Why does the fusion curve slope to the left? [7]
+(c) A pressure cooker works at $2$ atm. Estimate the boiling point of water inside it ($\Delta H_{\text{vap}} = 40.7$ kJ/mol, normal boiling point $373$ K). [3]`,
+      model: String.raw`(a) Second law: in any spontaneous process the total entropy of the system and surroundings (the universe) increases, $\Delta S_{\text{univ}} > 0$.
+$\Delta S = nC_p\ln\dfrac{T_2}{T_1} = 2 \times 29.1 \times \ln 2 = 58.2 \times 0.6931 = 40.3$ J/K.
+
+(b) Areas: ice, liquid water, vapour; $P = 1$, $F = 1 - 1 + 2 = 2$ (bivariant). Curves: OA vapour pressure curve (water–vapour), ending at the critical point ($374\,^\circ$C, $218$ atm); OB sublimation curve (ice–vapour); OC fusion curve (ice–water). On each curve $P = 2$, $F = 1$ (univariant). Triple point O: $0.01\,^\circ$C, $4.58$ mm Hg, all three phases, $P = 3$, $F = 0$ (invariant). Dashed OA$'$: metastable supercooled water.
+OC slopes to the left because ice is less dense than water: increasing pressure favours the denser liquid, so the melting point falls as pressure rises.
+
+(c) $\dfrac{1}{T_2} = \dfrac{1}{T_1} - \dfrac{R\ln(p_2/p_1)}{\Delta H_{\text{vap}}} = \dfrac{1}{373} - \dfrac{8.314 \times 0.6931}{40700} = 0.0026810 - 0.0001416 = 0.0025394$.
+$T_2 = 393.8$ K, about $121\,^\circ$C.`,
+      points: [String.raw`Second law: $\Delta S_{\text{univ}} > 0$`, String.raw`$\Delta S = nC_p\ln(T_2/T_1) = 40.3$ J/K`, 'Three areas with F = 2', 'Three curves named with phases, F = 1', 'Triple point values with F = 0', 'Fusion curve slopes left: ice less dense than water', String.raw`Correct Clausius–Clapeyron set-up`, String.raw`$T_2 \approx 394$ K`],
     },
   ],
 };

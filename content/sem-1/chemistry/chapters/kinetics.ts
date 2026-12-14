@@ -340,7 +340,7 @@ About 3200 times faster at the same temperature.`,
       solution: [String.raw`Unit of $k = (\text{mol L}^{-1})^{1-n}\text{s}^{-1}$.`, String.raw`For $n = 0$: $(\text{mol L}^{-1})^{1}\text{s}^{-1} = \text{mol L}^{-1}\text{s}^{-1}$, the same as rate.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'kinetics-m02',
       prompt: String.raw`A reaction has $k = 3.0\times10^{-2}\ \text{L mol}^{-1}\text{s}^{-1}$. Its order is`,
       choices: ['zero', 'one', 'two', 'three'],
@@ -448,14 +448,14 @@ About 3200 times faster at the same temperature.`,
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'kinetics-s02',
       prompt: String.raw`When $[\ce{A}]$ is doubled (all else the same), the initial rate becomes 4 times. What is the order with respect to $\ce{A}$?`,
       answer: '2',
       solution: [String.raw`$2^m = 4$.`, String.raw`$m = 2$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'kinetics-s03',
       prompt: String.raw`A first-order reaction has $k = 4.62\times10^{-3}\ \text{s}^{-1}$. Find its half-life.`,
       answer: '150',
@@ -486,7 +486,7 @@ About 3200 times faster at the same temperature.`,
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'kinetics-s06',
       prompt: String.raw`A zero-order reaction has $k = 0.002\ \text{mol L}^{-1}\text{s}^{-1}$ and $[\ce{A}]_0 = 0.5$ M. Find its half-life.`,
       answer: '125',
@@ -495,7 +495,7 @@ About 3200 times faster at the same temperature.`,
       solution: [String.raw`$t_{1/2} = \dfrac{[\ce{A}]_0}{2k} = \dfrac{0.5}{2 \times 0.002}$.`, String.raw`$= \dfrac{0.5}{0.004} = 125$ s.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'kinetics-s07',
       prompt: String.raw`A second-order reaction (one reactant, $-\dfrac{d[\ce{A}]}{dt} = k[\ce{A}]^2$) has $k = 0.5\ \text{L mol}^{-1}\text{min}^{-1}$ and $[\ce{A}]_0 = 0.1$ M. Find $t_{1/2}$.`,
       answer: '20',
@@ -532,7 +532,7 @@ About 3200 times faster at the same temperature.`,
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'kinetics-s10',
       prompt: String.raw`What is the name for the minimum extra energy that colliding molecules must have to react? (two words)`,
       answer: 'activation energy',
@@ -554,7 +554,7 @@ About 3200 times faster at the same temperature.`,
     },
     // ───────── Long ─────────
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'kinetics-l01',
       prompt: String.raw`For $\ce{A + B -> products}$ these initial rates were measured:
 $$\begin{array}{c|c|c|c} \text{Run} & [\ce{A}]\ (\text{M}) & [\ce{B}]\ (\text{M}) & \text{rate}\ (\text{M s}^{-1}) \\ \hline 1 & 0.1 & 0.1 & 2.0\times10^{-3} \\ 2 & 0.2 & 0.1 & 4.0\times10^{-3} \\ 3 & 0.1 & 0.2 & 8.0\times10^{-3} \end{array}$$`,
@@ -640,7 +640,7 @@ $$\begin{array}{c|c|c|c} \text{Run} & [\ce{A}]\ (\text{M}) & [\ce{B}]\ (\text{M}
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'kinetics-l05',
       prompt: String.raw`The decomposition of $\ce{NH3}$ on a hot platinum surface at high pressure is zero order, with $k = 2.5\times10^{-4}\ \text{mol L}^{-1}\text{s}^{-1}$ and $[\ce{NH3}]_0 = 0.05$ M.`,
       parts: [
@@ -657,6 +657,206 @@ $$\begin{array}{c|c|c|c} \text{Run} & [\ce{A}]\ (\text{M}) & [\ce{B}]\ (\text{M}
         String.raw`(b) Finished when $[\ce{NH3}] = 0$: $t = [\ce{A}]_0/k = 0.05/2.5\times10^{-4} = 200$ s.`,
         String.raw`(c) See the model answer.`,
       ],
+    },
+    // ───────── Added: more practice across levels ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'kinetics-m12',
+      prompt: String.raw`For $\ce{CHCl3 + Cl2 -> CCl4 + HCl}$ the rate law is rate $= k[\ce{CHCl3}][\ce{Cl2}]^{1/2}$. The overall order and the unit of $k$ are`,
+      choices: [
+        String.raw`$2$; $\text{L mol}^{-1}\text{s}^{-1}$`,
+        String.raw`$1.5$; $\text{L}^{1/2}\text{mol}^{-1/2}\text{s}^{-1}$`,
+        String.raw`$1.5$; $\text{mol}^{1/2}\text{L}^{-1/2}\text{s}^{-1}$`,
+        String.raw`$0.5$; $\text{s}^{-1}$`,
+      ],
+      answer: 1,
+      solution: [String.raw`Order $= 1 + \tfrac{1}{2} = 1.5$ (orders can be fractional).`, String.raw`Unit of $k = (\text{mol L}^{-1})^{1-n}\text{s}^{-1} = (\text{mol L}^{-1})^{-1/2}\text{s}^{-1} = \text{L}^{1/2}\text{mol}^{-1/2}\text{s}^{-1}$.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'kinetics-m13',
+      prompt: String.raw`For a first-order reaction, the time for 99% completion is about how many times its half-life?`,
+      choices: ['$2$', '$3.32$', '$6.64$', '$10$'],
+      answer: 2,
+      solution: [String.raw`99% done: $[\ce{A}]_0/[\ce{A}] = 100$, so $t_{99} = \dfrac{\ln 100}{k}$.`, String.raw`$t_{1/2} = \dfrac{\ln 2}{k}$.`, String.raw`Ratio $= \dfrac{\ln 100}{\ln 2} = \dfrac{4.605}{0.693} = 6.64$. (Check: $(1/2)^{6.64} = 0.01$.)`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'kinetics-s12',
+      prompt: String.raw`Radioactive decay is first order. $^{14}\text{C}$ has a half-life of $5730$ years. A piece of old wood has only 30% of the $^{14}\text{C}$ found in fresh wood. Estimate its age in years.`,
+      answer: '9953',
+      unit: 'years',
+      tol: 0.01,
+      solution: [String.raw`$k = \dfrac{0.693}{t_{1/2}} = \dfrac{0.693}{5730} = 1.2097 \times 10^{-4}\ \text{yr}^{-1}$.`, String.raw`30% left: $[\ce{A}]_0/[\ce{A}] = 1/0.3 = 3.333$.`, String.raw`$t = \dfrac{\ln 3.333}{k} = \dfrac{1.2040}{1.2097 \times 10^{-4}} = 9953$ years.`, String.raw`Sense check: between $1$ half-life (50% left) and $2$ half-lives (25% left). ✓`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'kinetics-s13',
+      prompt: String.raw`A second-order reaction (one reactant) takes $20$ min for $[\ce{A}]$ to fall from $0.10$ M to $0.05$ M. How many more minutes does it take to fall from $0.05$ M to $0.025$ M?`,
+      answer: '40',
+      unit: 'min',
+      tol: 0.01,
+      solution: [String.raw`Second order: $t_{1/2} = \dfrac{1}{k[\ce{A}]_0}$, so the half-life is inversely proportional to the starting concentration.`, String.raw`The second half-life starts at $0.05$ M, half of $0.10$ M, so it is twice as long: $2 \times 20 = 40$ min.`, String.raw`Check with numbers: $k = 1/(0.10 \times 20) = 0.5\ \text{L mol}^{-1}\text{min}^{-1}$; $t = 1/(0.5 \times 0.05) = 40$ min. ✓`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'kinetics-s14',
+      prompt: String.raw`A reaction has $E_a = 60\ \text{kJ mol}^{-1}$. At what temperature (in K) will its rate constant be $10$ times the value at $300$ K?`,
+      answer: '331.76',
+      unit: 'K',
+      tol: 0.01,
+      solution: [String.raw`$\ln\dfrac{k_2}{k_1} = \dfrac{E_a}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$, so $\dfrac{1}{T_2} = \dfrac{1}{T_1} - \dfrac{R\ln 10}{E_a}$.`, String.raw`$\dfrac{R\ln 10}{E_a} = \dfrac{8.314 \times 2.3026}{60000} = 3.191 \times 10^{-4}$.`, String.raw`$\dfrac{1}{T_2} = 0.0033333 - 0.0003191 = 0.0030143\ \text{K}^{-1}$.`, String.raw`$T_2 = 331.8$ K: a rise of only about $32$ K gives a tenfold rate.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'kinetics-s15',
+      prompt: String.raw`An enzyme reaction has $V_{\max} = 2.0 \times 10^{-4}\ \text{M s}^{-1}$ and $K_m = 5.0 \times 10^{-3}$ M. Find the rate when $[\ce{S}] = 1.0 \times 10^{-3}$ M. (Type like 3e-5.)`,
+      answer: '3.333e-5',
+      unit: 'M s^-1',
+      tol: 0.01,
+      solution: [String.raw`Michaelis–Menten: rate $= \dfrac{V_{\max}[\ce{S}]}{K_m + [\ce{S}]}$.`, String.raw`$= \dfrac{2.0 \times 10^{-4} \times 1.0 \times 10^{-3}}{5.0 \times 10^{-3} + 1.0 \times 10^{-3}} = \dfrac{2.0 \times 10^{-7}}{6.0 \times 10^{-3}}$.`, String.raw`$= 3.33 \times 10^{-5}\ \text{M s}^{-1}$ (one sixth of $V_{\max}$).`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'kinetics-s16',
+      prompt: String.raw`At $300$ K a catalyst makes a reaction $1000$ times faster. Assuming $A$ is unchanged, by how much (in kJ/mol) has it lowered the activation energy?`,
+      answer: '17.23',
+      unit: 'kJ/mol',
+      tol: 0.01,
+      solution: [String.raw`$\dfrac{k_{\text{cat}}}{k} = \dfrac{Ae^{-E_a'/RT}}{Ae^{-E_a/RT}} = e^{(E_a - E_a')/RT}$.`, String.raw`So $E_a - E_a' = RT\ln\dfrac{k_{\text{cat}}}{k} = 8.314 \times 300 \times \ln 1000$.`, String.raw`$= 2494.2 \times 6.908 = 17230$ J/mol $= 17.2$ kJ/mol.`],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'kinetics-l06',
+      prompt: String.raw`The gas reaction $\ce{A(g) -> B(g) + C(g)}$ is first order. It is started with pure $\ce{A}$ at $0.50$ atm in a closed vessel at constant temperature. After $10$ min the total pressure is $0.60$ atm.`,
+      parts: [
+        { prompt: String.raw`Partial pressure of $\ce{A}$ after $10$ min.`, answer: '0.4', unit: 'atm', tol: 0.01 },
+        { prompt: String.raw`Rate constant $k$.`, answer: '0.02231', unit: 'min^-1', tol: 0.01 },
+        { prompt: String.raw`Total pressure when half of $\ce{A}$ has reacted.`, answer: '0.75', unit: 'atm', tol: 0.01 },
+        {
+          prompt: String.raw`Explain how the total pressure lets us follow this reaction, and why pressures can be used in place of concentrations in the rate law.`,
+          model: String.raw`Let $x$ atm of $\ce{A}$ react. Then $p_A = p_0 - x$ and $p_B = p_C = x$, so $p_{\text{total}} = p_0 + x$. Measuring $p_{\text{total}}$ gives $x$, and $p_A = 2p_0 - p_{\text{total}}$. At constant $T$ and $V$, $p = (n/V)RT$, so partial pressure is proportional to concentration. Their ratio is the same, so $k = \dfrac{1}{t}\ln\dfrac{p_0}{p_A}$ for a first-order reaction.`,
+          points: [String.raw`$p_{\text{total}} = p_0 + x$ from the stoichiometry`, String.raw`$p_A = 2p_0 - p_{\text{total}}$`, String.raw`At constant $T$, $V$: $p \propto$ concentration`, String.raw`So $k = \frac{1}{t}\ln(p_0/p_A)$`],
+        },
+      ],
+      solution: [
+        String.raw`(a) $p_{\text{total}} = p_0 + x = 0.50 + x = 0.60$, so $x = 0.10$ atm and $p_A = 0.50 - 0.10 = 0.40$ atm.`,
+        String.raw`(b) $k = \dfrac{1}{10}\ln\dfrac{0.50}{0.40} = \dfrac{\ln 1.25}{10} = \dfrac{0.2231}{10} = 0.02231\ \text{min}^{-1}$.`,
+        String.raw`(c) Half reacted: $x = 0.25$ atm, $p_{\text{total}} = 0.50 + 0.25 = 0.75$ atm.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'kinetics-l07',
+      prompt: String.raw`For a reaction of one reactant $\ce{A}$ these concentrations were measured:
+$$\begin{array}{c|c|c|c} t\ (\text{min}) & 0 & 10 & 30 \\ \hline [\ce{A}]\ (\text{M}) & 1.00 & 0.50 & 0.25 \end{array}$$`,
+      parts: [
+        { prompt: String.raw`Order of the reaction.`, answer: '2' },
+        { prompt: String.raw`Rate constant $k$.`, answer: '0.1', unit: 'L mol^-1 min^-1', tol: 0.01 },
+        { prompt: String.raw`$[\ce{A}]$ after $50$ min.`, answer: '1/6', unit: 'M', tol: 0.01 },
+        {
+          prompt: String.raw`Explain how the pattern of successive half-lives tells you the order of a reaction.`,
+          model: String.raw`Half-life depends on starting concentration differently for each order: zero order $t_{1/2} = [\ce{A}]_0/2k$ (each half-life is half the previous one), first order $t_{1/2} = 0.693/k$ (all half-lives equal), second order $t_{1/2} = 1/(k[\ce{A}]_0)$ (each half-life is double the previous one). Here the first half-life ($1.00 \to 0.50$) is $10$ min and the second ($0.50 \to 0.25$) is $20$ min: it doubles, so the reaction is second order.`,
+          points: ['Zero order: half-life halves each time', 'First order: half-lives constant', 'Second order: half-life doubles each time', 'Applies to the data: 10 min then 20 min, so second order'],
+        },
+      ],
+      solution: [
+        String.raw`(a) First half-life $= 10$ min; second half-life ($0.50 \to 0.25$) $= 30 - 10 = 20$ min. It doubles as concentration halves: second order.`,
+        String.raw`(b) $\dfrac{1}{[\ce{A}]} - \dfrac{1}{[\ce{A}]_0} = kt$: $\dfrac{1}{0.50} - \dfrac{1}{1.00} = 1 = k \times 10$, so $k = 0.1\ \text{L mol}^{-1}\text{min}^{-1}$. (Check at $30$ min: $4 - 1 = 3 = 0.1 \times 30$. ✓)`,
+        String.raw`(c) $\dfrac{1}{[\ce{A}]} = 1 + 0.1 \times 50 = 6$, so $[\ce{A}] = 1/6 = 0.167$ M.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+  ],
+
+  revision: [
+    { front: String.raw`Rate with coefficients`, back: String.raw`For $a\ce{A} + b\ce{B} -> c\ce{C} + d\ce{D}$: rate $= -\dfrac{1}{a}\dfrac{d[\ce{A}]}{dt} = \dfrac{1}{c}\dfrac{d[\ce{C}]}{dt}$, and so on.` },
+    { front: String.raw`Order vs molecularity`, back: String.raw`Order: sum of powers in the experimental rate law; can be $0$ or fractional. Molecularity: species colliding in one elementary step; always $1$, $2$ or $3$.` },
+    { front: String.raw`Unit of $k$`, back: String.raw`$(\text{mol L}^{-1})^{1-n}\text{s}^{-1}$. Zero: $\text{mol L}^{-1}\text{s}^{-1}$; first: $\text{s}^{-1}$; second: $\text{L mol}^{-1}\text{s}^{-1}$.` },
+    { front: String.raw`Zero order`, back: String.raw`$[\ce{A}] = [\ce{A}]_0 - kt$; straight line $[\ce{A}]$ vs $t$; $t_{1/2} = [\ce{A}]_0/2k$. Example: $\ce{NH3}$ on hot Pt.` },
+    { front: String.raw`First order`, back: String.raw`$\ln\dfrac{[\ce{A}]_0}{[\ce{A}]} = kt$, i.e. $k = \dfrac{2.303}{t}\log\dfrac{[\ce{A}]_0}{[\ce{A}]}$; line $\ln[\ce{A}]$ vs $t$ (slope $-k$).` },
+    { front: String.raw`First-order half-life`, back: String.raw`$t_{1/2} = 0.693/k$, independent of $[\ce{A}]_0$. After $n$ half-lives, $(1/2)^n$ is left.` },
+    { front: String.raw`Second order (one reactant)`, back: String.raw`$\dfrac{1}{[\ce{A}]} - \dfrac{1}{[\ce{A}]_0} = kt$; line $1/[\ce{A}]$ vs $t$; $t_{1/2} = \dfrac{1}{k[\ce{A}]_0}$.` },
+    { front: String.raw`Pseudo-first-order`, back: String.raw`One reactant in huge excess (water in ester hydrolysis), so its concentration is constant: rate $= k'[\text{ester}]$, order $1$, molecularity $2$.` },
+    { front: String.raw`Arrhenius equation`, back: String.raw`$k = Ae^{-E_a/RT}$; $\ln k = \ln A - \dfrac{E_a}{R}\cdot\dfrac{1}{T}$: plot $\ln k$ vs $1/T$, slope $-E_a/R$.` },
+    { front: String.raw`Two-temperature Arrhenius`, back: String.raw`$\ln\dfrac{k_2}{k_1} = \dfrac{E_a}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$. Common mistake: $E_a$ in kJ with $R$ in J; convert to J first.` },
+    { front: String.raw`$e^{-E_a/RT}$`, back: String.raw`The fraction of molecules with energy at least $E_a$. Small changes in $T$ change it a lot, so rates often double or triple per $10$ K.` },
+    { front: String.raw`Catalyst`, back: String.raw`Gives a new path with lower $E_a$; unchanged at the end; does not change $\Delta H$, $\Delta G$ or $K$; speeds forward and reverse equally. Rate factor $= e^{\Delta E_a/RT}$.` },
+    { front: String.raw`Homogeneous vs heterogeneous`, back: String.raw`Homogeneous: same phase ($\ce{H+}$ in ester hydrolysis, $\ce{NO}$ in lead chamber). Heterogeneous: different phase, surface adsorption ($\ce{Fe}$ in Haber, $\ce{V2O5}$ in contact process).` },
+    { front: String.raw`Michaelis–Menten`, back: String.raw`rate $= \dfrac{V_{\max}[\ce{S}]}{K_m + [\ce{S}]}$. Low $[\ce{S}]$: first order. High $[\ce{S}]$: zero order (rate $\to V_{\max}$). At $[\ce{S}] = K_m$, rate $= V_{\max}/2$.` },
+  ],
+
+  examSet: [
+    {
+      id: 'kinetics-ex1',
+      marks: 5,
+      prompt: String.raw`Distinguish between order and molecularity of a reaction (any four points). Explain, with an example, why a reaction can have order $1$ but molecularity $2$.`,
+      model: String.raw`(1) Order is the sum of the powers of concentration terms in the experimentally found rate law; molecularity is the number of reacting species that collide in one elementary step.
+(2) Order is found by experiment; molecularity is a theoretical idea from the mechanism.
+(3) Order can be zero, whole or fractional; molecularity is always a whole number (1, 2, 3).
+(4) Order applies to the overall reaction (decided by the slowest step); molecularity applies only to an elementary step.
+
+Example: acid hydrolysis of ethyl acetate, $\ce{CH3COOC2H5 + H2O ->[H+] CH3COOH + C2H5OH}$. Two molecules take part (molecularity $2$), but water is present in huge excess, so $[\ce{H2O}]$ stays almost constant and rate $= k'[\text{ester}]$: the observed order is $1$ (pseudo-first-order).`,
+      points: ['Definitions of order and molecularity', 'Experimental vs theoretical', 'Fractional/zero order possible; molecularity whole number', 'Overall reaction vs elementary step', 'Pseudo-first-order example with water in excess'],
+    },
+    {
+      id: 'kinetics-ex2',
+      marks: 5,
+      prompt: String.raw`Derive an expression for the half-life of a first-order reaction and show that it is independent of the initial concentration. A first-order reaction has $t_{1/2} = 20$ min. How long will it take for 87.5% of the reactant to be used up?`,
+      model: String.raw`Rate $= -\dfrac{d[\ce{A}]}{dt} = k[\ce{A}]$, so $\dfrac{d[\ce{A}]}{[\ce{A}]} = -k\,dt$.
+Integrate from $[\ce{A}]_0$ at $t = 0$ to $[\ce{A}]$ at $t$: $\ln\dfrac{[\ce{A}]_0}{[\ce{A}]} = kt$.
+At $t = t_{1/2}$, $[\ce{A}] = [\ce{A}]_0/2$: $\ln 2 = kt_{1/2}$, so $t_{1/2} = \dfrac{0.693}{k}$. No concentration term appears, so $t_{1/2}$ does not depend on $[\ce{A}]_0$.
+
+87.5% used means 12.5% $= 1/8 = (1/2)^3$ left: three half-lives. $t = 3 \times 20 = 60$ min.
+(Check: $k = 0.693/20 = 0.03466\ \text{min}^{-1}$, $t = \ln 8/k = 2.079/0.03466 = 60$ min.)`,
+      points: [String.raw`Rate law $-d[\ce{A}]/dt = k[\ce{A}]$`, String.raw`Integrated form $\ln([\ce{A}]_0/[\ce{A}]) = kt$`, String.raw`$t_{1/2} = 0.693/k$, independent of $[\ce{A}]_0$`, String.raw`87.5% used $= 1/8$ left $=$ three half-lives`, String.raw`$t = 60$ min`],
+    },
+    {
+      id: 'kinetics-ex3',
+      marks: 5,
+      prompt: String.raw`The rate constant of a reaction is $1.5 \times 10^{-3}\ \text{s}^{-1}$ at $300$ K and $3.6 \times 10^{-3}\ \text{s}^{-1}$ at $310$ K. Calculate the activation energy ($R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}$). What does the value tell you about the effect of temperature?`,
+      model: String.raw`Arrhenius two-temperature form: $\ln\dfrac{k_2}{k_1} = \dfrac{E_a}{R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$.
+$\dfrac{k_2}{k_1} = \dfrac{3.6 \times 10^{-3}}{1.5 \times 10^{-3}} = 2.4$, $\ln 2.4 = 0.8755$.
+$\dfrac{1}{300} - \dfrac{1}{310} = 0.0033333 - 0.0032258 = 1.0753 \times 10^{-4}\ \text{K}^{-1}$.
+$E_a = \dfrac{8.314 \times 0.8755}{1.0753 \times 10^{-4}} = 67690$ J/mol $\approx 67.7$ kJ/mol.
+A $10$ K rise increases the rate $2.4$ times: with an $E_a$ of this size, the fraction of molecules with energy above $E_a$ ($e^{-E_a/RT}$) grows sharply with temperature.`,
+      points: ['Correct two-temperature Arrhenius equation', String.raw`$\ln 2.4 = 0.8755$`, String.raw`$1/T_1 - 1/T_2 = 1.075 \times 10^{-4}$`, String.raw`$E_a \approx 67.7$ kJ/mol`, 'Comments that rate rises sharply with T (more molecules above Ea)'],
+    },
+    {
+      id: 'kinetics-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Derive the integrated rate law for a second-order reaction with one reactant, $-d[\ce{A}]/dt = k[\ce{A}]^2$, and obtain its half-life. [6]
+(b) For $\ce{2NO + O2 -> 2NO2}$ the following initial rates were found:
+$$\begin{array}{c|c|c} [\ce{NO}]\ (\text{M}) & [\ce{O2}]\ (\text{M}) & \text{rate}\ (\text{M s}^{-1}) \\ \hline 0.01 & 0.01 & 2.5\times10^{-5} \\ 0.02 & 0.01 & 1.0\times10^{-4} \\ 0.01 & 0.02 & 5.0\times10^{-5} \end{array}$$
+Find the order with respect to each reactant, the rate law and the rate constant with its unit. [6]
+(c) Why can the order of a reaction not be predicted from its balanced equation? [3]`,
+      model: String.raw`(a) $-\dfrac{d[\ce{A}]}{dt} = k[\ce{A}]^2 \Rightarrow -\dfrac{d[\ce{A}]}{[\ce{A}]^2} = k\,dt$.
+Integrate from $0$ to $t$: $\left[\dfrac{1}{[\ce{A}]}\right]_{[\ce{A}]_0}^{[\ce{A}]} = kt$, so $\dfrac{1}{[\ce{A}]} - \dfrac{1}{[\ce{A}]_0} = kt$.
+Put $[\ce{A}] = [\ce{A}]_0/2$: $\dfrac{2}{[\ce{A}]_0} - \dfrac{1}{[\ce{A}]_0} = kt_{1/2}$, so $t_{1/2} = \dfrac{1}{k[\ce{A}]_0}$ (inversely proportional to the initial concentration).
+
+(b) Runs 1, 2: $[\ce{NO}]$ doubles, rate $\times 4$: $2^m = 4$, $m = 2$.
+Runs 1, 3: $[\ce{O2}]$ doubles, rate $\times 2$: $n = 1$.
+Rate $= k[\ce{NO}]^2[\ce{O2}]$ (third order overall).
+$k = \dfrac{2.5 \times 10^{-5}}{(0.01)^2(0.01)} = \dfrac{2.5 \times 10^{-5}}{1.0 \times 10^{-6}} = 25\ \text{L}^2\text{mol}^{-2}\text{s}^{-1}$.
+
+(c) Most reactions occur through a sequence of elementary steps (a mechanism); the rate is controlled by the slowest step, whose species and powers need not match the overall stoichiometric coefficients. So order must be found by experiment. (It happens to match here, but often it does not, e.g. $\ce{CHCl3 + Cl2}$ has order $1.5$.)`,
+      points: ['Separates variables correctly', String.raw`$1/[\ce{A}] - 1/[\ce{A}]_0 = kt$`, String.raw`$t_{1/2} = 1/(k[\ce{A}]_0)$`, String.raw`Order 2 in NO, 1 in $\ce{O2}$ from the data`, String.raw`Rate $= k[\ce{NO}]^2[\ce{O2}]$`, String.raw`$k = 25\ \text{L}^2\text{mol}^{-2}\text{s}^{-1}$`, 'Order depends on mechanism / slowest step, found by experiment'],
+    },
+    {
+      id: 'kinetics-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Write the Arrhenius equation. Using the energy distribution of molecules, explain why a small rise in temperature greatly increases the rate. [5]
+(b) How does a catalyst increase the rate of a reaction? Show it on an energy profile and give one example each of homogeneous and heterogeneous catalysis. [5]
+(c) For an enzyme reaction $V_{\max} = 4.0 \times 10^{-4}\ \text{M s}^{-1}$ and $K_m = 2.0 \times 10^{-3}$ M. Calculate the rate at $[\ce{S}] = 2.0 \times 10^{-3}$ M and at $[\ce{S}] = 0.20$ M, and state the order with respect to substrate in each case. [5]`,
+      model: String.raw`(a) $k = Ae^{-E_a/RT}$: $A$ is the frequency (pre-exponential) factor, $E_a$ the activation energy. Molecules have a spread of energies (Maxwell–Boltzmann distribution). Only those in the high-energy tail with $E \ge E_a$ react; their fraction is $e^{-E_a/RT}$. On heating the curve flattens and shifts to higher energy, and the tail beyond $E_a$ grows a lot (for example by about 2 to 3 times for $10$ K near room temperature), so the rate rises much more than the small rise in collision frequency would suggest.
+
+(b) A catalyst provides an alternative path with a lower activation energy. In the energy profile the reactant and product levels (and $\Delta H$) are unchanged, but the hump is lower, so more molecules can cross it. It speeds up forward and reverse reactions equally and does not change $K$. Homogeneous: $\ce{H+}$ in acid hydrolysis of an ester (same phase). Heterogeneous: finely divided $\ce{Fe}$ in the Haber process, $\ce{N2 + 3H2 -> 2NH3}$ (solid catalyst, gaseous reactants).
+
+(c) rate $= \dfrac{V_{\max}[\ce{S}]}{K_m + [\ce{S}]}$.
+At $[\ce{S}] = 2.0 \times 10^{-3}$ M $= K_m$: rate $= V_{\max}/2 = 2.0 \times 10^{-4}\ \text{M s}^{-1}$; here the rate still depends on $[\ce{S}]$ (between first and zero order; first order when $[\ce{S}] \ll K_m$).
+At $[\ce{S}] = 0.20$ M: rate $= \dfrac{4.0 \times 10^{-4} \times 0.20}{0.202} = 3.96 \times 10^{-4}\ \text{M s}^{-1} \approx V_{\max}$; the enzyme is saturated, so the reaction is zero order in substrate.`,
+      points: [String.raw`States $k = Ae^{-E_a/RT}$ with terms`, String.raw`Energy distribution: only molecules with $E \ge E_a$ react`, 'Heating greatly enlarges the high-energy tail', 'Catalyst: new path with lower Ea, ΔH unchanged', 'Correct homogeneous and heterogeneous examples', String.raw`Rate $= 2.0 \times 10^{-4}$ M/s at $[\ce{S}] = K_m$`, String.raw`Rate $\approx 3.96 \times 10^{-4}$ M/s at high $[\ce{S}]$`, 'High [S]: zero order (saturation)'],
     },
   ],
 };

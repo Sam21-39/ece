@@ -500,7 +500,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'mat-m7',
       prompt: String.raw`$A$ is a $3 \times 3$ matrix with $\det A = 4$. Then $\det(2A)$ is`,
       choices: ['$8$', '$16$', '$32$', '$64$'],
@@ -538,7 +538,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'mat-m10',
       prompt: String.raw`If $\lambda \neq 0$ is an eigenvalue of an invertible matrix $A$, then an eigenvalue of $A^{-1}$ is`,
       choices: [String.raw`$\lambda$`, String.raw`$-\lambda$`, String.raw`$\lambda^2$`, String.raw`$\dfrac{1}{\lambda}$`],
@@ -603,7 +603,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'mat-s2',
       prompt: String.raw`Find the rank of $\begin{bmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 3 & 6 & 9 \end{bmatrix}$.`,
       answer: '1',
@@ -626,7 +626,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'mat-s4',
       prompt: String.raw`Find the inverse of $\begin{bmatrix} 4 & 7 \\ 2 & 6 \end{bmatrix}$. Type it like [[a,b],[c,d]].`,
       answer: '[[3/5, -7/10], [-1/5, 2/5]]',
@@ -649,7 +649,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'mat-s6',
       prompt: String.raw`Find the eigenvalues of $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{bmatrix}$.`,
       answer: '1, 4, 6',
@@ -660,7 +660,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'mat-s7',
       prompt: String.raw`Solve $x + y = 5,\ 2x - y = 1$. Type the answer as [x, y].`,
       answer: '[2, 3]',
@@ -685,7 +685,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'mat-s9',
       prompt: String.raw`For what value of $k$ is $\begin{bmatrix} 2 & k \\ 3 & 6 \end{bmatrix}$ singular?`,
       answer: '4',
@@ -818,7 +818,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'mat-l5',
       prompt: String.raw`Let $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.`,
       parts: [
@@ -834,6 +834,243 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
         String.raw`Multiply $A^2 - 7A + 10I = O$ by $A^{-1}$: $A - 7I + 10A^{-1} = O$.`,
         String.raw`So $A^{-1} = \tfrac{1}{10}(7I - A) = \tfrac{1}{10}\begin{bmatrix} 3 & -1 \\ -2 & 4 \end{bmatrix}$.`,
         String.raw`(c) $A^{-1} = \begin{bmatrix} 3/10 & -1/10 \\ -1/5 & 2/5 \end{bmatrix}$.`,
+      ],
+    },
+
+    // ───────────── Added: more practice ─────────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'mat-m15',
+      prompt: String.raw`$A$ is a $3 \times 3$ matrix with eigenvalues $1, -1, 2$. Then $\det(\operatorname{adj} A)$ is`,
+      choices: ['$4$', '$-2$', '$2$', '$-8$'],
+      answer: 0,
+      solution: [
+        String.raw`$\det A$ = product of eigenvalues $= 1 \cdot (-1) \cdot 2 = -2$.`,
+        String.raw`We know $A \operatorname{adj} A = (\det A) I$. Take determinants of both sides ($3 \times 3$): $\det A \cdot \det(\operatorname{adj} A) = (\det A)^3$.`,
+        String.raw`So $\det(\operatorname{adj} A) = (\det A)^2 = (-2)^2 = 4$.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'mat-m16',
+      prompt: String.raw`For $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, the Cayley–Hamilton theorem gives $A^4 =$`,
+      choices: [String.raw`$8A$`, String.raw`$4A$`, String.raw`$16A$`, String.raw`$8I$`],
+      answer: 0,
+      solution: [
+        String.raw`$\det(A - \lambda I) = (1 - \lambda)^2 - 1 = \lambda^2 - 2\lambda$.`,
+        String.raw`Cayley–Hamilton: $A^2 - 2A = O$, so $A^2 = 2A$.`,
+        String.raw`$A^3 = A \cdot A^2 = 2A^2 = 2(2A) = 4A$.`,
+        String.raw`$A^4 = A \cdot A^3 = 4A^2 = 4(2A) = 8A$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'mat-s13',
+      prompt: String.raw`Find the rank of $\begin{bmatrix} 1 & 2 & 3 & 0 \\ 2 & 4 & 3 & 2 \\ 3 & 2 & 1 & 3 \\ 6 & 8 & 7 & 5 \end{bmatrix}$.`,
+      answer: '3',
+      hint: 'Reduce to echelon form and count the non-zero rows.',
+      solution: [
+        String.raw`$R_2 \to R_2 - 2R_1$: $[\,0,\; 0,\; -3,\; 2\,]$.`,
+        String.raw`$R_3 \to R_3 - 3R_1$: $[\,0,\; -4,\; -8,\; 3\,]$.`,
+        String.raw`$R_4 \to R_4 - 6R_1$: $[\,0,\; -4,\; -11,\; 5\,]$.`,
+        String.raw`$R_4 \to R_4 - R_3$: $[\,0,\; 0,\; -3,\; 2\,]$. Then $R_4 \to R_4 - R_2$: $[\,0,\; 0,\; 0,\; 0\,]$.`,
+        String.raw`Swap $R_2$ and $R_3$ to get echelon form with rows $[1, 2, 3, 0]$, $[0, -4, -8, 3]$, $[0, 0, -3, 2]$, $[0, 0, 0, 0]$.`,
+        String.raw`Three non-zero rows, so the rank is $3$. (Indeed row 4 = row 1 + row 2 + row 3.)`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'mat-s14',
+      prompt: String.raw`$A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$. Use the Cayley–Hamilton theorem to find $A^3$. Type it like [[a,b],[c,d]].`,
+      answer: '[[14, 13], [13, 14]]',
+      solution: [
+        String.raw`$\det(A - \lambda I) = (2 - \lambda)^2 - 1 = \lambda^2 - 4\lambda + 3$.`,
+        String.raw`Cayley–Hamilton: $A^2 - 4A + 3I = O$, so $A^2 = 4A - 3I$.`,
+        String.raw`$A^3 = A \cdot A^2 = 4A^2 - 3A = 4(4A - 3I) - 3A = 13A - 12I$.`,
+        String.raw`$13A - 12I = \begin{bmatrix} 26 - 12 & 13 \\ 13 & 26 - 12 \end{bmatrix} = \begin{bmatrix} 14 & 13 \\ 13 & 14 \end{bmatrix}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'mat-s15',
+      prompt: String.raw`For what value of $k$ does the system $x + y + z = 0,\ x + 2y + 3z = 0,\ x + 4y + kz = 0$ have a non-trivial solution?`,
+      answer: '7',
+      hint: String.raw`A homogeneous system has a non-trivial solution exactly when $\det A = 0$.`,
+      solution: [
+        String.raw`Non-trivial solution $\iff \det A = 0$.`,
+        String.raw`$\det A = 1(2k - 12) - 1(k - 3) + 1(4 - 2)$.`,
+        String.raw`$= 2k - 12 - k + 3 + 2 = k - 7$.`,
+        String.raw`$k - 7 = 0 \Rightarrow k = 7$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'mat-s16',
+      prompt: String.raw`$A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ has eigenvalue $\lambda = 2$. Find an eigenvector in the form $[1, b]$.`,
+      answer: '[1, -2]',
+      solution: [
+        String.raw`Solve $(A - 2I)v = 0$ with $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$.`,
+        String.raw`Both rows say $2x + y = 0$.`,
+        String.raw`Take $x = 1$: $y = -2$. Eigenvector $[1, -2]$.`,
+        String.raw`Check: $A\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 4 - 2 \\ 2 - 6 \end{bmatrix} = \begin{bmatrix} 2 \\ -4 \end{bmatrix} = 2\begin{bmatrix} 1 \\ -2 \end{bmatrix}$ ✓.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'mat-l6',
+      prompt: String.raw`Diagonalise $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$.`,
+      parts: [
+        { prompt: String.raw`(a) Find the eigenvalues of $A$.`, answer: '-1, 3' },
+        { prompt: String.raw`(b) Find an eigenvector for $\lambda = 3$ in the form $[1, b]$.`, answer: '[1, 1]' },
+        { prompt: String.raw`(c) Find an eigenvector for $\lambda = -1$ in the form $[1, b]$.`, answer: '[1, -1]' },
+        { prompt: String.raw`(d) With $P = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ (eigenvectors as columns), find $P^{-1}AP$. Type it like [[a,b],[c,d]].`, answer: '[[3, 0], [0, -1]]' },
+      ],
+      solution: [
+        String.raw`$\det(A - \lambda I) = (1 - \lambda)^2 - 4 = \lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$.`,
+        String.raw`(a) $\lambda = 3,\ -1$. Check: sum $2$ = trace, product $-3 = \det A$.`,
+        String.raw`(b) $A - 3I = \begin{bmatrix} -2 & 2 \\ 2 & -2 \end{bmatrix}$: $-2x + 2y = 0 \Rightarrow y = x$. Eigenvector $[1, 1]$.`,
+        String.raw`(c) $A + I = \begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}$: $2x + 2y = 0 \Rightarrow y = -x$. Eigenvector $[1, -1]$.`,
+        String.raw`(d) The columns of $P$ are the eigenvectors for $3$ and $-1$, in that order.`,
+        String.raw`So $P^{-1}AP$ is the diagonal matrix of the eigenvalues in the same order: $\begin{bmatrix} 3 & 0 \\ 0 & -1 \end{bmatrix}$.`,
+        String.raw`Check: $P^{-1} = \tfrac12\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ and $AP = \begin{bmatrix} 3 & -1 \\ 3 & 1 \end{bmatrix}$, so $P^{-1}AP = \tfrac12\begin{bmatrix} 6 & 0 \\ 0 & -2 \end{bmatrix}$ ✓.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'mat-l7',
+      prompt: String.raw`Consider the system $x + y + z = 3,\ x + 2y + 2z = 5,\ 2x + 3y + 3z = 8$.`,
+      parts: [
+        { prompt: String.raw`(a) Find the rank of the coefficient matrix $A$.`, answer: '2' },
+        { prompt: String.raw`(b) Find the rank of the augmented matrix $[A \mid B]$.`, answer: '2' },
+        { prompt: String.raw`(c) How many free variables (parameters) does the solution have?`, answer: '1' },
+        { prompt: String.raw`(d) The value of $x$ is the same for every solution. Find it.`, answer: '1' },
+        { prompt: String.raw`(e) Taking $z = t$, find $y$ in terms of $t$.`, answer: '2 - t' },
+      ],
+      solution: [
+        String.raw`Augmented matrix $\left[\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\ 1 & 2 & 2 & 5 \\ 2 & 3 & 3 & 8 \end{array}\right]$.`,
+        String.raw`$R_2 \to R_2 - R_1$: $[\,0,\; 1,\; 1 \mid 2\,]$. $R_3 \to R_3 - 2R_1$: $[\,0,\; 1,\; 1 \mid 2\,]$.`,
+        String.raw`$R_3 \to R_3 - R_2$: $[\,0,\; 0,\; 0 \mid 0\,]$.`,
+        String.raw`(a), (b) Two non-zero rows in both, so $\rho(A) = \rho([A \mid B]) = 2$: the system is consistent.`,
+        String.raw`(c) $3$ unknowns $-$ rank $2$ $= 1$ free variable, so there are infinitely many solutions.`,
+        String.raw`(e) Row 2: $y + z = 2$, so with $z = t$, $y = 2 - t$.`,
+        String.raw`(d) Row 1: $x = 3 - (y + z) = 3 - 2 = 1$, whatever $t$ is.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Determinant of $\begin{bmatrix} a & b \\ c & d \end{bmatrix}$`, back: String.raw`$ad - bc$. For $3 \times 3$, expand along a row with signs $+, -, +$.` },
+    { front: 'Determinant properties', back: String.raw`Swap two rows: sign changes. Two equal rows: $\det = 0$. $R_i \to R_i + kR_j$: no change. $\det(kA) = k^n\det A$ for $n \times n$. $\det(AB) = \det A\det B$.` },
+    { front: 'Rank of a matrix', back: String.raw`The number of non-zero rows in its row echelon form (= the size of the largest non-zero minor).` },
+    { front: 'Rank test for AX = B (n unknowns)', back: String.raw`$\rho(A) \ne \rho([A|B])$: no solution. $\rho(A) = \rho([A|B]) = n$: unique solution. $\rho(A) = \rho([A|B]) < n$: infinitely many, with $n - \rho$ free variables.` },
+    { front: 'Homogeneous system AX = O', back: String.raw`Always consistent ($X = O$ works). Non-trivial solutions exist exactly when $\det A = 0$ (for square $A$), i.e. $\rho(A) < n$.` },
+    { front: 'Inverse by the adjoint method', back: String.raw`$A^{-1} = \dfrac{1}{\det A}\operatorname{adj} A$, where $\operatorname{adj} A$ is the transpose of the cofactor matrix. Exists only if $\det A \ne 0$.` },
+    { front: String.raw`Quick $2 \times 2$ inverse`, back: String.raw`$\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$: swap the diagonal, negate the other two.` },
+    { front: 'Inverse and transpose of a product', back: String.raw`$(AB)^{-1} = B^{-1}A^{-1}$ and $(AB)^T = B^TA^T$: reverse the order. A common mistake is keeping the order.` },
+    { front: 'Eigenvalues and eigenvectors', back: String.raw`Solve $\det(A - \lambda I) = 0$ for $\lambda$. For each $\lambda$, solve $(A - \lambda I)v = 0$ for a non-zero $v$.` },
+    { front: 'Sum and product of eigenvalues', back: String.raw`Sum = trace (sum of the diagonal). Product = $\det A$. Triangular matrix: eigenvalues are the diagonal entries.` },
+    { front: String.raw`Eigenvalues of $A^{-1}$, $A^k$, $kA$, $A + cI$`, back: String.raw`$\dfrac{1}{\lambda}$, $\lambda^k$, $k\lambda$, $\lambda + c$ (same eigenvectors).` },
+    { front: 'Cayley–Hamilton theorem', back: String.raw`Every square matrix satisfies its own characteristic equation. For $2 \times 2$: $A^2 - (\operatorname{tr}A)A + (\det A)I = O$. Multiply by $A^{-1}$ to get $A^{-1}$; multiply by $A$ to get higher powers.` },
+    { front: 'Diagonalisation', back: String.raw`If $P$ has the eigenvectors as columns, $P^{-1}AP = D$, the diagonal matrix of eigenvalues in the same order. Then $A^n = PD^nP^{-1}$.` },
+    { front: 'Symmetric and orthogonal matrices', back: String.raw`Symmetric $A^T = A$: real eigenvalues, perpendicular eigenvectors. Orthogonal $A^TA = I$: $A^{-1} = A^T$, $\det A = \pm 1$.` },
+  ],
+  examSet: [
+    {
+      id: 'mat-ex1', marks: 5,
+      prompt: String.raw`Find the rank of $\begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & -2 \\ 3 & 6 & 3 & -7 \end{bmatrix}$.`,
+      model: String.raw`$R_2 \to R_2 - 2R_1$: $[\,0,\; 0,\; 3,\; -8\,]$.
+$R_3 \to R_3 - 3R_1$: $[\,0,\; 0,\; 6,\; -16\,]$.
+$R_3 \to R_3 - 2R_2$: $[\,0,\; 0,\; 0,\; 0\,]$.
+Echelon form: $\begin{bmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -8 \\ 0 & 0 & 0 & 0 \end{bmatrix}$.
+There are two non-zero rows, so the rank is $2$.`,
+      points: [
+        String.raw`Correct $R_2 \to R_2 - 2R_1$ and $R_3 \to R_3 - 3R_1$`,
+        String.raw`Uses $R_3 \to R_3 - 2R_2$ to get a zero row`,
+        'Writes the echelon form',
+        String.raw`States rank $= 2$ (number of non-zero rows)`,
+      ],
+    },
+    {
+      id: 'mat-ex2', marks: 5,
+      prompt: String.raw`Verify the Cayley–Hamilton theorem for $A = \begin{bmatrix} 2 & 3 \\ 1 & 2 \end{bmatrix}$ and hence find $A^{-1}$.`,
+      model: String.raw`Characteristic equation: $\det(A - \lambda I) = (2 - \lambda)^2 - 3 = \lambda^2 - 4\lambda + 1 = 0$.
+$A^2 = \begin{bmatrix} 4 + 3 & 6 + 6 \\ 2 + 2 & 3 + 4 \end{bmatrix} = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix}$.
+$A^2 - 4A + I = \begin{bmatrix} 7 - 8 + 1 & 12 - 12 \\ 4 - 4 & 7 - 8 + 1 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$, so the theorem is verified.
+Multiply $A^2 - 4A + I = O$ by $A^{-1}$: $A - 4I + A^{-1} = O$, so
+$$A^{-1} = 4I - A = \begin{bmatrix} 2 & -3 \\ -1 & 2 \end{bmatrix}.$$
+Check: $AA^{-1} = \begin{bmatrix} 4 - 3 & -6 + 6 \\ 2 - 2 & -3 + 4 \end{bmatrix} = I$ ✓.`,
+      points: [
+        String.raw`Characteristic equation $\lambda^2 - 4\lambda + 1 = 0$`,
+        String.raw`Correct $A^2 = \begin{bmatrix} 7 & 12 \\ 4 & 7 \end{bmatrix}$`,
+        String.raw`Shows $A^2 - 4A + I = O$`,
+        String.raw`Multiplies by $A^{-1}$ to get $A^{-1} = 4I - A$`,
+        String.raw`Final $A^{-1} = \begin{bmatrix} 2 & -3 \\ -1 & 2 \end{bmatrix}$`,
+      ],
+    },
+    {
+      id: 'mat-ex3', marks: 5,
+      prompt: String.raw`Find the value of $k$ for which the system $x + y + z = 0$, $2x - y + kz = 0$, $x + 2y - z = 0$ has a non-trivial solution, and find that solution.`,
+      model: String.raw`A homogeneous system has a non-trivial solution exactly when $\det A = 0$.
+$$\det A = \begin{vmatrix} 1 & 1 & 1 \\ 2 & -1 & k \\ 1 & 2 & -1 \end{vmatrix} = 1(1 - 2k) - 1(-2 - k) + 1(4 + 1) = 8 - k.$$
+So $k = 8$.
+With $k = 8$, use equations 1 and 3: subtracting gives $y - 2z = 0$, so $y = 2z$; then $x = -y - z = -3z$.
+Put $z = t$: $x = -3t$, $y = 2t$, $z = t$ ($t$ any real number).
+Check in equation 2: $2(-3t) - 2t + 8t = 0$ ✓.`,
+      points: [
+        String.raw`States the condition $\det A = 0$`,
+        String.raw`Expands to get $\det A = 8 - k$`,
+        String.raw`$k = 8$`,
+        String.raw`General solution $x = -3t$, $y = 2t$, $z = t$`,
+      ],
+    },
+    {
+      id: 'mat-ex4', marks: 15,
+      prompt: String.raw`Let $A = \begin{bmatrix} 2 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 2 \end{bmatrix}$.
+(a) Find the eigenvalues and corresponding eigenvectors of $A$. [10]
+(b) Hence write down the eigenvalues of $A^2$ and $A^{-1}$, and the value of $\det A$. [5]`,
+      model: String.raw`(a) Expand $\det(A - \lambda I)$ along row 2:
+$$\det(A - \lambda I) = (2 - \lambda)\big[(2 - \lambda)^2 - 1\big] = (2 - \lambda)(1 - \lambda)(3 - \lambda).$$
+So $\lambda = 1, 2, 3$ (sum $6$ = trace ✓).
+$\lambda = 1$: $A - I = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix}$ gives $x + z = 0$, $y = 0$. Eigenvector $(1, 0, -1)$.
+$\lambda = 2$: $A - 2I = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{bmatrix}$ gives $z = 0$, $x = 0$. Eigenvector $(0, 1, 0)$.
+$\lambda = 3$: $A - 3I = \begin{bmatrix} -1 & 0 & 1 \\ 0 & -1 & 0 \\ 1 & 0 & -1 \end{bmatrix}$ gives $x = z$, $y = 0$. Eigenvector $(1, 0, 1)$.
+(Any non-zero multiple of each is also correct.)
+
+(b) Eigenvalues of $A^2$ are $\lambda^2$: $1, 4, 9$.
+Eigenvalues of $A^{-1}$ are $\frac{1}{\lambda}$: $1, \frac{1}{2}, \frac{1}{3}$.
+$\det A$ = product of eigenvalues $= 1 \cdot 2 \cdot 3 = 6$.`,
+      points: [
+        String.raw`(a) Characteristic equation factorised as $(2 - \lambda)(1 - \lambda)(3 - \lambda) = 0$`,
+        String.raw`(a) Eigenvalues $1, 2, 3$`,
+        String.raw`(a) Eigenvector for $\lambda = 1$: $(1, 0, -1)$`,
+        String.raw`(a) Eigenvector for $\lambda = 2$: $(0, 1, 0)$`,
+        String.raw`(a) Eigenvector for $\lambda = 3$: $(1, 0, 1)$`,
+        String.raw`(b) Eigenvalues of $A^2$: $1, 4, 9$`,
+        String.raw`(b) Eigenvalues of $A^{-1}$: $1, \frac12, \frac13$`,
+        String.raw`(b) $\det A = 6$`,
+      ],
+    },
+    {
+      id: 'mat-ex5', marks: 15,
+      prompt: String.raw`(a) Solve by Gauss elimination: $x + y + 2z = 4$, $2x - y + 3z = 9$, $3x - y - z = 2$. [8]
+(b) Find the inverse of $B = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ by the adjoint method. [7]`,
+      model: String.raw`(a) Augmented matrix $\left[\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\ 2 & -1 & 3 & 9 \\ 3 & -1 & -1 & 2 \end{array}\right]$.
+$R_2 \to R_2 - 2R_1$: $[\,0,\; -3,\; -1 \mid 1\,]$. $R_3 \to R_3 - 3R_1$: $[\,0,\; -4,\; -7 \mid -10\,]$.
+$R_3 \to 3R_3 - 4R_2$: $[\,0,\; 0,\; -17 \mid -34\,]$, so $z = 2$.
+Row 2: $-3y - 2 = 1 \Rightarrow y = -1$. Row 1: $x - 1 + 4 = 4 \Rightarrow x = 1$.
+Solution $x = 1$, $y = -1$, $z = 2$ (check in equation 3: $3 + 1 - 2 = 2$ ✓).
+
+(b) $\det B = 1(1 \cdot 1 - 0) - 0 + 2(0 - 0) = 1$.
+Cofactors: $C_{11} = 1$, $C_{12} = -2$, $C_{13} = 0$; $C_{21} = 0$, $C_{22} = 1$, $C_{23} = 0$; $C_{31} = -2$, $C_{32} = 4$, $C_{33} = 1$.
+$\operatorname{adj} B$ = transpose of the cofactor matrix $= \begin{bmatrix} 1 & 0 & -2 \\ -2 & 1 & 4 \\ 0 & 0 & 1 \end{bmatrix}$.
+$$B^{-1} = \frac{1}{1}\operatorname{adj} B = \begin{bmatrix} 1 & 0 & -2 \\ -2 & 1 & 4 \\ 0 & 0 & 1 \end{bmatrix}.$$
+Check: $BB^{-1} = I$ ✓.`,
+      points: [
+        '(a) Correct augmented matrix and first elimination step',
+        String.raw`(a) Reaches $-17z = -34$, so $z = 2$`,
+        String.raw`(a) Back substitution gives $y = -1$, $x = 1$`,
+        String.raw`(b) $\det B = 1$`,
+        '(b) All nine cofactors correct',
+        String.raw`(b) Transposes to $\operatorname{adj} B$ and writes $B^{-1}$`,
       ],
     },
   ],
