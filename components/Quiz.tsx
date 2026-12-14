@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { isWritten, type Answer, type Question } from '@/content/types';
+import { isWritten, LEVELS, type Answer, type Question } from '@/content/types';
 import { checkAnswer, preview } from '@/lib/check';
 import Tex from './Tex';
 
@@ -72,7 +72,10 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
   const score = res && (!written || saved) ? res.reduce((a, b) => a + b, 0) / res.length : checked;
   return (
     <div className="qcard">
-      <div className="qtype">{q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}</div>
+      <div className="qtype">
+        {q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}
+        <span className={'lvl ' + q.level}>{LEVELS.find((l) => l.key === q.level)?.label}</span>
+      </div>
       <Tex text={q.prompt} className="prompt" />
       {q.type === 'mcq' && (
         <ol className="choices">
@@ -169,7 +172,7 @@ export default function Quiz({ questions, results, onResult, index, setIndex }: 
       <QuestionCard key={q.id} q={q} checked={results[q.id]} onDone={(s) => onResult(q.id, s)} />
       <div className="nav">
         <button disabled={index === 0} onClick={() => setIndex(index - 1)}>← Back</button>
-        <button disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next <kbd>Space</kbd></button>
+        <button className={answered ? 'primary' : ''} disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next <kbd>Space</kbd></button>
       </div>
     </div>
   );

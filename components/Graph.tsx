@@ -21,11 +21,11 @@ function Axes({ xr, yr, sx, sy }: { xr: [number, number]; yr: [number, number]; 
   };
   const x0 = Math.min(Math.max(0, xr[0]), xr[1]), y0 = Math.min(Math.max(0, yr[0]), yr[1]);
   return (
-    <g fontSize="11" fill="#64748b">
-      {ticks(xr, xs).map((v) => <line key={'gx' + v} x1={sx(v)} x2={sx(v)} y1={sy(yr[0])} y2={sy(yr[1])} stroke="#eef2f7" />)}
-      {ticks(yr, ys).map((v) => <line key={'gy' + v} y1={sy(v)} y2={sy(v)} x1={sx(xr[0])} x2={sx(xr[1])} stroke="#eef2f7" />)}
-      <line x1={sx(xr[0])} x2={sx(xr[1])} y1={sy(y0)} y2={sy(y0)} stroke="#94a3b8" />
-      <line y1={sy(yr[0])} y2={sy(yr[1])} x1={sx(x0)} x2={sx(x0)} stroke="#94a3b8" />
+    <g fontSize="11" style={{ fill: 'var(--muted)' }}>
+      {ticks(xr, xs).map((v) => <line key={'gx' + v} x1={sx(v)} x2={sx(v)} y1={sy(yr[0])} y2={sy(yr[1])} style={{ stroke: 'var(--g-grid)' }} />)}
+      {ticks(yr, ys).map((v) => <line key={'gy' + v} y1={sy(v)} y2={sy(v)} x1={sx(xr[0])} x2={sx(xr[1])} style={{ stroke: 'var(--g-grid)' }} />)}
+      <line x1={sx(xr[0])} x2={sx(xr[1])} y1={sy(y0)} y2={sy(y0)} style={{ stroke: 'var(--g-axis)' }} />
+      <line y1={sy(yr[0])} y2={sy(yr[1])} x1={sx(x0)} x2={sx(x0)} style={{ stroke: 'var(--g-axis)' }} />
       {ticks(xr, xs).filter((v) => v !== 0).map((v) => <text key={'tx' + v} x={sx(v)} y={sy(y0) + 14} textAnchor="middle">{v}</text>)}
       {ticks(yr, ys).filter((v) => v !== 0).map((v) => <text key={'ty' + v} x={sx(x0) - 5} y={sy(v) + 4} textAnchor="end">{v}</text>)}
     </g>
@@ -79,7 +79,7 @@ function Plot({ g }: { g: Extract<G, { kind: 'plot' }> }) {
         )}
         {g.points?.map((p, i) => (
           <g key={i}>
-            <circle cx={sx(p.x)} cy={sy(p.y)} r={4} fill="#0f172a" />
+            <circle cx={sx(p.x)} cy={sy(p.y)} r={4} style={{ fill: 'var(--ink)' }} />
             {p.label && <text x={sx(p.x) + 6} y={sy(p.y) - 6} fontSize="12">{p.label}</text>}
           </g>
         ))}
@@ -117,8 +117,8 @@ function Matrix({ g }: { g: Extract<G, { kind: 'matrix' }> }) {
   const P = (x: number, y: number) => { const [u, v] = ap(x, y); return `${sx(u)},${sy(v)}`; };
   const lines = [];
   for (let i = -R; i <= R; i++) {
-    lines.push(<polyline key={'v' + i} points={`${P(i, -R)} ${P(i, R)}`} stroke="#e2e8f0" fill="none" />);
-    lines.push(<polyline key={'h' + i} points={`${P(-R, i)} ${P(R, i)}`} stroke="#e2e8f0" fill="none" />);
+    lines.push(<polyline key={'v' + i} points={`${P(i, -R)} ${P(i, R)}`} style={{ stroke: 'var(--g-grid)' }} fill="none" />);
+    lines.push(<polyline key={'h' + i} points={`${P(-R, i)} ${P(R, i)}`} style={{ stroke: 'var(--g-grid)' }} fill="none" />);
   }
   const det = a * d - b * c, tr = a + d, disc = tr * tr - 4 * det;
   const eig = disc >= 0 ? [(tr + Math.sqrt(disc)) / 2, (tr - Math.sqrt(disc)) / 2] : [];
@@ -126,8 +126,8 @@ function Matrix({ g }: { g: Extract<G, { kind: 'matrix' }> }) {
   return (
     <>
       <svg viewBox={`0 0 ${W} ${H}`} className="graph">
-        <line x1={0} x2={W} y1={H / 2} y2={H / 2} stroke="#94a3b8" />
-        <line y1={0} y2={H} x1={W / 2} x2={W / 2} stroke="#94a3b8" />
+        <line x1={0} x2={W} y1={H / 2} y2={H / 2} style={{ stroke: 'var(--g-axis)' }} />
+        <line y1={0} y2={H} x1={W / 2} x2={W / 2} style={{ stroke: 'var(--g-axis)' }} />
         {lines}
         <polygon points={`${P(0, 0)} ${P(1, 0)} ${P(1, 1)} ${P(0, 1)}`} fill="#2563eb" opacity={0.25} stroke="#2563eb" />
         <line x1={sx(0)} y1={sy(0)} x2={P(1, 0).split(',')[0]} y2={P(1, 0).split(',')[1]} stroke="#dc2626" strokeWidth={3} />
