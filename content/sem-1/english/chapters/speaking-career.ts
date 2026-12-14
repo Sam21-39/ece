@@ -383,7 +383,7 @@ const chapter: Chapter = {
   questions: [
     // ---------- MCQ ----------
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m01',
       prompt: `Which syllable is stressed in "photography"?`,
       choices: ['PHO (first)', 'TOG (second)', 'RA (third)', 'PHY (fourth)'],
@@ -391,7 +391,7 @@ const chapter: Chapter = {
       solution: [`pho-TOG-ra-phy. Compare PHO-to-graph and pho-to-GRAPH-ic: the stress moves with the suffix.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m02',
       prompt: `"Please keep a record of the readings." Here "record" is a noun. It is pronounced`,
       choices: ['RE-cord', 're-CORD', 'with equal stress on both syllables', 'RE-CORD with two stresses'],
@@ -407,7 +407,7 @@ const chapter: Chapter = {
       solution: [`"debt" is said "det": the b is silent, as in "doubt".`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m04',
       prompt: `In which word is the -ed ending pronounced as an extra syllable /id/?`,
       choices: ['walked', 'played', 'needed', 'fixed'],
@@ -423,7 +423,7 @@ const chapter: Chapter = {
       solution: [`Yes/no questions usually end with a rising tone.`, `Statements and wh-questions (where, what, why) usually fall.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m06',
       prompt: `A diesel generator outside the classroom makes it hard to follow the lecture. This is a`,
       choices: ['psychological barrier', 'physical barrier', 'semantic barrier', 'physiological barrier'],
@@ -439,7 +439,7 @@ const chapter: Chapter = {
       solution: [`Hearing is physical; listening is active: attention, understanding, interpretation and response.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m08',
       prompt: `In a GD, one member keeps talking and you cannot get a chance. The best move is to`,
       choices: ['speak louder to take over', 'stay silent until the end', 'wait for a pause and say "If I may add to that point ..."', 'complain to the evaluator'],
@@ -471,7 +471,7 @@ const chapter: Chapter = {
       solution: [`A cover letter matches your skills to the job, points to the CV, and asks for an interview.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m12',
       prompt: `Which is the best opening for a presentation?`,
       choices: ['"Sorry, I am not well prepared."', '"I will just read the slides."', 'A greeting, a hook question, the purpose and an outline', 'Starting straight on slide 5'],
@@ -479,7 +479,7 @@ const chapter: Chapter = {
       solution: [`Greet, hook, purpose, outline. Never apologise or announce that you will read the slides.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'speaking-career-m13',
       prompt: `Which slide is best?`,
       choices: ['A full paragraph of 120 words', 'A title and three short bullet points', 'A table of 40 numbers', 'Six different fonts and colours'],
@@ -505,7 +505,7 @@ const chapter: Chapter = {
       solution: [`Words ending in -eer stress the ending: en-gi-NEER.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s02',
       prompt: `Which letter is silent in "psychology"?`,
       answer: 'p',
@@ -532,7 +532,7 @@ const chapter: Chapter = {
       solution: [`Words ending in -ic stress the syllable just before -ic: e-co-NOM-ic.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s05',
       prompt: `What does the interview method for "Tell me about a time when ..." questions stand for? Give the acronym.`,
       answer: 'STAR',
@@ -541,7 +541,7 @@ const chapter: Chapter = {
       solution: [`STAR = Situation, Task, Action, Result.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s06',
       prompt: `In what order are education and experience listed in a CV? (two words)`,
       answer: 'reverse chronological',
@@ -550,7 +550,7 @@ const chapter: Chapter = {
       solution: [`Reverse chronological: the most recent first.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s07',
       prompt: `What is the GD role of the person who opens the discussion by defining the topic called? (one word)`,
       answer: 'initiator',
@@ -559,7 +559,7 @@ const chapter: Chapter = {
       solution: [`The initiator opens; the summariser closes.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s08',
       prompt: `Looking at the speaker, nodding and paraphrasing ("So you mean ...?") are signs of what kind of listening? (two words)`,
       answer: 'active listening',
@@ -586,7 +586,7 @@ const chapter: Chapter = {
       solution: [`Named salutation → "Yours sincerely".`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'speaking-career-s11',
       prompt: `In Indian usage, which document (one word) lists personal details such as date of birth, parents' names and religion, and should not be sent for a company job instead of a CV?`,
       answer: 'biodata',
@@ -794,6 +794,263 @@ const chapter: Chapter = {
         },
       ],
       solution: [`Compare with the model answers and tick the points you covered.`],
+    },
+    // ---------- Added: harder practice ----------
+    {
+      type: 'mcq', level: 'hard',
+      id: 'speaking-career-m15',
+      prompt: String.raw`In which pair is the stress marked WRONGLY?`,
+      choices: [
+        'an OB-ject (noun) / to ob-JECT (verb)',
+        'e-CON-o-my / e-co-NOM-ic',
+        'PHO-to-graph / pho-TOG-ra-pher',
+        'a pre-SENT (noun) / to PRE-sent (verb)',
+      ],
+      answer: 3,
+      solution: [
+        String.raw`Two-syllable noun–verb pairs: the noun stresses the first syllable, the verb the second.`,
+        String.raw`So it should be a PRE-sent (noun, a gift) and to pre-SENT (verb). Choice 4 has them the wrong way round.`,
+        String.raw`Choices 2 and 3 are correct: the stress moves with the suffix (-ic stresses the syllable before it; PHO-to-graph → pho-TOG-ra-pher).`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'speaking-career-m16',
+      prompt: String.raw`In which group do ALL three words end in the sound /t/?`,
+      choices: ['stopped, laughed, washed', 'played, called, opened', 'wanted, needed, tested', 'fixed, cleaned, added'],
+      answer: 0,
+      solution: [
+        String.raw`-ed sounds /t/ after a voiceless sound (p, k, f, s, sh, ch).`,
+        String.raw`stop (p), laugh (f sound), wash (sh) are all voiceless, so all three end in /t/.`,
+        String.raw`Group 2 ends in /d/ (voiced sounds); group 3 in /id/ (after t or d); group 4 is mixed: fixed /t/, cleaned /d/, added /id/.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'speaking-career-m17',
+      prompt: String.raw`GD topic: "Mobile phones should be allowed in classrooms." Ravi has just said that phones are costly for some students. Which contribution would impress the evaluators most?`,
+      choices: [
+        '"I totally disagree with Ravi. His point is useless."',
+        '"As everyone has already said, phones are useful."',
+        '"Building on Ravi\'s point about cost, the college could keep a few shared tablets in each class, so that students without phones are not left out of class activities."',
+        '"Let me first explain the whole history of mobile phones since the 1970s."',
+      ],
+      answer: 2,
+      solution: [
+        String.raw`Evaluators reward listening, new relevant content and teamwork.`,
+        String.raw`Choice 3 links to the previous speaker by name (listening), adds a new practical idea (content) and keeps the group's concern in mind (teamwork).`,
+        String.raw`Choice 1 attacks a person; choice 2 only repeats; choice 4 goes off the topic.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'speaking-career-l06',
+      prompt: String.raw`HR interview for a Graduate Engineer Trainee post in an electronics manufacturing company.`,
+      parts: [
+        {
+          prompt: String.raw`Answer "Why should we hire you?" in 60 to 80 words, giving evidence for each claim.`,
+          model: String.raw`You need trainees who understand electronics and can learn quickly on the shop floor. In my B.Tech I have scored above 8.5 SGPA in every semester, and I have hands-on skills: I assembled and tested a 5 V regulated power supply and repaired lab equipment as a volunteer. During my internship at a PCB assembly unit I learnt soldering and visual inspection standards. I also work well in teams, having led our college robotics club for a year.`,
+          points: [
+            'links own strengths to the job\'s needs',
+            'each claim supported by evidence (marks, project, internship, role)',
+            'confident but not boastful; no comparison with other candidates',
+            'within 60–80 words',
+          ],
+        },
+        {
+          prompt: String.raw`Answer "Where do you see yourself in five years?" in about 50 words.`,
+          model: String.raw`In five years I see myself as a skilled design or production engineer in this company, trusted to handle a product line on my own. I would like to have learnt the company's quality systems thoroughly and to be guiding new trainees, while continuing to build my technical skills through certifications.`,
+          points: [
+            'realistic, job-related goal',
+            'shows commitment to the company and to learning',
+            'does not mention leaving soon or an unrelated career',
+          ],
+        },
+        {
+          prompt: String.raw`Answer "What is your greatest weakness?" in about 40 words.`,
+          model: String.raw`I used to put off writing documentation until the end of a project. I realised this caused errors, so I now write my lab notes the same day and use a checklist. My last two project reports were submitted on time without a rush.`,
+          points: [
+            'names a real but small weakness (not a fake one like "I work too hard")',
+            'shows the step taken to improve',
+            'gives a sign of progress',
+          ],
+        },
+      ],
+      solution: [
+        String.raw`HR answers are judged on honesty, evidence and fit with the job. Each claim should be backed by something the interviewer can check on your CV.`,
+        String.raw`Avoid fake weaknesses, salary talk and negative remarks about others.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'speaking-career-l07',
+      prompt: L(
+        String.raw`Here is part of a first-year student's CV:`,
+        String.raw`Name: Rohit Kumar | E-mail: rockstar_rohit99@mail.com | Religion: Hindu | Father's name: S. Kumar`,
+        String.raw`EDUCATION: Class X (2024) 88% | Class XII (2026) 84% | B.Tech ECE (2026-2030), SGPA 8.1`,
+        String.raw`PROJECTS: Was responsible for a temperature sensor project. Did some work on a website.`,
+      ),
+      parts: [
+        {
+          prompt: String.raw`Point out four mistakes in this CV and say how to correct each.`,
+          model: String.raw`1. Unprofessional e-mail address: use one like rohit.kumar@mail.com.
+2. Personal details (religion, father's name) belong in a biodata, not a CV for a company: remove them.
+3. Education is in chronological order: list it in reverse chronological order, B.Tech first, then Class XII, then Class X.
+4. Project lines are vague and passive ("was responsible for", "did some work"): start with action verbs and state what was built and the result.`,
+          points: [
+            'unprofessional e-mail address',
+            'unnecessary personal details (biodata style)',
+            'education not in reverse chronological order',
+            'weak project descriptions without action verbs or results',
+          ],
+        },
+        {
+          prompt: String.raw`Rewrite the two project lines using action verbs and results, and write a two-line career objective for an internship in embedded systems.`,
+          model: String.raw`PROJECTS
+• Built a digital thermometer with an LM35 sensor and an Arduino Uno that displays temperature on an LCD to within 0.5 °C.
+• Designed and hosted a three-page website for our college tech fest using HTML and CSS; it received over 2,000 visits.
+CAREER OBJECTIVE
+A first-year ECE student seeking an embedded systems internship where I can apply my skills in Arduino programming and circuit testing while learning industry practices.`,
+          points: [
+            'each project starts with an action verb (built, designed)',
+            'each project states what was made and a result or number',
+            'objective is short (two lines), specific to embedded systems',
+            'objective shows what the student offers and wants to learn',
+          ],
+        },
+      ],
+      solution: [
+        String.raw`(a) A CV for a company is judged in seconds: professional contact details, latest education first, and no personal details that are not asked for.`,
+        String.raw`(b) Strong CV lines follow "action verb + what you did + result".`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Stress before -tion, -ic, -ity`, back: String.raw`Stress the syllable just before the ending: com-mu-ni-CA-tion, e-lec-TRON-ic, e-lec-TRIC-i-ty.` },
+    { front: String.raw`Stress on -eer, -ee, -ese`, back: String.raw`The ending itself is stressed: en-gi-NEER, em-ploy-EE, Jap-a-NESE.` },
+    { front: String.raw`Noun–verb stress pairs`, back: String.raw`Noun stresses the first syllable, verb the second: a RE-cord / to re-CORD; a PRE-sent / to pre-SENT.` },
+    { front: String.raw`Three sounds of -ed`, back: String.raw`/t/ after voiceless sounds (walked), /d/ after voiced sounds (played), /id/ after t or d (needed).` },
+    { front: String.raw`Intonation`, back: String.raw`Falling for statements, commands and wh-questions ("Where is the lab?"). Rising for yes/no questions ("Is the lab open?").` },
+    { front: String.raw`Hearing vs listening`, back: String.raw`Hearing: sound reaching the ear (physical). Listening: active attention, understanding, interpretation and response.` },
+    { front: String.raw`Barriers to listening`, back: String.raw`Physical (noise), physiological (tiredness, hunger), psychological (prejudice, worry), linguistic (jargon, accent).` },
+    { front: String.raw`Active listening`, back: String.raw`Look at the speaker, nod, do not interrupt, paraphrase ("So you mean ...?"), ask questions, note key points.` },
+    { front: String.raw`GD: what evaluators look for`, back: String.raw`Content, communication, listening, leadership, teamwork and body language. Address the group, not the evaluators.` },
+    { front: String.raw`GD roles`, back: String.raw`Initiator opens and defines; contributor adds points; moderator brings back to topic; summariser closes with both sides.` },
+    { front: String.raw`"Tell me about yourself"`, back: String.raw`60–90 seconds: Present (who you are) → Past (one or two proofs) → Future (why this role).` },
+    { front: String.raw`STAR`, back: String.raw`Situation, Task, Action (what YOU did), Result (with a number if possible). For "Tell me about a time when ..." questions.` },
+    { front: String.raw`Presentation opening`, back: String.raw`Greet and introduce yourself → hook (question or fact) → purpose → outline. Then signpost: "Moving on to ..."` },
+    { front: String.raw`CV vs biodata; CV rules`, back: String.raw`CV: education, skills, projects, reverse chronological, one page, action verbs. Biodata adds personal details; not for company jobs.` },
+  ],
+  examSet: [
+    {
+      id: 'speaking-career-ex1',
+      marks: 5,
+      prompt: String.raw`Write a short note on barriers to effective listening and how to overcome them.`,
+      model: String.raw`Listening is an active process of attending to, understanding and responding to a message; anything that disturbs this process is a barrier.
+1. Physical barriers: noise from traffic or machines, poor acoustics, a bad phone or network line. Remedy: choose a quiet place, sit near the speaker, use a better line.
+2. Physiological barriers: tiredness, hunger, illness or a hearing problem. Remedy: rest and eat properly; get hearing checked.
+3. Psychological barriers: prejudice against the speaker, worry, a closed mind or daydreaming. Remedy: keep an open mind and focus on the message, not the messenger.
+4. Linguistic (semantic) barriers: unfamiliar accent, jargon or words with two meanings. Remedy: ask for clarification and paraphrase to check understanding.
+Practising active listening (eye contact, note-taking, questions) removes most of these barriers.`,
+      points: [
+        'listening defined as an active process',
+        'physical barrier with example and remedy',
+        'physiological barrier with example and remedy',
+        'psychological barrier with example and remedy',
+        'linguistic/semantic barrier with example and remedy',
+        'active listening as the general remedy',
+      ],
+    },
+    {
+      id: 'speaking-career-ex2',
+      marks: 5,
+      prompt: String.raw`Divide each word into syllables and mark the stressed syllable in capitals: engineer, photographic, economy, electric, record (verb), object (noun), Japanese, technical, information, developer. (10 × ½)`,
+      model: String.raw`en-gi-NEER; pho-to-GRAPH-ic; e-CON-o-my; e-LEC-tric; re-CORD; OB-ject; Jap-a-NESE; TECH-ni-cal; in-for-MA-tion; de-VEL-op-er`,
+      points: [
+        'en-gi-NEER and Jap-a-NESE (stressed endings)',
+        'pho-to-GRAPH-ic, e-LEC-tric, TECH-ni-cal (syllable before -ic / -ical)',
+        'in-for-MA-tion (syllable before -tion)',
+        're-CORD (verb) and OB-ject (noun)',
+        'e-CON-o-my and de-VEL-op-er',
+      ],
+    },
+    {
+      id: 'speaking-career-ex3',
+      marks: 5,
+      prompt: String.raw`What qualities are assessed in a group discussion? Mention four do's and four don'ts for a candidate.`,
+      model: String.raw`A group discussion tests how a candidate thinks and behaves in a team. Evaluators look at content (relevant points with facts and examples), communication (clear, simple English), listening (responding to others), leadership (starting, guiding or summing up the discussion), and teamwork and body language (calm, polite, eye contact with the group).
+Do's: speak early and briefly; support points with an example or figure; listen and build on others' points; address the group, not the evaluators.
+Don'ts: shout or interrupt rudely; attack a person instead of a point; repeat what has already been said; stay silent throughout.`,
+      points: [
+        'purpose of a GD',
+        'at least four assessed qualities',
+        'four sensible do\'s',
+        'four sensible don\'ts',
+      ],
+    },
+    {
+      id: 'speaking-career-ex4',
+      marks: 15,
+      prompt: String.raw`InnoChip Semiconductors, Kolkata, invites applications for a summer internship in VLSI testing for B.Tech ECE students. Applications go to Ms Nandini Ghosh, HR Manager.
+(a) Prepare a one-page CV for yourself suitable for this internship. You may invent suitable details. [10]
+(b) Write a cover letter (as an e-mail body with a subject line) to go with your CV. [5]`,
+      model: String.raw`(a) ANKITA DAS
+Kolkata | 98XXX XXXXX | ankita.das@email.com | github.com/ankitadas
+CAREER OBJECTIVE
+ECE undergraduate seeking a VLSI testing internship to apply my knowledge of digital electronics and gain experience in industry test practices.
+EDUCATION
+B.Tech, Electronics and Communication Engineering, 2025-2029, ABC Institute of Technology (MAKAUT), Kolkata | CGPA 8.6 (up to Semester 2)
+Class XII (WBCHSE), 2025 | 89%
+Class X (WBBSE), 2023 | 92%
+TECHNICAL SKILLS
+C, basic Verilog, Arduino; digital multimeter, CRO, soldering; MS Excel
+PROJECTS
+• Designed and simulated a 4-bit binary counter in Verilog and verified it with a testbench.
+• Built a logic probe with LEDs to test TTL circuits; used it in the college digital lab.
+ACHIEVEMENTS AND CERTIFICATIONS
+• NPTEL certificate: Digital Circuits (Elite)
+• Second prize, college tech fest circuit-debugging contest, 2026
+EXTRA-CURRICULAR
+• Volunteer, college electronics club workshops
+(b) Subject: Application for Summer Internship (VLSI Testing)
+Dear Ms Ghosh,
+I am writing to apply for the summer internship in VLSI testing advertised by InnoChip Semiconductors. I am a second-year B.Tech ECE student at ABC Institute of Technology, Kolkata.
+I have designed and verified a 4-bit counter in Verilog using a testbench, and I hold an NPTEL certificate in Digital Circuits. In the college lab I regularly test digital circuits with a CRO and a logic probe that I built myself, which has taught me to work carefully and systematically.
+My CV is attached. I would welcome an opportunity to discuss how I can contribute to your testing team.
+Yours sincerely,
+Ankita Das
+Phone: 98XXX XXXXX`,
+      points: [
+        '(a) name and professional contact details at the top',
+        '(a) short career objective matched to VLSI testing',
+        '(a) education in reverse chronological order with marks',
+        '(a) relevant skills and projects with action verbs and results',
+        '(a) one page, consistent format, no biodata details',
+        '(b) subject line naming the post',
+        '(b) "Dear Ms Ghosh" with "Yours sincerely"',
+        '(b) skills matched to the job with evidence; CV mentioned; interview requested',
+      ],
+    },
+    {
+      id: 'speaking-career-ex5',
+      marks: 15,
+      prompt: String.raw`(a) You have to make a five-minute presentation on "Managing e-waste on our campus". Write the opening, the signposting sentences you would use between sections, and the conclusion. [8]
+(b) In an interview you are asked, "Why should we hire you?" Write your answer in about 70 words. [4]
+(c) Distinguish between hearing and listening. [3]`,
+      model: String.raw`(a) Opening: "Good morning, everyone. I am Sayan from ECE first year. Do you know how many old phones, chargers and keyboards are lying unused in our hostel rooms right now? Probably hundreds. Today I will talk about how we can manage this e-waste on our campus. I will cover what e-waste is, why it is harmful, and a simple collection plan for our college."
+Signposts: "First, let us understand what e-waste means." "Moving on, why is e-waste dangerous if it is thrown away with ordinary garbage?" "This brings me to my last point: a practical plan for our campus."
+Conclusion: "To sum up, e-waste contains toxic metals as well as valuable materials, and dumping it harms people and the soil. With collection bins in each hostel and a tie-up with an authorised recycler, our campus can handle it safely. Thank you. I will be happy to take your questions."
+(b) You need engineers who can learn fast and work reliably in a team. I have a strong base in electronics, with an SGPA above 8.5, and practical experience from building and testing a power-supply project. During a four-week internship I followed safety and quality procedures on a production line. I also led our college robotics club, so I can coordinate with others and meet deadlines.
+(c) Hearing is the physical process of sound waves reaching the ear; it needs no effort or attention. Listening is an active mental process: we pay attention to the sound, understand and interpret the message, and respond to it. We can hear a lecture without listening to it, but we cannot listen without hearing.`,
+      points: [
+        '(a) opening: greeting, self-introduction, hook, purpose and outline',
+        '(a) clear signposting sentences between the sections',
+        '(a) conclusion restates the main message, thanks and invites questions',
+        '(b) strengths linked to the job, each with evidence',
+        '(b) confident tone, about 70 words',
+        '(c) hearing = physical, passive',
+        '(c) listening = active: attention, understanding, response',
+      ],
     },
   ],
 };

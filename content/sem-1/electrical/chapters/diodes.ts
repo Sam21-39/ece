@@ -388,7 +388,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s01',
       prompt: String.raw`Find the thermal voltage $V_T = kT/q$ at 300 K, in mV. ($k = 1.38 \times 10^{-23}$ J/K, $q = 1.6 \times 10^{-19}$ C)`,
       answer: '25.875',
@@ -419,7 +419,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$n \approx 10^{16}$. $p = n_i^2/n = (1.5 \times 10^{10})^2/10^{16} = 2.25 \times 10^{20}/10^{16} = 2.25 \times 10^4$ per cm³. Answer: 2.25.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s04',
       prompt: String.raw`A half-wave rectifier (ideal diode) has peak output voltage $V_m = 20$ V. Find the DC output voltage.`,
       answer: '6.366',
@@ -445,7 +445,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$I_{rms}/I_{dc} = \pi/2 = 1.571$.`, String.raw`$r = \sqrt{1.571^2 - 1} = \sqrt{1.467} = 1.21$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s07',
       prompt: String.raw`A full-wave rectifier on 50 Hz mains supplies 100 mA through a $1000\ \mu$F filter capacitor. Find the peak-to-peak ripple voltage.`,
       answer: '1',
@@ -454,7 +454,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$V_{r(pp)} = \frac{I_{dc}}{2fC} = \frac{0.1}{2 \times 50 \times 10^{-3}} = 1$ V.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s08',
       prompt: String.raw`In a centre-tap full-wave rectifier each half of the secondary has a peak of 15 V. Find the PIV rating needed for each diode (ideal diodes).`,
       answer: '30',
@@ -476,7 +476,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s10',
       prompt: String.raw`A red LED (forward drop 2 V) is to run at 15 mA from a 5 V supply. Find the series resistor.`,
       answer: '200',
@@ -485,7 +485,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$R = (5 - 2)/0.015 = 3/0.015 = 200\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s11',
       prompt: String.raw`An LED material has band gap 1.9 eV. Using $\lambda\ (\text{nm}) = 1240/E_g\ (\text{eV})$, find the wavelength of the emitted light.`,
       answer: '652.6',
@@ -494,7 +494,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$\lambda = 1240/1.9 = 652.6$ nm (red).`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'diodes-s12',
       prompt: String.raw`Name the breakdown mechanism caused by impact ionisation and carrier multiplication in a lightly doped junction. (one word)`,
       answer: 'avalanche',
@@ -504,7 +504,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
     },
     // ───────── Long ─────────
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'diodes-l01',
       prompt: String.raw`A bridge rectifier with ideal diodes is fed from 230 V, 50 Hz mains through a 10 : 1 step-down transformer. The load is $1$ kΩ.`,
       parts: [
@@ -583,7 +583,7 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'diodes-l05',
       prompt: String.raw`LEDs and photodiodes.`,
       parts: [
@@ -600,6 +600,195 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
         String.raw`(b) $\lambda = 1240/2.8 = 442.9$ nm (blue).`,
         String.raw`(c) See the model answer.`,
       ],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'diodes-m12',
+      prompt: String.raw`A 10 V DC source drives a forward-biased silicon diode in series with $1$ kΩ. Using the constant-drop (0.7 V) model, the current is`,
+      choices: ['10 mA', '9.3 mA', '10.7 mA', '0.7 mA'],
+      answer: 1,
+      solution: [String.raw`The diode takes 0.7 V; the resistor gets $10 - 0.7 = 9.3$ V.`, String.raw`$I = 9.3/1000 = 9.3$ mA.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'diodes-s13',
+      prompt: String.raw`In a centre-tap full-wave rectifier each half of the secondary has a peak of 20 V. Using silicon diodes (0.7 V drop), find the DC output voltage (no filter).`,
+      answer: '12.287',
+      unit: 'V',
+      tol: 0.01,
+      solution: [String.raw`Peak across the load: $V_m' = 20 - 0.7 = 19.3$ V (one diode conducts at a time).`, String.raw`$V_{dc} = 2V_m'/\pi = 38.6/3.1416 = 12.29$ V.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'diodes-s14',
+      prompt: String.raw`A HALF-wave rectifier on 50 Hz mains supplies 50 mA through a $470\ \mu$F filter capacitor. Find the peak-to-peak ripple voltage.`,
+      answer: '2.128',
+      unit: 'V',
+      tol: 0.01,
+      hint: String.raw`Half wave: the capacitor is recharged only once per cycle, so use $f$, not $2f$.`,
+      solution: [String.raw`$V_{r(pp)} = \dfrac{I_{dc}}{fC} = \dfrac{0.05}{50 \times 470 \times 10^{-6}} = \dfrac{0.05}{0.0235} = 2.13$ V.`, String.raw`A full-wave rectifier would give half this ripple.`],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'diodes-m13',
+      prompt: String.raw`A diode's reverse saturation current is 10 nA at 25 °C. At 55 °C it is about`,
+      choices: ['30 nA', '40 nA', '80 nA', '160 nA'],
+      answer: 2,
+      solution: [String.raw`$I_S$ doubles for every 10 °C rise.`, String.raw`Rise $= 55 - 25 = 30$ °C, i.e. 3 doublings: $2^3 = 8$.`, String.raw`$I_S = 10 \times 8 = 80$ nA.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'diodes-m14',
+      prompt: String.raw`For a forward-biased diode ($\eta = 1$, $V_T = 26$ mV, $I \gg I_S$), how much must the forward voltage rise to increase the current ten times?`,
+      choices: ['about 26 mV', 'about 60 mV', 'about 230 mV', 'about 600 mV'],
+      answer: 1,
+      solution: [String.raw`$I \approx I_Se^{V/V_T}$, so $\dfrac{I_2}{I_1} = e^{(V_2 - V_1)/V_T}$.`, String.raw`$\Delta V = V_T\ln 10 = 26 \times 2.303 = 59.9$ mV.`, String.raw`That is why the forward voltage of a silicon diode stays near 0.6–0.7 V over a wide range of current.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'diodes-s15',
+      prompt: String.raw`A Zener regulator has $V_Z = 10$ V, $R_S = 100\ \Omega$ and $R_L = 500\ \Omega$. The input varies from 15 V to 25 V. Find the maximum Zener current in mA.`,
+      answer: '130',
+      unit: 'mA',
+      tol: 0.01,
+      solution: [
+        String.raw`Worst case for the Zener is the highest input.`,
+        String.raw`$I_S = (25 - 10)/100 = 150$ mA.`,
+        String.raw`$I_L = 10/500 = 20$ mA (fixed while the Zener regulates).`,
+        String.raw`$I_{Z,\max} = 150 - 20 = 130$ mA, so the Zener must handle $10 \times 0.13 = 1.3$ W.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'diodes-s16',
+      prompt: String.raw`Design a Zener regulator: $V_{in} = 15$ V, $V_Z = 5.1$ V, load current from 0 to 20 mA, and the Zener needs at least 5 mA. Find the largest allowed series resistance $R_S$.`,
+      answer: '396',
+      unit: 'Ω',
+      tol: 0.01,
+      solution: [
+        String.raw`The hardest case is full load: $R_S$ must still pass $I_L + I_{Z,\min} = 20 + 5 = 25$ mA.`,
+        String.raw`$R_S \le \dfrac{V_{in} - V_Z}{I_L + I_{Z,\min}} = \dfrac{15 - 5.1}{0.025} = \dfrac{9.9}{0.025} = 396\ \Omega$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'diodes-s17',
+      prompt: String.raw`A full-wave rectifier on 50 Hz mains must supply 200 mA with peak-to-peak ripple no more than 0.5 V. Find the minimum filter capacitance in µF.`,
+      answer: '4000',
+      unit: 'µF',
+      tol: 0.01,
+      solution: [String.raw`$V_{r(pp)} = \dfrac{I_{dc}}{2fC} \Rightarrow C = \dfrac{I_{dc}}{2fV_{r(pp)}}$.`, String.raw`$C = \dfrac{0.2}{2 \times 50 \times 0.5} = \dfrac{0.2}{50} = 4 \times 10^{-3}$ F $= 4000\ \mu$F.`],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'diodes-l06',
+      prompt: String.raw`A bridge rectifier uses silicon diodes (0.7 V each) and is fed from a transformer giving 15 V RMS. The load is $500\ \Omega$ with no filter.`,
+      parts: [
+        { prompt: String.raw`Peak secondary voltage.`, answer: '21.213', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Peak load voltage.`, answer: '19.813', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`DC load voltage.`, answer: '12.613', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`DC load current in mA.`, answer: '25.23', unit: 'mA', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) $V_m = \sqrt2 \times 15 = 21.21$ V.`,
+        String.raw`(b) Two diodes conduct in series in a bridge: $21.21 - 2 \times 0.7 = 19.81$ V.`,
+        String.raw`(c) $V_{dc} = 2 \times 19.81/\pi = 12.61$ V.`,
+        String.raw`(d) $I_{dc} = 12.61/500 = 25.23$ mA.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'diodes-l07',
+      prompt: String.raw`A 12 V source feeds node X through $4$ kΩ. From X to ground there is a $4$ kΩ resistor, and also a silicon diode (forward biased, 0.7 V drop) in series with $1$ kΩ.`,
+      parts: [
+        { prompt: String.raw`Thevenin voltage seen by the diode branch (diode branch removed).`, answer: '6', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Diode current in mA.`, answer: '1.7667', unit: 'mA', tol: 0.01 },
+        { prompt: String.raw`Voltage of node X.`, answer: '2.4667', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`Power dissipated in the diode, in mW.`, answer: '1.2367', unit: 'mW', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) Remove the diode branch: $V_{th} = 12 \times \dfrac{4}{4 + 4} = 6$ V; $R_{th} = 4 \parallel 4 = 2$ kΩ.`,
+        String.raw`(b) $I_D = \dfrac{6 - 0.7}{2 + 1} = \dfrac{5.3}{3} = 1.767$ mA.`,
+        String.raw`(c) $V_X = 0.7 + 1.767 \times 1 = 2.467$ V.`,
+        String.raw`Check KCL at X: from source $(12 - 2.467)/4 = 2.383$ mA $=$ $2.467/4 + 1.767 = 0.617 + 1.767$ ✓.`,
+        String.raw`(d) $P_D = 0.7 \times 1.767 = 1.237$ mW.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Band gaps`, back: String.raw`Si $\approx 1.1$ eV, Ge $\approx 0.7$ eV; insulators $\gtrsim 5$ eV; in conductors the bands overlap.` },
+    { front: String.raw`n-type and p-type`, back: String.raw`n-type: pentavalent donor (P, As, Sb), electrons majority. p-type: trivalent acceptor (B, Al, Ga, In), holes majority.` },
+    { front: String.raw`Mass action law`, back: String.raw`$np = n_i^2$. With $N_D$ donors: $n \approx N_D$, $p = n_i^2/N_D$.` },
+    { front: String.raw`Drift vs diffusion`, back: String.raw`Drift: carriers moved by an electric field. Diffusion: carriers move from high to low concentration.` },
+    { front: String.raw`Barrier potential`, back: String.raw`About 0.7 V (Si), 0.3 V (Ge). Forward bias narrows the depletion region; reverse bias widens it.` },
+    { front: String.raw`Diode equation`, back: String.raw`$I = I_S\left(e^{V/\eta V_T} - 1\right)$, $V_T = kT/q \approx 26$ mV at 300 K. $I_S$ doubles every 10 °C.` },
+    { front: String.raw`Zener vs avalanche`, back: String.raw`Zener: heavy doping, thin depletion, field ionisation, below about 5 V. Avalanche: light doping, impact ionisation, above about 6 V.` },
+    { front: String.raw`Half-wave rectifier`, back: String.raw`$V_{dc} = V_m/\pi$, $I_{rms} = I_m/2$, ripple factor 1.21, efficiency 40.6%, PIV $= V_m$, ripple frequency $f$.` },
+    { front: String.raw`Full-wave rectifier`, back: String.raw`$V_{dc} = 2V_m/\pi$, $I_{rms} = I_m/\sqrt2$, ripple factor 0.482, efficiency 81.2%, ripple frequency $2f$.` },
+    { front: String.raw`PIV of each diode`, back: String.raw`Half-wave: $V_m$. Centre-tap: $2V_m$. Bridge: $V_m$ (but two diodes conduct, so two drops of 0.7 V).` },
+    { front: String.raw`Capacitor filter ripple`, back: String.raw`$V_{r(pp)} \approx \dfrac{I_{dc}}{fC}$ (half-wave), $\dfrac{I_{dc}}{2fC}$ (full-wave). Bigger C or load resistance, less ripple.` },
+    { front: String.raw`Zener regulator`, back: String.raw`$I_S = \dfrac{V_{in} - V_Z}{R_S}$, $I_L = V_Z/R_L$, $I_Z = I_S - I_L$. Keep $I_Z$ between $I_{Z,\min}$ and $I_{Z,\max}$.` },
+    { front: String.raw`LED`, back: String.raw`Forward biased, direct-gap material (GaAs, GaAsP, GaN). $\lambda\ (\text{nm}) = 1240/E_g\ (\text{eV})$. Series resistor $R = (V_s - V_F)/I_F$.` },
+    { front: String.raw`Photodiode`, back: String.raw`Reverse biased; light creates electron-hole pairs, so reverse current rises in proportion to light intensity.` },
+  ],
+  examSet: [
+    {
+      id: 'diodes-ex1', marks: 5,
+      prompt: String.raw`Explain how the depletion region and barrier potential are formed in an unbiased p-n junction.`,
+      model: String.raw`When p-type and n-type regions are joined, there are many free electrons on the n side and many holes on the p side. Because of this concentration difference, electrons diffuse from n to p and holes diffuse from p to n, and they recombine near the junction.
+
+Electrons leaving the n side leave behind fixed positive donor ions; holes leaving the p side leave behind fixed negative acceptor ions. So a thin region on both sides of the junction is emptied of mobile carriers and holds only immobile ions: the depletion region.
+
+These ions create an electric field directed from the n side to the p side, and a potential difference across the junction called the barrier potential (about 0.7 V for Si, 0.3 V for Ge). The field opposes further diffusion and causes a drift current of minority carriers in the opposite direction. Equilibrium is reached when drift and diffusion currents are equal, so the net current is zero.`,
+      points: [String.raw`Diffusion of electrons and holes due to concentration difference`, String.raw`Recombination near the junction`, String.raw`Immobile ions left behind form the depletion region`, String.raw`Field from n to p gives barrier potential (0.7 V Si, 0.3 V Ge)`, String.raw`Equilibrium: drift balances diffusion, net current zero`],
+    },
+    {
+      id: 'diodes-ex2', marks: 5,
+      prompt: String.raw`Sketch and explain the V-I characteristics of a silicon p-n junction diode. Write the diode current equation.`,
+      model: String.raw`Forward bias (p to $+$): below the cut-in (knee) voltage of about 0.7 V the current is very small, because the barrier is not yet overcome. Above it the current rises steeply (exponentially) for a small rise in voltage, limited mainly by the external resistance.
+
+Reverse bias (p to $-$): only a very small, nearly constant reverse saturation current $I_S$ (nA for Si) flows, carried by minority carriers; it rises with temperature. At the breakdown voltage the reverse current rises sharply (Zener or avalanche breakdown); an ordinary diode can be damaged here unless the current is limited.
+
+Equation: $I = I_S\left(e^{V/\eta V_T} - 1\right)$, where $V_T = kT/q \approx 26$ mV at room temperature and $\eta$ is 1 to 2. For large forward $V$, $I \approx I_Se^{V/\eta V_T}$; for reverse $V$, $I \approx -I_S$.`,
+      points: [String.raw`Forward: small current below cut-in 0.7 V`, String.raw`Forward: steep exponential rise above cut-in`, String.raw`Reverse: tiny saturation current, temperature dependent`, String.raw`Reverse breakdown with sharp current rise`, String.raw`Diode equation with $V_T = kT/q$`],
+    },
+    {
+      id: 'diodes-ex3', marks: 5,
+      prompt: String.raw`A Zener regulator has input 18 V and must give 9 V to a load whose current varies from 0 to 30 mA. The Zener needs at least 5 mA to regulate. Find the series resistor and the maximum power the Zener must dissipate.`,
+      model: String.raw`At full load the resistor must pass $I_L + I_{Z,\min} = 30 + 5 = 35$ mA.
+$R_S = \dfrac{V_{in} - V_Z}{I_S} = \dfrac{18 - 9}{0.035} = 257.1\ \Omega$ (choose the nearest standard value just below, e.g. $250\ \Omega$ or $240\ \Omega$).
+
+$I_S$ stays at 35 mA (input and $V_Z$ fixed). The Zener is worst off at no load, when all of $I_S$ flows through it: $I_{Z,\max} = 35$ mA.
+$P_{Z,\max} = V_ZI_{Z,\max} = 9 \times 0.035 = 0.315$ W, so choose a Zener rated at least 0.5 W.`,
+      points: [String.raw`Design at full load: $I_S = I_L + I_{Z,\min} = 35$ mA`, String.raw`$R_S = 257.1\ \Omega$`, String.raw`Worst case for the Zener at no load`, String.raw`$P_{Z,\max} = 0.315$ W`],
+    },
+    {
+      id: 'diodes-ex4', marks: 15,
+      prompt: String.raw`(a) With a circuit description and waveforms, explain the working of a centre-tap full-wave rectifier and derive its average output voltage. [7]
+(b) Derive the ripple factor and the rectification efficiency of a full-wave rectifier. For $V_m = 30$ V (ideal diodes) and $R_L = 1$ kΩ, find $I_{dc}$, $I_{rms}$, the DC output power and the efficiency. [8]`,
+      model: String.raw`(a) The transformer secondary has a centre tap, which is the common return of the load. Diode D1 is connected to one end and D2 to the other; their cathodes join at the top of the load. In the positive half-cycle the upper end is positive, D1 conducts and D2 is reverse biased; current flows through the load from top to bottom. In the negative half-cycle the lower end is positive, D2 conducts and D1 is off; the current again flows through the load in the same direction. Waveforms: input sine; output is a train of positive half-sine pulses, two per input cycle (ripple frequency $2f$).
+$V_{dc} = \dfrac{1}{\pi}\int_0^{\pi}V_m\sin\theta\,d\theta = \dfrac{2V_m}{\pi} = 0.637V_m$. Each diode must withstand PIV $= 2V_m$.
+
+(b) $I_{dc} = 2I_m/\pi$, $I_{rms} = I_m/\sqrt2$. Ripple factor $r = \sqrt{(I_{rms}/I_{dc})^2 - 1} = \sqrt{\pi^2/8 - 1} = \sqrt{0.2337} = 0.482$.
+Efficiency $\eta = \dfrac{I_{dc}^2R_L}{I_{rms}^2R_L} = \dfrac{4I_m^2/\pi^2}{I_m^2/2} = \dfrac{8}{\pi^2} = 81.2\%$ (ignoring diode resistance).
+Numbers: $I_m = 30/1000 = 30$ mA; $I_{dc} = 2 \times 30/\pi = 19.10$ mA; $I_{rms} = 30/\sqrt2 = 21.21$ mA; $P_{dc} = 0.01910^2 \times 1000 = 0.365$ W; $P_{ac} = 0.02121^2 \times 1000 = 0.45$ W; $\eta = 0.365/0.45 = 81.1\%$.`,
+      points: [String.raw`Centre-tap circuit: D1 and D2 conduct in alternate half-cycles`, String.raw`Load current in one direction; output waveform at $2f$`, String.raw`$V_{dc} = 2V_m/\pi$ derived`, String.raw`Ripple factor 0.482 derived`, String.raw`Efficiency $8/\pi^2 = 81.2\%$`, String.raw`$I_{dc} = 19.10$ mA, $I_{rms} = 21.21$ mA`, String.raw`$P_{dc} = 0.365$ W and $\eta \approx 81\%$`],
+    },
+    {
+      id: 'diodes-ex5', marks: 15,
+      prompt: String.raw`(a) Distinguish between intrinsic and extrinsic semiconductors. Explain n-type and p-type doping with the help of energy band diagrams, and state the mass action law. [7]
+(b) Explain the working of an LED. An LED with forward drop 1.8 V must run at 20 mA from a 12 V supply. Find the series resistor and its power dissipation. If the LED material has band gap 1.97 eV, find the wavelength of the emitted light. [8]`,
+      model: String.raw`(a) Intrinsic: pure semiconductor; carriers only from thermally broken bonds, so $n = p = n_i$; low conductivity. Extrinsic: doped with a small amount of impurity, so one carrier type dominates and conductivity rises greatly.
+n-type: a pentavalent impurity (P, As) gives one extra electron per atom; it creates donor levels just below the conduction band, which are easily ionised, so electrons are the majority carriers.
+p-type: a trivalent impurity (B, Ga) leaves a missing bond (hole); it creates acceptor levels just above the valence band, which take electrons from the valence band, so holes are the majority carriers.
+Mass action law: $np = n_i^2$ at a given temperature.
+
+(b) LED: a forward-biased p-n junction of a direct band-gap material (GaAs, GaAsP, GaN). Electrons from the n side recombine with holes in or near the junction, and the energy (about $E_g$) is given out as a photon. The colour depends on $E_g$: $\lambda = hc/E_g$, i.e. $\lambda\ (\text{nm}) = 1240/E_g\ (\text{eV})$.
+$R = \dfrac{12 - 1.8}{0.02} = 510\ \Omega$. Power in $R$: $I^2R = 0.02^2 \times 510 = 0.204$ W (use a $\tfrac14$ W or $\tfrac12$ W resistor).
+$\lambda = 1240/1.97 = 629.4$ nm (red-orange).`,
+      points: [String.raw`Intrinsic vs extrinsic distinguished`, String.raw`n-type: donor level just below conduction band`, String.raw`p-type: acceptor level just above valence band`, String.raw`Mass action law $np = n_i^2$`, String.raw`LED: forward-biased recombination gives photons; direct-gap material`, String.raw`$R = 510\ \Omega$, $P = 0.204$ W`, String.raw`$\lambda = 629.4$ nm`],
     },
   ],
 };

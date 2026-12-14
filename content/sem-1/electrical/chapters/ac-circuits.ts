@@ -446,7 +446,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$360^\circ/3 = 120^\circ$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'ac-circuits-m12',
       prompt: String.raw`Increasing the resistance in a series resonant circuit`,
       choices: ['raises Q and narrows the bandwidth', 'lowers Q and widens the bandwidth', 'changes the resonant frequency', 'has no effect on the curve'],
@@ -455,7 +455,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s01',
       prompt: String.raw`Find the peak value of the $230\ \text{V}$ (RMS) mains voltage.`,
       answer: '325.27',
@@ -464,7 +464,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$V_m = \sqrt{2} \times 230 = 1.414 \times 230 = 325.3\ \text{V}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s02',
       prompt: String.raw`What is the time period of a $50\ \text{Hz}$ supply, in milliseconds?`,
       answer: '20',
@@ -473,7 +473,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$T = 1/f = 1/50 = 0.02\ \text{s} = 20\ \text{ms}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s03',
       prompt: String.raw`Find the reactance of a $0.2\ \text{H}$ inductor at $50\ \text{Hz}$.`,
       answer: '62.83',
@@ -482,7 +482,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$X_L = 2\pi fL = 2\pi \times 50 \times 0.2 = 62.83\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s04',
       prompt: String.raw`Find the reactance of a $50\ \mu\text{F}$ capacitor at $50\ \text{Hz}$.`,
       answer: '63.66',
@@ -491,7 +491,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$X_C = \dfrac{1}{2\pi fC} = \dfrac{1}{2\pi \times 50 \times 50 \times 10^{-6}} = \dfrac{1}{0.015708} = 63.66\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s05',
       prompt: String.raw`A series circuit has $R = 6\ \Omega$ and net reactance $8\ \Omega$. Find $|Z|$.`,
       answer: '10',
@@ -500,7 +500,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$|Z| = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s06',
       prompt: String.raw`For the circuit with $R = 6\ \Omega$ and $|Z| = 10\ \Omega$, find the power factor.`,
       answer: '0.6',
@@ -508,7 +508,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$\cos\phi = R/|Z| = 6/10 = 0.6$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s07',
       prompt: String.raw`A load takes $5\ \text{A}$ from $230\ \text{V}$ at power factor $0.8$ lagging. Find the real power.`,
       answer: '920',
@@ -526,7 +526,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$LC = 0.2 \times 50 \times 10^{-6} = 10^{-5}$, $\sqrt{LC} = 3.162 \times 10^{-3}$.`, String.raw`$f_0 = \dfrac{1}{2\pi \times 3.162 \times 10^{-3}} = 50.33\ \text{Hz}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s09',
       prompt: String.raw`A star-connected supply has line voltage $415\ \text{V}$. Find the phase voltage.`,
       answer: '239.6',
@@ -535,7 +535,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$V_{ph} = V_L/\sqrt{3} = 415/1.732 = 239.6\ \text{V}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s10',
       prompt: String.raw`A balanced delta load draws a line current of $17.32\ \text{A}$. Find the phase current.`,
       answer: '10',
@@ -544,7 +544,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$I_{ph} = I_L/\sqrt{3} = 17.32/1.732 = 10\ \text{A}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s11',
       prompt: String.raw`Find the half-cycle average value of a sine wave of peak $100\ \text{V}$.`,
       answer: '63.66',
@@ -553,7 +553,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$V_{\text{av}} = 2V_m/\pi = 200/\pi = 63.66\ \text{V}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s12',
       prompt: String.raw`Write $3 + j4$ in polar form. Give the angle in degrees.`,
       answer: '53.13',
@@ -562,7 +562,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       solution: [String.raw`$\theta = \tan^{-1}(4/3) = 53.13^\circ$ (and $r = 5$), so $3 + j4 = 5\angle 53.13^\circ$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ac-circuits-s13',
       prompt: String.raw`In a series RLC circuit $X_L > X_C$. Is the circuit inductive or capacitive? (one word)`,
       answer: 'inductive',
@@ -572,7 +572,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
     },
     // ───────── Long ─────────
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'ac-circuits-l01',
       prompt: String.raw`A coil of resistance $30\ \Omega$ and inductance $0.1273\ \text{H}$ is connected to $230\ \text{V}$, $50\ \text{Hz}$.`,
       parts: [
@@ -590,7 +590,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'ac-circuits-l02',
       prompt: String.raw`A series RLC circuit has $R = 12\ \Omega$, $X_L = 25\ \Omega$ and $X_C = 9\ \Omega$, connected to $200\ \text{V}$ AC.`,
       parts: [
@@ -652,7 +652,7 @@ Delta takes three times the power of star for the same resistors. (This is why m
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'ac-circuits-l05',
       prompt: String.raw`A single-phase load takes $10\ \text{kW}$ at power factor $0.8$ lagging from a $230\ \text{V}$ supply.`,
       parts: [
@@ -672,6 +672,245 @@ Delta takes three times the power of star for the same resistors. (This is why m
         String.raw`(c) $I = S/V = 12\,500/230 = 54.35\ \text{A}$.`,
         String.raw`(d) See the model answer.`,
       ],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'ac-circuits-m13',
+      prompt: String.raw`$v = 100\sin(314t + 30^\circ)\ \text{V}$ and $i = 5\sin(314t - 15^\circ)\ \text{A}$. The power factor is`,
+      choices: ['0.707 lagging', '0.707 leading', '0.966 lagging', '0.259 lagging'],
+      answer: 0,
+      solution: [String.raw`Phase difference: $30^\circ - (-15^\circ) = 45^\circ$.`, String.raw`The current's angle is smaller, so it lags.`, String.raw`$\cos 45^\circ = 0.707$ lagging.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'ac-circuits-s14',
+      prompt: String.raw`A series RC circuit has $R = 40\ \Omega$ and $X_C = 30\ \Omega$, on $100\ \text{V}$ AC. Find the current.`,
+      answer: '2',
+      unit: 'A',
+      tol: 0.01,
+      solution: [String.raw`$|Z| = \sqrt{40^2 + 30^2} = \sqrt{2500} = 50\ \Omega$.`, String.raw`$I = 100/50 = 2\ \text{A}$, leading the voltage.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'ac-circuits-s15',
+      prompt: String.raw`A series RLC circuit has $R = 10\ \Omega$, $L = 0.1\ \text{H}$, $C = 10\ \mu\text{F}$. Find its bandwidth in Hz.`,
+      answer: '15.915',
+      unit: 'Hz',
+      tol: 0.01,
+      solution: [
+        String.raw`$f_0 = \dfrac{1}{2\pi\sqrt{LC}} = \dfrac{1}{2\pi\sqrt{10^{-6}}} = \dfrac{1}{2\pi \times 10^{-3}} = 159.15\ \text{Hz}$.`,
+        String.raw`$Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{1}{10}\sqrt{10^4} = 10$.`,
+        String.raw`$\text{BW} = f_0/Q = 159.15/10 = 15.92\ \text{Hz}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'ac-circuits-s16',
+      prompt: String.raw`A balanced delta load has $20\ \Omega$ per phase on a $400\ \text{V}$ three-phase supply. Find the line current.`,
+      answer: '34.64',
+      unit: 'A',
+      tol: 0.01,
+      solution: [String.raw`Delta: $V_{ph} = V_L = 400\ \text{V}$.`, String.raw`$I_{ph} = 400/20 = 20\ \text{A}$.`, String.raw`$I_L = \sqrt{3} \times 20 = 34.64\ \text{A}$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'ac-circuits-s17',
+      prompt: String.raw`A $10\ \Omega$ resistor and an inductor of reactance $10\ \Omega$ are connected in PARALLEL across $100\ \text{V}$ AC. Find the supply current.`,
+      answer: '14.14',
+      unit: 'A',
+      tol: 0.01,
+      hint: String.raw`Branch currents are $90^\circ$ apart, so add them as phasors, not as numbers.`,
+      solution: [String.raw`$I_R = 100/10 = 10\ \text{A}$ (in phase); $I_L = 100/10 = 10\ \text{A}$ (lagging $90^\circ$).`, String.raw`$I = \sqrt{10^2 + 10^2} = 14.14\ \text{A}$, not $20\ \text{A}$.`],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'ac-circuits-m14',
+      prompt: String.raw`Three equal impedances are connected first in star, then in delta, to the same three-phase supply. The power taken in delta is`,
+      choices: ['the same as in star', String.raw`$\sqrt{3}$ times that in star`, '3 times that in star', 'one third of that in star'],
+      answer: 2,
+      solution: [String.raw`Star: each phase gets $V_L/\sqrt{3}$. Delta: each phase gets $V_L$.`, String.raw`Phase voltage is $\sqrt{3}$ times larger in delta, so phase current is also $\sqrt{3}$ times larger.`, String.raw`Power $\propto V_{ph}I_{ph}$, so it is $\sqrt{3} \times \sqrt{3} = 3$ times.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'ac-circuits-m15',
+      prompt: String.raw`For $L = 0.1\ \text{H}$ and $C = 10\ \mu\text{F}$ in series, at what frequency is $X_L$ twice $X_C$?`,
+      choices: [String.raw`$318.3\ \text{Hz}$`, String.raw`$225.1\ \text{Hz}$`, String.raw`$112.5\ \text{Hz}$`, String.raw`$159.2\ \text{Hz}$`],
+      answer: 1,
+      solution: [String.raw`$\dfrac{X_L}{X_C} = \omega L \cdot \omega C = \omega^2 LC = \left(\dfrac{f}{f_0}\right)^2$.`, String.raw`$f_0 = \dfrac{1}{2\pi\sqrt{10^{-6}}} = 159.15\ \text{Hz}$.`, String.raw`$(f/f_0)^2 = 2 \Rightarrow f = \sqrt{2} \times 159.15 = 225.1\ \text{Hz}$.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'ac-circuits-m16',
+      prompt: String.raw`A sine wave, a square wave and a triangular wave all have the same peak value $V_m$. Which has the smallest RMS value?`,
+      choices: ['sine', 'square', 'triangular', 'all are equal'],
+      answer: 2,
+      solution: [String.raw`Square: $V_{\text{rms}} = V_m$ (it sits at the peak all the time).`, String.raw`Sine: $V_m/\sqrt{2} = 0.707V_m$.`, String.raw`Triangular: $V_m/\sqrt{3} = 0.577V_m$, the smallest, since it spends the most time near zero.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ac-circuits-s18',
+      prompt: String.raw`Impedances $3 + j4\ \Omega$ and $-j10\ \Omega$ are connected in parallel across $100\ \text{V}$. Find the supply current.`,
+      answer: '13.416',
+      unit: 'A',
+      tol: 0.01,
+      solution: [
+        String.raw`Admittances: $\dfrac{1}{3 + j4} = \dfrac{3 - j4}{25} = 0.12 - j0.16\ \text{S}$; $\dfrac{1}{-j10} = j0.1\ \text{S}$.`,
+        String.raw`Total: $Y = 0.12 - j0.06\ \text{S}$, $|Y| = \sqrt{0.0144 + 0.0036} = \sqrt{0.018} = 0.1342\ \text{S}$.`,
+        String.raw`$I = V|Y| = 100 \times 0.1342 = 13.42\ \text{A}$.`,
+        String.raw`(Branch currents are $20\ \text{A}$ and $10\ \text{A}$, but the capacitor cancels part of the coil's lagging current.)`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ac-circuits-s19',
+      prompt: String.raw`A coil takes $2\ \text{A}$ from $20\ \text{V}$ DC, and $5\ \text{A}$ from $100\ \text{V}$, $50\ \text{Hz}$ AC. Find its inductance in mH.`,
+      answer: '55.13',
+      unit: 'mH',
+      tol: 0.01,
+      solution: [
+        String.raw`On DC only resistance acts: $R = 20/2 = 10\ \Omega$.`,
+        String.raw`On AC: $|Z| = 100/5 = 20\ \Omega$.`,
+        String.raw`$X_L = \sqrt{20^2 - 10^2} = \sqrt{300} = 17.32\ \Omega$.`,
+        String.raw`$L = \dfrac{X_L}{2\pi f} = \dfrac{17.32}{314.16} = 0.05513\ \text{H} = 55.13\ \text{mH}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ac-circuits-s20',
+      prompt: String.raw`A balanced star-connected load takes $12\ \text{kW}$ at power factor $0.8$ lagging from a $400\ \text{V}$ three-phase supply. Find the resistance per phase.`,
+      answer: '8.533',
+      unit: 'Ω',
+      tol: 0.01,
+      solution: [
+        String.raw`$I_L = \dfrac{P}{\sqrt{3}V_L\cos\phi} = \dfrac{12\,000}{1.732 \times 400 \times 0.8} = 21.65\ \text{A} = I_{ph}$ (star).`,
+        String.raw`Power per phase: $12\,000/3 = 4000\ \text{W} = I_{ph}^2R$.`,
+        String.raw`$R = \dfrac{4000}{21.65^2} = \dfrac{4000}{468.75} = 8.533\ \Omega$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'ac-circuits-l06',
+      prompt: String.raw`Power factor correction. A motor takes $5\ \text{kW}$ at power factor $0.7$ lagging from $230\ \text{V}$, $50\ \text{Hz}$. A capacitor is connected in parallel to raise the power factor to $0.95$ lagging.`,
+      parts: [
+        { prompt: String.raw`(a) Supply current before correction.`, answer: '31.06', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(b) kVAR rating of the capacitor.`, answer: '3.458', unit: 'kVAR', tol: 0.01 },
+        { prompt: String.raw`(c) Capacitance in µF.`, answer: '208.05', unit: 'µF', tol: 0.01 },
+        { prompt: String.raw`(d) Supply current after correction.`, answer: '22.88', unit: 'A', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) $I_1 = \dfrac{P}{V\cos\phi_1} = \dfrac{5000}{230 \times 0.7} = 31.06\ \text{A}$.`,
+        String.raw`$\tan\phi_1 = \tan(\cos^{-1}0.7) = 1.0202$; $\tan\phi_2 = \tan(\cos^{-1}0.95) = 0.3287$.`,
+        String.raw`(b) $Q_C = P(\tan\phi_1 - \tan\phi_2) = 5(1.0202 - 0.3287) = 3.458\ \text{kVAR}$.`,
+        String.raw`(c) $Q_C = V^2 \omega C \Rightarrow C = \dfrac{3458}{230^2 \times 314.16} = 208.05 \times 10^{-6}\ \text{F}$.`,
+        String.raw`(d) $I_2 = \dfrac{5000}{230 \times 0.95} = 22.88\ \text{A}$: the same power with $26\%$ less current.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'ac-circuits-l07',
+      prompt: String.raw`A series circuit of $R = 20\ \Omega$, $L = 0.15\ \text{H}$ and $C = 100\ \mu\text{F}$ is connected to $230\ \text{V}$, $50\ \text{Hz}$.`,
+      parts: [
+        { prompt: String.raw`(a) Impedance $|Z|$.`, answer: '25.177', unit: 'Ω', tol: 0.01 },
+        { prompt: String.raw`(b) Current.`, answer: '9.135', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(c) Power factor.`, answer: '0.7944', tol: 0.01 },
+        { prompt: String.raw`(d) Voltage across the capacitor.`, answer: '290.79', unit: 'V', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`$X_L = 2\pi \times 50 \times 0.15 = 47.12\ \Omega$; $X_C = \dfrac{1}{2\pi \times 50 \times 100 \times 10^{-6}} = 31.83\ \Omega$.`,
+        String.raw`Net $X = 47.12 - 31.83 = 15.29\ \Omega$ (inductive).`,
+        String.raw`(a) $|Z| = \sqrt{20^2 + 15.29^2} = 25.18\ \Omega$.`,
+        String.raw`(b) $I = 230/25.18 = 9.135\ \text{A}$.`,
+        String.raw`(c) $\cos\phi = 20/25.18 = 0.794$ lagging ($\phi = 37.4^\circ$).`,
+        String.raw`(d) $V_C = IX_C = 9.135 \times 31.83 = 290.8\ \text{V}$, more than the supply voltage, which is possible because $V_L$ and $V_C$ partly cancel.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`RMS and average of a sine`, back: String.raw`$V_{\text{rms}} = V_m/\sqrt{2} = 0.707V_m$. Half-cycle average $V_{\text{av}} = 2V_m/\pi = 0.637V_m$ (full-cycle average is $0$).` },
+    { front: String.raw`Form factor and peak factor (sine)`, back: String.raw`Form factor $= V_{\text{rms}}/V_{\text{av}} = 1.11$. Peak (crest) factor $= V_m/V_{\text{rms}} = 1.414$.` },
+    { front: String.raw`Frequency, period, ω`, back: String.raw`$T = 1/f$, $\omega = 2\pi f$. At $50\ \text{Hz}$: $T = 20\ \text{ms}$, $\omega = 314.16\ \text{rad/s}$.` },
+    { front: String.raw`Reactances`, back: String.raw`$X_L = 2\pi fL$ (rises with $f$). $X_C = \dfrac{1}{2\pi fC}$ (falls with $f$). Both in ohms.` },
+    { front: String.raw`Phase in R, L, C`, back: String.raw`R: in phase. L: current lags $90^\circ$ (ELI). C: current leads $90^\circ$ (ICE).` },
+    { front: String.raw`Series impedance`, back: String.raw`$Z = R + j(X_L - X_C)$, $|Z| = \sqrt{R^2 + (X_L - X_C)^2}$, $\phi = \tan^{-1}\dfrac{X_L - X_C}{R}$.` },
+    { front: String.raw`Power triangle`, back: String.raw`$P = VI\cos\phi$ (W), $Q = VI\sin\phi$ (VAR), $S = VI$ (VA), $S^2 = P^2 + Q^2$. Power factor $= \cos\phi = R/|Z| = P/S$.` },
+    { front: String.raw`j operator and polar form`, back: String.raw`$j = 1\angle 90^\circ$, $j^2 = -1$. $a + jb = r\angle\theta$ with $r = \sqrt{a^2 + b^2}$, $\theta = \tan^{-1}(b/a)$. Multiply: multiply $r$, add angles.` },
+    { front: String.raw`Series resonance`, back: String.raw`$X_L = X_C$, $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. $Z = R$ (minimum), $I$ maximum, unity power factor.` },
+    { front: String.raw`Q factor and bandwidth`, back: String.raw`$Q = \dfrac{\omega_0 L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$; $V_L = V_C = QV$ at resonance; $\text{BW} = f_0/Q$.` },
+    { front: String.raw`Star connection`, back: String.raw`$V_L = \sqrt{3}V_{ph}$, $I_L = I_{ph}$. Neutral available. $400\ \text{V}$ line gives $231\ \text{V}$ phase.` },
+    { front: String.raw`Delta connection`, back: String.raw`$V_L = V_{ph}$, $I_L = \sqrt{3}I_{ph}$.` },
+    { front: String.raw`Three-phase power`, back: String.raw`$P = \sqrt{3}V_LI_L\cos\phi = 3V_{ph}I_{ph}\cos\phi$, for star and delta alike.` },
+    { front: String.raw`Common mistake: adding AC currents`, back: String.raw`Currents or voltages out of phase add as phasors, not as plain numbers: $10\ \text{A}$ in phase $+ 10\ \text{A}$ at $90^\circ$ gives $14.14\ \text{A}$.` },
+  ],
+  examSet: [
+    {
+      id: 'ac-circuits-ex1', marks: 5,
+      prompt: String.raw`Derive the RMS value of a sinusoidal current $i = I_m\sin\omega t$. Define form factor and peak factor and find their values for a sine wave.`,
+      model: String.raw`RMS value is the steady (DC) current that produces the same heat in a resistor as the AC current over one cycle:
+$$I_{\text{rms}}^2 = \frac{1}{2\pi}\int_0^{2\pi} I_m^2\sin^2\theta\,d\theta = \frac{I_m^2}{2\pi}\int_0^{2\pi}\frac{1 - \cos 2\theta}{2}\,d\theta = \frac{I_m^2}{2\pi}\cdot\pi = \frac{I_m^2}{2}$$
+So $I_{\text{rms}} = I_m/\sqrt{2} = 0.707I_m$.
+
+Half-cycle average: $I_{\text{av}} = \dfrac{1}{\pi}\int_0^{\pi} I_m\sin\theta\,d\theta = \dfrac{2I_m}{\pi} = 0.637I_m$.
+
+Form factor $= \dfrac{I_{\text{rms}}}{I_{\text{av}}} = \dfrac{0.707}{0.637} = 1.11$. Peak factor $= \dfrac{I_m}{I_{\text{rms}}} = \sqrt{2} = 1.414$.`,
+      points: [String.raw`Definition of RMS (equal heating)`, String.raw`Integral of $\sin^2$ using $(1 - \cos 2\theta)/2$`, String.raw`$I_{\text{rms}} = I_m/\sqrt{2}$`, String.raw`$I_{\text{av}} = 2I_m/\pi$ over a half cycle`, String.raw`Form factor 1.11 and peak factor 1.414`],
+    },
+    {
+      id: 'ac-circuits-ex2', marks: 5,
+      prompt: String.raw`Show that the average power taken by a pure inductor connected to a sinusoidal supply is zero. Sketch (describe) the voltage, current and power waveforms.`,
+      model: String.raw`Let $v = V_m\sin\omega t$. In a pure inductor the current lags by $90^\circ$: $i = I_m\sin(\omega t - 90^\circ) = -I_m\cos\omega t$.
+
+Instantaneous power: $p = vi = -V_mI_m\sin\omega t\cos\omega t = -\dfrac{V_mI_m}{2}\sin 2\omega t$.
+
+This is a sine wave at twice the supply frequency with zero mean, so over one cycle $P_{\text{av}} = 0$.
+
+Waveforms: $v$ is a sine, $i$ is the same shape shifted $90^\circ$ to the right, and $p$ alternates positive and negative at $2f$ with equal areas. In the positive quarter cycles the inductor stores energy in its magnetic field ($\tfrac12Li^2$); in the negative quarters it returns it to the supply. Power factor $= \cos 90^\circ = 0$.`,
+      points: [String.raw`Current lags voltage by $90^\circ$`, String.raw`$p = vi = -\tfrac12V_mI_m\sin 2\omega t$`, String.raw`Average of $\sin 2\omega t$ over a cycle is zero`, String.raw`Energy stored and returned each quarter cycle`, String.raw`Waveforms: $p$ at double frequency with equal positive and negative areas`],
+    },
+    {
+      id: 'ac-circuits-ex3', marks: 5,
+      prompt: String.raw`A resistor of $30\ \Omega$ is in series with a capacitor of $79.58\ \mu\text{F}$ across $230\ \text{V}$, $50\ \text{Hz}$. Find the impedance, current, power factor and power. Draw the phasor diagram.`,
+      model: String.raw`$X_C = \dfrac{1}{2\pi \times 50 \times 79.58 \times 10^{-6}} = 40\ \Omega$.
+$|Z| = \sqrt{30^2 + 40^2} = 50\ \Omega$.
+$I = 230/50 = 4.6\ \text{A}$.
+$\cos\phi = 30/50 = 0.6$ leading ($\phi = 53.13^\circ$, current leads the voltage).
+$P = VI\cos\phi = 230 \times 4.6 \times 0.6 = 634.8\ \text{W}$ (check $I^2R = 21.16 \times 30 = 634.8\ \text{W}$).
+
+Phasor diagram: take $I$ as reference along the horizontal axis; $V_R = IR = 138\ \text{V}$ along $I$; $V_C = IX_C = 184\ \text{V}$ drawn $90^\circ$ behind $I$ (downwards); $V = 230\ \text{V}$ is their resultant, $53.13^\circ$ behind $I$.`,
+      points: [String.raw`$X_C = 40\ \Omega$`, String.raw`$|Z| = 50\ \Omega$`, String.raw`$I = 4.6$ A`, String.raw`pf 0.6 leading`, String.raw`$P = 634.8$ W`, String.raw`Phasor diagram with $V_C$ lagging $I$ by $90^\circ$`],
+    },
+    {
+      id: 'ac-circuits-ex4', marks: 15,
+      prompt: String.raw`(a) For a series RLC circuit, derive the resonant frequency. Define the quality factor and bandwidth, and explain why resonance is called voltage magnification. [6]
+(b) A coil of resistance $10\ \Omega$ and inductance $0.2\ \text{H}$ is in series with a capacitor across a $100\ \text{V}$, $50\ \text{Hz}$ supply. Find the capacitance for resonance at $50\ \text{Hz}$, the current at resonance, the Q factor, the voltage across the coil's inductance and the bandwidth. [9]`,
+      model: String.raw`(a) $Z = R + j(\omega L - \tfrac{1}{\omega C})$. Resonance when the reactive part is zero: $\omega_0 L = \dfrac{1}{\omega_0 C} \Rightarrow \omega_0 = \dfrac{1}{\sqrt{LC}}$, $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$.
+At resonance $Z = R$ (minimum), $I_0 = V/R$ (maximum) and the power factor is unity.
+Quality factor $Q = \dfrac{V_L}{V} = \dfrac{I_0\omega_0L}{I_0R} = \dfrac{\omega_0L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+Bandwidth: the range between the half-power frequencies $f_1$ and $f_2$ (where $I = I_0/\sqrt{2}$): $\text{BW} = f_2 - f_1 = \dfrac{R}{2\pi L} = f_0/Q$.
+Voltage magnification: $V_L = V_C = QV$, which can be many times the supply voltage, though they cancel each other.
+
+(b) $C = \dfrac{1}{\omega_0^2L} = \dfrac{1}{314.16^2 \times 0.2} = 50.66\ \mu\text{F}$.
+$I_0 = V/R = 100/10 = 10\ \text{A}$.
+$Q = \dfrac{\omega_0L}{R} = \dfrac{62.83}{10} = 6.283$.
+$V_L = I_0X_L = 10 \times 62.83 = 628.3\ \text{V}$ ($= QV$).
+$\text{BW} = f_0/Q = 50/6.283 = 7.96\ \text{Hz}$.`,
+      points: [String.raw`$X_L = X_C$ gives $f_0 = 1/(2\pi\sqrt{LC})$`, String.raw`$Z = R$, current maximum, unity pf`, String.raw`$Q = \omega_0L/R$ and BW $= f_0/Q$`, String.raw`Voltage magnification $V_L = V_C = QV$`, String.raw`$C = 50.66\ \mu$F`, String.raw`$I_0 = 10$ A and $Q = 6.283$`, String.raw`$V_L = 628.3$ V`, String.raw`BW $= 7.96$ Hz`],
+    },
+    {
+      id: 'ac-circuits-ex5', marks: 15,
+      prompt: String.raw`(a) For a balanced delta-connected load, derive the relation between line current and phase current with a phasor diagram, and write the expression for total power. [7]
+(b) Three identical coils, each of impedance $8 + j6\ \Omega$, are connected in delta to a $400\ \text{V}$, $50\ \text{Hz}$ three-phase supply. Find the phase current, line current, power factor, total active power, reactive power and apparent power. [8]`,
+      model: String.raw`(a) In delta each phase sits directly across two lines, so $V_L = V_{ph}$. At each line terminal KCL gives the line current as the phasor difference of two phase currents, e.g. $\bar{I}_R = \bar{I}_{RY} - \bar{I}_{BR}$. The two phase currents are equal in size and $120^\circ$ apart, so their difference is $2I_{ph}\cos 30^\circ = \sqrt{3}I_{ph}$, lagging the phase current by $30^\circ$ (phasor diagram: $\bar{I}_{RY}$ and $-\bar{I}_{BR}$ with $60^\circ$ between them, resultant along the bisector).
+So $I_L = \sqrt{3}I_{ph}$. Total power $P = 3V_{ph}I_{ph}\cos\phi = 3V_L\dfrac{I_L}{\sqrt{3}}\cos\phi = \sqrt{3}V_LI_L\cos\phi$.
+
+(b) $|Z_{ph}| = \sqrt{8^2 + 6^2} = 10\ \Omega$, $V_{ph} = 400\ \text{V}$.
+$I_{ph} = 400/10 = 40\ \text{A}$; $I_L = \sqrt{3} \times 40 = 69.28\ \text{A}$.
+$\cos\phi = 8/10 = 0.8$ lagging.
+$P = 3I_{ph}^2R = 3 \times 1600 \times 8 = 38.4\ \text{kW}$.
+$Q = 3I_{ph}^2X = 3 \times 1600 \times 6 = 28.8\ \text{kVAR}$.
+$S = \sqrt{3} \times 400 \times 69.28 = 48\ \text{kVA}$ (check $\sqrt{38.4^2 + 28.8^2} = 48$).`,
+      points: [String.raw`$V_L = V_{ph}$ in delta`, String.raw`Line current as phasor difference of two phase currents`, String.raw`$I_L = 2I_{ph}\cos 30^\circ = \sqrt{3}I_{ph}$ with phasor diagram`, String.raw`$P = \sqrt{3}V_LI_L\cos\phi$`, String.raw`$I_{ph} = 40$ A, $I_L = 69.28$ A`, String.raw`pf 0.8 lagging`, String.raw`$P = 38.4$ kW, $Q = 28.8$ kVAR, $S = 48$ kVA`],
     },
   ],
 };

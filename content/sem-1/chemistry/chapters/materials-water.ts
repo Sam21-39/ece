@@ -486,7 +486,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
     },
     // ───── Short ─────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'materials-water-q12',
       prompt: String.raw`A sample of PVC has molar mass $62500$ g/mol. The monomer vinyl chloride $\ce{CH2=CHCl}$ has $M = 62.5$ g/mol. Find the degree of polymerisation.`,
       answer: '1000',
@@ -507,7 +507,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'materials-water-q14',
       prompt: String.raw`Name the conjugated polymer that conducts electricity after doping with iodine (Nobel Prize 2000).`,
       answer: 'polyacetylene',
@@ -516,7 +516,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       solution: [String.raw`Polyacetylene $\ce{(CH)_{n}}$, doped with iodine by Shirakawa, MacDiarmid and Heeger.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'materials-water-q15',
       prompt: String.raw`A water sample contains $136$ mg/L of $\ce{CaSO4}$ ($M = 136$). Find its hardness as $\ce{CaCO3}$ equivalent.`,
       answer: '100',
@@ -525,7 +525,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       solution: [String.raw`Hardness $= \frac{136 \times 100}{136} = 100$ mg/L $= 100$ ppm.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'materials-water-q16',
       prompt: String.raw`Convert a hardness of $250$ ppm into degrees Clarke.`,
       answer: '17.5',
@@ -547,7 +547,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'materials-water-q18',
       prompt: String.raw`A water sample has total hardness $300$ ppm. After boiling and filtering, its hardness is $120$ ppm. Find the temporary hardness.`,
       answer: '180',
@@ -615,7 +615,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'materials-water-q23',
       prompt: String.raw`A water sample contains per litre: $\ce{Ca(HCO3)2} = 40.5$ mg, $\ce{Mg(HCO3)2} = 36.5$ mg, $\ce{CaSO4} = 68$ mg, $\ce{MgCl2} = 47.5$ mg.`,
       parts: [
@@ -655,7 +655,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'materials-water-q25',
       prompt: String.raw`A polymer sample contains 2 mol of chains of molar mass $10000$ g/mol and 3 mol of chains of molar mass $20000$ g/mol.`,
       parts: [
@@ -674,7 +674,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'materials-water-q26',
       prompt: String.raw`Boiler troubles.`,
       parts: [
@@ -694,6 +694,216 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
         String.raw`(a) $95 \times 100/95 = 100$ ppm.`,
         String.raw`(b), (c) See the model answers.`,
       ],
+    },
+    // ───── More practice ─────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'materials-water-q27',
+      prompt: String.raw`A water sample has $100$ ppm temporary hardness and $50$ ppm permanent hardness, all due to calcium salts. The lime and soda needed per litre are`,
+      choices: ['lime $74$ mg, soda $53$ mg', 'lime $111$ mg, soda $53$ mg', 'lime $74$ mg, soda $159$ mg', 'lime $111$ mg, soda $159$ mg'],
+      answer: 0,
+      solution: [
+        String.raw`Temporary Ca hardness needs only lime: $L = \frac{74}{100}\times100 = 74$ mg/L.`,
+        String.raw`Permanent Ca hardness needs only soda: $S = \frac{106}{100}\times50 = 53$ mg/L.`,
+        String.raw`(Do not add permanent Ca to the lime bracket; lime is not needed for it.)`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'materials-water-q28',
+      prompt: String.raw`Which water should NOT be passed directly through a sodium zeolite softener?`,
+      choices: [String.raw`water containing $\ce{CaCl2}$`, 'acidic water', String.raw`water containing $\ce{MgSO4}$`, String.raw`water containing $\ce{Ca(HCO3)2}$`],
+      answer: 1,
+      solution: [String.raw`The zeolite exchanges $\ce{Ca^2+}$ and $\ce{Mg^2+}$ from any of these salts.`, String.raw`But acid attacks and destroys the aluminosilicate zeolite itself, so acidic water must be neutralised first.`],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'materials-water-q29',
+      prompt: String.raw`The radius of a spherical particle is reduced from $100$ nm to $10$ nm. Its surface-to-volume ratio becomes`,
+      choices: ['10 times smaller', '10 times larger', '100 times larger', '1000 times larger'],
+      answer: 1,
+      solution: [String.raw`For a sphere, surface/volume $= 3/r$.`, String.raw`$r$ becomes $10$ times smaller, so $3/r$ becomes $10$ times larger.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'materials-water-q30',
+      prompt: String.raw`$100$ mL of a water sample needs $20$ mL of $0.01$ M EDTA. After boiling and filtering, $100$ mL of the same water needs $12$ mL of the same EDTA. Find the temporary hardness.`,
+      hint: 'Find total and permanent hardness first; temporary is the difference.',
+      answer: '80',
+      unit: 'ppm',
+      tol: 0.01,
+      solution: [
+        String.raw`Total: moles EDTA $= 20\times10^{-3}\times0.01 = 2\times10^{-4}$ mol $\to$ $2\times10^{-4}\times100 = 0.02$ g $= 20$ mg $\ce{CaCO3}$ in 100 mL $= 200$ ppm.`,
+        String.raw`Permanent: $12\times10^{-3}\times0.01 = 1.2\times10^{-4}$ mol $\to$ $12$ mg in 100 mL $= 120$ ppm.`,
+        String.raw`Temporary $= 200 - 120 = 80$ ppm.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'materials-water-q31',
+      prompt: String.raw`Standard hard water contains $1$ mg of $\ce{CaCO3}$ per mL. $50$ mL of it needs $40$ mL of an EDTA solution. $50$ mL of a water sample needs $25$ mL of the same EDTA. Find the hardness of the sample.`,
+      hint: String.raw`First find how many mg of $\ce{CaCO3}$ one mL of EDTA stands for.`,
+      answer: '625',
+      unit: 'ppm',
+      tol: 0.01,
+      solution: [
+        String.raw`$50$ mL standard hard water $= 50$ mg $\ce{CaCO3}$, which needs $40$ mL EDTA.`,
+        String.raw`So $1$ mL EDTA $= 50/40 = 1.25$ mg $\ce{CaCO3}$.`,
+        String.raw`Sample: $25 \times 1.25 = 31.25$ mg $\ce{CaCO3}$ in $50$ mL.`,
+        String.raw`Per litre: $31.25 \times 1000/50 = 625$ mg/L $= 625$ ppm.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'materials-water-q32',
+      prompt: String.raw`A water contains per litre: $\ce{Ca(HCO3)2} = 8.1$ mg, $\ce{MgSO4} = 12$ mg and dissolved $\ce{CO2} = 4.4$ mg. Find the lime ($\ce{Ca(OH)2}$) needed per litre.`,
+      hint: String.raw`$\ce{CO2}$ also uses lime ($\ce{CO2 + Ca(OH)2 -> CaCO3 + H2O}$). Its $\ce{CaCO3}$ equivalent is mass $\times 100/44$.`,
+      answer: '18.5',
+      unit: 'mg/L',
+      tol: 0.01,
+      solution: [
+        String.raw`$\ce{CaCO3}$ equivalents: $\ce{Ca(HCO3)2}$: $8.1\times100/162 = 5$ (temp Ca); $\ce{MgSO4}$: $12\times100/120 = 10$ (perm Mg); $\ce{CO2}$: $4.4\times100/44 = 10$.`,
+        String.raw`Lime $= \frac{74}{100}[\text{Temp Ca} + \text{Perm Mg} + \ce{CO2}] = \frac{74}{100}[5 + 10 + 10]$.`,
+        String.raw`$= 0.74 \times 25 = 18.5$ mg/L.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'materials-water-q33',
+      prompt: String.raw`A nylon-6,6 sample has molar mass $22600$ g/mol. Find the number of repeat units $\ce{-[NH-(CH2)6-NH-CO-(CH2)4-CO]-}$ in one chain. (C = 12, H = 1, N = 14, O = 16)`,
+      hint: 'Repeat unit = diamine + diacid − 2 water.',
+      answer: '100',
+      tol: 0.01,
+      solution: [
+        String.raw`Hexamethylenediamine $\ce{C6H16N2}$: $72 + 16 + 28 = 116$. Adipic acid $\ce{C6H10O4}$: $72 + 10 + 64 = 146$.`,
+        String.raw`Each repeat unit loses $2\ce{H2O}$ ($36$): $116 + 146 - 36 = 226$ g/mol (formula $\ce{C12H22N2O2}$).`,
+        String.raw`Number of repeat units $= 22600/226 = 100$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'materials-water-q34',
+      prompt: String.raw`A water sample contains $11.1$ mg/L of $\ce{CaCl2}$ ($M = 111$) and $12$ mg/L of $\ce{MgSO4}$ ($M = 120$). Find its total hardness in degrees French.`,
+      answer: '2',
+      unit: '°Fr',
+      tol: 0.01,
+      solution: [
+        String.raw`$\ce{CaCl2}$: $11.1\times100/111 = 10$ ppm; $\ce{MgSO4}$: $12\times100/120 = 10$ ppm.`,
+        String.raw`Total $= 20$ ppm $= 20\times0.1 = 2$ °Fr.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'materials-water-q35',
+      prompt: String.raw`A water contains per litre: $\ce{Ca(HCO3)2} = 16.2$ mg, $\ce{MgCl2} = 19.0$ mg, $\ce{CaSO4} = 27.2$ mg and dissolved $\ce{CO2} = 8.8$ mg. $10^5$ L are to be softened by the lime-soda process. Lime is $85\%$ pure; soda is pure.`,
+      parts: [
+        { prompt: String.raw`Mass of lime needed.`, answer: '4.353', unit: 'kg', tol: 0.01 },
+        { prompt: String.raw`Mass of soda needed.`, answer: '4.24', unit: 'kg', tol: 0.01 },
+        {
+          prompt: String.raw`Describe the ion-exchange (demineralisation) process with reactions for exchange and regeneration.`,
+          model: String.raw`Water passes first through a cation-exchange resin ($\ce{RH}$, e.g. sulphonic acid resin), which swaps $\ce{Ca^2+}$, $\ce{Mg^2+}$, $\ce{Na+}$ for $\ce{H+}$: $\ce{2RH + Ca^2+ -> R2Ca + 2H+}$. Then it passes through an anion-exchange resin ($\ce{R'OH}$), which swaps $\ce{Cl-}$, $\ce{SO4^2-}$, $\ce{HCO3-}$ for $\ce{OH-}$: $\ce{R'OH + Cl- -> R'Cl + OH-}$. The $\ce{H+}$ and $\ce{OH-}$ combine to water. The product has 0–2 ppm hardness. Exhausted cation resin is regenerated with dilute $\ce{HCl}$ ($\ce{R2Ca + 2HCl -> 2RH + CaCl2}$) and the anion resin with dilute $\ce{NaOH}$ ($\ce{R'Cl + NaOH -> R'OH + NaCl}$).`,
+          points: ['Cation resin RH with reaction', "Anion resin R'OH with reaction", 'H+ and OH- form water; 0–2 ppm', 'Regeneration of cation resin by acid', 'Regeneration of anion resin by NaOH'],
+        },
+      ],
+      solution: [
+        String.raw`$\ce{CaCO3}$ equivalents (mg/L): $\ce{Ca(HCO3)2}$ $16.2\times100/162 = 10$ (temp Ca); $\ce{MgCl2}$ $19.0\times100/95 = 20$ (perm Mg); $\ce{CaSO4}$ $27.2\times100/136 = 20$ (perm Ca); $\ce{CO2}$ $8.8\times100/44 = 20$.`,
+        String.raw`(a) $L = \frac{74}{100}[10 + 20 + 20] = 37$ mg/L. For $10^5$ L: $3.7\times10^6$ mg $= 3.7$ kg. With $85\%$ purity: $3.7\times100/85 = 4.353$ kg.`,
+        String.raw`(b) $S = \frac{106}{100}[20 + 20] = 42.4$ mg/L. For $10^5$ L: $4.24\times10^6$ mg $= 4.24$ kg.`,
+        String.raw`(c) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'materials-water-q36',
+      prompt: String.raw`A polymer sample contains 1 mol of chains with $M = 5000$ g/mol, 2 mol with $M = 10000$ g/mol and 1 mol with $M = 40000$ g/mol.`,
+      parts: [
+        { prompt: String.raw`Number-average molar mass $\bar{M}_n$.`, answer: '16250', unit: 'g/mol', tol: 0.01 },
+        { prompt: String.raw`Weight-average molar mass $\bar{M}_w$.`, answer: '28077', unit: 'g/mol', tol: 0.01 },
+        { prompt: String.raw`Polydispersity index.`, answer: '1.728', tol: 0.01 },
+        {
+          prompt: String.raw`Distinguish thermoplastic and thermosetting polymers with one example each.`,
+          model: String.raw`Thermoplastics have linear or slightly branched chains held by weak intermolecular forces; they soften on heating and harden on cooling, so they can be remoulded and recycled (polyethene, PVC, nylon). Thermosetting polymers have chains cross-linked by strong covalent bonds into a 3-D network; once set they do not soften on heating but char, and cannot be remoulded (Bakelite, used for switches).`,
+          points: ['Thermoplastic: linear chains, weak forces', 'Softens on heating, can be remoulded; example', 'Thermoset: cross-linked 3-D network', 'Does not soften, chars; example Bakelite'],
+        },
+      ],
+      solution: [
+        String.raw`(a) $\sum n_iM_i = 1(5000) + 2(10000) + 1(40000) = 65000$; $\sum n_i = 4$. $\bar{M}_n = 65000/4 = 16250$ g/mol.`,
+        String.raw`(b) $\sum n_iM_i^2 = 2.5\times10^7 + 2\times10^8 + 1.6\times10^9 = 1.825\times10^9$. $\bar{M}_w = 1.825\times10^9/65000 = 28077$ g/mol.`,
+        String.raw`(c) $PDI = 28077/16250 = 1.728$. The long chains push $\bar{M}_w$ well above $\bar{M}_n$.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: 'Degree of polymerisation', back: String.raw`$DP = \dfrac{\text{molar mass of polymer}}{\text{molar mass of repeat unit}}$. Polyethene $28000/28 = 1000$.` },
+    { front: 'Addition vs condensation polymerisation', back: String.raw`Addition: monomers with $\ce{C=C}$ join, nothing lost (polyethene, PVC, Teflon). Condensation: small molecule like $\ce{H2O}$ lost at each link (nylon-6,6, polyester, Bakelite).` },
+    { front: 'Thermoplastic vs thermoset', back: 'Thermoplastic: linear chains, softens on heating, remouldable (PVC, nylon). Thermoset: cross-linked 3-D network, chars instead of softening (Bakelite).' },
+    { front: String.raw`$\bar{M}_n$, $\bar{M}_w$ and PDI`, back: String.raw`$\bar{M}_n = \dfrac{\sum n_iM_i}{\sum n_i}$, $\bar{M}_w = \dfrac{\sum n_iM_i^2}{\sum n_iM_i}$, $PDI = \bar{M}_w/\bar{M}_n \ge 1$.` },
+    { front: 'Conducting polymers', back: 'Conjugated backbone (polyacetylene, polyaniline). p-doping by oxidant (iodine) makes holes; n-doping by reductant (sodium) adds electrons. Used in batteries, sensors, OLEDs.' },
+    { front: 'Composite', back: 'Matrix (continuous phase) + reinforcement (fibres or particles). Examples: RCC, glass-fibre FRP, wood. High strength-to-weight ratio.' },
+    { front: 'Nanomaterial', back: String.raw`At least one dimension $1$–$100$ nm. Surface/volume of a sphere $= 3/r$, so tiny particles are mostly surface: more reactive. Examples: $\ce{C60}$, CNT, graphene, quantum dots.` },
+    { front: 'Temporary vs permanent hardness', back: String.raw`Temporary: $\ce{Ca(HCO3)2}$, $\ce{Mg(HCO3)2}$, removed by boiling. Permanent: chlorides and sulphates of Ca and Mg, not removed by boiling.` },
+    { front: String.raw`Hardness as $\ce{CaCO3}$ equivalent`, back: String.raw`$\dfrac{\text{mass of salt} \times 100}{\text{molar mass of salt}}$. Use the molar mass of the salt, e.g. $\ce{MgCl2}$ 95, $\ce{CaSO4}$ 136. $\ce{NaCl}$ gives no hardness.` },
+    { front: 'Units of hardness', back: String.raw`$1$ ppm $= 1$ mg/L $= 0.1$ °Fr $= 0.07$ °Cl.` },
+    { front: 'EDTA titration', back: String.raw`Buffer pH 10, EBT indicator: wine red to blue. 1 mol EDTA = 1 mol (100 g) $\ce{CaCO3}$. Boiled sample gives permanent hardness; temporary = total − permanent.` },
+    { front: 'Lime and soda formulas', back: String.raw`Lime $= \frac{74}{100}[\text{Temp Ca} + 2\,\text{Temp Mg} + \text{Perm Mg} + \ce{CO2} + \ldots]\times V$. Soda $= \frac{106}{100}[\text{Perm Ca} + \text{Perm Mg} + \ldots]\times V$. Divide by purity.` },
+    { front: 'Zeolite and ion exchange', back: String.raw`Zeolite: $\ce{Na2Ze + Ca^2+ -> CaZe + 2Na+}$, regenerate with brine; hardness removed $= \text{NaCl} \times 50/58.5$. Ion exchange: $\ce{RH}$ and $\ce{R'OH}$ resins remove all ions; regenerate with acid and NaOH.` },
+    { front: 'Boiler troubles', back: String.raw`Scale (hard, $\ce{CaSO4}$) wastes fuel and can burst boilers; sludge is soft. Caustic embrittlement: $\ce{NaOH}$ from $\ce{Na2CO3}$ cracks steel; use phosphate. Remove $\ce{O2}$ with $\ce{Na2SO3}$ or hydrazine.` },
+  ],
+  examSet: [
+    {
+      id: 'materials-water-ex1',
+      marks: 5,
+      prompt: String.raw`$1.0$ g of pure $\ce{CaCO3}$ is dissolved in dilute HCl and made up to $1$ L (standard hard water). $50$ mL of it needs $48$ mL of EDTA. $50$ mL of a water sample needs $18$ mL of the EDTA, and $50$ mL of the boiled sample needs $12$ mL. Find the total, permanent and temporary hardness.`,
+      model: String.raw`Standard hard water: $1.0$ g in 1 L $= 1$ mg $\ce{CaCO3}$ per mL. $50$ mL contains $50$ mg $\ce{CaCO3}$ and needs $48$ mL EDTA, so $1$ mL EDTA $= 50/48 = 1.0417$ mg $\ce{CaCO3}$.
+Total: $18 \times 1.0417 = 18.75$ mg in 50 mL, i.e. $18.75 \times 1000/50 = 375$ ppm.
+Permanent (boiled): $12 \times 1.0417 = 12.5$ mg in 50 mL, i.e. $250$ ppm.
+Temporary $= 375 - 250 = 125$ ppm.`,
+      points: [String.raw`1 mL standard hard water = 1 mg $\ce{CaCO3}$`, String.raw`1 mL EDTA = 1.0417 mg $\ce{CaCO3}$`, 'Total hardness 375 ppm', 'Permanent hardness 250 ppm (boiled sample)', 'Temporary = total − permanent = 125 ppm'],
+    },
+    {
+      id: 'materials-water-ex2',
+      marks: 5,
+      prompt: String.raw`What is caustic embrittlement? How is it caused and prevented? What are priming and foaming?`,
+      model: String.raw`Caustic embrittlement is the cracking and brittleness of boiler steel at stressed places such as rivets, bends and joints. In high-pressure boilers, sodium carbonate left after softening hydrolyses: $\ce{Na2CO3 + H2O -> 2NaOH + CO2}$. The $\ce{NaOH}$ seeps into hairline cracks, gets concentrated as water evaporates, and attacks the iron along the grain boundaries.
+Prevention: soften with sodium phosphate instead of sodium carbonate; add tannin, lignin or $\ce{Na2SO4}$, which block the cracks.
+Foaming is the formation of stable bubbles on the water surface (due to oil, grease, alkali). Priming is the carrying of water droplets with the steam (wet steam) due to high water level, sudden steam demand or dissolved solids. Together they are carry-over, which damages turbines.`,
+      points: ['Definition: cracking at stressed parts', String.raw`$\ce{Na2CO3}$ hydrolyses to $\ce{NaOH}$`, 'NaOH concentrates in cracks, attacks grain boundaries', 'Prevention: phosphate, tannin/lignin/Na2SO4', 'Foaming and priming defined with causes'],
+    },
+    {
+      id: 'materials-water-ex3',
+      marks: 5,
+      prompt: String.raw`What are conducting polymers? Explain how polyacetylene is made conducting by p-doping and n-doping. Give two applications.`,
+      model: String.raw`Conducting polymers are polymers that conduct electricity, made from chains with a conjugated backbone of alternating single and double bonds, so the $\pi$ electrons are spread along the chain (polyacetylene $\ce{-CH=CH-CH=CH-}$, polyaniline, polypyrrole). On its own polyacetylene is a poor conductor.
+p-doping: treatment with an oxidising agent such as iodine removes electrons from the chain: $\ce{(CH)_{n}} + \tfrac{3x}{2}\ce{I2} \ce{->} \ce{(CH)_{n}^{x+}} + x\ce{I3-}$; the positive holes move along the chain.
+n-doping: treatment with a reducing agent such as sodium adds electrons to the chain, which move along it.
+Either way conductivity rises close to that of metals.
+Applications: rechargeable batteries, antistatic coatings, sensors, organic LEDs, EM shielding.`,
+      points: ['Definition and conjugated backbone', 'p-doping with iodine (oxidation), holes', 'n-doping with sodium (reduction), electrons', 'Conductivity rises to near-metallic', 'Two applications'],
+    },
+    {
+      id: 'materials-water-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Distinguish temporary and permanent hardness. Write the reactions that occur when temporary hardness is removed by boiling. [4]
+(b) A water sample contains per litre: $\ce{Ca(HCO3)2} = 24.3$ mg, $\ce{Mg(HCO3)2} = 7.3$ mg, $\ce{CaSO4} = 13.6$ mg, $\ce{MgCl2} = 9.5$ mg and $\ce{CO2} = 2.2$ mg. Find the lime ($80\%$ pure) and soda (pure) needed to soften $20000$ L. [7]
+(c) What is break-point chlorination? Why is it preferred? [4]`,
+      model: String.raw`(a) Temporary hardness comes from $\ce{Ca(HCO3)2}$ and $\ce{Mg(HCO3)2}$ and is removed by boiling; permanent hardness comes from chlorides and sulphates of Ca and Mg and is not removed by boiling. On boiling: $\ce{Ca(HCO3)2 -> CaCO3 v + H2O + CO2 ^}$ and $\ce{Mg(HCO3)2 -> Mg(OH)2 v + 2CO2 ^}$.
+(b) $\ce{CaCO3}$ equivalents (mg/L): $\ce{Ca(HCO3)2}$ $24.3\times100/162 = 15$ (temp Ca); $\ce{Mg(HCO3)2}$ $7.3\times100/146 = 5$ (temp Mg); $\ce{CaSO4}$ $13.6\times100/136 = 10$ (perm Ca); $\ce{MgCl2}$ $9.5\times100/95 = 10$ (perm Mg); $\ce{CO2}$ $2.2\times100/44 = 5$.
+Lime $= \frac{74}{100}[15 + 2(5) + 10 + 5] = \frac{74}{100}\times40 = 29.6$ mg/L. For $20000$ L: $592000$ mg $= 0.592$ kg; at $80\%$ purity $0.592\times100/80 = 0.74$ kg.
+Soda $= \frac{106}{100}[10 + 10] = 21.2$ mg/L. For $20000$ L: $424000$ mg $= 0.424$ kg.
+(c) When chlorine is added to water it is first used up by ammonia, organic matter and reducing agents, so free residual chlorine stays low. Beyond a certain dose (the break point) these are all destroyed and any extra chlorine appears as free residual chlorine. Dosing just past the break point ensures complete disinfection, removes taste and odour causing organics, and leaves a small residual (about 0.2 ppm) that protects water in the pipes, without the excess that spoils taste.`,
+      points: ['Temporary vs permanent with causes', 'Boiling reactions for Ca and Mg bicarbonates', String.raw`All five $\ce{CaCO3}$ equivalents correct (15, 5, 10, 10, 5)`, 'Lime bracket with 2 × temp Mg and CO2 = 40', 'Lime 0.74 kg after purity correction', 'Soda 0.424 kg', 'Break point: chlorine demand then free residual', 'Advantages: full disinfection, small residual'],
+    },
+    {
+      id: 'materials-water-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Describe the zeolite process of softening water with reactions for softening and regeneration. Give two limitations. [5]
+(b) A zeolite softener is exhausted after softening $8000$ L of hard water. It is regenerated with $40$ L of brine containing $150$ g of NaCl per litre. Find the hardness of the water. [4]
+(c) What are nanomaterials? Why do their properties differ from bulk materials? Name two nanomaterials and two applications. [6]`,
+      model: String.raw`(a) Sodium zeolite $\ce{Na2Ze}$ (hydrated sodium aluminosilicate) is packed in a cylinder. Hard water passes through; $\ce{Ca^2+}$ and $\ce{Mg^2+}$ replace $\ce{Na+}$: $\ce{Na2Ze + Ca^2+ -> CaZe + 2Na+}$ (same for $\ce{Mg^2+}$). Soft water (up to about 10 ppm) comes out. When exhausted, 10% brine regenerates it: $\ce{CaZe + 2NaCl -> Na2Ze + CaCl2}$. Limitations: turbid water clogs the bed; acidic water destroys zeolite; $\ce{Fe^2+}$/$\ce{Mn^2+}$ form non-regenerable zeolites; anions remain, so $\ce{NaHCO3}$ in the output causes caustic embrittlement in boilers.
+(b) NaCl used $= 40 \times 150 = 6000$ g. $\ce{CaCO3}$ equivalent $= 6000 \times \dfrac{50}{58.5} = 5128$ g $= 5.128\times10^6$ mg. Hardness $= \dfrac{5.128\times10^6}{8000} = 641$ ppm.
+(c) Nanomaterials have at least one dimension between 1 and 100 nm. At this size the surface-to-volume ratio ($3/r$ for a sphere) becomes very large, so a big fraction of atoms is at the surface, and quantum effects appear; colour, melting point, strength, conductivity and reactivity change with size. Examples: fullerene $\ce{C60}$, carbon nanotubes, graphene, quantum dots, nano-$\ce{TiO2}$, nano-silver. Applications: catalysts, drug delivery, sunscreens, sensors, transistors and solar cells, antibacterial coatings.`,
+      points: ['Zeolite exchange reaction', 'Regeneration with brine', 'Two limitations', 'NaCl 6000 g → 5128 g CaCO3', 'Hardness 641 ppm', 'Definition 1–100 nm', 'Large surface/volume and size-dependent properties', 'Two examples and two applications'],
     },
   ],
 };

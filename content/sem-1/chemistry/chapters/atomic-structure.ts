@@ -403,7 +403,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`$\ce{O2}$ has two unpaired electrons in $\pi^*2p_x$ and $\pi^*2p_y$. The others have all electrons paired.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'atomic-structure-q06',
       prompt: String.raw`The correct order of bond length is`,
       choices: [String.raw`$\ce{O2+} < \ce{O2} < \ce{O2^-}$`, String.raw`$\ce{O2^-} < \ce{O2} < \ce{O2+}$`, String.raw`$\ce{O2} < \ce{O2+} < \ce{O2^-}$`, String.raw`$\ce{O2+} < \ce{O2^-} < \ce{O2}$`],
@@ -463,7 +463,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`$E_1 = h^2/(8mL^2) = (6.626 \times 10^{-34})^2/(8 \times 9.109 \times 10^{-31} \times 10^{-18}) = 6.02 \times 10^{-20}$ J.`, String.raw`In eV: $6.02 \times 10^{-20}/1.602 \times 10^{-19} = 0.376$ eV.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'atomic-structure-q13',
       prompt: String.raw`For a particle in a box, $E_1 = 2$ eV. Find $E_3$.`,
       answer: '18',
@@ -472,7 +472,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`$E_n = n^2E_1$, so $E_3 = 9 \times 2 = 18$ eV.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'atomic-structure-q14',
       prompt: String.raw`How many orbitals are there in the shell $n = 4$?`,
       answer: '16',
@@ -493,7 +493,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`$N_b = 10$ ($\sigma1s^2, \sigma2s^2, \pi2p^4, \sigma2p_z^2$), $N_a = 4$ ($\sigma^*1s^2, \sigma^*2s^2$).`, String.raw`B.O. $= (10 - 4)/2 = 3$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'atomic-structure-q17',
       prompt: String.raw`Silicon has a band gap of $1.1$ eV. Find the longest wavelength of light it can absorb, in nm. (Use $\lambda = 1240/E_g$.)`,
       answer: '1127',
@@ -511,7 +511,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`High-spin $d^5$: $t_{2g}^3 e_g^2$, $n = 5$ unpaired.`, String.raw`$\mu = \sqrt{5 \times 7} = \sqrt{35} = 5.92$ BM.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'atomic-structure-q19',
       prompt: String.raw`$\Delta_o$ for a metal–ligand pair is $18000\ \text{cm}^{-1}$. Estimate $\Delta_t$ for the tetrahedral complex.`,
       answer: '8000',
@@ -520,7 +520,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       solution: [String.raw`$\Delta_t = \tfrac{4}{9}\Delta_o = \tfrac{4}{9} \times 18000 = 8000\ \text{cm}^{-1}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'atomic-structure-q20',
       prompt: String.raw`$\ce{O2}$ is attracted into a magnetic field. What is this behaviour called? (one word)`,
       answer: 'paramagnetic',
@@ -573,7 +573,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'atomic-structure-q23',
       prompt: String.raw`Use MO theory for oxygen species.`,
       parts: [
@@ -613,6 +613,207 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
         String.raw`(c) $t_{2g}^1$: CFSE $= 1 \times (-0.4\Delta_o) = -0.4\,\Delta_o$.`,
         String.raw`(d) See the model answer.`,
       ],
+    },
+    // ── Added: more practice across levels ──
+    {
+      type: 'mcq', level: 'medium',
+      id: 'atomic-structure-q25',
+      prompt: String.raw`Which set of quantum numbers $(n, l, m_l, m_s)$ is NOT allowed?`,
+      choices: [String.raw`$(3, 2, -2, +\tfrac{1}{2})$`, String.raw`$(2, 2, 0, -\tfrac{1}{2})$`, String.raw`$(4, 0, 0, +\tfrac{1}{2})$`, String.raw`$(3, 1, -1, -\tfrac{1}{2})$`],
+      answer: 1,
+      solution: [String.raw`$l$ can only run from $0$ to $n - 1$.`, String.raw`For $n = 2$, $l$ can be $0$ or $1$, never $2$. So $(2, 2, 0, -\tfrac{1}{2})$ is not allowed.`, String.raw`The others pass: $|m_l| \le l$ and $m_s = \pm\tfrac{1}{2}$ in each.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'atomic-structure-q26',
+      prompt: String.raw`Find the CFSE of an octahedral $d^8$ ion (such as $\ce{Ni^2+}$), as a multiple of $\Delta_o$.`,
+      answer: '-1.2',
+      tol: 0.01,
+      solution: [String.raw`$d^8$ in an octahedral field: $t_{2g}^6 e_g^2$ (the same for weak and strong field).`, String.raw`CFSE $= 6(-0.4\Delta_o) + 2(+0.6\Delta_o) = -2.4\Delta_o + 1.2\Delta_o = -1.2\,\Delta_o$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'atomic-structure-q27',
+      prompt: String.raw`Find the spin-only magnetic moment of $\ce{Cr^3+}$ ($Z = 24$) in an octahedral complex.`,
+      answer: 'sqrt(15)',
+      unit: 'BM',
+      tol: 0.01,
+      solution: [String.raw`Cr: $[\ce{Ar}]\,3d^5 4s^1$. Remove three electrons (4s first): $\ce{Cr^3+}$ is $3d^3$.`, String.raw`$t_{2g}^3$: $n = 3$ unpaired.`, String.raw`$\mu = \sqrt{3 \times 5} = \sqrt{15} = 3.87$ BM.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'atomic-structure-q28',
+      prompt: String.raw`An electron starting from rest is accelerated through a potential difference of $100$ V. Find its de Broglie wavelength in nm. ($h = 6.626 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg, $e = 1.602 \times 10^{-19}$ C)`,
+      hint: String.raw`Kinetic energy gained $= eV$. Then $p = \sqrt{2m \cdot \text{KE}}$ and $\lambda = h/p$.`,
+      answer: '0.1227',
+      unit: 'nm',
+      tol: 0.01,
+      solution: [String.raw`KE $= eV = 1.602 \times 10^{-19} \times 100 = 1.602 \times 10^{-17}$ J.`, String.raw`Since KE $= p^2/2m$: $p = \sqrt{2m\,\text{KE}} = \sqrt{2 \times 9.109 \times 10^{-31} \times 1.602 \times 10^{-17}} = 5.40 \times 10^{-24}$ kg m/s.`, String.raw`$\lambda = h/p = 6.626 \times 10^{-34}/5.40 \times 10^{-24} = 1.227 \times 10^{-10}$ m $= 0.1227$ nm.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'atomic-structure-q29',
+      prompt: String.raw`Which pair of species has the SAME bond order?`,
+      choices: [String.raw`$\ce{N2+}$ and $\ce{N2^-}$`, String.raw`$\ce{O2^-}$ and $\ce{O2}$`, String.raw`$\ce{He2+}$ and $\ce{H2}$`, String.raw`$\ce{N2}$ and $\ce{O2+}$`],
+      answer: 0,
+      solution: [String.raw`$\ce{N2+}$ ($13$ e): remove one $\sigma2p_z$ electron from $\ce{N2}$. $N_b = 9$, $N_a = 4$, B.O. $= 2.5$.`, String.raw`$\ce{N2^-}$ ($15$ e): add one $\pi^*$ electron. $N_b = 10$, $N_a = 5$, B.O. $= 2.5$. Same.`, String.raw`Others: $\ce{O2^-}$ $1.5$ vs $\ce{O2}$ $2$; $\ce{He2+}$ $0.5$ vs $\ce{H2}$ $1$; $\ce{N2}$ $3$ vs $\ce{O2+}$ $2.5$.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'atomic-structure-q30',
+      prompt: String.raw`An electron in a 1-D box absorbs light of wavelength $600$ nm when it jumps from $n = 1$ to $n = 2$. Find the length of the box in nm. ($h = 6.626 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg, $c = 3.0 \times 10^8$ m/s)`,
+      answer: '0.739',
+      unit: 'nm',
+      tol: 0.01,
+      solution: [String.raw`$E_2 - E_1 = (4 - 1)\dfrac{h^2}{8mL^2} = \dfrac{3h^2}{8mL^2}$.`, String.raw`Set equal to the photon energy $hc/\lambda$: $\dfrac{3h^2}{8mL^2} = \dfrac{hc}{\lambda} \Rightarrow L^2 = \dfrac{3h\lambda}{8mc}$.`, String.raw`$L^2 = \dfrac{3 \times 6.626 \times 10^{-34} \times 600 \times 10^{-9}}{8 \times 9.109 \times 10^{-31} \times 3.0 \times 10^8} = 5.456 \times 10^{-19}\ \text{m}^2$.`, String.raw`$L = 7.39 \times 10^{-10}$ m $= 0.739$ nm.`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'atomic-structure-q31',
+      prompt: String.raw`Hexatriene $\ce{CH2=CH-CH=CH-CH=CH2}$ is treated as a particle in a box of length $0.84$ nm. Find the wavelength of its HOMO $\to$ LUMO absorption, in nm. ($h = 6.626 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg, $c = 3.0 \times 10^8$ m/s)`,
+      answer: '332.6',
+      unit: 'nm',
+      tol: 0.02,
+      solution: [String.raw`Three C=C bonds: $N = 6$ $\pi$ electrons. HOMO $n = 3$, LUMO $n = 4$.`, String.raw`$\Delta E = \dfrac{(N+1)h^2}{8mL^2}$, so $\lambda = \dfrac{8mcL^2}{(N+1)h}$.`, String.raw`$\lambda = \dfrac{8 \times 9.109 \times 10^{-31} \times 3.0 \times 10^8 \times (8.4 \times 10^{-10})^2}{7 \times 6.626 \times 10^{-34}} = 3.33 \times 10^{-7}$ m $\approx 333$ nm.`, String.raw`Longer than butadiene's $220$ nm, as expected for a longer chain.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'atomic-structure-q32',
+      prompt: String.raw`$\ce{[CoF6]^3-}$ is paramagnetic while $\ce{[Co(NH3)6]^3+}$ is diamagnetic. The spin-only magnetic moment of $\ce{[CoF6]^3-}$ is about`,
+      choices: ['$0$ BM', '$2.83$ BM', '$4.90$ BM', '$5.92$ BM'],
+      answer: 2,
+      solution: [String.raw`Co is $3d^7 4s^2$, so $\ce{Co^3+}$ is $d^6$.`, String.raw`$\ce{F^-}$ is a weak-field ligand ($\Delta_o < P$): high spin $t_{2g}^4 e_g^2$, $4$ unpaired. ($\ce{NH3}$ is strong enough to pair them all: $t_{2g}^6$, diamagnetic.)`, String.raw`$\mu = \sqrt{4 \times 6} = \sqrt{24} = 4.90$ BM.`],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'atomic-structure-q33',
+      prompt: String.raw`For the hydrogen atom, $E_n = -13.6/n^2$ eV. Use $\lambda(\text{nm}) = 1240/E(\text{eV})$.`,
+      parts: [
+        { prompt: String.raw`(a) Energy of the photon emitted when the electron falls from $n = 3$ to $n = 2$, in eV.`, answer: '1.889', unit: 'eV', tol: 0.01 },
+        { prompt: String.raw`(b) Wavelength of this photon, in nm.`, answer: '656.5', unit: 'nm', tol: 0.01 },
+        { prompt: String.raw`(c) Energy needed to remove the electron completely from $n = 2$, in eV.`, answer: '3.4', unit: 'eV', tol: 0.01 },
+        { prompt: String.raw`(d) Number of radial nodes in a 3p orbital.`, answer: '1' },
+        {
+          prompt: String.raw`(e) Write the values of $n$, $l$ and the possible $m_l$ for a 3d orbital, and say how many 3d orbitals there are.`,
+          model: String.raw`For 3d: $n = 3$ and $l = 2$ (d means $l = 2$). $m_l$ runs from $-l$ to $+l$: $-2, -1, 0, +1, +2$. That is $2l + 1 = 5$ values, so there are five 3d orbitals. Each holds two electrons ($m_s = \pm\tfrac{1}{2}$), so the 3d subshell holds $10$ electrons.`,
+          points: [String.raw`$n = 3$, $l = 2$`, String.raw`$m_l = -2, -1, 0, +1, +2$`, String.raw`Five orbitals ($2l + 1$), up to $10$ electrons`],
+        },
+      ],
+      solution: [
+        String.raw`(a) $\Delta E = 13.6\left(\tfrac{1}{2^2} - \tfrac{1}{3^2}\right) = 13.6\left(\tfrac{1}{4} - \tfrac{1}{9}\right) = 13.6 \times \tfrac{5}{36} = 1.889$ eV.`,
+        String.raw`(b) $\lambda = 1240/1.889 = 656.5$ nm (the red line of hydrogen).`,
+        String.raw`(c) $E_2 = -13.6/4 = -3.4$ eV, so $3.4$ eV is needed to reach $E = 0$.`,
+        String.raw`(d) Radial nodes $= n - l - 1 = 3 - 1 - 1 = 1$.`,
+        String.raw`(e) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'atomic-structure-q34',
+      prompt: String.raw`Compare two octahedral $\ce{Fe^2+}$ ($d^6$) complexes: $\ce{[Fe(H2O)6]^2+}$ (high spin) and $\ce{[Fe(CN)6]^4-}$ (low spin).`,
+      parts: [
+        { prompt: String.raw`(a) Number of unpaired electrons in $\ce{[Fe(H2O)6]^2+}$.`, answer: '4' },
+        { prompt: String.raw`(b) Spin-only magnetic moment of $\ce{[Fe(H2O)6]^2+}$.`, answer: 'sqrt(24)', unit: 'BM', tol: 0.01 },
+        { prompt: String.raw`(c) CFSE of $\ce{[Fe(CN)6]^4-}$ as a multiple of $\Delta_o$ (ignore pairing energy).`, answer: '-2.4', tol: 0.01 },
+        {
+          prompt: String.raw`(d) Explain why one complex is high spin and the other low spin.`,
+          model: String.raw`Whether the 4th to 6th electrons pair up in $t_{2g}$ or go up to $e_g$ depends on $\Delta_o$ compared with the pairing energy $P$. $\ce{H2O}$ is a weak-field ligand, so $\Delta_o < P$: electrons spread out as $t_{2g}^4 e_g^2$ (high spin, $4$ unpaired, paramagnetic). $\ce{CN^-}$ is near the strong end of the spectrochemical series, so $\Delta_o > P$: all six electrons pair in $t_{2g}$ (low spin, $t_{2g}^6$, diamagnetic).`,
+          points: [String.raw`Compares $\Delta_o$ with pairing energy $P$`, String.raw`$\ce{H2O}$ weak field: $t_{2g}^4 e_g^2$, high spin`, String.raw`$\ce{CN^-}$ strong field: $t_{2g}^6$, low spin, diamagnetic`, 'Uses the spectrochemical series'],
+        },
+      ],
+      solution: [
+        String.raw`(a) High spin $t_{2g}^4 e_g^2$: one $t_{2g}$ orbital paired, the other four electrons single: $4$ unpaired.`,
+        String.raw`(b) $\mu = \sqrt{4(4 + 2)} = \sqrt{24} = 4.90$ BM.`,
+        String.raw`(c) Low spin $t_{2g}^6$: CFSE $= 6(-0.4\Delta_o) = -2.4\,\Delta_o$.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+  ],
+
+  revision: [
+    { front: String.raw`de Broglie wavelength`, back: String.raw`$\lambda = \dfrac{h}{mv} = \dfrac{h}{p}$. Only noticeable for tiny masses (electrons), not for everyday objects.` },
+    { front: String.raw`Schrödinger equation (1-D)`, back: String.raw`$-\dfrac{h^2}{8\pi^2 m}\dfrac{d^2\psi}{dx^2} + V\psi = E\psi$, short form $\hat{H}\psi = E\psi$.` },
+    { front: String.raw`Meaning of $\psi$ and $|\psi|^2$`, back: String.raw`$\psi$ itself has no physical meaning; $|\psi|^2$ is the probability density (Born). Acceptable $\psi$: single-valued, finite, continuous, normalised.` },
+    { front: String.raw`Particle in a 1-D box`, back: String.raw`$\psi_n = \sqrt{2/L}\,\sin(n\pi x/L)$, $E_n = \dfrac{n^2h^2}{8mL^2}$, $n = 1, 2, 3, \ldots$ ($n = 0$ not allowed: zero-point energy).` },
+    { front: String.raw`Conjugated chain (free-electron model)`, back: String.raw`$N$ $\pi$ electrons: HOMO $n = N/2$, LUMO $N/2 + 1$. $\lambda = \dfrac{8mcL^2}{(N+1)h}$. Longer chain, longer $\lambda$.` },
+    { front: String.raw`Quantum numbers`, back: String.raw`$n = 1, 2, \ldots$; $l = 0$ to $n - 1$; $m_l = -l$ to $+l$; $m_s = \pm\tfrac{1}{2}$. Shell $n$: $n^2$ orbitals, $2n^2$ electrons.` },
+    { front: String.raw`Nodes`, back: String.raw`Angular $= l$, radial $= n - l - 1$, total $= n - 1$. Example 3s: $2$ radial, $0$ angular.` },
+    { front: String.raw`Bond order`, back: String.raw`$\text{B.O.} = \dfrac{N_b - N_a}{2}$. B.O. $0$: molecule does not exist ($\ce{He2}$). Higher B.O.: shorter, stronger bond.` },
+    { front: String.raw`MO order: $\ce{N2}$ vs $\ce{O2}$`, back: String.raw`Up to $\ce{N2}$ (2s–2p mixing): $\pi2p$ below $\sigma2p_z$. $\ce{O2}$, $\ce{F2}$: $\sigma2p_z$ below $\pi2p$.` },
+    { front: String.raw`$\ce{O2}$ species`, back: String.raw`B.O.: $\ce{O2+}$ $2.5$, $\ce{O2}$ $2$, $\ce{O2^-}$ $1.5$, $\ce{O2^2-}$ $1$. $\ce{O2}$ has $2$ unpaired $\pi^*$ electrons: paramagnetic.` },
+    { front: String.raw`Band gap types`, back: String.raw`Conductor: bands overlap (no gap). Semiconductor: about $1$ eV (Si $1.1$). Insulator: above about $3$ eV. $\lambda(\text{nm}) \approx 1240/E_g(\text{eV})$.` },
+    { front: String.raw`n-type vs p-type`, back: String.raw`n-type: Si + group 15 (P, As), majority carriers electrons. p-type: Si + group 13 (B, Al), majority carriers holes.` },
+    { front: String.raw`Octahedral splitting and CFSE`, back: String.raw`$e_g$ ($d_{x^2-y^2}, d_{z^2}$) at $+0.6\Delta_o$; $t_{2g}$ at $-0.4\Delta_o$. Tetrahedral: $\Delta_t = \tfrac{4}{9}\Delta_o$ (always high spin).` },
+    { front: String.raw`Spin-only magnetic moment`, back: String.raw`$\mu = \sqrt{n(n+2)}$ BM, $n$ = unpaired electrons. $n = 1$: $1.73$; $3$: $3.87$; $4$: $4.90$; $5$: $5.92$.` },
+  ],
+
+  examSet: [
+    {
+      id: 'atomic-structure-ex1',
+      marks: 5,
+      prompt: String.raw`Write the expression for the energy levels of a particle in a one-dimensional box. An electron is confined in a box of length $0.5$ nm. Calculate $E_1$ and the energy difference between $n = 2$ and $n = 3$, both in eV. ($h = 6.626 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg)`,
+      model: String.raw`$E_n = \dfrac{n^2h^2}{8mL^2}$, $n = 1, 2, 3, \ldots$
+
+$E_1 = \dfrac{(6.626 \times 10^{-34})^2}{8 \times 9.109 \times 10^{-31} \times (0.5 \times 10^{-9})^2} = \dfrac{4.390 \times 10^{-67}}{1.822 \times 10^{-48}} = 2.41 \times 10^{-19}$ J.
+In eV: $2.41 \times 10^{-19}/1.602 \times 10^{-19} = 1.50$ eV.
+
+$E_3 - E_2 = (9 - 4)E_1 = 5E_1 = 5 \times 1.50 = 7.52$ eV.`,
+      points: [String.raw`Correct formula $E_n = n^2h^2/8mL^2$`, String.raw`$L$ converted to $0.5 \times 10^{-9}$ m`, String.raw`$E_1 = 2.41 \times 10^{-19}$ J $= 1.50$ eV`, String.raw`$E_3 - E_2 = 5E_1$`, String.raw`$= 7.52$ eV`],
+    },
+    {
+      id: 'atomic-structure-ex2',
+      marks: 5,
+      prompt: String.raw`Using MO theory, write the electronic configurations of $\ce{N2}$ and $\ce{O2}$. Calculate their bond orders and predict their magnetic behaviour.`,
+      model: String.raw`$\ce{N2}$ (14 e; $\pi2p$ below $\sigma2p_z$ because of 2s–2p mixing):
+$\sigma1s^2\,\sigma^*1s^2\,\sigma2s^2\,\sigma^*2s^2\,\pi2p_x^2\,\pi2p_y^2\,\sigma2p_z^2$.
+$N_b = 10$, $N_a = 4$, B.O. $= (10 - 4)/2 = 3$. All electrons paired: diamagnetic.
+
+$\ce{O2}$ (16 e): $\sigma1s^2\,\sigma^*1s^2\,\sigma2s^2\,\sigma^*2s^2\,\sigma2p_z^2\,\pi2p_x^2\,\pi2p_y^2\,\pi^*2p_x^1\,\pi^*2p_y^1$.
+$N_b = 10$, $N_a = 6$, B.O. $= 2$. The two $\pi^*$ electrons are unpaired (Hund's rule): paramagnetic.`,
+      points: [String.raw`Correct $\ce{N2}$ configuration with $\pi2p$ below $\sigma2p_z$`, String.raw`$\ce{N2}$ B.O. $= 3$, diamagnetic`, String.raw`Correct $\ce{O2}$ configuration`, String.raw`$\ce{O2}$ B.O. $= 2$`, String.raw`Two unpaired $\pi^*$ electrons: paramagnetic`],
+    },
+    {
+      id: 'atomic-structure-ex3',
+      marks: 5,
+      prompt: String.raw`Distinguish between conductors, semiconductors and insulators on the basis of band theory. How does doping silicon with (i) phosphorus and (ii) boron change its conductivity?`,
+      model: String.raw`In a solid, atomic orbitals of $N$ atoms merge into bands. The filled valence band and the empty conduction band are separated by a band gap $E_g$.
+Conductor: valence band partly filled, or valence and conduction bands overlap; electrons move freely.
+Semiconductor: small gap (about $1$ eV, Si $1.1$ eV); a few electrons cross at room temperature, more on heating, so conductivity rises with temperature.
+Insulator: large gap (above about $3$ eV, diamond $5.5$ eV); electrons cannot cross.
+(i) P (group 15) gives an extra electron in a donor level just below the conduction band: n-type, electrons are majority carriers, conductivity increases.
+(ii) B (group 13) creates an acceptor level just above the valence band, producing holes: p-type, holes are majority carriers, conductivity increases.`,
+      points: ['Defines valence band, conduction band and band gap', 'Conductor: overlap or partly filled band', 'Semiconductor: small gap (~1 eV), conductivity rises with T', 'Insulator: large gap (>3 eV)', 'P doping: n-type, donor level, electrons', 'B doping: p-type, acceptor level, holes'],
+    },
+    {
+      id: 'atomic-structure-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Write the time-independent Schrödinger equation in one dimension and explain each term. What is the physical significance of $\psi$ and $|\psi|^2$? [5]
+(b) For a particle in a one-dimensional box of length $L$, write the normalised wave functions and the energy expression. Explain why the particle has a zero-point energy. [5]
+(c) Treating hexatriene ($6$ $\pi$ electrons) as a particle in a box of length $0.73$ nm, calculate the wavelength of its HOMO $\to$ LUMO absorption. ($h = 6.626 \times 10^{-34}$ J s, $m_e = 9.109 \times 10^{-31}$ kg, $c = 3.0 \times 10^8$ m/s) [5]`,
+      model: String.raw`(a) $$-\frac{h^2}{8\pi^2 m}\frac{d^2\psi}{dx^2} + V\psi = E\psi$$
+The first term is the kinetic-energy operator acting on $\psi$, $V$ is the potential energy, $E$ the total energy, $m$ the mass of the particle and $\psi$ the wave function. $\psi$ itself has no direct physical meaning; $|\psi|^2$ is the probability density, so $|\psi|^2\,dx$ is the probability of finding the particle between $x$ and $x + dx$ (Born). $\psi$ must be single-valued, finite, continuous and normalised.
+
+(b) $\psi_n = \sqrt{\dfrac{2}{L}}\sin\dfrac{n\pi x}{L}$, $E_n = \dfrac{n^2h^2}{8mL^2}$, $n = 1, 2, 3, \ldots$
+$n = 0$ would make $\psi = 0$ everywhere (no particle), so the lowest level is $n = 1$ with $E_1 = h^2/8mL^2 > 0$. A confined particle can never be at rest; this is the zero-point energy (consistent with the uncertainty principle).
+
+(c) $N = 6$: HOMO $n = 3$, LUMO $n = 4$. $\Delta E = \dfrac{(4^2 - 3^2)h^2}{8mL^2} = \dfrac{7h^2}{8mL^2}$.
+$\lambda = \dfrac{hc}{\Delta E} = \dfrac{8mcL^2}{7h} = \dfrac{8 \times 9.109 \times 10^{-31} \times 3.0 \times 10^8 \times (7.3 \times 10^{-10})^2}{7 \times 6.626 \times 10^{-34}} = 2.51 \times 10^{-7}$ m $\approx 251$ nm.`,
+      points: ['Correct Schrödinger equation with terms explained', String.raw`$|\psi|^2$ as probability density; conditions on $\psi$`, String.raw`Correct $\psi_n$ with normalisation constant $\sqrt{2/L}$`, String.raw`Correct $E_n = n^2h^2/8mL^2$`, String.raw`Zero-point energy: $n = 0$ not allowed`, 'HOMO n = 3, LUMO n = 4', String.raw`$\lambda = 8mcL^2/7h$`, String.raw`$\lambda \approx 251$ nm`],
+    },
+    {
+      id: 'atomic-structure-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Explain the splitting of the d orbitals in an octahedral crystal field with an energy diagram. Define $\Delta_o$. [5]
+(b) For $\ce{[Fe(H2O)6]^3+}$ (high spin) and $\ce{[Fe(CN)6]^3-}$ (low spin), give the d-electron configuration, the number of unpaired electrons, the spin-only magnetic moment and the CFSE (ignore pairing energy). [6]
+(c) Why is $\ce{[Ti(H2O)6]^3+}$ coloured while $\ce{[Zn(H2O)6]^2+}$ is colourless? [4]`,
+      model: String.raw`(a) In a free ion the five d orbitals are degenerate. In an octahedral complex the six ligands lie on the $\pm x, \pm y, \pm z$ axes. $d_{x^2-y^2}$ and $d_{z^2}$ point straight at the ligands, are repelled more and rise to $+0.6\Delta_o$ (the $e_g$ set). $d_{xy}, d_{yz}, d_{xz}$ point between the ligands and fall to $-0.4\Delta_o$ (the $t_{2g}$ set). The barycentre is unchanged: $3(-0.4) + 2(0.6) = 0$. $\Delta_o$ is the energy gap between $e_g$ and $t_{2g}$.
+
+(b) $\ce{Fe^3+}$ is $d^5$.
+$\ce{[Fe(H2O)6]^3+}$, weak field: $t_{2g}^3 e_g^2$, $5$ unpaired, $\mu = \sqrt{35} = 5.92$ BM, CFSE $= 3(-0.4) + 2(0.6) = 0$.
+$\ce{[Fe(CN)6]^3-}$, strong field: $t_{2g}^5$, $1$ unpaired, $\mu = \sqrt{3} = 1.73$ BM, CFSE $= 5(-0.4) = -2.0\,\Delta_o$.
+
+(c) $\ce{Ti^3+}$ is $d^1$ ($t_{2g}^1$). It absorbs visible light (about $500$ nm) for the d–d jump $t_{2g} \to e_g$ and we see the complementary colour (purple). $\ce{Zn^2+}$ is $d^{10}$: both $t_{2g}$ and $e_g$ are full, so no d–d transition is possible and no visible light is absorbed: colourless.`,
+      points: [String.raw`$e_g$ ($d_{x^2-y^2}, d_{z^2}$) raised, $t_{2g}$ lowered, with reason`, String.raw`Energies $+0.6\Delta_o$ and $-0.4\Delta_o$, $\Delta_o$ defined`, String.raw`High spin $t_{2g}^3e_g^2$: $5$ unpaired, $5.92$ BM, CFSE $0$`, String.raw`Low spin $t_{2g}^5$: $1$ unpaired, $1.73$ BM, CFSE $-2.0\Delta_o$`, String.raw`$\ce{Ti^3+}$ $d^1$: d–d transition, complementary colour`, String.raw`$\ce{Zn^2+}$ $d^{10}$: no d–d transition, colourless`],
     },
   ],
 };

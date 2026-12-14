@@ -310,7 +310,7 @@ Check: 260 − 120 = 140 kWh more in May than January; 260 ÷ 120 ≈ 2.2, so "m
       solution: [String.raw`The topic sentence states the main idea and is usually the first sentence (sometimes the last).`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q04',
       prompt: String.raw`"Copper is an excellent conductor. However, it is heavier and costlier than aluminium." The word "However" signals`,
       choices: ['an example', 'a result', 'a contrast', 'a sequence'],
@@ -326,7 +326,7 @@ Check: 260 − 120 = 140 kWh more in May than January; 260 ÷ 120 ≈ 2.2, so "m
       solution: [String.raw`SQ3R = Survey, Question, Read, Recite, Review.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q06',
       prompt: String.raw`Read: "A fuse is a thin wire that melts when the current through it exceeds a safe value. Once it melts, the circuit is broken and the appliance is protected. A fuse must then be replaced, whereas an MCB can simply be switched on again."
 What is the main idea?`,
@@ -343,7 +343,7 @@ What is the main idea?`,
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q07',
       prompt: String.raw`Same passage as before: "A fuse is a thin wire that melts when the current through it exceeds a safe value. Once it melts, the circuit is broken and the appliance is protected. A fuse must then be replaced, whereas an MCB can simply be switched on again."
 Which statement can be INFERRED?`,
@@ -360,7 +360,7 @@ Which statement can be INFERRED?`,
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q08',
       prompt: String.raw`"Unlike a volatile memory, ROM keeps its data when the power is switched off." Here "volatile" means`,
       choices: ['very fast', 'loses its data when power is removed', 'easy to carry', 'read-only'],
@@ -376,7 +376,7 @@ Which statement can be INFERRED?`,
       solution: [String.raw`Notes use key words and short phrases. Complete sentences belong in a summary.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q10',
       prompt: String.raw`A summary of a 300-word passage should usually be about`,
       choices: ['30 words', '100 words', '200 words', '300 words'],
@@ -384,7 +384,7 @@ Which statement can be INFERRED?`,
       solution: [String.raw`A summary is usually about one-third of the original: 300 ÷ 3 = 100 words.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q11',
       prompt: String.raw`To show what percentage of a hostel's total electricity goes to lighting, fans, geysers and computers, the best figure is a`,
       choices: ['line graph', 'pie chart', 'flowchart', 'scatter plot'],
@@ -392,7 +392,7 @@ Which statement can be INFERRED?`,
       solution: [String.raw`Parts of a whole, in percentages, are best shown in a pie chart.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'hard',
       id: 'reading-q12',
       prompt: String.raw`A college's pass rate went from 20% to 25%. Which statement is correct?`,
       choices: [
@@ -408,7 +408,7 @@ Which statement can be INFERRED?`,
       ],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q13',
       prompt: String.raw`A table gives each appliance's power (W) and hours of use per day. To find which appliance uses the most energy per day, you should`,
       choices: [
@@ -421,7 +421,7 @@ Which statement can be INFERRED?`,
       solution: [String.raw`Energy = power × time. A 750 W pump used for half an hour uses less energy (0.375 kWh) than a 75 W fan used for 10 hours (0.75 kWh).`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'reading-q14',
       prompt: String.raw`"Sales of electric scooters rose sharply in 2024 and then levelled off." This describes a trend that`,
       choices: [
@@ -435,7 +435,7 @@ Which statement can be INFERRED?`,
     },
     // ───── Short ─────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s01',
       prompt: String.raw`Which kind of reading do you use to find one particular fact, such as a phone number in a list? (one word)`,
       answer: 'scanning',
@@ -444,7 +444,7 @@ Which statement can be INFERRED?`,
       solution: [String.raw`Searching quickly for one specific item is scanning.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s02',
       prompt: String.raw`Which kind of reading do you use to get only the gist of a text quickly? (one word)`,
       answer: 'skimming',
@@ -463,7 +463,7 @@ In which room will classes resume? (number only)`,
       solution: [String.raw`Scan for "resume": "… will resume on 12 December in Room 118". Room 214 is the lab that is closed.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s04',
       prompt: String.raw`In notes, what does the abbreviation "approx." stand for? (one word)`,
       answer: 'approximately',
@@ -472,7 +472,7 @@ In which room will classes resume? (number only)`,
       solution: [String.raw`approx. = approximately.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s05',
       prompt: String.raw`In note-making, what does the symbol "↑" usually mean? (one word)`,
       answer: 'increase',
@@ -481,7 +481,7 @@ In which room will classes resume? (number only)`,
       solution: [String.raw`↑ = increase, ↓ = decrease, → = leads to.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s06',
       prompt: String.raw`What is the first step of the SQ3R method? (one word)`,
       answer: 'survey',
@@ -489,7 +489,7 @@ In which room will classes resume? (number only)`,
       solution: [String.raw`SQ3R begins with Survey: skim the title, headings, figures and summary.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s07',
       prompt: String.raw`Which type of graph is best for showing how a quantity changes over time? (two words)`,
       answer: 'line graph',
@@ -529,7 +529,7 @@ In which room will classes resume? (number only)`,
       solution: [String.raw`Share = 0.75 ÷ 1.741 × 100 = 43.08 ≈ 43%.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'reading-s11',
       prompt: String.raw`A summary should usually be about what fraction of the original passage? (one word)`,
       answer: 'one-third',
@@ -700,6 +700,247 @@ $$\begin{array}{l|r}
         String.raw`(b) Scan for "V": "not more than 12 V".`,
         String.raw`(c) Scan for "Teams": "up to four students".`,
         String.raw`(d) The gist keeps the event, date and main condition; leaves out room numbers and size rules.`,
+      ],
+    },
+    // ───── Added: harder practice ─────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'reading-q15',
+      prompt: String.raw`Read: "Lithium-ion batteries store more energy per kilogram than lead-acid batteries, which is why they are used in phones and electric vehicles. However, they are more expensive and can catch fire if they are overcharged or physically damaged. For this reason, every lithium-ion pack is fitted with a battery management system that stops charging at a safe limit."
+Which statement is SUPPORTED by the passage?`,
+      choices: [
+        'Lithium-ion batteries never catch fire.',
+        'Lead-acid batteries store more energy per kilogram than lithium-ion batteries.',
+        'A battery management system helps to prevent overcharging.',
+        'Electric vehicles use only lead-acid batteries.',
+      ],
+      answer: 2,
+      solution: [
+        String.raw`Choice 1 uses an extreme word ("never"); the passage says they CAN catch fire.`,
+        String.raw`Choice 2 swaps the comparison; the passage says lithium-ion stores MORE.`,
+        String.raw`Choice 4 contradicts the first sentence (lithium-ion is used in electric vehicles) and uses "only".`,
+        String.raw`Choice 3 matches the last sentence: the system "stops charging at a safe limit", i.e. prevents overcharging.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'reading-q16',
+      prompt: String.raw`Same passage: "Lithium-ion batteries store more energy per kilogram than lead-acid batteries, which is why they are used in phones and electric vehicles. However, they are more expensive and can catch fire if they are overcharged or physically damaged. For this reason, every lithium-ion pack is fitted with a battery management system that stops charging at a safe limit."
+Which statement can be INFERRED (it is not stated, but follows)?`,
+      choices: [
+        'A lithium-ion pack without a battery management system would be riskier to charge.',
+        'Lithium-ion batteries are cheaper than lead-acid batteries.',
+        'Lead-acid batteries are used in most phones.',
+        'All battery fires are caused by physical damage.',
+      ],
+      answer: 0,
+      solution: [
+        String.raw`The system is fitted "for this reason", i.e. because overcharging can cause a fire. Without it, overcharging would be more likely, so charging would be riskier. That follows from the passage without being stated.`,
+        String.raw`Choice 2 contradicts "more expensive"; choice 3 contradicts the first sentence; choice 4 is extreme ("All") and ignores overcharging.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'reading-s12',
+      prompt: String.raw`A hostel notice reads: "All 200 tube lights of 40 W each have been replaced with 18 W LED tubes. The lights are on for 8 hours a day." Using these figures, how much energy is saved per day?`,
+      answer: '35.2',
+      unit: 'kWh',
+      tol: 0.01,
+      hint: 'Saving per tube × number of tubes × hours, then convert Wh to kWh.',
+      solution: [
+        String.raw`Saving per tube = 40 − 18 = 22 W.`,
+        String.raw`Saving for all tubes = 22 × 200 = 4400 W.`,
+        String.raw`Energy saved per day = 4400 W × 8 h = 35 200 Wh.`,
+        String.raw`35 200 ÷ 1000 = 35.2 kWh per day.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'reading-l06',
+      prompt: String.raw`Read the passage and answer the questions.
+"A smart meter is an electricity meter that records consumption every few minutes and sends the readings automatically to the supply company over a mobile or radio network. Unlike the old electromechanical meter, it does not need a meter reader to visit the house every month.
+Smart meters benefit both sides. Consumers can see their daily use on a phone app and shift heavy loads, such as washing machines, to cheaper off-peak hours. Supply companies get accurate bills without estimation, detect theft and faults quickly, and can disconnect or reconnect supply remotely.
+However, the change is not free of problems. The meters cost more, they depend on a reliable network, and some consumers worry about the privacy of their data. Many states in India are now replacing old meters with prepaid smart meters in phases."`,
+      parts: [
+        { prompt: String.raw`Find a word in paragraph 1 that means "by itself, without a person doing it". (one word)`, answer: 'automatically', text: true },
+        { prompt: String.raw`Which word in the last sentence tells us the kind of smart meters being installed? (one word)`, answer: 'prepaid', text: true, accept: ['pre-paid'] },
+        {
+          prompt: String.raw`Give two benefits for consumers and two for supply companies, in your own words.`,
+          model: String.raw`Consumers: they can track their daily use on a phone, and they can save money by running heavy appliances in cheaper off-peak hours.
+Supply companies: they can bill accurately without guessing, and they can find theft and faults quickly (and switch supply off or on from a distance).`,
+          points: ['consumer benefit 1 (see use on app)', 'consumer benefit 2 (shift loads to off-peak)', 'company benefit 1 (accurate bills)', 'company benefit 2 (theft/fault detection or remote control)'],
+        },
+        {
+          prompt: String.raw`Inference: why might smart meters cause trouble in a remote village with poor mobile coverage? Base your answer on the passage.`,
+          model: String.raw`The passage says smart meters send readings over a mobile or radio network and depend on a reliable network. With poor coverage, readings may not reach the company, so billing, remote reconnection and (for prepaid meters) recharges could fail or be delayed.`,
+          points: ['links to "depend on a reliable network"', 'gives a sensible consequence (missed readings, billing or recharge problems)'],
+        },
+        {
+          prompt: String.raw`Write a summary of the passage in about 50 words with a title.`,
+          model: String.raw`Title: Smart Meters: Gains and Concerns
+Smart meters record electricity use frequently and send it to the supplier automatically. They help consumers track and reduce bills, and help companies bill accurately, catch theft and control supply remotely. However, they are costlier, need a reliable network and raise privacy concerns. Indian states are installing prepaid smart meters gradually.`,
+          points: [
+            'title',
+            'what a smart meter does',
+            'benefits to both sides, briefly',
+            'problems (cost, network, privacy)',
+            'own words, about 50 words, no examples like washing machines',
+          ],
+        },
+      ],
+      solution: [
+        String.raw`(a) "sends the readings automatically" = without a person doing it.`,
+        String.raw`(b) "replacing old meters with prepaid smart meters".`,
+        String.raw`(c) Paragraph 2 lists the benefits; split them by who gains.`,
+        String.raw`(d) An inference must rest on a line of the passage; here, the dependence on a reliable network.`,
+        String.raw`(e) Follow the paragraph plan: what it is → benefits → problems and the Indian rollout.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Skimming`, back: String.raw`Reading fast for the gist: title, headings, first and last paragraphs, topic sentences, figures.` },
+    { front: String.raw`Scanning`, back: String.raw`Hunting fast for one fact (a date, number, name). Predict its shape, run your eyes down, confirm the sentence around it.` },
+    { front: String.raw`Intensive vs extensive reading`, back: String.raw`Intensive: slow and careful, every detail (lab procedure, exam passage). Extensive: long texts for general understanding.` },
+    { front: String.raw`Topic sentence`, back: String.raw`States the main idea of a paragraph; usually the first sentence, sometimes the last.` },
+    { front: String.raw`Signal words`, back: String.raw`contrast: however, although; result: therefore, hence; addition: moreover; example: such as; summary: in short.` },
+    { front: String.raw`SQ3R`, back: String.raw`Survey, Question, Read, Recite, Review.` },
+    { front: String.raw`Context clues`, back: String.raw`definition ("that is", "i.e."), example ("such as"), contrast ("unlike", "but") help you guess a new word.` },
+    { front: String.raw`Comprehension traps`, back: String.raw`true-in-life but not in the passage; copied words with changed meaning; extreme words (always, never, only); missing a "however".` },
+    { front: String.raw`Format of notes`, back: String.raw`Title; numbered headings 1, 2 with sub-points 1.1, 1.2; key words not sentences; abbreviations; a key (4–5 abbreviations).` },
+    { front: String.raw`Notes vs summary`, back: String.raw`Notes: points and abbreviations, for yourself. Summary: a paragraph in full sentences, own words, for a reader.` },
+    { front: String.raw`Summary length and content`, back: String.raw`About one-third of the original, with a title. Keep main ideas; drop examples, repetition, figures of speech, direct speech; add no opinions.` },
+    { front: String.raw`Which figure?`, back: String.raw`line graph: trend over time; bar chart: compare categories; pie chart: parts of a whole; flowchart: process steps; table: exact values.` },
+    { front: String.raw`Percentage points`, back: String.raw`20% → 25% is a rise of 5 percentage points, which is a 25% increase (5 ÷ 20 × 100).` },
+    { front: String.raw`Paragraph from data: four moves`, back: String.raw`Introduce (what, where, when) → overview (main trend) → 2–3 key figures → short conclusion without invented causes.` },
+  ],
+  examSet: [
+    {
+      id: 'reading-ex1',
+      marks: 5,
+      prompt: String.raw`Distinguish between skimming and scanning. When would an engineering student use each? Give one example of each.`,
+      model: String.raw`Skimming is reading quickly to get the general idea (gist) of a text. The reader looks at the title, headings, the first and last paragraphs, topic sentences and figures, and ignores details. Scanning is searching quickly for one particular piece of information, such as a number, a name or a date, without reading the rest.
+An engineering student skims a research article or a textbook chapter before a lecture to see what it covers, or skims several datasheets to decide which one is relevant. The student scans a datasheet to find one value, such as the maximum collector current of a transistor, or scans the exam routine to find the date of the Mathematics paper.`,
+      points: [
+        'skimming defined: fast reading for the gist',
+        'how to skim (title, headings, topic sentences)',
+        'scanning defined: fast search for one specific fact',
+        'one correct example of skimming',
+        'one correct example of scanning',
+      ],
+    },
+    {
+      id: 'reading-ex2',
+      marks: 5,
+      prompt: String.raw`Make notes of the following passage with a title and a key to abbreviations.
+"Wind energy is produced by turbines that turn the kinetic energy of moving air into electricity. India has one of the largest installed wind capacities in the world, mainly in Tamil Nadu, Gujarat, Karnataka and Maharashtra. Wind power is clean, since it produces no smoke or greenhouse gases while running, and its fuel is free. However, it is variable: turbines generate little when the wind is weak, so grid operators need storage or backup sources. Wind farms also need large open areas and may disturb birds. Offshore wind farms, built in the sea where winds are stronger and steadier, are seen as the next step for India."`,
+      model: String.raw`Title: Wind Energy in India
+1. Basics
+  1.1 turbines: kinetic energy of air → elec.
+  1.2 India: among largest installed capacity; TN, Guj., Karnataka, Maha.
+2. Advantages
+  2.1 clean: no smoke / GHG while running
+  2.2 fuel free
+3. Disadvantages
+  3.1 variable output → storage / backup needed
+  3.2 needs large open area; may disturb birds
+4. Future
+  4.1 offshore farms: stronger, steadier winds
+Key: elec. = electricity; TN = Tamil Nadu; Guj. = Gujarat; Maha. = Maharashtra; GHG = greenhouse gases`,
+      points: [
+        'suitable title',
+        'basics and Indian context',
+        'advantages',
+        'disadvantages (with "however" split)',
+        'future: offshore wind',
+        'numbered format, phrases not sentences, key to 4–5 abbreviations',
+      ],
+    },
+    {
+      id: 'reading-ex3',
+      marks: 5,
+      prompt: String.raw`The table shows the number of students from one college placed in core electronics jobs.
+$$\begin{array}{l|r}
+\text{Year} & \text{Students placed} \\ \hline
+2021 & 40 \\
+2022 & 55 \\
+2023 & 52 \\
+2024 & 80 \\
+2025 & 96
+\end{array}$$
+Write a paragraph of about 80 words describing the data.`,
+      model: String.raw`The table shows the number of students of a college placed in core electronics jobs from 2021 to 2025. Overall, placements rose strongly over the five years. They went up from 40 in 2021 to 55 in 2022, and then dipped slightly to 52 in 2023. After that they climbed sharply, to 80 in 2024 and a peak of 96 in 2025, which is 2.4 times the 2021 figure. In short, apart from a small fall in 2023, core placements grew steadily throughout the period.`,
+      points: [
+        'introduction: what the data shows and the period',
+        'overall trend stated (strong rise)',
+        'the dip in 2023 noted',
+        'key figures quoted correctly (40, 96; 2.4 times or +56)',
+        'trend vocabulary and a conclusion with no invented causes',
+      ],
+    },
+    {
+      id: 'reading-ex4',
+      marks: 15,
+      prompt: String.raw`Read the passage and answer the questions.
+"Most of us carry a powerful computer in our pocket, yet few of us think about the energy it uses outside the phone. Every photo uploaded, every video streamed and every message sent passes through data centres: huge buildings filled with servers that run day and night. These servers produce so much heat that a large part of a data centre's electricity is spent only on cooling.
+Engineers are attacking the problem in several ways. Some data centres are built in cold places, where outside air can cool the machines for free. Others use liquid cooling, in which water or a special fluid carries heat away far better than air. Chip designers, meanwhile, are making processors that do more work for each watt they consume.
+Users can help too. Deleting unwanted files from the cloud, streaming videos at a lower resolution on small screens and switching off auto-play are small steps. Multiplied by millions of users, they add up."
+(a) Answer the following. [6]
+(i) Why does a data centre use so much electricity apart from running the servers?
+(ii) Name two ways engineers are reducing the cooling load.
+(iii) What can ordinary users do? Give two examples.
+(b) Find words in the passage that mean: (i) enormous (ii) taken away by a flow (iii) take in and use up. [3]
+(c) Write a summary of the passage in about 70 words and give it a suitable title. [6]`,
+      model: String.raw`(a) (i) The servers produce a great deal of heat, so a large part of the electricity is used for cooling them.
+(ii) Building data centres in cold places so that outside air cools the servers free of cost, and using liquid cooling, which removes heat better than air. (Designing chips that do more work per watt is a third.)
+(iii) Delete unwanted files from the cloud, stream at lower resolution on small screens, and switch off auto-play (any two).
+(b) (i) huge (ii) carries (heat away) (iii) consume
+(c) Title: The Hidden Energy Cost of Our Phones
+Every online action we take depends on data centres whose servers run constantly and produce so much heat that much of their electricity goes into cooling. Engineers are reducing this by placing centres in cold regions, using liquid cooling and designing more efficient chips. Users can also help by deleting unneeded cloud files and streaming at lower quality, small steps that matter when millions follow them.`,
+      points: [
+        '(a)(i) heat from servers → electricity for cooling',
+        '(a)(ii) two correct methods (cold locations, liquid cooling, efficient chips)',
+        '(a)(iii) two correct user actions',
+        '(b) huge, carries, consume',
+        '(c) suitable title',
+        '(c) main ideas of all three paragraphs in own words',
+        '(c) about 70 words, no examples copied in full',
+      ],
+    },
+    {
+      id: 'reading-ex5',
+      marks: 15,
+      prompt: String.raw`Read the passage.
+"Printed circuit boards, or PCBs, are the backbone of almost every electronic device. A PCB is a flat board of insulating material, usually fibreglass, with thin copper tracks that connect the components. Before PCBs, circuits were wired by hand, point to point, which was slow and full of errors.
+Making a PCB involves several stages. The circuit is first drawn using design software. The layout is then transferred to a copper-coated board, and the unwanted copper is removed by etching, leaving only the tracks. Holes are drilled for the component leads, and a green solder mask is applied to protect the tracks. Finally, the components are placed and soldered, often by machines.
+PCBs make devices smaller, cheaper and more reliable, because every board of a design is identical. Their main weakness is that a design error, once manufactured, is repeated on every board, so careful checking before production is essential."
+(a) Make notes on the passage using a title, headings, sub-headings and a key to abbreviations. [8]
+(b) Write a summary of the passage in about 60 words. [4]
+(c) Explain the SQ3R method of study reading, showing how you would apply its first two steps to this passage. [3]`,
+      model: String.raw`(a) Title: Printed Circuit Boards (PCBs)
+1. Meaning
+  1.1 flat insulating board (usu. fibreglass) + thin Cu tracks connecting components
+  1.2 earlier: hand wiring, point to point → slow, errors
+2. Stages of mfg.
+  2.1 design drawn on s/w
+  2.2 layout transferred to Cu-coated board
+  2.3 etching removes unwanted Cu → tracks left
+  2.4 holes drilled; green solder mask applied
+  2.5 components placed & soldered (often by m/c)
+3. Merits
+  3.1 smaller, cheaper, more reliable (identical boards)
+4. Limitation
+  4.1 design error repeated on every board → check before prodn.
+Key: usu. = usually; Cu = copper; mfg. = manufacturing; s/w = software; m/c = machine; prodn. = production
+(b) A PCB is an insulating board whose copper tracks connect electronic components, replacing slow and error-prone hand wiring. It is made by designing the circuit on software, etching a copper-coated board, drilling holes, applying a solder mask and soldering components. PCBs make devices smaller, cheaper and more reliable, but any design error is copied onto every board, so designs must be checked carefully.
+(c) SQ3R stands for Survey, Question, Read, Recite and Review. Survey: glance at the passage and its topic sentences to see that it covers what a PCB is, how it is made, and its merits and weakness. Question: turn these into questions such as "What is a PCB?", "What are the stages of making a PCB?" and "Why are PCBs reliable?" Then read to answer them, recite the answers without looking, and review them later.`,
+      points: [
+        '(a) title and four logical headings (meaning, stages, merits, limitation)',
+        '(a) all five manufacturing stages in order',
+        '(a) phrases, abbreviations and symbols; key to abbreviations',
+        '(b) about 60 words, connected sentences, own words',
+        '(b) covers meaning, process in brief, merits and weakness',
+        '(c) all five steps of SQ3R named',
+        '(c) Survey and Question applied to this passage',
       ],
     },
   ],

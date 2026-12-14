@@ -383,7 +383,7 @@ const chapter: Chapter = {
     },
     // ---------- Short ----------
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s1',
       prompt: String.raw`Expand $(x + 3)^2$.`,
       answer: 'x^2 + 6*x + 9',
@@ -419,7 +419,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s4',
       prompt: String.raw`Write $\ln 8 - \ln 2$ as a single log, $\ln(\text{number})$. Type your answer as ln(number).`,
       answer: 'log(4)',
@@ -442,7 +442,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s6',
       prompt: String.raw`Find $\dfrac{d}{dx}(x^3 + 4x^2 - 5x + 2)$.`,
       answer: '3*x^2 + 8*x - 5',
@@ -494,7 +494,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s10',
       prompt: String.raw`Find $\int (3x^2 + 2x)\,dx$. Leave out $+C$.`,
       answer: 'x^3 + x^2',
@@ -507,7 +507,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s11',
       prompt: String.raw`Find $\int (e^x + \cos x)\,dx$. Leave out $+C$.`,
       answer: 'e^x + sin(x)',
@@ -543,7 +543,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'ref-s14',
       prompt: String.raw`Find $\int \left(\dfrac{4}{x} + 2\sin x\right)dx$ for $x > 0$. Leave out $+C$.`,
       answer: '4*log(x) - 2*cos(x)',
@@ -590,7 +590,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'ref-l2',
       prompt: 'Logs and powers.',
       parts: [
@@ -627,7 +627,7 @@ const chapter: Chapter = {
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'ref-l4',
       prompt: 'Integrals.',
       parts: [
@@ -664,6 +664,244 @@ const chapter: Chapter = {
         String.raw`(b) $\tan x = \dfrac{\sin x}{\cos x} = \dfrac{3/5}{4/5} = \dfrac{3}{4}$.`,
         String.raw`(c) $\sin 2x = 2\sin x\cos x = 2 \cdot \frac{3}{5} \cdot \frac{4}{5} = \frac{24}{25}$.`,
         String.raw`(d) $\cos 2x = 1 - 2\sin^2 x = 1 - 2 \cdot \frac{9}{25} = 1 - \frac{18}{25} = \frac{7}{25}$.`,
+      ],
+    },
+    // ---------- Added: more practice ----------
+    {
+      type: 'mcq', level: 'medium',
+      id: 'ref-m13',
+      prompt: String.raw`For $x > 0$, $\dfrac{d}{dx}\left(\dfrac{\ln x}{x}\right)$ is:`,
+      choices: [String.raw`$\dfrac{1 - \ln x}{x^2}$`, String.raw`$\dfrac{\ln x - 1}{x^2}$`, String.raw`$\dfrac{1}{x^2}$`, String.raw`$\dfrac{1 + \ln x}{x^2}$`],
+      answer: 0,
+      solution: [
+        String.raw`Quotient rule: $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.`,
+        String.raw`$u = \ln x$, so $u' = \dfrac{1}{x}$. $v = x$, so $v' = 1$.`,
+        String.raw`$u'v - uv' = \dfrac{1}{x} \cdot x - \ln x \cdot 1 = 1 - \ln x$.`,
+        String.raw`Divide by $v^2 = x^2$: $\dfrac{1 - \ln x}{x^2}$.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'ref-m14',
+      prompt: String.raw`The solution of $\log_2 x + \log_2(x - 2) = 3$ is:`,
+      choices: [String.raw`$x = 4$`, String.raw`$x = -2$`, String.raw`$x = 4$ and $x = -2$`, String.raw`$x = 2$`],
+      answer: 0,
+      solution: [
+        String.raw`Combine the logs: $\log_2 x + \log_2(x - 2) = \log_2\big(x(x - 2)\big)$.`,
+        String.raw`So $\log_2\big(x(x-2)\big) = 3$, which means $x(x - 2) = 2^3 = 8$.`,
+        String.raw`$x^2 - 2x - 8 = 0$, so $(x - 4)(x + 2) = 0$, giving $x = 4$ or $x = -2$.`,
+        String.raw`A log needs a positive input: $x = -2$ makes $\log_2 x$ undefined, so reject it.`,
+        String.raw`Check $x = 4$: $\log_2 4 + \log_2 2 = 2 + 1 = 3$ ✓. Answer: $x = 4$ only.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ref-s16',
+      prompt: String.raw`Find $\int_0^1 x\,e^{x^2}\,dx$.`,
+      answer: '(e - 1)/2',
+      hint: String.raw`Put $u = x^2$.`,
+      solution: [
+        String.raw`Put $u = x^2$. Then $du = 2x\,dx$, so $x\,dx = \dfrac{du}{2}$.`,
+        String.raw`Change the limits: $x = 0 \Rightarrow u = 0$; $x = 1 \Rightarrow u = 1$.`,
+        String.raw`$\int_0^1 x e^{x^2}\,dx = \dfrac{1}{2}\int_0^1 e^u\,du$.`,
+        String.raw`$= \dfrac{1}{2}\Big[e^u\Big]_0^1 = \dfrac{1}{2}(e - 1)$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ref-s17',
+      prompt: String.raw`Find $\dfrac{d}{dx}\left(e^{\sin x}\cos x\right)$.`,
+      answer: 'e^(sin(x))*cos(x)^2 - e^(sin(x))*sin(x)',
+      hint: 'Product rule, and the chain rule for the first factor.',
+      solution: [
+        String.raw`Product rule with $u = e^{\sin x}$ and $v = \cos x$.`,
+        String.raw`Chain rule: $u' = e^{\sin x} \cdot \cos x$.`,
+        String.raw`$v' = -\sin x$.`,
+        String.raw`$u'v + uv' = e^{\sin x}\cos x \cdot \cos x + e^{\sin x} \cdot (-\sin x)$.`,
+        String.raw`$= e^{\sin x}\cos^2 x - e^{\sin x}\sin x = e^{\sin x}(\cos^2 x - \sin x)$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ref-s18',
+      prompt: String.raw`Find $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x^2}$.`,
+      answer: '1/2',
+      hint: String.raw`Use $1 - \cos x = 2\sin^2\dfrac{x}{2}$.`,
+      solution: [
+        String.raw`Putting $x = 0$ gives $\dfrac{0}{0}$, so rewrite first.`,
+        String.raw`$1 - \cos x = 2\sin^2\dfrac{x}{2}$.`,
+        String.raw`So $\dfrac{1 - \cos x}{x^2} = \dfrac{2\sin^2(x/2)}{x^2} = \dfrac{2}{4} \cdot \left(\dfrac{\sin(x/2)}{x/2}\right)^2$.`,
+        String.raw`As $x \to 0$, $\dfrac{\sin(x/2)}{x/2} \to 1$.`,
+        String.raw`So the limit is $\dfrac{1}{2} \cdot 1^2 = \dfrac{1}{2}$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'ref-s19',
+      prompt: String.raw`Solve $2^{2x} - 5 \cdot 2^x + 4 = 0$. Give both values of $x$ separated by a comma.`,
+      answer: '0, 2',
+      hint: String.raw`Put $t = 2^x$; then $2^{2x} = t^2$.`,
+      solution: [
+        String.raw`Let $t = 2^x$. Then $2^{2x} = (2^x)^2 = t^2$.`,
+        String.raw`The equation becomes $t^2 - 5t + 4 = 0$.`,
+        String.raw`$(t - 1)(t - 4) = 0$, so $t = 1$ or $t = 4$.`,
+        String.raw`$2^x = 1$ gives $x = 0$. $2^x = 4 = 2^2$ gives $x = 2$.`,
+        String.raw`Answer: $x = 0, 2$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'ref-l6',
+      prompt: String.raw`Let $f(x) = x^3 - 3x$.`,
+      parts: [
+        { prompt: String.raw`(a) Find $f'(x)$.`, answer: '3*x^2 - 3' },
+        { prompt: String.raw`(b) Find the values of $x$ where the slope is zero (comma separated).`, answer: '-1, 1' },
+        { prompt: String.raw`(c) Find $f(-1)$.`, answer: '2' },
+        { prompt: String.raw`(d) Find $\int_0^2 f(x)\,dx$.`, answer: '-2' },
+      ],
+      solution: [
+        String.raw`(a) $f'(x) = 3x^2 - 3$.`,
+        String.raw`(b) $3x^2 - 3 = 0 \Rightarrow x^2 = 1 \Rightarrow x = -1$ or $x = 1$.`,
+        String.raw`(c) $f(-1) = (-1)^3 - 3(-1) = -1 + 3 = 2$. (This is the top of the hump of the curve.)`,
+        String.raw`(d) $\int (x^3 - 3x)\,dx = \dfrac{x^4}{4} - \dfrac{3x^2}{2}$.`,
+        String.raw`At $x = 2$: $\dfrac{16}{4} - \dfrac{3 \cdot 4}{2} = 4 - 6 = -2$. At $x = 0$: $0$.`,
+        String.raw`So $\int_0^2 f(x)\,dx = -2$. It is negative because more of the curve lies below the x-axis on $[0, 2]$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'ref-l7',
+      prompt: String.raw`Let $g(x) = \dfrac{x}{x^2 + 1}$.`,
+      parts: [
+        { prompt: String.raw`(a) Find $g'(x)$.`, answer: '(1 - x^2)/(x^2 + 1)^2' },
+        { prompt: String.raw`(b) Find the values of $x$ where $g'(x) = 0$ (comma separated).`, answer: '-1, 1' },
+        { prompt: String.raw`(c) Find $g(1)$.`, answer: '1/2' },
+        { prompt: String.raw`(d) Find $\int_0^1 g(x)\,dx$.`, answer: 'log(2)/2' },
+      ],
+      solution: [
+        String.raw`(a) Quotient rule with $u = x$, $u' = 1$, $v = x^2 + 1$, $v' = 2x$.`,
+        String.raw`$g'(x) = \dfrac{1 \cdot (x^2 + 1) - x \cdot 2x}{(x^2 + 1)^2} = \dfrac{1 - x^2}{(x^2 + 1)^2}$.`,
+        String.raw`(b) The bottom is never zero, so we need $1 - x^2 = 0$, giving $x = -1$ or $x = 1$.`,
+        String.raw`(c) $g(1) = \dfrac{1}{1 + 1} = \dfrac{1}{2}$.`,
+        String.raw`(d) We know $\dfrac{d}{dx}\ln(x^2 + 1) = \dfrac{2x}{x^2 + 1}$, so $\int \dfrac{x}{x^2 + 1}\,dx = \dfrac{1}{2}\ln(x^2 + 1)$.`,
+        String.raw`$\dfrac{1}{2}\Big[\ln(x^2 + 1)\Big]_0^1 = \dfrac{1}{2}(\ln 2 - \ln 1) = \dfrac{1}{2}\ln 2$.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`$(a + b)^2$, $(a - b)^2$, $a^2 - b^2$`, back: String.raw`$a^2 + 2ab + b^2$, $\;a^2 - 2ab + b^2$, $\;(a - b)(a + b)$.` },
+    { front: 'Laws of indices', back: String.raw`$a^m a^n = a^{m+n}$, $\;\dfrac{a^m}{a^n} = a^{m-n}$, $\;(a^m)^n = a^{mn}$, $\;a^0 = 1$, $\;a^{-n} = \dfrac{1}{a^n}$, $\;a^{p/q} = (\sqrt[q]{a})^p$.` },
+    { front: 'Laws of logs', back: String.raw`$\ln(mn) = \ln m + \ln n$, $\;\ln\dfrac{m}{n} = \ln m - \ln n$, $\;\ln(m^p) = p\ln m$, $\;\ln 1 = 0$, $\;\ln e = 1$.` },
+    { front: String.raw`Common log mistake`, back: String.raw`$\ln(a + b)$ is NOT $\ln a + \ln b$, and $\ln a \cdot \ln b$ is NOT $\ln(ab)$. Also a log needs a positive input, so always check your roots.` },
+    { front: String.raw`How do $e^x$ and $\ln x$ undo each other?`, back: String.raw`$\ln(e^x) = x$ for all $x$, and $e^{\ln x} = x$ for $x > 0$. To solve $e^{kx} = c$, take $\ln$: $x = \dfrac{\ln c}{k}$.` },
+    { front: 'Quadratic formula', back: String.raw`$ax^2 + bx + c = 0 \Rightarrow x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Sum of roots $= -\dfrac{b}{a}$, product $= \dfrac{c}{a}$.` },
+    { front: 'Trig identities to remember', back: String.raw`$\sin^2 x + \cos^2 x = 1$, $\;\sin 2x = 2\sin x\cos x$, $\;\cos 2x = 1 - 2\sin^2 x = 2\cos^2 x - 1$.` },
+    { front: 'Even and odd functions', back: String.raw`Even: $f(-x) = f(x)$ (e.g. $x^2$, $\cos x$). Odd: $f(-x) = -f(x)$ (e.g. $x^3$, $\sin x$).` },
+    { front: 'Standard derivatives', back: String.raw`$(x^n)' = nx^{n-1}$, $(e^x)' = e^x$, $(\ln x)' = \dfrac{1}{x}$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(\tan x)' = \sec^2 x$.` },
+    { front: 'Product, quotient and chain rules', back: String.raw`$(uv)' = u'v + uv'$; $\;\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$; $\;\dfrac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)$.` },
+    { front: 'Standard integrals', back: String.raw`$\int x^n dx = \dfrac{x^{n+1}}{n+1}$ ($n \ne -1$), $\int \dfrac{dx}{x} = \ln|x|$, $\int e^x dx = e^x$, $\int \sin x\,dx = -\cos x$, $\int \cos x\,dx = \sin x$, $\int \dfrac{dx}{1+x^2} = \tan^{-1}x$ (all $+C$).` },
+    { front: 'How do you evaluate a definite integral?', back: String.raw`Find an antiderivative $F$, then $\int_a^b f(x)\,dx = F(b) - F(a)$. No $+C$ is needed. With a substitution, change the limits too.` },
+    { front: 'Two standard limits', back: String.raw`$\displaystyle\lim_{x \to 0}\frac{\sin x}{x} = 1$ and $\displaystyle\lim_{x \to 0}\frac{1 - \cos x}{x^2} = \frac{1}{2}$. For a $\frac{0}{0}$ form, factor or rewrite first.` },
+  ],
+  examSet: [
+    {
+      id: 'ref-ex1', marks: 5,
+      prompt: String.raw`If $y = e^{3x}\sin 2x$, find $\dfrac{dy}{dx}$ and its value at $x = 0$.`,
+      model: String.raw`Product rule with $u = e^{3x}$ and $v = \sin 2x$.
+By the chain rule, $u' = 3e^{3x}$ and $v' = 2\cos 2x$.
+$$\frac{dy}{dx} = u'v + uv' = 3e^{3x}\sin 2x + 2e^{3x}\cos 2x = e^{3x}(3\sin 2x + 2\cos 2x).$$
+At $x = 0$: $e^0(3\sin 0 + 2\cos 0) = 1 \cdot (0 + 2) = 2$.`,
+      points: [
+        'Uses the product rule with the two factors named',
+        String.raw`Chain rule: $\frac{d}{dx}e^{3x} = 3e^{3x}$`,
+        String.raw`Chain rule: $\frac{d}{dx}\sin 2x = 2\cos 2x$`,
+        String.raw`Correct $\frac{dy}{dx} = e^{3x}(3\sin 2x + 2\cos 2x)$`,
+        String.raw`Value at $x = 0$ is $2$`,
+      ],
+    },
+    {
+      id: 'ref-ex2', marks: 5,
+      prompt: String.raw`Solve $\log_3(x + 1) + \log_3(x - 1) = 1$.`,
+      model: String.raw`Combine the logs: $\log_3\big((x + 1)(x - 1)\big) = 1$, so $\log_3(x^2 - 1) = 1$.
+Remove the log: $x^2 - 1 = 3^1 = 3$, so $x^2 = 4$ and $x = 2$ or $x = -2$.
+Both $x + 1$ and $x - 1$ must be positive, so $x > 1$. This rejects $x = -2$.
+Check $x = 2$: $\log_3 3 + \log_3 1 = 1 + 0 = 1$ ✓.
+Answer: $x = 2$.`,
+      points: [
+        String.raw`Uses $\log m + \log n = \log(mn)$`,
+        String.raw`Converts $\log_3(x^2 - 1) = 1$ to $x^2 - 1 = 3$`,
+        String.raw`Finds $x = \pm 2$`,
+        String.raw`Rejects $x = -2$ because a log needs a positive input`,
+        String.raw`Final answer $x = 2$ (with a check)`,
+      ],
+    },
+    {
+      id: 'ref-ex3', marks: 5,
+      prompt: String.raw`Evaluate $\displaystyle\int_1^{e}\frac{(\ln x)^2}{x}\,dx$.`,
+      model: String.raw`Put $u = \ln x$. Then $du = \dfrac{1}{x}\,dx$.
+Change the limits: $x = 1 \Rightarrow u = \ln 1 = 0$; $x = e \Rightarrow u = \ln e = 1$.
+$$\int_1^{e}\frac{(\ln x)^2}{x}\,dx = \int_0^1 u^2\,du = \Big[\frac{u^3}{3}\Big]_0^1 = \frac{1}{3} - 0 = \frac{1}{3}.$$`,
+      points: [
+        String.raw`Chooses the substitution $u = \ln x$`,
+        String.raw`Writes $du = \frac{dx}{x}$`,
+        'Changes both limits to 0 and 1',
+        String.raw`Integrates $u^2$ to $\frac{u^3}{3}$`,
+        String.raw`Final answer $\frac{1}{3}$`,
+      ],
+    },
+    {
+      id: 'ref-ex4', marks: 15,
+      prompt: String.raw`Let $f(x) = x^3 - 6x^2 + 11x - 6$.
+(a) Show that $x = 1$ is a root and hence find all roots of $f(x) = 0$. [5]
+(b) Find $f'(x)$ and the values of $x$ where the slope of the curve is zero. [5]
+(c) Evaluate $\int_1^3 f(x)\,dx$. [5]`,
+      model: String.raw`(a) $f(1) = 1 - 6 + 11 - 6 = 0$, so $x = 1$ is a root and $(x - 1)$ is a factor.
+Divide: $x^3 - 6x^2 + 11x - 6 = (x - 1)(x^2 - 5x + 6)$.
+$x^2 - 5x + 6 = (x - 2)(x - 3)$. So the roots are $x = 1, 2, 3$.
+
+(b) $f'(x) = 3x^2 - 12x + 11$.
+Set it to zero: $x = \dfrac{12 \pm \sqrt{144 - 132}}{6} = \dfrac{12 \pm \sqrt{12}}{6} = 2 \pm \dfrac{1}{\sqrt 3}$.
+So $x \approx 1.42$ and $x \approx 2.58$.
+
+(c) $\int f(x)\,dx = \dfrac{x^4}{4} - 2x^3 + \dfrac{11x^2}{2} - 6x$.
+At $x = 3$: $\dfrac{81}{4} - 54 + \dfrac{99}{2} - 18 = 20.25 - 54 + 49.5 - 18 = -2.25$.
+At $x = 1$: $\dfrac{1}{4} - 2 + \dfrac{11}{2} - 6 = 0.25 - 2 + 5.5 - 6 = -2.25$.
+So $\int_1^3 f(x)\,dx = -2.25 - (-2.25) = 0$.
+(Reason: with $x = 2 + t$, $f = (t + 1)t(t - 1) = t^3 - t$, which is odd in $t$, so the area above and below cancel.)`,
+      points: [
+        String.raw`(a) Shows $f(1) = 0$`,
+        String.raw`(a) Factorises to $(x - 1)(x - 2)(x - 3)$, roots $1, 2, 3$`,
+        String.raw`(b) $f'(x) = 3x^2 - 12x + 11$`,
+        String.raw`(b) Solves to get $x = 2 \pm \frac{1}{\sqrt 3}$`,
+        String.raw`(c) Correct antiderivative $\frac{x^4}{4} - 2x^3 + \frac{11x^2}{2} - 6x$`,
+        String.raw`(c) Values $-2.25$ at both limits`,
+        String.raw`(c) Final answer $0$`,
+      ],
+    },
+    {
+      id: 'ref-ex5', marks: 15,
+      prompt: String.raw`(a) An angle $x$ lies between $0$ and $\frac{\pi}{2}$ with $\tan x = \frac{5}{12}$. Find $\sin x$, $\cos x$, $\sin 2x$ and $\cos 2x$. [5]
+(b) Differentiate $y = \ln(\sec x + \tan x)$ and simplify your answer. [5]
+(c) Using an identity for $\cos 2x$, evaluate $\int_0^{\pi/2}\sin^2 x\,dx$. [5]`,
+      model: String.raw`(a) Draw a right triangle with opposite side $5$ and adjacent side $12$. Hypotenuse $= \sqrt{25 + 144} = 13$.
+In the first quadrant both are positive: $\sin x = \frac{5}{13}$, $\cos x = \frac{12}{13}$.
+$\sin 2x = 2 \cdot \frac{5}{13} \cdot \frac{12}{13} = \frac{120}{169}$.
+$\cos 2x = \cos^2 x - \sin^2 x = \frac{144 - 25}{169} = \frac{119}{169}$.
+
+(b) Chain rule: $\dfrac{dy}{dx} = \dfrac{1}{\sec x + \tan x}\cdot(\sec x\tan x + \sec^2 x)$.
+Take out $\sec x$ on top: $\sec x\tan x + \sec^2 x = \sec x(\tan x + \sec x)$.
+Cancel: $\dfrac{dy}{dx} = \sec x$.
+
+(c) $\cos 2x = 1 - 2\sin^2 x$, so $\sin^2 x = \dfrac{1 - \cos 2x}{2}$.
+$$\int_0^{\pi/2}\sin^2 x\,dx = \Big[\frac{x}{2} - \frac{\sin 2x}{4}\Big]_0^{\pi/2} = \Big(\frac{\pi}{4} - 0\Big) - 0 = \frac{\pi}{4}.$$`,
+      points: [
+        String.raw`(a) Hypotenuse $13$, so $\sin x = \frac{5}{13}$, $\cos x = \frac{12}{13}$`,
+        String.raw`(a) $\sin 2x = \frac{120}{169}$ and $\cos 2x = \frac{119}{169}$`,
+        String.raw`(b) Chain rule with derivatives $\sec x\tan x$ and $\sec^2 x$`,
+        String.raw`(b) Factorises and simplifies to $\sec x$`,
+        String.raw`(c) Writes $\sin^2 x = \frac{1 - \cos 2x}{2}$`,
+        String.raw`(c) Integrates to $\frac{x}{2} - \frac{\sin 2x}{4}$`,
+        String.raw`(c) Final answer $\frac{\pi}{4}$`,
       ],
     },
   ],

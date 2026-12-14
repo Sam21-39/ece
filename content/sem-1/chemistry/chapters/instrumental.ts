@@ -362,7 +362,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`Bathochromic = red shift (longer $\lambda$). Hypsochromic = blue shift.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'instrumental-q05',
       prompt: String.raw`Which molecule does NOT show an IR absorption band?`,
       choices: [String.raw`$\ce{HCl}$`, String.raw`$\ce{N2}$`, String.raw`$\ce{CO}$`, String.raw`$\ce{H2O}$`],
@@ -386,7 +386,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`TMS, $\ce{Si(CH3)4}$, gives one sharp signal defined as $\delta = 0$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'instrumental-q08',
       prompt: String.raw`In the $^{1}\text{H}$ NMR spectrum of ethanol, the $\ce{CH2}$ signal appears as a`,
       choices: ['singlet', 'doublet', 'triplet', 'quartet'],
@@ -402,7 +402,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`TLC uses a thin coat of silica gel or alumina on a plate; the solvent is the mobile phase.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'instrumental-q10',
       prompt: String.raw`Readings 5.21, 5.22, 5.21, 5.22 g are obtained for a sample whose true mass is 5.50 g. The results are`,
       choices: ['accurate and precise', 'precise but not accurate', 'accurate but not precise', 'neither accurate nor precise'],
@@ -419,7 +419,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
     },
     // ───── Short ─────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q12',
       prompt: String.raw`A solution transmits $25\%$ of the incident light. Find its absorbance (3 decimal places).`,
       answer: '0.602',
@@ -427,7 +427,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`$T = 0.25$. $A = -\log 0.25 = \log 4 = 0.602$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q13',
       prompt: String.raw`A $1.5\times10^{-4}$ M solution in a 1 cm cell has absorbance $0.45$. Find the molar absorptivity.`,
       answer: '3000',
@@ -436,7 +436,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`$\varepsilon = A/(cl) = 0.45/(1.5\times10^{-4}\times1) = 3000$ L mol$^{-1}$ cm$^{-1}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q14',
       prompt: String.raw`A dye has $\varepsilon = 4500$ L mol$^{-1}$ cm$^{-1}$. In a $2$ cm cell its absorbance is $0.36$. Find its concentration.`,
       answer: '4e-5',
@@ -457,7 +457,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q16',
       prompt: String.raw`An IR band appears at wavelength $5\ \mu$m. Find its wavenumber.`,
       answer: '2000',
@@ -466,7 +466,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`$5\ \mu$m $= 5\times10^{-4}$ cm. $\bar{\nu} = 1/(5\times10^{-4}) = 2000$ cm$^{-1}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q17',
       prompt: String.raw`How many vibrational modes does benzene ($\ce{C6H6}$, non-linear) have?`,
       answer: '30',
@@ -474,7 +474,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`$N = 12$ atoms. Non-linear: $3N - 6 = 36 - 6 = 30$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q18',
       prompt: String.raw`On a $300$ MHz NMR spectrometer a signal appears $360$ Hz downfield from TMS. Find its chemical shift.`,
       answer: '1.2',
@@ -483,7 +483,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       solution: [String.raw`$\delta = \frac{360}{300\times10^{6}}\times10^{6} = 1.2$ ppm.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q19',
       prompt: String.raw`In a TLC run the solvent front moved $6.0$ cm and a spot moved $3.6$ cm. Find $R_f$.`,
       answer: '0.6',
@@ -503,7 +503,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       ],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'instrumental-q21',
       prompt: String.raw`Name the region of an IR spectrum below about 1500 cm$^{-1}$ whose pattern is unique to each compound.`,
       answer: 'fingerprint region',
@@ -555,7 +555,7 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'instrumental-q24',
       prompt: String.raw`A mixture of two dyes A and B is run on a TLC plate. The solvent front moves $8.0$ cm from the starting line.`,
       parts: [
@@ -612,6 +612,230 @@ Density $= 2.00/0.50 = 4.0$ g/cm$^3$ with $1\% + 2\% = 3\%$ uncertainty, i.e. $4
         String.raw`(b) $\nu = c/\lambda = 2.998\times10^{8}/(250\times10^{-9}) = 1.199\times10^{15}$ Hz.`,
         String.raw`(c) See the model answer.`,
       ],
+    },
+    // ───── More practice ─────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'instrumental-q27',
+      prompt: String.raw`How many signals does acetone, $\ce{CH3COCH3}$, show in its $^{1}\text{H}$ NMR spectrum?`,
+      choices: ['1', '2', '3', '6'],
+      answer: 0,
+      solution: [String.raw`Both $\ce{CH3}$ groups are attached to the same $\ce{C=O}$, so all six protons are in the same environment (equivalent).`, String.raw`One kind of proton gives one signal (a singlet, near $\delta = 2.1$).`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'instrumental-q28',
+      prompt: String.raw`A solution transmits $50\%$ of the light. If its concentration is doubled (same cell), the transmittance becomes`,
+      choices: ['$25\\%$', '$100\\%$', '$50\\%$', '$75\\%$'],
+      answer: 0,
+      solution: [
+        String.raw`$A = \varepsilon c l$, so doubling $c$ doubles $A$: $A = -\log 0.5 = 0.301$ becomes $0.602$.`,
+        String.raw`$T = 10^{-0.602} = 0.25 = 25\%$. In general $T$ is squared: $0.5^2 = 0.25$ (not halved, not unchanged).`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'instrumental-q29',
+      prompt: String.raw`$\ce{HCl}$ (masses 1 u and 35 u) absorbs near $3000$ cm$^{-1}$. If H is replaced by deuterium D (2 u) and the force constant stays the same, $\ce{DCl}$ absorbs near`,
+      choices: ['$1500$ cm$^{-1}$', '$2150$ cm$^{-1}$', '$3000$ cm$^{-1}$', '$4240$ cm$^{-1}$'],
+      answer: 1,
+      solution: [
+        String.raw`$\bar{\nu} \propto \sqrt{k/\mu}$, with $k$ the same, so $\bar{\nu} \propto 1/\sqrt{\mu}$.`,
+        String.raw`$\mu(\ce{HCl}) = \frac{1\times35}{36} = 0.972$ u; $\mu(\ce{DCl}) = \frac{2\times35}{37} = 1.892$ u.`,
+        String.raw`$\bar{\nu}(\ce{DCl}) = 3000 \times \sqrt{0.972/1.892} = 3000/1.395 \approx 2150$ cm$^{-1}$. (Not $1500$: $\mu$ does not double exactly, and $\bar{\nu}$ goes as the square root.)`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'instrumental-q30',
+      prompt: String.raw`A colourless liquid shows a broad IR band near $3350$ cm$^{-1}$ and NO band near $1700$ cm$^{-1}$. It is most likely`,
+      choices: ['acetone', 'ethanol', 'acetic acid', 'acetaldehyde'],
+      answer: 1,
+      solution: [
+        String.raw`Broad band near $3350$ cm$^{-1}$: hydrogen-bonded $\ce{O-H}$ is present.`,
+        String.raw`No band near $1700$: no $\ce{C=O}$. Acetone, acetic acid and acetaldehyde all have $\ce{C=O}$; ethanol has $\ce{O-H}$ only.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'instrumental-q31',
+      prompt: String.raw`A solution has absorbance $A = 0.30$. What percentage of the incident light does it transmit?`,
+      answer: '50.12',
+      unit: '%',
+      tol: 0.01,
+      solution: [String.raw`$A = -\log T$, so $T = 10^{-A} = 10^{-0.30}$.`, String.raw`$T = 0.501$, i.e. $\%T = 50.1\%$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'instrumental-q32',
+      prompt: String.raw`Density is found from $m = 5.00 \pm 0.05$ g and $V = 2.50 \pm 0.05$ mL. Find the percentage uncertainty in the density.`,
+      answer: '3',
+      unit: '%',
+      tol: 0.01,
+      solution: [
+        String.raw`Division: add the relative uncertainties.`,
+        String.raw`$\dfrac{0.05}{5.00} = 1\%$ and $\dfrac{0.05}{2.50} = 2\%$.`,
+        String.raw`Total $= 1\% + 2\% = 3\%$ (density $= 2.00 \pm 0.06$ g/mL).`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'instrumental-q33',
+      prompt: String.raw`A stock solution gives $A = 1.20$ in a $1$ cm cell. $5$ mL of it is diluted to $50$ mL and measured in a $2$ cm cell. Find the new absorbance.`,
+      hint: String.raw`$A = \varepsilon c l$: see what happens to $c$ and to $l$.`,
+      answer: '0.24',
+      tol: 0.01,
+      solution: [
+        String.raw`Dilution $5 \to 50$ mL makes $c$ ten times smaller: $A$ becomes $1.20/10 = 0.12$ (in a 1 cm cell).`,
+        String.raw`Doubling the path length doubles $A$: $0.12 \times 2 = 0.24$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'instrumental-q34',
+      prompt: String.raw`$\ce{CO}$ absorbs at $2143$ cm$^{-1}$. Find the force constant of the $\ce{C#O}$ bond. (C = 12 u, O = 16 u, $1$ u $= 1.6605\times10^{-27}$ kg, $c = 2.998\times10^{10}$ cm/s)`,
+      hint: String.raw`Rearrange $\bar{\nu} = \frac{1}{2\pi c}\sqrt{k/\mu}$ to $k = \mu(2\pi c\bar{\nu})^2$.`,
+      answer: '1855',
+      unit: 'N/m',
+      tol: 0.02,
+      solution: [
+        String.raw`$\mu = \dfrac{12\times16}{28} = 6.857$ u $= 6.857\times1.6605\times10^{-27} = 1.1386\times10^{-26}$ kg.`,
+        String.raw`$2\pi c\bar{\nu} = 2\pi \times 2.998\times10^{10} \times 2143 = 4.037\times10^{14}$ s$^{-1}$.`,
+        String.raw`$k = \mu(2\pi c\bar{\nu})^2 = 1.1386\times10^{-26} \times (4.037\times10^{14})^2 = 1.1386\times10^{-26}\times1.630\times10^{29} = 1855$ N/m.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'instrumental-q35',
+      prompt: String.raw`A proton signal has $\delta = 1.2$ ppm. How many hertz from TMS does it appear on a $500$ MHz spectrometer?`,
+      answer: '600',
+      unit: 'Hz',
+      tol: 0.01,
+      solution: [
+        String.raw`$\delta = \dfrac{\Delta\nu}{\nu_{\text{spectrometer}}}\times10^6$, so $\Delta\nu = \delta \times \nu_{\text{spectrometer}} \times 10^{-6}$.`,
+        String.raw`$\Delta\nu = 1.2 \times 500\times10^{6}\times10^{-6} = 600$ Hz. (On a 300 MHz instrument it was 360 Hz; $\delta$ in ppm stays the same.)`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'instrumental-q36',
+      prompt: String.raw`Five readings of a mass are $2.50, 2.53, 2.47, 2.52, 2.48$ g. Find the relative standard deviation (use $n - 1$).`,
+      answer: '1.02',
+      unit: '%',
+      tol: 0.01,
+      solution: [
+        String.raw`Mean $= 12.50/5 = 2.50$ g.`,
+        String.raw`Deviations: $0, 0.03, -0.03, 0.02, -0.02$; squares $0, 0.0009, 0.0009, 0.0004, 0.0004$; sum $= 0.0026$.`,
+        String.raw`$s = \sqrt{0.0026/4} = \sqrt{0.00065} = 0.0255$ g.`,
+        String.raw`$RSD = 0.0255/2.50 \times 100 = 1.02\%$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'instrumental-q37',
+      prompt: String.raw`Standard solutions of a dye in a $1$ cm cell give: $c = (1, 2, 3, 4)\times10^{-5}$ M with $A = 0.15, 0.30, 0.45, 0.60$.`,
+      parts: [
+        { prompt: String.raw`Find the molar absorptivity from the slope of the calibration line.`, answer: '15000', unit: 'L/(mol cm)', tol: 0.01 },
+        { prompt: String.raw`An unknown solution of the dye has $A = 0.39$. Find its concentration.`, answer: '2.6e-5', unit: 'mol/L', tol: 0.01 },
+        { prompt: String.raw`What percentage of light does the unknown transmit?`, answer: '40.74', unit: '%', tol: 0.01 },
+        {
+          prompt: String.raw`Describe the main parts of a UV-visible spectrophotometer and the job of each.`,
+          model: String.raw`Source: deuterium lamp for UV and tungsten lamp for visible light. Monochromator: a prism or grating that selects one wavelength. Sample cell (cuvette) of known path length, made of quartz for UV because glass absorbs UV; a reference cell holds pure solvent. Detector: photomultiplier tube or photodiode that converts the transmitted light into an electrical signal. Recorder or computer: plots $A$ against $\lambda$ (the spectrum) or gives $A$ at a fixed wavelength for Beer–Lambert work.`,
+          points: ['Source: D2 lamp (UV) and tungsten lamp (visible)', 'Monochromator: prism or grating', 'Quartz cuvette for UV; reference cell', 'Detector: photomultiplier or photodiode', 'Recorder: A against wavelength'],
+        },
+      ],
+      solution: [
+        String.raw`(a) Slope $= \dfrac{0.60 - 0.15}{(4 - 1)\times10^{-5}} = \dfrac{0.45}{3\times10^{-5}} = 15000$ L mol$^{-1}$; with $l = 1$ cm, $\varepsilon = 15000$ L mol$^{-1}$ cm$^{-1}$.`,
+        String.raw`(b) $c = \dfrac{A}{\varepsilon l} = \dfrac{0.39}{15000} = 2.6\times10^{-5}$ mol/L.`,
+        String.raw`(c) $T = 10^{-0.39} = 0.4074$, so $\%T = 40.7\%$.`,
+        String.raw`(d) See the model answer.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'instrumental-q38',
+      prompt: String.raw`A compound $\ce{C3H6O}$ shows a strong, sharp IR band at $1715$ cm$^{-1}$ and no band between $3200$ and $3600$ cm$^{-1}$. Its $^{1}\text{H}$ NMR spectrum (300 MHz) shows one single peak at $\delta = 2.1$ ppm.`,
+      parts: [
+        { prompt: String.raw`How many vibrational modes does this (non-linear) molecule have?`, answer: '24', tol: 0.01 },
+        { prompt: String.raw`How many hertz from TMS is the NMR peak?`, answer: '630', unit: 'Hz', tol: 0.01 },
+        {
+          prompt: String.raw`Identify the compound and explain how each piece of evidence supports your answer. Why is propanal ($\ce{CH3CH2CHO}$) ruled out?`,
+          model: String.raw`The compound is acetone (propanone), $\ce{CH3COCH3}$. The band at 1715 cm$^{-1}$ is a $\ce{C=O}$ stretch; no band at 3200–3600 cm$^{-1}$ means no $\ce{O-H}$, so it is not an alcohol such as prop-2-en-1-ol. One NMR signal means all six H are equivalent, which fits two identical $\ce{CH3}$ groups on the carbonyl carbon; it is a singlet because the neighbouring carbon (C=O) has no H. Propanal also has $\ce{C=O}$, but it would show three signals ($\ce{CH3}$ triplet, $\ce{CH2}$, and $\ce{CHO}$ near 9–10 ppm) in the ratio 3 : 2 : 1, so it is ruled out.`,
+          points: ['Acetone identified', 'IR 1715 = C=O, no O–H', 'One NMR signal = six equivalent H', 'Singlet: no neighbouring H', 'Propanal would give 3 signals including CHO at 9–10 ppm'],
+        },
+      ],
+      solution: [
+        String.raw`(a) $N = 3 + 6 + 1 = 10$ atoms; non-linear: $3N - 6 = 30 - 6 = 24$.`,
+        String.raw`(b) $\Delta\nu = \delta \times 300 = 2.1 \times 300 = 630$ Hz.`,
+        String.raw`(c) See the model answer.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: 'Transmittance and absorbance', back: String.raw`$T = I/I_0$, $A = \log(I_0/I) = -\log T$. $T = 0.1 \to A = 1$; $T = 0.01 \to A = 2$.` },
+    { front: 'Beer–Lambert law', back: String.raw`$A = \varepsilon c l$ ($c$ in mol/L, $l$ in cm). Plot $A$ (not $T$) against $c$: a straight line, slope $\varepsilon l$.` },
+    { front: String.raw`Unit of molar absorptivity $\varepsilon$`, back: String.raw`L mol$^{-1}$ cm$^{-1}$ (since $A$ has no unit).` },
+    { front: 'Deviations from Beer–Lambert', back: 'High concentration (above about 0.01 M), association/dissociation/reaction of solute, non-monochromatic or stray light, turbid samples.' },
+    { front: 'Photon energy', back: String.raw`$E = h\nu = hc/\lambda$; per mole multiply by $N_A$. Shorter $\lambda$ = higher energy. UV 200–400 nm, visible 400–800 nm.` },
+    { front: 'Electronic transitions (energy order)', back: String.raw`$\sigma\to\sigma^* > n\to\sigma^* > \pi\to\pi^* > n\to\pi^*$. Conjugation lowers the $\pi\to\pi^*$ gap: red shift.` },
+    { front: 'Chromophore vs auxochrome', back: String.raw`Chromophore absorbs ($\ce{C=C}$, $\ce{C=O}$, $\ce{N=N}$). Auxochrome ($\ce{-OH}$, $\ce{-NH2}$) does not absorb alone but shifts and strengthens the band. Bathochromic = red shift; hypsochromic = blue shift.` },
+    { front: 'IR wavenumber of a bond', back: String.raw`$\bar{\nu} = \dfrac{1}{2\pi c}\sqrt{\dfrac{k}{\mu}}$, $\mu = \dfrac{m_1m_2}{m_1+m_2}$ in kg, $c$ in cm/s. Stronger bond or lighter atoms: higher $\bar{\nu}$.` },
+    { front: 'Number of vibrational modes', back: String.raw`Non-linear: $3N - 6$ ($\ce{H2O}$: 3). Linear: $3N - 5$ ($\ce{CO2}$: 4).` },
+    { front: 'IR selection rule', back: String.raw`Active only if the dipole moment changes. $\ce{N2}$, $\ce{O2}$, $\ce{H2}$ inactive; $\ce{CO2}$ symmetric stretch inactive.` },
+    { front: 'Key IR bands (cm⁻¹)', back: String.raw`$\ce{O-H}$ 3200–3600 (broad), $\ce{N-H}$ 3300–3500, $\ce{C-H}$ 2850–3000, $\ce{C#N}$ about 2250, $\ce{C=O}$ about 1700. Below 1500: fingerprint region.` },
+    { front: 'NMR chemical shift', back: String.raw`$\delta = \dfrac{\nu_{\text{sample}} - \nu_{\text{TMS}}}{\nu_{\text{spectrometer}}}\times10^6$ ppm; TMS at 0. Signals = kinds of H; area = ratio; $n$ neighbours give $n + 1$ peaks.` },
+    { front: String.raw`Retardation factor $R_f$`, back: String.raw`$R_f = \dfrac{\text{distance moved by spot}}{\text{distance moved by solvent front}}$, both from the start line; $0 \le R_f \le 1$, no unit. Strongly adsorbed = small $R_f$.` },
+    { front: 'Accuracy, precision and errors', back: String.raw`Accuracy: near the true value (systematic errors spoil it). Precision: readings agree (random errors spoil it; measured by $s = \sqrt{\sum(x_i-\bar{x})^2/(n-1)}$). Multiply/divide: add % uncertainties.` },
+  ],
+  examSet: [
+    {
+      id: 'instrumental-ex1',
+      marks: 5,
+      prompt: String.raw`State the Beer–Lambert law. A $\ce{KMnO4}$ solution in a $1$ cm cell transmits $30\%$ of light at $525$ nm, where $\varepsilon = 2240$ L mol$^{-1}$ cm$^{-1}$. Find its absorbance and concentration. Why is $A$, and not $T$, plotted against concentration?`,
+      model: String.raw`Beer–Lambert law: when monochromatic light passes through a solution, the absorbance is proportional to the concentration of the absorbing species and to the path length: $A = \log\dfrac{I_0}{I} = \varepsilon c l$.
+$T = 0.30$, so $A = -\log 0.30 = 0.523$.
+$c = \dfrac{A}{\varepsilon l} = \dfrac{0.523}{2240 \times 1} = 2.33\times10^{-4}$ mol/L.
+$A$ is directly proportional to $c$, giving a straight-line calibration graph through the origin; $T = 10^{-\varepsilon c l}$ falls exponentially, so a $T$ against $c$ plot is curved and hard to read.`,
+      points: [String.raw`Statement with $A = \varepsilon c l$ and symbols`, String.raw`$A = -\log 0.30 = 0.523$`, String.raw`$c = 2.33\times10^{-4}$ mol/L`, 'A linear in c; T exponential (curved)'],
+    },
+    {
+      id: 'instrumental-ex2',
+      marks: 5,
+      prompt: String.raw`What is chemical shift in NMR, and why is TMS used as the reference? Predict the $^{1}\text{H}$ NMR spectrum of bromoethane, $\ce{CH3CH2Br}$: number of signals, their area ratio, splitting, and which signal is further downfield.`,
+      model: String.raw`Chemical shift $\delta$ is the position of a signal measured from a reference: $\delta = \dfrac{\nu_{\text{sample}} - \nu_{\text{TMS}}}{\nu_{\text{spectrometer}}}\times10^6$ ppm. It depends on how much the electrons around the proton shield it from the applied field. TMS, $\ce{Si(CH3)4}$, is used because its 12 protons are equivalent and give one sharp signal, it is strongly shielded (so its signal lies upfield of almost all others, set at $\delta = 0$), and it is inert, volatile and soluble in organic solvents.
+Bromoethane: two kinds of protons, so 2 signals, area ratio $\ce{CH3} : \ce{CH2} = 3 : 2$. $\ce{CH3}$ has 2 neighbouring H: $2 + 1 = 3$ peaks (triplet). $\ce{CH2}$ has 3 neighbouring H: quartet. The $\ce{CH2}$ is next to electronegative Br, so it is deshielded and lies further downfield (about 3.4 ppm against about 1.7 ppm for $\ce{CH3}$).`,
+      points: ['Definition of chemical shift with formula', 'Reasons for TMS (one sharp signal, upfield, inert)', 'Two signals, ratio 3 : 2', 'CH3 triplet, CH2 quartet (n + 1 rule)', 'CH2 downfield due to Br'],
+    },
+    {
+      id: 'instrumental-ex3',
+      marks: 5,
+      prompt: String.raw`Explain the principle of thin-layer chromatography. On a TLC plate the solvent front moves $7.5$ cm; spot X moves $1.5$ cm and spot Y moves $4.5$ cm. Find the $R_f$ of each and say which is held more strongly by the silica gel.`,
+      model: String.raw`TLC is adsorption chromatography. The stationary phase is a thin layer of silica gel or alumina on a plate; the mobile phase is a solvent that rises by capillary action. Each component of the spotted mixture is shared between being adsorbed on the solid and dissolved in the moving solvent; components that are adsorbed more strongly move more slowly, so the mixture separates into spots.
+$R_f(X) = 1.5/7.5 = 0.20$; $R_f(Y) = 4.5/7.5 = 0.60$.
+X has the smaller $R_f$, so X is held more strongly by the silica gel (it is the more polar compound).`,
+      points: ['Stationary and mobile phases named', 'Separation by difference in adsorption', String.raw`$R_f(X) = 0.20$`, String.raw`$R_f(Y) = 0.60$`, 'X more strongly adsorbed (smaller Rf)'],
+    },
+    {
+      id: 'instrumental-ex4',
+      marks: 15,
+      prompt: String.raw`(a) Name the types of electronic transitions in organic molecules in order of energy. Explain the terms chromophore, auxochrome, bathochromic shift and hypsochromic shift. [6]
+(b) A compound has $\lambda_{\max} = 280$ nm with $\varepsilon = 1.5\times10^{4}$ L mol$^{-1}$ cm$^{-1}$. Find the energy of this absorption in kJ/mol, and the concentration of a solution with $A = 0.75$ in a $1$ cm cell. ($h = 6.626\times10^{-34}$ J s, $c = 2.998\times10^8$ m/s, $N_A = 6.022\times10^{23}$) [5]
+(c) Describe the instrumentation of a UV-visible spectrophotometer. [4]`,
+      model: String.raw`(a) In decreasing energy: $\sigma\to\sigma^*$ (single bonds, below 200 nm), $n\to\sigma^*$ (lone pairs, e.g. $\ce{CH3OH}$), $\pi\to\pi^*$ (double bonds, strong), $n\to\pi^*$ (e.g. $\ce{C=O}$, weak, lowest energy). Chromophore: a group that absorbs UV-vis light ($\ce{C=C}$, $\ce{C=O}$, $\ce{N=N}$, $\ce{NO2}$). Auxochrome: a group such as $\ce{-OH}$ or $\ce{-NH2}$ that does not absorb by itself but, attached to a chromophore, shifts its absorption to longer wavelength and increases its intensity. Bathochromic (red) shift: $\lambda_{\max}$ moves to longer wavelength (e.g. on conjugation). Hypsochromic (blue) shift: $\lambda_{\max}$ moves to shorter wavelength.
+(b) One photon: $E = \dfrac{hc}{\lambda} = \dfrac{6.626\times10^{-34}\times2.998\times10^8}{280\times10^{-9}} = 7.09\times10^{-19}$ J. Per mole: $7.09\times10^{-19}\times6.022\times10^{23} = 4.27\times10^5$ J $= 427$ kJ/mol. Concentration: $c = \dfrac{A}{\varepsilon l} = \dfrac{0.75}{1.5\times10^4\times1} = 5.0\times10^{-5}$ mol/L.
+(c) Source: deuterium lamp (UV) and tungsten lamp (visible). Monochromator (prism or grating) selects a wavelength. The beam passes through a quartz cuvette with the sample and a reference cell with solvent. Detector (photomultiplier or photodiode) measures the transmitted intensity, and the recorder plots $A$ against $\lambda$.`,
+      points: ['Four transitions in correct order', 'Chromophore defined with example', 'Auxochrome defined with example', 'Bathochromic and hypsochromic shifts defined', String.raw`Photon energy $7.09\times10^{-19}$ J`, String.raw`$427$ kJ/mol`, String.raw`$c = 5.0\times10^{-5}$ mol/L`, 'Source, monochromator, quartz cell, detector, recorder'],
+    },
+    {
+      id: 'instrumental-ex5',
+      marks: 15,
+      prompt: String.raw`(a) Distinguish between accuracy and precision, and between systematic and random errors, with an example of each type of error. [5]
+(b) Five titre readings are $12.4, 12.6, 12.5, 12.3, 12.7$ mL; the correct titre is $12.0$ mL. Find the mean, the standard deviation, the relative standard deviation and the percentage error. Comment on the result. [6]
+(c) A solution's molarity is found from $n = 0.0500 \pm 0.0005$ mol of solute in $V = 0.250 \pm 0.002$ L. Find the molarity with its uncertainty. [4]`,
+      model: String.raw`(a) Accuracy: how close a result is to the true value. Precision: how close repeated results are to one another. Systematic errors push every result the same way, e.g. an uncalibrated burette or impure reagent; they spoil accuracy and can be found and corrected. Random errors are small unpredictable ups and downs, e.g. judging a meniscus or electrical noise; they spoil precision and are reduced by repeating and averaging.
+(b) Mean $= 62.5/5 = 12.5$ mL. Deviations $-0.1, 0.1, 0, -0.2, 0.2$; squares $0.01, 0.01, 0, 0.04, 0.04$, sum $0.10$. $s = \sqrt{0.10/4} = 0.158$ mL. $RSD = 0.158/12.5\times100 = 1.26\%$. % error $= (12.5 - 12.0)/12.0\times100 = +4.17\%$. The readings are fairly precise (RSD about 1%) but the mean is 4% too high, so they are not accurate: a systematic error is likely.
+(c) $M = n/V = 0.0500/0.250 = 0.200$ M. Division, so add relative uncertainties: $0.0005/0.0500 = 1.0\%$ and $0.002/0.250 = 0.8\%$; total $1.8\%$. Uncertainty $= 0.018 \times 0.200 = 0.0036$ M, so $M = 0.200 \pm 0.004$ M.`,
+      points: ['Accuracy and precision defined', 'Systematic and random errors with examples', String.raw`Mean $12.5$ mL and $s = 0.158$ mL`, String.raw`RSD $1.26\%$`, String.raw`% error $+4.17\%$`, 'Comment: precise but not accurate, systematic error', String.raw`$M = 0.200$ M`, 'Relative uncertainties added: 1.8%, ±0.004 M'],
     },
   ],
 };

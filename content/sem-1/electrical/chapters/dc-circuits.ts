@@ -385,7 +385,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$R_L = R_{\text{th}}$, so equal power is lost in $R_{\text{th}}$ and delivered to $R_L$: $50\%$.`],
     },
     {
-      type: 'mcq', level: 'easy',
+      type: 'mcq', level: 'medium',
       id: 'dc-circuits-m06',
       prompt: String.raw`A delta of three $9\ \Omega$ resistors is converted to star. Each star resistor is`,
       choices: [String.raw`$27\ \Omega$`, String.raw`$9\ \Omega$`, String.raw`$4.5\ \Omega$`, String.raw`$3\ \Omega$`],
@@ -434,7 +434,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
     },
     // ───────── Short ─────────
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s01',
       prompt: String.raw`Find the equivalent resistance of $4\ \Omega$, $6\ \Omega$ and $12\ \Omega$ in parallel.`,
       answer: '2',
@@ -443,7 +443,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$\dfrac{1}{R} = \dfrac{1}{4} + \dfrac{1}{6} + \dfrac{1}{12} = \dfrac{3 + 2 + 1}{12} = \dfrac{6}{12} = \dfrac{1}{2}$.`, String.raw`$R = 2\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s02',
       prompt: String.raw`$2\ \Omega$ and $6\ \Omega$ are in series across $24\ \text{V}$. Find the voltage across the $6\ \Omega$ resistor.`,
       answer: '18',
@@ -452,7 +452,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`Voltage divider: $V_6 = 24 \times \dfrac{6}{2 + 6} = 24 \times 0.75 = 18\ \text{V}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s03',
       prompt: String.raw`At a node, $8\ \text{A}$ enters by one wire, $3\ \text{A}$ leaves by a second and $2\ \text{A}$ leaves by a third. Find the current leaving by the fourth wire.`,
       answer: '3',
@@ -470,7 +470,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$I = \dfrac{6}{2.8 + 0.2} = \dfrac{6}{3} = 2\ \text{A}$.`, String.raw`$V = E - Ir = 6 - 2 \times 0.2 = 5.6\ \text{V}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s05',
       prompt: String.raw`A $20\ \text{V}$ source in series with $5\ \Omega$ is converted to an equivalent current source in parallel with $5\ \Omega$. Find the source current.`,
       answer: '4',
@@ -479,7 +479,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$I = E/R = 20/5 = 4\ \text{A}$, in parallel with $5\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s06',
       prompt: String.raw`A network has $V_{\text{th}} = 12\ \text{V}$ and $R_{\text{th}} = 3\ \Omega$. Find the maximum power it can deliver to a load.`,
       answer: '12',
@@ -488,7 +488,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$P_{\max} = \dfrac{V_{\text{th}}^2}{4R_{\text{th}}} = \dfrac{144}{12} = 12\ \text{W}$, at $R_L = 3\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s07',
       prompt: String.raw`Find the time constant of $R = 4.7\ \text{k}\Omega$ in series with $C = 220\ \mu\text{F}$.`,
       answer: '1.034',
@@ -515,7 +515,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`Sum $= 6 + 4 + 10 = 20\ \Omega$.`, String.raw`$R_A = \dfrac{R_{AB}R_{CA}}{\Sigma} = \dfrac{6 \times 10}{20} = 3\ \Omega$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s10',
       prompt: String.raw`A network has $V_{\text{th}} = 15\ \text{V}$ and $R_{\text{th}} = 5\ \Omega$. Find the Norton current $I_N$.`,
       answer: '3',
@@ -524,7 +524,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       solution: [String.raw`$I_N = V_{\text{th}}/R_{\text{th}} = 15/5 = 3\ \text{A}$.`],
     },
     {
-      type: 'short', level: 'medium',
+      type: 'short', level: 'easy',
       id: 'dc-circuits-s11',
       prompt: String.raw`Mesh analysis applies KVL to each mesh. Which law is applied at each node in nodal analysis? (short name)`,
       answer: 'KCL',
@@ -607,7 +607,7 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
       ],
     },
     {
-      type: 'long', level: 'hard',
+      type: 'long', level: 'medium',
       id: 'dc-circuits-l05',
       prompt: String.raw`RC charging. A $10\ \text{V}$ DC source is switched at $t = 0$ onto $R = 100\ \text{k}\Omega$ in series with an uncharged $C = 10\ \mu\text{F}$.`,
       parts: [
@@ -622,6 +622,231 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
         String.raw`(c) $v_C = 10(1 - e^{-2}) = 10(1 - 0.1353) = 8.647\ \text{V}$.`,
         String.raw`(d) $9 = 10(1 - e^{-t}) \Rightarrow e^{-t} = 0.1 \Rightarrow t = \ln 10 = 2.303\ \text{s}$.`,
       ],
+    },
+    // ───────── Added: medium ─────────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'dc-circuits-m12',
+      prompt: String.raw`Two $6\ \Omega$ resistors in parallel are connected in series with a third $6\ \Omega$ resistor. The total resistance is`,
+      choices: [String.raw`$18\ \Omega$`, String.raw`$9\ \Omega$`, String.raw`$2\ \Omega$`, String.raw`$4\ \Omega$`],
+      answer: 1,
+      solution: [String.raw`Parallel pair: $\dfrac{6 \times 6}{6 + 6} = 3\ \Omega$.`, String.raw`Add the series one: $3 + 6 = 9\ \Omega$.`],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'dc-circuits-m13',
+      prompt: String.raw`A star of three $5\ \Omega$ resistors is converted to an equivalent delta. Each delta resistor is`,
+      choices: [String.raw`$5/3\ \Omega$`, String.raw`$10\ \Omega$`, String.raw`$15\ \Omega$`, String.raw`$5\ \Omega$`],
+      answer: 2,
+      solution: [String.raw`Star to delta: $R_{AB} = R_A + R_B + \dfrac{R_A R_B}{R_C}$.`, String.raw`$R_{AB} = 5 + 5 + \dfrac{25}{5} = 15\ \Omega$. For equal resistors, $R_\Delta = 3R_Y$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'dc-circuits-s12',
+      prompt: String.raw`A $12\ \text{V}$ source feeds $2\ \Omega$ in series with a parallel pair of $6\ \Omega$ and $3\ \Omega$. Find the current drawn from the source.`,
+      answer: '3',
+      unit: 'A',
+      tol: 0.01,
+      solution: [String.raw`Parallel pair: $\dfrac{6 \times 3}{6 + 3} = 2\ \Omega$.`, String.raw`Total: $2 + 2 = 4\ \Omega$.`, String.raw`$I = 12/4 = 3\ \text{A}$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'dc-circuits-s13',
+      prompt: String.raw`A total current of $6\ \text{A}$ divides between $4\ \Omega$ and $12\ \Omega$ in parallel. Find the current in the $4\ \Omega$ resistor.`,
+      answer: '4.5',
+      unit: 'A',
+      tol: 0.01,
+      solution: [String.raw`Current divider: the current in one branch uses the OTHER branch's resistance on top.`, String.raw`$I_4 = 6 \times \dfrac{12}{4 + 12} = 6 \times 0.75 = 4.5\ \text{A}$.`, String.raw`Check: $I_{12} = 1.5\ \text{A}$ and $4 \times 4.5 = 12 \times 1.5 = 18\ \text{V}$ ✓.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'dc-circuits-s14',
+      prompt: String.raw`A capacitor charged to $50\ \text{V}$ discharges through $R = 10\ \text{k}\Omega$ with $C = 100\ \mu\text{F}$. Find its voltage after $2\ \text{s}$.`,
+      answer: '6.767',
+      unit: 'V',
+      tol: 0.01,
+      solution: [String.raw`$\tau = RC = 10\,000 \times 100 \times 10^{-6} = 1\ \text{s}$.`, String.raw`Discharge: $v = V_0 e^{-t/\tau} = 50 e^{-2}$.`, String.raw`$v = 50 \times 0.1353 = 6.767\ \text{V}$.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'dc-circuits-s15',
+      prompt: String.raw`A Norton equivalent has $I_N = 2\ \text{A}$ and $R_N = 6\ \Omega$. Find the current in a $3\ \Omega$ load connected across it.`,
+      answer: '4/3',
+      unit: 'A',
+      tol: 0.01,
+      solution: [String.raw`The load is in parallel with $R_N$, so use the current divider.`, String.raw`$I_L = I_N \dfrac{R_N}{R_N + R_L} = 2 \times \dfrac{6}{9} = 1.333\ \text{A}$.`, String.raw`Check with Thevenin: $V_{\text{th}} = 2 \times 6 = 12\ \text{V}$, $I_L = 12/(6 + 3) = 1.333\ \text{A}$ ✓.`],
+    },
+    // ───────── Added: hard ─────────
+    {
+      type: 'mcq', level: 'hard',
+      id: 'dc-circuits-m14',
+      prompt: String.raw`$12\ \text{V}$ DC is switched onto $R = 4\ \Omega$ in series with $L = 2\ \text{H}$. The current reaches half its final value after about`,
+      choices: [String.raw`$0.347\ \text{s}$`, String.raw`$0.5\ \text{s}$`, String.raw`$0.25\ \text{s}$`, String.raw`$0.693\ \text{s}$`],
+      answer: 0,
+      solution: [String.raw`$\tau = L/R = 2/4 = 0.5\ \text{s}$.`, String.raw`Half final value: $1 - e^{-t/\tau} = 0.5 \Rightarrow e^{-t/\tau} = 0.5 \Rightarrow t = \tau \ln 2$.`, String.raw`$t = 0.5 \times 0.693 = 0.347\ \text{s}$.`],
+    },
+    {
+      type: 'mcq', level: 'hard',
+      id: 'dc-circuits-m15',
+      prompt: String.raw`A source has $V_{\text{th}} = 24\ \text{V}$ and $R_{\text{th}} = 6\ \Omega$. The load is chosen so that the efficiency is $75\%$. The power in the load is`,
+      choices: [String.raw`$24\ \text{W}$`, String.raw`$13.5\ \text{W}$`, String.raw`$18\ \text{W}$`, String.raw`$32\ \text{W}$`],
+      answer: 2,
+      solution: [String.raw`Efficiency $= \dfrac{R_L}{R_L + R_{\text{th}}} = 0.75 \Rightarrow R_L = 3R_{\text{th}} = 18\ \Omega$.`, String.raw`$I = \dfrac{24}{6 + 18} = 1\ \text{A}$.`, String.raw`$P_L = 1^2 \times 18 = 18\ \text{W}$. (The maximum, $24\ \text{W}$, comes only at $50\%$ efficiency.)`],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'dc-circuits-s16',
+      prompt: String.raw`Terminals P and Q. Resistors: P–X $2\ \Omega$, P–Y $4\ \Omega$, X–Y $6\ \Omega$, X–Q $3\ \Omega$, Y–Q $5\ \Omega$. Find the resistance between P and Q (use delta to star on the delta P-X-Y).`,
+      answer: '106/33',
+      unit: 'Ω',
+      tol: 0.01,
+      hint: String.raw`P, X and Y form a delta. Replace it by a star with centre N.`,
+      solution: [
+        String.raw`Delta P-X-Y: sum $= 2 + 4 + 6 = 12\ \Omega$.`,
+        String.raw`$R_P = \dfrac{2 \times 4}{12} = 0.667\ \Omega$, $R_X = \dfrac{2 \times 6}{12} = 1\ \Omega$, $R_Y = \dfrac{4 \times 6}{12} = 2\ \Omega$.`,
+        String.raw`Now P–N is $0.667\ \Omega$; from N to Q there are two paths: $1 + 3 = 4\ \Omega$ and $2 + 5 = 7\ \Omega$.`,
+        String.raw`$4 \parallel 7 = \dfrac{28}{11} = 2.545\ \Omega$.`,
+        String.raw`$R_{PQ} = 0.667 + 2.545 = 3.212\ \Omega$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'dc-circuits-s17',
+      prompt: String.raw`A capacitor already holds $2\ \text{V}$. At $t = 0$ it is connected through a resistor to a $12\ \text{V}$ DC supply, with $\tau = 0.5\ \text{s}$. Find its voltage at $t = 1\ \text{s}$.`,
+      answer: '10.647',
+      unit: 'V',
+      tol: 0.01,
+      solution: [
+        String.raw`General form: $v(t) = V_{\text{final}} + (V_{\text{initial}} - V_{\text{final}})e^{-t/\tau}$.`,
+        String.raw`$v(t) = 12 + (2 - 12)e^{-t/0.5} = 12 - 10e^{-2t}$.`,
+        String.raw`At $t = 1$: $v = 12 - 10e^{-2} = 12 - 1.353 = 10.647\ \text{V}$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'dc-circuits-l06',
+      prompt: String.raw`Two sources. Nodes A, B, C and ground G. A $12\ \text{V}$ source between A and G ($+$ at A); $4\ \Omega$ between A and B; $8\ \Omega$ between B and G; $4\ \Omega$ between B and C; a $6\ \text{V}$ source between C and G ($+$ at C).`,
+      parts: [
+        { prompt: String.raw`(a) Find $V_B$ by nodal analysis.`, answer: '7.2', unit: 'V', tol: 0.01 },
+        { prompt: String.raw`(b) Find the current in the $8\ \Omega$ resistor.`, answer: '0.9', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(c) Find the current supplied by the $12\ \text{V}$ source.`, answer: '1.2', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(d) Current flows into the $+$ terminal of the $6\ \text{V}$ source, so it absorbs power (it is being charged). Find that power.`, answer: '1.8', unit: 'W', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`KCL at B (all currents leaving): $\dfrac{V_B - 12}{4} + \dfrac{V_B}{8} + \dfrac{V_B - 6}{4} = 0$.`,
+        String.raw`Multiply by $8$: $2V_B - 24 + V_B + 2V_B - 12 = 0 \Rightarrow 5V_B = 36$.`,
+        String.raw`(a) $V_B = 7.2\ \text{V}$.`,
+        String.raw`(b) $I_8 = 7.2/8 = 0.9\ \text{A}$.`,
+        String.raw`(c) $I_A = (12 - 7.2)/4 = 1.2\ \text{A}$.`,
+        String.raw`(d) Current B to C: $(7.2 - 6)/4 = 0.3\ \text{A}$, into the $+$ of the $6\ \text{V}$ source. $P = 6 \times 0.3 = 1.8\ \text{W}$ absorbed.`,
+        String.raw`Check KCL at B: $1.2 = 0.9 + 0.3$ ✓.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'dc-circuits-l07',
+      prompt: String.raw`Norton and maximum power. Nodes A, B, C and ground G. A $30\ \text{V}$ source between A and G ($+$ at A); $10\ \Omega$ between A and B; $15\ \Omega$ between B and G; $6\ \Omega$ between B and C. A load $R_L$ goes between C and G.`,
+      parts: [
+        { prompt: String.raw`(a) Find the Norton current $I_N$ (C shorted to G).`, answer: '1.5', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(b) Find $R_N$ seen from C and G.`, answer: '12', unit: 'Ω', tol: 0.01 },
+        { prompt: String.raw`(c) Find the load current when $R_L = 6\ \Omega$.`, answer: '1', unit: 'A', tol: 0.01 },
+        { prompt: String.raw`(d) Find the maximum power the network can give to $R_L$.`, answer: '6.75', unit: 'W', tol: 0.01 },
+      ],
+      solution: [
+        String.raw`(a) Short C to G: $15 \parallel 6 = \dfrac{90}{21} = 4.286\ \Omega$. Total $= 10 + 4.286 = 14.286\ \Omega$, source current $= 30/14.286 = 2.1\ \text{A}$.`,
+        String.raw`Current divider into the short: $I_N = 2.1 \times \dfrac{15}{15 + 6} = 1.5\ \text{A}$.`,
+        String.raw`(b) Short the source: $10 \parallel 15 = 6\ \Omega$, plus $6\ \Omega$ in series: $R_N = 12\ \Omega$.`,
+        String.raw`Check: $V_{\text{th}} = 30 \times \dfrac{15}{25} = 18\ \text{V}$ and $18/12 = 1.5\ \text{A}$ ✓.`,
+        String.raw`(c) $I_L = 1.5 \times \dfrac{12}{12 + 6} = 1\ \text{A}$.`,
+        String.raw`(d) At $R_L = 12\ \Omega$: $P_{\max} = \dfrac{V_{\text{th}}^2}{4R_{\text{th}}} = \dfrac{324}{48} = 6.75\ \text{W}$.`,
+      ],
+    },
+  ],
+  revision: [
+    { front: String.raw`Ohm's law`, back: String.raw`$V = IR$, valid for a resistor at constant temperature.` },
+    { front: String.raw`Series and parallel resistance`, back: String.raw`Series: $R = R_1 + R_2 + \dots$ Parallel: $\dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$; two in parallel: $\dfrac{R_1R_2}{R_1 + R_2}$.` },
+    { front: String.raw`Voltage and current divider`, back: String.raw`Series: $V_1 = V\dfrac{R_1}{R_1 + R_2}$. Parallel: $I_1 = I\dfrac{R_2}{R_1 + R_2}$ (the OTHER resistor on top).` },
+    { front: String.raw`KCL and KVL`, back: String.raw`KCL: current in $=$ current out at a node (charge conserved). KVL: sum of voltages round a closed loop $= 0$ (energy conserved).` },
+    { front: String.raw`Ideal sources`, back: String.raw`Ideal voltage source: zero internal resistance. Ideal current source: infinite internal resistance. Conversion: $I = E/R$ with the same $R$ in parallel.` },
+    { front: String.raw`Mesh vs nodal`, back: String.raw`Mesh: KVL per mesh, unknowns are mesh currents. Nodal: KCL per node, $(n - 1)$ equations for $n$ nodes.` },
+    { front: String.raw`Superposition`, back: String.raw`In a linear circuit, the response is the sum of responses to each source alone. Kill others: V-source short, I-source open. Not for power.` },
+    { front: String.raw`Thevenin and Norton`, back: String.raw`$V_{\text{th}}$ = open-circuit voltage, $R_{\text{th}}$ with sources killed. $I_N = V_{\text{th}}/R_{\text{th}}$, $R_N = R_{\text{th}}$.` },
+    { front: String.raw`Maximum power transfer`, back: String.raw`$R_L = R_{\text{th}}$ gives $P_{\max} = \dfrac{V_{\text{th}}^2}{4R_{\text{th}}}$, efficiency only $50\%$.` },
+    { front: String.raw`Delta to star`, back: String.raw`$R_A = \dfrac{R_{AB}R_{CA}}{R_{AB} + R_{BC} + R_{CA}}$ (product of the two touching A over the sum). Equal: $R_Y = R_\Delta/3$.` },
+    { front: String.raw`Star to delta`, back: String.raw`$R_{AB} = R_A + R_B + \dfrac{R_AR_B}{R_C}$. Equal: $R_\Delta = 3R_Y$.` },
+    { front: String.raw`Time constants`, back: String.raw`RC: $\tau = RC$. RL: $\tau = L/R$. After $1\tau$: $63.2\%$ of the change; after $5\tau$: practically complete.` },
+    { front: String.raw`General transient formula`, back: String.raw`$x(t) = x_{\text{final}} + (x_{\text{initial}} - x_{\text{final}})e^{-t/\tau}$, for $v_C$ in RC and $i_L$ in RL.` },
+    { front: String.raw`At switching instant`, back: String.raw`Uncharged C acts as a short, then an open in steady DC. L acts as an open at switch-on, then a short in steady DC.` },
+  ],
+  examSet: [
+    {
+      id: 'dc-circuits-ex1', marks: 5,
+      prompt: String.raw`State Thevenin's theorem. Write the steps used to find the Thevenin equivalent of a network across two terminals.`,
+      model: String.raw`Thevenin's theorem: any linear two-terminal network of sources and resistors can be replaced, as seen from the terminals, by a single voltage source $V_{\text{th}}$ in series with a resistance $R_{\text{th}}$.
+
+Steps:
+1. Remove the load from terminals A-B.
+2. Find the open-circuit voltage across A-B: this is $V_{\text{th}}$.
+3. Kill all independent sources (voltage sources shorted, current sources opened) and find the resistance seen from A-B: this is $R_{\text{th}}$.
+4. Draw $V_{\text{th}}$ in series with $R_{\text{th}}$ and reconnect the load: $I_L = \dfrac{V_{\text{th}}}{R_{\text{th}} + R_L}$.`,
+      points: [String.raw`Statement: linear network replaced by $V_{\text{th}}$ in series with $R_{\text{th}}$`, String.raw`Remove the load first`, String.raw`$V_{\text{th}}$ = open-circuit voltage`, String.raw`$R_{\text{th}}$ with V-sources shorted and I-sources opened`, String.raw`Load current formula $I_L = V_{\text{th}}/(R_{\text{th}} + R_L)$`],
+    },
+    {
+      id: 'dc-circuits-ex2', marks: 5,
+      prompt: String.raw`Nodes A, B and ground G. A $20\ \text{V}$ source is between A and G ($+$ at A), $4\ \Omega$ between A and B, $12\ \Omega$ between B and G, and a $3\ \text{A}$ current source drives current from G into B. Using superposition, find the current in the $12\ \Omega$ resistor.`,
+      model: String.raw`Voltage source alone (current source opened): $20\ \text{V}$ across $4 + 12 = 16\ \Omega$, so $I' = 20/16 = 1.25\ \text{A}$ downward in $12\ \Omega$.
+
+Current source alone (voltage source shorted): $4\ \Omega$ and $12\ \Omega$ are in parallel from B to G. $I'' = 3 \times \dfrac{4}{4 + 12} = 0.75\ \text{A}$ downward.
+
+Both downward, so $I = 1.25 + 0.75 = 2\ \text{A}$.
+
+Check by nodal: $\dfrac{V_B - 20}{4} + \dfrac{V_B}{12} = 3 \Rightarrow 3V_B - 60 + V_B = 36 \Rightarrow V_B = 24\ \text{V}$, $I = 24/12 = 2\ \text{A}$ ✓.`,
+      points: [String.raw`Current source opened for the first case`, String.raw`$I' = 1.25$ A`, String.raw`Voltage source shorted for the second case`, String.raw`$I'' = 0.75$ A by current divider`, String.raw`Total $2$ A with directions considered`],
+    },
+    {
+      id: 'dc-circuits-ex3', marks: 5,
+      prompt: String.raw`Prove that a DC source of internal (Thevenin) resistance $R_{\text{th}}$ delivers maximum power to a load when $R_L = R_{\text{th}}$. Find the maximum power and the efficiency at that point.`,
+      model: String.raw`Load current $I = \dfrac{V}{R_{\text{th}} + R_L}$, so $P = I^2R_L = \dfrac{V^2R_L}{(R_{\text{th}} + R_L)^2}$.
+
+Set $\dfrac{dP}{dR_L} = 0$: $V^2\dfrac{(R_{\text{th}} + R_L)^2 - 2R_L(R_{\text{th}} + R_L)}{(R_{\text{th}} + R_L)^4} = 0$.
+
+So $(R_{\text{th}} + R_L) - 2R_L = 0 \Rightarrow R_L = R_{\text{th}}$.
+
+$P_{\max} = \dfrac{V^2R_{\text{th}}}{(2R_{\text{th}})^2} = \dfrac{V^2}{4R_{\text{th}}}$.
+
+Efficiency $= \dfrac{I^2R_L}{I^2(R_L + R_{\text{th}})} = \dfrac{1}{2} = 50\%$.`,
+      points: [String.raw`$P = V^2R_L/(R_{\text{th}} + R_L)^2$`, String.raw`Differentiate and set $dP/dR_L = 0$`, String.raw`Result $R_L = R_{\text{th}}$`, String.raw`$P_{\max} = V^2/(4R_{\text{th}})$`, String.raw`Efficiency $50\%$`],
+    },
+    {
+      id: 'dc-circuits-ex4', marks: 15,
+      prompt: String.raw`(a) A delta network has $R_{AB} = 10\ \Omega$, $R_{BC} = 20\ \Omega$ and $R_{CA} = 30\ \Omega$. Find the equivalent star resistances. [5]
+(b) Nodes A, B, C and ground G. A $20\ \text{V}$ source is between A and G ($+$ at A), $5\ \Omega$ between A and B, $10\ \Omega$ between B and G, $5\ \Omega$ between B and C, and a $10\ \text{V}$ source between C and G ($+$ at C). Using mesh analysis, find both mesh currents, the current in the $10\ \Omega$ resistor and the power of each source. [10]`,
+      model: String.raw`(a) Sum $= 10 + 20 + 30 = 60\ \Omega$.
+$R_A = \dfrac{R_{AB}R_{CA}}{60} = \dfrac{10 \times 30}{60} = 5\ \Omega$.
+$R_B = \dfrac{R_{AB}R_{BC}}{60} = \dfrac{10 \times 20}{60} = 3.33\ \Omega$.
+$R_C = \dfrac{R_{BC}R_{CA}}{60} = \dfrac{20 \times 30}{60} = 10\ \Omega$.
+
+(b) Clockwise mesh currents: $i_1$ in the left mesh (20 V, $5\ \Omega$, $10\ \Omega$), $i_2$ in the right mesh ($10\ \Omega$, $5\ \Omega$, 10 V).
+Mesh 1: $20 = 5i_1 + 10(i_1 - i_2) \Rightarrow 15i_1 - 10i_2 = 20$.
+Mesh 2 (B to C to G to B): $5i_2 + 10 + 10(i_2 - i_1) = 0 \Rightarrow -10i_1 + 15i_2 = -10$.
+From mesh 1: $i_1 = (20 + 10i_2)/15$. Substitute: $225i_2 - 200 - 100i_2 = -150 \Rightarrow i_2 = 0.4\ \text{A}$, $i_1 = 1.6\ \text{A}$.
+Current in $10\ \Omega$: $i_1 - i_2 = 1.2\ \text{A}$ downward, so $V_B = 12\ \text{V}$.
+20 V source delivers $20 \times 1.6 = 32\ \text{W}$. The 10 V source has $0.4\ \text{A}$ entering its $+$ terminal, so it absorbs $4\ \text{W}$.
+Check: resistor losses $5(1.6)^2 + 10(1.2)^2 + 5(0.4)^2 = 12.8 + 14.4 + 0.8 = 28\ \text{W} = 32 - 4$ ✓.`,
+      points: [String.raw`Delta-star formula (product of adjacent over sum)`, String.raw`$R_A = 5$, $R_B = 3.33$, $R_C = 10\ \Omega$`, String.raw`Two correct mesh equations`, String.raw`$i_1 = 1.6$ A, $i_2 = 0.4$ A`, String.raw`Current in $10\ \Omega$ $= 1.2$ A`, String.raw`20 V source delivers 32 W`, String.raw`10 V source absorbs 4 W (power balance checked)`],
+    },
+    {
+      id: 'dc-circuits-ex5', marks: 15,
+      prompt: String.raw`(a) Define the time constant of a series RL circuit and show that the current reaches $63.2\%$ of its final value in one time constant. [5]
+(b) Nodes A, B and ground G. A $24\ \text{V}$ source is between A and G ($+$ at A), $4\ \Omega$ between A and B and $12\ \Omega$ between B and G. At $t = 0$ an inductor $L = 0.6\ \text{H}$ (with no initial current) is switched in between B and G. Using Thevenin's theorem, find the time constant, the expression for the inductor current, its value at $t = 0.2\ \text{s}$, and the time at which it reaches $5\ \text{A}$. [10]`,
+      model: String.raw`(a) When DC $V$ is switched onto R and L in series, KVL gives $V = iR + L\dfrac{di}{dt}$, with solution $i = \dfrac{V}{R}(1 - e^{-t/\tau})$, $\tau = L/R$ seconds. The time constant is the time the current would take to reach its final value if it kept its initial rate of rise. At $t = \tau$: $i = \dfrac{V}{R}(1 - e^{-1}) = 0.632\dfrac{V}{R}$, i.e. $63.2\%$ of the final value.
+
+(b) Seen from B-G: $V_{\text{th}} = 24 \times \dfrac{12}{16} = 18\ \text{V}$, $R_{\text{th}} = 4 \parallel 12 = 3\ \Omega$.
+$\tau = L/R_{\text{th}} = 0.6/3 = 0.2\ \text{s}$. Final current $= 18/3 = 6\ \text{A}$.
+$i(t) = 6(1 - e^{-5t})\ \text{A}$.
+At $t = 0.2\ \text{s}$: $i = 6(1 - e^{-1}) = 3.79\ \text{A}$.
+$5 = 6(1 - e^{-5t}) \Rightarrow e^{-5t} = 1/6 \Rightarrow t = \dfrac{\ln 6}{5} = 0.358\ \text{s}$.`,
+      points: [String.raw`$\tau = L/R$ with the definition`, String.raw`$i = (V/R)(1 - e^{-t/\tau})$ and $63.2\%$ at $t = \tau$`, String.raw`$V_{\text{th}} = 18$ V, $R_{\text{th}} = 3\ \Omega$`, String.raw`$\tau = 0.2$ s and final current 6 A`, String.raw`$i(t) = 6(1 - e^{-5t})$`, String.raw`$i(0.2) = 3.79$ A`, String.raw`$t = 0.358$ s for 5 A`],
     },
   ],
 };
