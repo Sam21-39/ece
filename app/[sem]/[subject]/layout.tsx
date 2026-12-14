@@ -1,7 +1,7 @@
 import 'katex/dist/katex.min.css';
 import { notFound } from 'next/navigation';
 import { allSubjects, findSubject, subjectId } from '@/content/catalog';
-import { chaptersOf } from '@/content/load';
+import { chapterList } from '@/content/load';
 import SubjectNav from '@/components/SubjectNav';
 
 type P = { params: Promise<{ sem: string; subject: string }> };
@@ -13,7 +13,7 @@ export default async function SubjectLayout({ children, params }: P & { children
   const { sem, subject } = await params;
   const s = findSubject(sem, subject);
   if (!s) notFound();
-  const chapters = chaptersOf(s).map((c) => ({ id: c.id, title: c.title }));
+  const chapters = chapterList(s);
   return (
     <div className="subject-shell">
       <SubjectNav id={subjectId(s)} base={`/sem-${s.sem}/${s.key}`} name={s.name} sem={s.sem} chapters={chapters} />

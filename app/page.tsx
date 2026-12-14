@@ -1,5 +1,5 @@
 import { semesters, subjectId } from '@/content/catalog';
-import { chaptersOf } from '@/content/load';
+import { chapterList } from '@/content/load';
 import SemesterTabs from '@/components/SemesterTabs';
 import ContinueCard, { ProgressStrip } from '@/components/ContinueCard';
 import Icon from '@/components/Icon';
@@ -34,15 +34,13 @@ function wave(amp = 1, phase = 0) {
 }
 
 export default function Home() {
+  // Names only: lessons, questions and counts come from Firestore after sign-in.
   const sems = semesters.map((s) => ({
     ...s,
-    subjects: s.subjects.map((x) => {
-      const ch = chaptersOf(x);
-      return { ...x, id: subjectId(x), chapters: ch.map((c) => ({ id: c.id, title: c.title, questions: c.questions.length })), questions: ch.reduce((n, c) => n + c.questions.length, 0) };
-    }),
+    subjects: s.subjects.map((x) => ({ id: subjectId(x), sem: x.sem, key: x.key, name: x.name, code: x.code, blurb: x.blurb, icon: x.icon, chapters: chapterList(x) })),
   }));
   const flat = sems.flatMap((s) => s.subjects).map((x) => ({ id: x.id, name: x.name, icon: x.icon, href: `/sem-${x.sem}/${x.key}`, chapters: x.chapters }));
-  const totals = sems.flatMap((s) => s.subjects).reduce((t, x) => ({ chapters: t.chapters + x.chapters.length, questions: t.questions + x.questions }), { chapters: 0, questions: 0 });
+  const totals = { chapters: flat.reduce((n, x) => n + x.chapters.length, 0), subjects: flat.length };
   return (
     <main className="home">
       <section className="hero">
@@ -53,7 +51,7 @@ export default function Home() {
           <p className="lead">Short lessons with live graphs, practice at three levels, flip cards, timed tests and exam-style questions for every chapter.</p>
           <ul className="stats">
             <li><Icon name="layers" size={18} /><b>{totals.chapters}</b> chapters</li>
-            <li><Icon name="target" size={18} /><b>{totals.questions}</b> questions</li>
+            <li><Icon name="book" size={18} /><b>{totals.subjects}</b> subjects</li>
             <li><Icon name="chart" size={18} /><b>3</b> levels each</li>
           </ul>
         </div>
@@ -68,7 +66,7 @@ export default function Home() {
         <h2 className="section-title"><Icon name="bulb" size={20} /> How each chapter works</h2>
         <ol className="how-steps">
           <li><span className="how-icon"><Icon name="book" size={22} /></span><b>Learn</b><span>Small steps, one idea at a time. Press Space or tap Next.</span></li>
-          <li><span className="how-icon"><Icon name="target" size={22} /></span><b>Practise</b><span>Beginner, medium and hard questions with instant marking and worked solutions.</span></li>
+          <li><span className="how-icon"><Icon name="target" size={22} /></span><b>Practise</b><span>Beginner, medium and hard questions. Redo any of them; your first try is kept.</span></li>
           <li><span className="how-icon"><Icon name="cards" size={22} /></span><b>Revise</b><span>Flip cards for formulas and key facts.</span></li>
           <li><span className="how-icon"><Icon name="timer" size={22} /></span><b>Test</b><span>A timed chapter test, then exam-style questions you write on paper.</span></li>
         </ol>

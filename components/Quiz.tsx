@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { isWritten, LEVELS, type Answer, type Question } from '@/content/types';
-import { checkAnswer, preview } from '@/lib/check';
+import { isWrittenPart, LEVELS, type Answer, type AnyQuestion, type AnswerPart, type Question, type WrittenPart } from '@/content/types';
+import { preview } from '@/lib/check';
+import { partMarks, type Resp } from '@/lib/grade';
 import Tex from './Tex';
 import Icon from './Icon';
 
-function ExprInput({ a, value, onChange, onEnter, autoFocus }: { a: Answer; value: string; onChange: (v: string) => void; onEnter: () => void; autoFocus?: boolean }) {
+function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { unit?: string; text?: true }; value: string; onChange: (v: string) => void; onEnter: () => void; autoFocus?: boolean; disabled?: boolean }) {
   const p = value && !a.text ? preview(value) : null;
   return (
     <div className="expr">
@@ -13,6 +14,7 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus }: { a: Answer; valu
         <input
           value={value}
           autoFocus={autoFocus}
+          disabled={disabled}
           spellCheck={false}
           placeholder={a.text ? 'type your answer' : a.unit ? 'type the number' : 'type your answer, e.g. x^2/2 + sin(x)'}
           onChange={(e) => onChange(e.target.value)}
@@ -27,42 +29,60 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus }: { a: Answer; valu
 
 // "Expected" text for an auto-checked answer.
 const expected = (a: Answer) => (a.text ? a.answer : `$${preview(a.answer) ?? a.answer}$` + (a.unit ? ` ${a.unit}` : ''));
+const letter = (i: number) => String.fromCharCode(97 + i);
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-// Grades one question. Returns score 0..1 via onDone once checked.
-export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (score: number) => void; checked?: number }) {
-  const [pick, setPick] = useState<number | null>(null);
-  const [vals, setVals] = useState<string[]>(q.type === 'long' ? q.parts.map(() => '') : ['']);
-  const [res, setRes] = useState<number[] | null>(null);
-  const [ticks, setTicks] = useState<boolean[][]>(q.type === 'long' ? q.parts.map((p) => (isWritten(p) ? p.points.map(() => false) : [])) : []);
-  const [saved, setSaved] = useState(false);
-  const written = q.type === 'long' && q.parts.some(isWritten);
-  const done = res !== null || checked !== undefined;
+// An answer given earlier (in this run, or earlier in this visit). score only when answers are shown.
+export type Prior = { r: Resp; score?: number; n?: number };
 
+// One question. With answers shown it is checked here and onDone gets the score; without, onDone gets
+// only her answer and the card says it was saved. attempt = which try this is (2+ shows a Redo badge).
+export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo }: {
+  q: AnyQuestion; answers: boolean; prior?: Prior; attempt?: number;
+  onDone: (r: Resp, score?: number) => Promise<unknown> | void; onRedo?: () => void;
+}) {
+  const [prior] = useState(given); // as it was when the card opened
+  const full = answers && 'solution' in q ? (q as Question) : null;
+  const [pick, setPick] = useState<number | null>(typeof prior?.r === 'number' ? prior.r : null);
+  const [vals, setVals] = useState<string[]>(() => (q.type === 'long' ? q.parts.map((_, i) => (Array.isArray(prior?.r) ? prior.r[i] ?? '' : '')) : [typeof prior?.r === 'string' ? prior.r : '']));
+  const [res, setRes] = useState<number[] | null>(() => (prior && full ? partMarks(full, prior.r).map((m) => m ?? 0) : null));
+  const [ticks, setTicks] = useState<boolean[][]>(() => (full?.type === 'long' ? full.parts.map((p) => (isWrittenPart(p) ? (p as WrittenPart).points.map(() => false) : [])) : []));
+  const [saved, setSaved] = useState(!!prior);
+  const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>(prior ? 'saved' : '');
+  const [err, setErr] = useState('');
+  const last = useRef<{ r: Resp; score?: number } | null>(null);
+  const written = q.type === 'long' && q.parts.some(isWrittenPart);
+  const done = res !== null || status !== '';
+
+  async function send(r: Resp, score?: number) {
+    last.current = { r, score };
+    setStatus('saving'); setErr('');
+    try { await onDone(r, score); setStatus('saved'); } catch (e) { setStatus('error'); setErr((e as Error).message); }
+  }
   function check() {
     if (done) return;
-    let r: number[];
-    if (q.type === 'mcq') { if (pick === null) return; r = [pick === q.answer ? 1 : 0]; }
-    else if (q.type === 'short') { if (!vals[0].trim()) return; r = [checkAnswer(vals[0], q) ? 1 : 0]; }
-    else r = q.parts.map((p, i) => (isWritten(p) ? 0 : checkAnswer(vals[i], p) ? 1 : 0));
-    setRes(r);
+    const r: Resp | null = q.type === 'mcq' ? pick : q.type === 'short' ? (vals[0].trim() ? vals[0] : null) : vals;
+    if (r === null) return;
     (document.activeElement as HTMLElement | null)?.blur();
-    if (!written) onDone(r.reduce((a, b) => a + b, 0) / r.length);
+    if (!full) { void send(r); return; }
+    const m = partMarks(full, r).map((x) => x ?? 0);
+    setRes(m);
+    if (!written) { setSaved(true); void send(r, mean(m)); }
   }
-
-  // Written parts: score = ticked points / total, saved once the student has marked them.
+  // Written parts: score = ticked points / total, saved once she has marked them.
   function saveMarks() {
-    if (!res || q.type !== 'long') return;
-    const r = res.map((x, i) => (ticks[i].length ? ticks[i].filter(Boolean).length / ticks[i].length : x));
+    if (!res) return;
+    const r = res.map((x, i) => (ticks[i]?.length ? ticks[i].filter(Boolean).length / ticks[i].length : x));
     setRes(r);
     setSaved(true);
-    onDone(r.reduce((a, b) => a + b, 0) / r.length);
+    void send(vals, mean(r));
   }
   const checkRef = useRef(check);
   checkRef.current = check;
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === 'INPUT') return;
+      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) return;
       if (q.type === 'mcq' && !done && /^[1-9]$/.test(e.key) && +e.key <= q.choices.length) setPick(+e.key - 1);
       if (e.key === 'Enter') { e.preventDefault(); checkRef.current(); }
     };
@@ -70,46 +90,50 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
     return () => window.removeEventListener('keydown', k);
   }, [q, done]);
 
-  const score = res && (!written || saved) ? res.reduce((a, b) => a + b, 0) / res.length : checked;
+  const marked = full !== null && res !== null;
+  const score = marked && saved ? (prior?.score ?? mean(res)) : undefined;
   // Animate only a fresh check, not when looking back at an answered question.
-  const fresh = res !== null && (!written || saved);
+  const fresh = !prior && score !== undefined;
   return (
     <div className={'qcard' + (fresh ? (score === 1 ? ' good' : score === 0 ? ' shake' : '') : '')}>
       <div className="qtype">
         {q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}
         <span className={'lvl ' + q.level}>{LEVELS.find((l) => l.key === q.level)?.label}</span>
+        {attempt !== undefined && attempt > 1 && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {attempt}</span>}
       </div>
       <Tex text={q.prompt} className="prompt" />
       {q.type === 'mcq' && (
         <ol className="choices">
-          {q.choices.map((c, i) => (
-            <li key={i}>
-              <button
-                className={['choice', pick === i && 'picked', done && res && i === q.answer && 'right', done && res && pick === i && i !== q.answer && 'wrong'].filter(Boolean).join(' ')}
-                onClick={() => !done && setPick(i)}
-              >
-                <span className="key">{i + 1}</span><Tex text={c} />
-                {done && res && i === q.answer && <span className="choice-mark ok"><Icon name="check" size={18} stroke={3} /></span>}
-                {done && res && pick === i && i !== q.answer && <span className="choice-mark bad"><Icon name="x" size={18} stroke={3} /></span>}
-              </button>
-            </li>
-          ))}
+          {q.choices.map((c, i) => {
+            const right = marked && full.type === 'mcq' && i === full.answer;
+            const wrong = marked && full.type === 'mcq' && pick === i && i !== full.answer;
+            return (
+              <li key={i}>
+                <button className={['choice', pick === i && 'picked', right && 'right', wrong && 'wrong'].filter(Boolean).join(' ')} onClick={() => !done && setPick(i)}>
+                  <span className="key">{i + 1}</span><Tex text={c} />
+                  {right && <span className="choice-mark ok"><Icon name="check" size={18} stroke={3} /></span>}
+                  {wrong && <span className="choice-mark bad"><Icon name="x" size={18} stroke={3} /></span>}
+                </button>
+              </li>
+            );
+          })}
         </ol>
       )}
-      {q.type === 'short' && <ExprInput a={q} autoFocus value={vals[0]} onChange={(v) => setVals([v])} onEnter={check} />}
-      {q.type === 'long' && q.parts.map((p, i) => isWritten(p) ? (
+      {q.type === 'short' && <ExprInput a={q} autoFocus={!done} disabled={done} value={vals[0]} onChange={(v) => setVals([v])} onEnter={check} />}
+      {q.type === 'long' && q.parts.map((p, i) => isWrittenPart(p) ? (
         <div key={i} className="part written">
-          <Tex text={`(${String.fromCharCode(97 + i)}) ` + p.prompt} />
-          <p className="qtype">Written answer (self-marked)</p>
-          {!done && <p className="muted">Write your answer in your notebook, then press Check to compare it with a model answer.</p>}
-          {done && (
+          <Tex text={`(${letter(i)}) ` + p.prompt} />
+          <p className="qtype">Written answer{full ? ' (self-marked)' : ''}</p>
+          <textarea className="answer-text" rows={4} value={vals[i]} disabled={done} placeholder="Write your answer here, or in your notebook"
+            onChange={(e) => setVals(vals.map((x, j) => (j === i ? e.target.value : x)))} />
+          {marked && full.type === 'long' && (
             <>
-              <div className="model"><b>Model answer</b><Tex text={p.model} /></div>
-              <p className="muted">{res && !saved ? 'Tick each point your answer covers:' : 'Points to cover:'}</p>
+              <div className="model"><b>Model answer</b><Tex text={(full.parts[i] as WrittenPart).model} /></div>
+              <p className="muted">{!saved ? 'Tick each point your answer covers:' : 'Points to cover:'}</p>
               <ul className="points">
-                {p.points.map((pt, k) => (
+                {(full.parts[i] as WrittenPart).points.map((pt, k) => (
                   <li key={k}><label>
-                    <input type="checkbox" disabled={!res || saved} checked={ticks[i][k]}
+                    <input type="checkbox" disabled={saved} checked={ticks[i]?.[k] ?? false}
                       onChange={(e) => setTicks(ticks.map((t, j) => (j === i ? t.map((x, m) => (m === k ? e.target.checked : x)) : t)))} />
                     <Tex text={pt} className="inline" />
                   </label></li>
@@ -119,46 +143,58 @@ export function QuestionCard({ q, onDone, checked }: { q: Question; onDone: (sco
           )}
         </div>
       ) : (
-        <div key={i} className={'part ' + (res ? (res[i] ? 'right' : 'wrong') : '')}>
-          <Tex text={`(${String.fromCharCode(97 + i)}) ` + p.prompt} />
-          <ExprInput a={p} autoFocus={i === 0} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
+        <div key={i} className={'part ' + (marked ? (res[i] ? 'right' : 'wrong') : '')}>
+          <Tex text={`(${letter(i)}) ` + p.prompt} />
+          <ExprInput a={p as { unit?: string; text?: true }} autoFocus={i === 0 && !done} disabled={done} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
         </div>
       ))}
-      {!done && <button className="primary check-btn" onClick={check}><Icon name="check" size={18} /> Check <kbd className="hide-sm">Enter</kbd></button>}
-      {res && written && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
-      {done && score !== undefined && (
+      {!done && <button className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
+      {marked && written && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
+      {status === 'saving' && <p className="muted small" role="status">Saving…</p>}
+      {status === 'error' && <p className="error small" role="alert">Not saved: {err} <button className="small" onClick={() => last.current && void send(last.current.r, last.current.score)}>Try again</button></p>}
+      {!full && status === 'saved' && <div className="verdict neutral" role="status"><span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span><b>Saved.</b> Sumit will see your answer.</div>}
+      {score !== undefined && full && (
         <div className={'verdict ' + (score === 1 ? 'right' : score > 0 ? 'partial' : 'wrong')} role="status">
           <span className="verdict-icon" aria-hidden><Icon name={score === 1 ? 'check' : score > 0 ? 'trend' : 'x'} size={18} stroke={3} /></span>
           <b>{score === 1 ? 'Correct!' : score > 0 ? `Partly correct (${Math.round(score * 100)}%)` : 'Not quite.'}</b>
-          {q.type === 'short' && score < 1 && <> Expected: <Tex text={expected(q)} className="inline" /></>}
-          {q.type === 'long' && score < 1 && (
-            <ul>{q.parts.map((p, i) => <li key={i}>({String.fromCharCode(97 + i)}) {isWritten(p) ? 'see the model answer above' : <Tex text={expected(p)} className="inline" />}</li>)}</ul>
+          {full.type === 'short' && score < 1 && <> Expected: <Tex text={expected(full)} className="inline" /></>}
+          {full.type === 'long' && score < 1 && (
+            <ul>{full.parts.map((p, i) => <li key={i}>({letter(i)}) {isWrittenPart(p) ? 'see the model answer above' : <Tex text={expected(p as AnswerPart)} className="inline" />}</li>)}</ul>
           )}
         </div>
       )}
-      {done && (
+      {marked && (
         <details className="solution" open={score !== undefined && score < 1}>
           <summary>Worked solution</summary>
-          <ol>{q.solution.map((s, i) => <li key={i}><Tex text={s} /></li>)}</ol>
+          <ol>{full.solution.map((s, i) => <li key={i}><Tex text={s} /></li>)}</ol>
         </details>
       )}
+      {onRedo && status === 'saved' && <button className="small redo-btn" onClick={onRedo}><Icon name="refresh" size={15} /> Redo this question</button>}
     </div>
   );
 }
 
-// Runs a list of questions one at a time. Space / Right arrow moves on after checking.
-export default function Quiz({ questions, results, onResult, index, setIndex }: {
-  questions: Question[];
-  results: Record<string, number>;
-  onResult: (id: string, score: number) => void;
+// Runs a list of questions one at a time. Space / Right arrow moves on after answering.
+// priors: answers already given (locked). scores: known marks, for the dots. tries: earlier attempts
+// (practice only: shows the Redo badge and attempt number).
+export default function Quiz({ questions, answers, priors, scores, tries, onResult, onRedo, index, setIndex }: {
+  questions: AnyQuestion[];
+  answers: boolean;
+  priors: Record<string, Prior>;
+  scores: Record<string, number>;
+  tries?: Record<string, number>;
+  onResult: (id: string, r: Resp, score?: number) => Promise<unknown> | void;
+  onRedo?: (id: string) => void;
   index: number;
   setIndex: (i: number) => void;
 }) {
   const q = questions[index];
-  const answered = q && results[q.id] !== undefined;
+  const answered = q && priors[q.id] !== undefined;
+  // A redo mounts a fresh card for the same question.
+  const [round, setRound] = useState<Record<string, number>>({});
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === 'INPUT') return;
+      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) return;
       if ((e.key === ' ' || e.key === 'ArrowRight') && answered && index < questions.length - 1) { e.preventDefault(); setIndex(index + 1); }
       if (e.key === 'ArrowLeft' && index > 0) setIndex(index - 1);
     };
@@ -166,16 +202,20 @@ export default function Quiz({ questions, results, onResult, index, setIndex }: 
     return () => window.removeEventListener('keydown', k);
   }, [answered, index, questions.length, setIndex]);
   if (!q) return null;
+  const prior = priors[q.id];
   return (
     <div className="quiz">
       <div className="dots">
         {questions.map((x, i) => (
           <button key={x.id} title={`Question ${i + 1}`} aria-label={`Question ${i + 1}`} onClick={() => setIndex(i)}
-            className={['dot', i === index && 'current', results[x.id] === 1 && 'right', results[x.id] !== undefined && results[x.id] < 1 && 'wrong'].filter(Boolean).join(' ')} />
+            className={['dot', i === index && 'current', scores[x.id] === 1 && 'right', scores[x.id] !== undefined && scores[x.id] < 1 && 'wrong', scores[x.id] === undefined && (priors[x.id] || tries?.[x.id]) && 'saved'].filter(Boolean).join(' ')} />
         ))}
       </div>
       <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>
-      <QuestionCard key={q.id} q={q} checked={results[q.id]} onDone={(s) => onResult(q.id, s)} />
+      <QuestionCard key={`${q.id}:${round[q.id] ?? 0}`} q={q} answers={answers} prior={prior}
+        attempt={tries ? prior?.n ?? (tries[q.id] ?? 0) + 1 : undefined}
+        onDone={(r, s) => onResult(q.id, r, s)}
+        onRedo={onRedo && (() => { onRedo(q.id); setRound({ ...round, [q.id]: (round[q.id] ?? 0) + 1 }); })} />
       <div className="nav">
         <button disabled={index === 0} onClick={() => setIndex(index - 1)} aria-label="Previous question"><Icon name="arrow-left" size={18} /><span className="hide-sm">Back</span></button>
         <button className={answered ? 'primary' : ''} disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next <Icon name="arrow-right" size={18} /></button>

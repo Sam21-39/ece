@@ -1,0 +1,61 @@
+// Splits a chapter into what a student may read (body) and the answers (keys), and back.
+// Pure: used by scripts/pack.ts at upload time and by the browser to rebuild a chapter.
+import type { Chapter, ChapterBody, ChapterKeys, ChapterSummary, KeyFields } from './types';
+
+type Obj = Record<string, unknown>;
+const KEYS = { mcq: ['answer', 'solution'], short: ['answer', 'accept', 'tol', 'upToConstant', 'solution'], long: ['solution'], part: ['answer', 'accept', 'tol', 'upToConstant'], written: ['model', 'points'], exam: ['model', 'points'] };
+function cut(o: Obj, fields: string[]): [Obj, Obj] {
+  const keep: Obj = {}, gone: Obj = {};
+  for (const [k, v] of Object.entries(o)) (fields.includes(k) ? gone : keep)[k] = v;
+  return [keep, gone];
+}
+
+export function split(ch: Chapter): { body: ChapterBody; keys: ChapterKeys } {
+  const keys: ChapterKeys = {};
+  const questions = ch.questions.map((q) => {
+    const [b, k] = cut(q as unknown as Obj, KEYS[q.type]);
+    if (q.type === 'long') {
+      const parts = q.parts.map((p) => {
+        const w = 'model' in p;
+        const [pb, pk] = cut(p as unknown as Obj, w ? KEYS.written : KEYS.part);
+        return { body: w ? { ...pb, written: true } : pb, key: pk };
+      });
+      b.parts = parts.map((p) => p.body);
+      k.parts = parts.map((p) => p.key);
+    }
+    keys[q.id] = k as KeyFields;
+    return b;
+  });
+  const examSet = ch.examSet?.map((e) => {
+    const [b, k] = cut(e as unknown as Obj, KEYS.exam);
+    keys[e.id] = k as KeyFields;
+    return b;
+  });
+  const body = { ...ch, questions } as Obj;
+  if (examSet) body.examSet = examSet;
+  return { body: body as unknown as ChapterBody, keys };
+}
+
+export function merge(body: ChapterBody, keys: ChapterKeys): Chapter {
+  const questions = body.questions.map((q) => {
+    const k = keys[q.id] ?? {};
+    const { parts: kp, ...rest } = k;
+    const out: Obj = { ...q, ...rest };
+    if (q.type === 'long') out.parts = q.parts.map((p, i) => { const { written: _w, ...pb } = p as Obj; return { ...pb, ...(kp?.[i] ?? {}) }; });
+    return out;
+  });
+  const out: Obj = { ...body, questions };
+  if (body.examSet) out.examSet = body.examSet.map((e) => ({ ...e, ...(keys[e.id] ?? {}) }));
+  return out as unknown as Chapter;
+}
+
+export const summarize = (c: Chapter): ChapterSummary => ({
+  id: c.id,
+  title: c.title,
+  blurb: c.blurb,
+  lessons: c.lessons.length,
+  levels: Object.fromEntries(c.questions.map((q) => [q.id, q.level])),
+  types: Object.fromEntries(c.questions.map((q) => [q.id, q.type])),
+  cards: c.revision?.length ?? 0,
+  exam: c.examSet?.length ?? 0,
+});

@@ -156,3 +156,34 @@ export type ExamQ = { id: string; marks: 5 | 15; prompt: string; model: string; 
 // Final paper exams. Questions only: answer keys are never stored in this repo.
 export type PaperSection = { title: string; instructions: string; questions: { text: string; marks: number }[] };
 export type Paper = { id: string; title: string; minutes: number; fullMarks: number; sections: PaperSection[] };
+
+// ---- Split for the site's access rules ----
+// Lesson text, questions and answers are not in the built site. They live in Firestore:
+// ChapterBody (everything a student with access may read) and ChapterKeys (answers, solutions,
+// model answers and points, readable only with "Show answers" on). See content/split.ts.
+export type McqBody = Omit<McqQ, 'answer' | 'solution'>;
+export type ShortBody = Omit<ShortQ, 'answer' | 'accept' | 'tol' | 'upToConstant' | 'solution'>;
+export type LongPartBody = { prompt: string; unit?: string; text?: true } | { prompt: string; written: true };
+export type LongBody = Omit<LongQ, 'parts' | 'solution'> & { parts: LongPartBody[] };
+export type QuestionBody = McqBody | ShortBody | LongBody;
+export type ExamBody = Omit<ExamQ, 'model' | 'points'>;
+export type ChapterBody = Omit<Chapter, 'questions' | 'examSet'> & { questions: QuestionBody[]; examSet?: ExamBody[] };
+// Removed fields by question or exam id; long questions keep one entry per part.
+export type KeyFields = { [field: string]: unknown; parts?: Record<string, unknown>[] };
+export type ChapterKeys = Record<string, KeyFields>;
+// What the browser holds: the full chapter with "Show answers" on, the body otherwise.
+export type ChapterView = Chapter | ChapterBody;
+export type AnyQuestion = Question | QuestionBody;
+export const isWrittenPart = (p: object) => 'model' in p || 'written' in p;
+
+// Small per-chapter summary for menus and dashboards (Firestore outline/{subject}).
+export type ChapterSummary = {
+  id: string;
+  title: string;
+  blurb: string;
+  lessons: number;
+  levels: Record<string, Level>;
+  types: Record<string, 'mcq' | 'short' | 'long'>;
+  cards: number;
+  exam: number;
+};

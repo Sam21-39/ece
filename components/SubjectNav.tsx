@@ -3,14 +3,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { allSubjects, subjectId } from '@/content/catalog';
-import { useSubject } from '@/lib/store';
+import { chapterStats, useOutline, useProgress } from '@/lib/data';
 import Icon, { Ring } from './Icon';
 
 type Props = { id: string; base: string; name: string; sem: number; chapters: { id: string; title: string }[] };
 
 export default function SubjectNav({ id, base, name, sem, chapters }: Props) {
   const path = usePathname().replace(/\/$/, '');
-  const p = useSubject(id);
+  // Rings only when her progress is shown (or for the admin).
+  const progress = useProgress();
+  const outline = useOutline(progress ? id : '').chapters;
+  const p = progress && outline ? Object.fromEntries(outline.map((c) => [c.id, chapterStats(progress[id], c)])) : null;
   const meta = allSubjects.find((s) => subjectId(s) === id);
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -23,7 +26,7 @@ export default function SubjectNav({ id, base, name, sem, chapters }: Props) {
   const link = (href: string, label: React.ReactNode, extra = '') => (
     <Link href={href} className={(path === href ? 'active ' : '') + extra} aria-current={path === href ? 'page' : undefined}>{label}</Link>
   );
-  const done = p ? chapters.filter((c) => p.chapters[c.id]?.done).length : 0;
+  const done = p ? chapters.filter((c) => p[c.id]?.done).length : 0;
   return (
     <>
       <button className="side-toggle no-print" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -49,13 +52,15 @@ export default function SubjectNav({ id, base, name, sem, chapters }: Props) {
           <p className="side-label">Chapters</p>
           <ol className="side-list">
             {chapters.map((c, i) => {
-              const cp = p?.chapters[c.id];
+              const cp = p?.[c.id];
               return (
                 <li key={c.id}>
                   {link(`${base}/${c.id}`, <>
-                    <Ring value={cp?.done ? 1 : 0} size={24} stroke={2.5} tone="ok">
-                      <span className={'ring-num' + (cp && !cp.done ? ' started' : '')}>{cp?.done ? <Icon name="check" size={13} stroke={3} /> : i + 1}</span>
-                    </Ring>
+                    {p ? (
+                      <Ring value={cp?.done ? 1 : 0} size={24} stroke={2.5} tone="ok">
+                        <span className={'ring-num' + (cp?.tried && !cp.done ? ' started' : '')}>{cp?.done ? <Icon name="check" size={13} stroke={3} /> : i + 1}</span>
+                      </Ring>
+                    ) : <span className="num">{i + 1}</span>}
                     <span>{c.title}</span>
                   </>)}
                 </li>

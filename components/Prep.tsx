@@ -1,14 +1,17 @@
 'use client';
 // Preparation sets inside a chapter: revision flip cards and the exam-style set.
 import { useEffect, useMemo, useState } from 'react';
-import type { Card, ExamQ } from '@/content/types';
+import type { Card, ExamBody, ExamQ } from '@/content/types';
 import Tex from './Tex';
 import Icon from './Icon';
-import { chapterOf, update, useSubject } from '@/lib/store';
+import { useAuth } from '@/lib/auth';
+import { recordAttempt, refKey, useAttempts, type QStat } from '@/lib/data';
+import { updateLocal, useLocal } from '@/lib/store';
 
-export function Revise({ subject, chapterId, cards }: { subject: string; chapterId: string; cards: Card[] }) {
-  const p = useSubject(subject);
-  const marks = p?.chapters[chapterId]?.cards ?? {};
+// Card marks ("got it" / "again") are her own flashcard notes, kept on this device only.
+export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
+  const l = useLocal();
+  const marks = useMemo(() => l?.cards[cardKey] ?? {}, [l, cardKey]);
   const [mode, setMode] = useState<'all' | 'again'>('all');
   const [order, setOrder] = useState<number[]>(() => cards.map((_, i) => i));
   const [pos, setPos] = useState(0);
@@ -18,7 +21,7 @@ export function Revise({ subject, chapterId, cards }: { subject: string; chapter
   const known = Object.values(marks).filter((v) => v === 1).length;
 
   const mark = (v: 1 | 0) => {
-    update(subject, (pr) => { const c = chapterOf(pr, chapterId); (c.cards ??= {})[i] = v; });
+    updateLocal((x) => { (x.cards[cardKey] ??= {})[i] = v; });
     setFlipped(false);
     // In "again" mode a known card leaves the deck, so the same position shows the next one.
     if (!(mode === 'again' && v === 1)) setPos((x) => (x + 1) % Math.max(1, deck.length));
@@ -66,41 +69,80 @@ export function Revise({ subject, chapterId, cards }: { subject: string; chapter
   );
 }
 
-export function ExamSet({ subject, chapterId, set }: { subject: string; chapterId: string; set: ExamQ[] }) {
-  const p = useSubject(subject);
-  const saved = p?.chapters[chapterId]?.exam ?? {};
+// Exam-style set. She writes each answer (here or on paper). With answers shown she compares it with the
+// model answer and ticks the points she covered; otherwise the answer is saved for Sumit to mark.
+export function ExamSet({ subject, chapterId, set, answers, stats }: { subject: string; chapterId: string; set: (ExamQ | ExamBody)[]; answers: boolean; stats?: Record<string, QStat> }) {
   const total = set.reduce((a, q) => a + q.marks, 0);
-  const got = set.reduce((a, q) => a + (saved[q.id] ?? 0) * q.marks, 0);
+  const graded = set.filter((q) => stats?.[q.id]?.latest != null);
+  const got = graded.reduce((a, q) => a + (stats![q.id].latest ?? 0) * q.marks, 0);
   return (
     <div className="exam-set">
       <div className="ex-head">
-        <p className="muted">Write each answer in your notebook as you would in the exam, then open the model answer and tick the points you covered. Group B style questions are 5 marks, Group C style are 15.</p>
-        {Object.keys(saved).length > 0 && <span className="badge">{Math.round(got * 10) / 10} of {total} marks</span>}
+        <p className="muted">{answers
+          ? 'Write each answer below or in your notebook as you would in the exam, then open the model answer and tick the points you covered.'
+          : 'Write each answer below as you would in the exam and save it. Sumit will mark it.'} Group B style questions are 5 marks, Group C style are 15.</p>
+        {stats && graded.length > 0 && <span className="badge">{Math.round(got * 10) / 10} of {total} marks</span>}
       </div>
-      <ol className="exam-list">{set.map((q, i) => <ExamCard key={q.id} n={i + 1} q={q} saved={saved[q.id]} onSave={(v) => update(subject, (pr) => { (chapterOf(pr, chapterId).exam ??= {})[q.id] = v; })} />)}</ol>
+      <ol className="exam-list">{set.map((q, i) => <ExamCard key={q.id} n={i + 1} subject={subject} chapterId={chapterId} q={q} answers={answers} stat={stats?.[q.id]} />)}</ol>
     </div>
   );
 }
 
-function ExamCard({ n, q, saved, onSave }: { n: number; q: ExamQ; saved?: number; onSave: (v: number) => void }) {
+function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subject: string; chapterId: string; q: ExamQ | ExamBody; answers: boolean; stat?: QStat }) {
+  const { user } = useAuth();
+  const counts = useAttempts(subject);
+  const tries = counts?.[refKey('exam', q.id)] ?? 0;
+  const full = answers && 'model' in q ? q : null;
+  const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
-  const [ticks, setTicks] = useState<boolean[]>(() => q.points.map(() => false));
+  const [ticks, setTicks] = useState<boolean[]>(() => (full ? full.points.map(() => false) : []));
+  const [state, setState] = useState<'' | 'saving' | 'saved' | 'error'>('');
+  const [err, setErr] = useState('');
+  const save = async (score?: number) => {
+    if (!user) return;
+    setState('saving');
+    try {
+      await recordAttempt(user.uid, { subject, chapter: chapterId, kind: 'exam', ref: q.id, data: { text } }, score === undefined ? undefined : { score });
+      setState('saved'); setOpen(false);
+    } catch (e) { setState('error'); setErr((e as Error).message); }
+  };
+  const again = () => { setText(''); setTicks(ticks.map(() => false)); setState(''); };
+  const sel = ticks.filter(Boolean).length;
   return (
     <li className="qcard exam-q">
-      <div className="qtype"><Icon name="pen" size={14} />Question {n} <span className="marks-tag">{q.marks} marks</span>{saved !== undefined && <span className="marks-tag ok">you: {Math.round(saved * q.marks * 10) / 10}</span>}</div>
+      <div className="qtype"><Icon name="pen" size={14} />Question {n} <span className="marks-tag">{q.marks} marks</span>
+        {stat?.latest != null && <span className="marks-tag ok">you: {Math.round(stat.latest * q.marks * 10) / 10}</span>}
+        {stat && stat.latest === null && <span className="marks-tag">waiting for marking</span>}
+        {tries > 0 && state !== 'saved' && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {tries + 1}</span>}
+      </div>
       <Tex text={q.prompt} className="prompt" />
-      {!open ? <button onClick={() => setOpen(true)}><Icon name="file" size={17} />I&apos;ve written my answer: show the model answer</button> : (
+      {state === 'saved' ? (
+        <div className="verdict neutral" role="status">
+          <span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span>
+          <b>Saved{tries > 1 ? ` (attempt ${tries})` : ''}.</b>{full ? '' : ' Sumit will mark it.'}
+          <button className="small" onClick={again}><Icon name="refresh" size={15} /> Write it again</button>
+        </div>
+      ) : (
         <>
-          <div className="model"><b>Model answer</b><Tex text={q.model} /></div>
-          <p className="muted small">Tick each point your answer covers:</p>
-          <ul className="points">
-            {q.points.map((pt, k) => (
-              <li key={k}><label><input type="checkbox" checked={ticks[k]} onChange={(e) => setTicks(ticks.map((t, j) => (j === k ? e.target.checked : t)))} /><Tex text={pt} className="inline" /></label></li>
-            ))}
-          </ul>
-          <button className="primary" onClick={() => { onSave(ticks.filter(Boolean).length / q.points.length); setOpen(false); }}>
-            Save: {Math.round((ticks.filter(Boolean).length / q.points.length) * q.marks * 10) / 10} of {q.marks}
-          </button>
+          <textarea className="answer-text" rows={6} value={text} onChange={(e) => setText(e.target.value)} disabled={state === 'saving'}
+            placeholder={full ? 'Write your answer here (optional), or in your notebook' : 'Write your answer here'} />
+          {!full ? (
+            <button className="primary" disabled={!text.trim() || state === 'saving'} onClick={() => save()}><Icon name="file" size={17} /> Save answer</button>
+          ) : !open ? <button onClick={() => setOpen(true)}><Icon name="file" size={17} />I&apos;ve written my answer: show the model answer</button> : (
+            <>
+              <div className="model"><b>Model answer</b><Tex text={full.model} /></div>
+              <p className="muted small">Tick each point your answer covers:</p>
+              <ul className="points">
+                {full.points.map((pt, k) => (
+                  <li key={k}><label><input type="checkbox" checked={ticks[k]} onChange={(e) => setTicks(ticks.map((t, j) => (j === k ? e.target.checked : t)))} /><Tex text={pt} className="inline" /></label></li>
+                ))}
+              </ul>
+              <button className="primary" disabled={state === 'saving'} onClick={() => save(sel / full.points.length)}>
+                Save: {Math.round((sel / full.points.length) * q.marks * 10) / 10} of {q.marks}
+              </button>
+            </>
+          )}
+          {state === 'error' && <p className="error small" role="alert">Not saved: {err}</p>}
         </>
       )}
     </li>

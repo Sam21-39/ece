@@ -1,15 +1,20 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useAll } from '@/lib/store';
+import { useAuth } from '@/lib/auth';
+import { doneCount, useOutlines, useProgress } from '@/lib/data';
 import Icon, { Ring } from './Icon';
 
-type Sub = { id: string; sem: number; key: string; name: string; code: string; blurb: string; icon: string; chapters: { id: string; title: string; questions: number }[]; questions: number };
+type Sub = { id: string; sem: number; key: string; name: string; code: string; blurb: string; icon: string; chapters: { id: string; title: string }[] };
 type Sem = { n: number; subjects: Sub[]; upcoming?: string[]; note?: string };
 
 export default function SemesterTabs({ semesters }: { semesters: Sem[] }) {
   const [tab, setTab] = useState(1);
-  const all = useAll();
+  const { ready, access, canSeeProgress } = useAuth();
+  // Rings only when her progress is shown; signed out, the chapter names instead of a blurb.
+  const progress = useProgress();
+  const ids = semesters.flatMap((x) => x.subjects.map((y) => y.id));
+  const outlines = useOutlines(progress ? ids : []);
   useEffect(() => { const t = Number(localStorage.getItem('ece-sem-tab')); if (t) setTab(t); }, []);
   const choose = (n: number) => { setTab(n); localStorage.setItem('ece-sem-tab', String(n)); };
   const s = semesters.find((x) => x.n === tab)!;
@@ -23,27 +28,31 @@ export default function SemesterTabs({ semesters }: { semesters: Sem[] }) {
         ))}
       </div>
       <div className="sem-panel" role="tabpanel" key={tab}>
+        {access !== 'none' && !canSeeProgress && s.subjects.length > 0 && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
         {s.subjects.length > 0 && (
           <ul className="subject-grid">
             {s.subjects.map((x) => {
-              const p = all?.[x.id];
-              const done = p ? x.chapters.filter((c) => p.chapters[c.id]?.done).length : 0;
+              const done = doneCount(progress?.[x.id], outlines?.[x.id]);
               const pct = Math.round((done / Math.max(1, x.chapters.length)) * 100);
+              const showRing = !!progress && !!outlines;
               return (
                 <li key={x.key}>
                   <Link href={`/sem-${x.sem}/${x.key}`} className={'subject-card s-' + x.key}>
                     <span className="card-top">
                       <span className="subject-icon" aria-hidden><Icon name={x.icon} size={22} /></span>
-                      <Ring value={pct / 100} size={46} stroke={4} tone={pct === 100 ? 'ok' : 'accent'} label={`${pct}% of chapters done`}>
-                        <span className="ring-pct">{all ? `${pct}%` : ''}</span>
-                      </Ring>
+                      {showRing && (
+                        <Ring value={pct / 100} size={46} stroke={4} tone={pct === 100 ? 'ok' : 'accent'} label={`${pct}% of chapters done`}>
+                          <span className="ring-pct">{pct}%</span>
+                        </Ring>
+                      )}
                     </span>
                     <span className="code">{x.code}</span>
                     <b className="card-title">{x.name}</b>
-                    <span className="muted card-blurb">{x.blurb}</span>
+                    {ready && access !== 'none' ? <span className="muted card-blurb">{x.blurb}</span> : (
+                      <ol className="chapter-names compact">{x.chapters.map((c) => <li key={c.id}>{c.title}</li>)}</ol>
+                    )}
                     <span className="card-foot">
                       <span className="meta"><Icon name="layers" size={14} /> {x.chapters.length} chapters</span>
-                      <span className="meta"><Icon name="target" size={14} /> {x.questions} questions</span>
                       <span className="go" aria-hidden><Icon name="arrow-right" size={18} /></span>
                     </span>
                   </Link>

@@ -1,7 +1,7 @@
-// Server-side only: imported by page.tsx files (server components), so chapter content is baked into
-// each page at build time and never shipped as one big bundle.
-import type { Chapter, Level } from './types';
-import { allSubjects, subjectId, type SubjectMeta } from './catalog';
+// Server-side only (page.tsx generateStaticParams and scripts/pack.ts). Chapter content never goes into
+// the built site: pages get ids and titles only; the rest is uploaded to Firestore (see scripts/pack.ts).
+import type { Chapter } from './types';
+import { subjectId, type SubjectMeta } from './catalog';
 import maths from './sem-1/maths';
 import chemistry from './sem-1/chemistry';
 import electrical from './sem-1/electrical';
@@ -17,17 +17,5 @@ const content: Record<string, Chapter[]> = {
 };
 
 export const chaptersOf = (s: SubjectMeta): Chapter[] => content[subjectId(s)] ?? [];
-
-// Small per-chapter summary for dashboards and menus: no lesson text.
-export type ChapterSummary = { id: string; title: string; blurb: string; lessons: number; levels: Record<string, Level>; cards: number; exam: number };
-export const summarize = (c: Chapter): ChapterSummary => ({
-  id: c.id,
-  title: c.title,
-  blurb: c.blurb,
-  lessons: c.lessons.length,
-  levels: Object.fromEntries(c.questions.map((q) => [q.id, q.level])),
-  cards: c.revision?.length ?? 0,
-  exam: c.examSet?.length ?? 0,
-});
-export type SubjectSummary = { id: string; chapters: ChapterSummary[] };
-export const allSummaries = (): SubjectSummary[] => allSubjects.map((s) => ({ id: subjectId(s), chapters: chaptersOf(s).map(summarize) }));
+// Ids and titles only: safe to pass to the browser.
+export const chapterList = (s: SubjectMeta) => chaptersOf(s).map((c) => ({ id: c.id, title: c.title }));
