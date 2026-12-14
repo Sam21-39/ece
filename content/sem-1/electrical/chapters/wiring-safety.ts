@@ -50,6 +50,7 @@ const chapter: Chapter = {
         },
         {
           text: String.raw`Staircase wiring: one lamp controlled from two places (bottom and top of the stairs). It uses two two-way (SPDT) switches joined by two wires. Flipping either switch changes the state of the lamp.`,
+          graph: { kind: 'device', preset: 'staircase', caption: String.raw`Tap either switch: each one can turn the lamp on or off, whatever the other is doing.` },
         },
         {
           text: String.raw`Sockets in Indian homes are three-pin: the thick top pin is earth, the other two are phase and neutral. The earth pin is longer so it connects first and disconnects last.`,
@@ -113,6 +114,7 @@ Common household ratings: $6, 10, 16, 20, 32\ \text{A}$.`,
           text: String.raw`RCCB (residual current circuit breaker), also called RCD. In a healthy circuit, the current going out in the phase equals the current coming back in the neutral. If some current leaks to earth (through a damaged insulation, or through a person!), the two are no longer equal.
 $$I_{\text{leak}} = I_{\text{phase}} - I_{\text{neutral}}$$
 The RCCB senses this difference with a small transformer and trips.`,
+          graph: { kind: 'device', preset: 'rccb', values: { leak: 30, rating: 30 }, caption: String.raw`$5.030\ \text{A}$ out, $5.000\ \text{A}$ back: the $30\ \text{mA}$ difference trips it. Slide the leak below $30\ \text{mA}$ to close it again.` },
         },
         {
           text: String.raw`Example: phase current $5.030\ \text{A}$, neutral current $5.000\ \text{A}$.
@@ -170,6 +172,7 @@ Painful but usually not deadly. The graph shows $I = 230/R$ (current in mA, resi
         {
           text: String.raw`Earthing means connecting the metal body of an appliance to the ground through a low-resistance wire. Why?
 Suppose the phase wire inside an iron touches its metal body. Without earthing, the body sits at $230\ \text{V}$. Anyone who touches it becomes the path to ground.`,
+          graph: { kind: 'device', preset: 'earthing', values: { Rbody: 1000 }, caption: String.raw`Wet hand ($1\ \text{k}\Omega$): $230\ \text{mA}$ through the body. Switch on the earth wire to see the next step: a $57.5\ \text{A}$ fault current trips the MCB.` },
         },
         {
           text: String.raw`With earthing, the fault current takes the earth wire (a few ohms) instead of the person (about a thousand ohms). Example: total fault loop resistance $4\ \Omega$.

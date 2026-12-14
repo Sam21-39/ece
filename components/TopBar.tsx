@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { firebaseReady } from '@/lib/firebase';
+import Icon from './Icon';
 
 type Nav = { n: number; subjects: { key: string; short: string; name: string }[] }[];
 
@@ -14,8 +15,21 @@ export function ThemeToggle() {
   return (
     <button className="icon-btn" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}
       onClick={() => { const t = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('ece-theme', t); setDark(!dark); }}>
-      {dark ? '☀' : '☾'}
+      <Icon name={dark ? 'sun' : 'moon'} />
     </button>
+  );
+}
+
+// Sign-in problems used to hide in a tooltip; show them where people will see them.
+function AuthError({ msg }: { msg: string }) {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <div className="toast error" role="alert">
+      <Icon name="x" className="toast-icon" />
+      <span>{msg}</span>
+      <button className="icon-btn" onClick={() => setHidden(true)} aria-label="Dismiss"><Icon name="x" size={16} /></button>
+    </div>
   );
 }
 
@@ -24,7 +38,12 @@ function Account() {
   const [open, setOpen] = useState(false);
   if (!firebaseReady) return null;
   if (!ready) return <span className="muted small">…</span>;
-  if (!user) return <button className="primary small" onClick={signIn} title={error || 'Sign in to save progress across devices'}>Sign in</button>;
+  if (!user) return (
+    <>
+      <button className="primary small" onClick={signIn} title="Sign in to save progress across devices">Sign in</button>
+      {error && <AuthError msg={error} />}
+    </>
+  );
   return (
     <div className="menu-wrap">
       <button className="avatar" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account">
@@ -34,8 +53,8 @@ function Account() {
       {open && (
         <div className="menu right" onClick={() => setOpen(false)}>
           <div className="menu-head"><b>{user.displayName}</b><span className="muted small">{role === 'admin' ? 'Admin' : role === 'student' ? 'Progress saved online' : 'Waiting for access from the admin'}</span></div>
-          <Link href="/dashboard">My dashboard</Link>
-          {role === 'admin' && <Link href="/admin">Admin</Link>}
+          <Link href="/dashboard"><Icon name="chart" size={18} /> My dashboard</Link>
+          {role === 'admin' && <Link href="/admin"><Icon name="user" size={18} /> Admin</Link>}
           <button className="link" onClick={signOut}>Sign out</button>
         </div>
       )}
@@ -63,12 +82,12 @@ export default function TopBar({ semesters }: { semesters: Nav }) {
   return (
     <header className="topbar no-print">
       <div className="topbar-in">
-        <Link href="/" className="brand"><span className="logo">ECE</span><span className="brand-name">Study</span></Link>
+        <Link href="/" className="brand"><span className="logo" aria-hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-3" /></svg></span><span className="brand-name">ECE <b>Study</b></span></Link>
         <nav className={'mainnav' + (open === 'mobile' ? ' show' : '')} aria-label="Semesters">
           {live.map((s) => (
             <div key={s.n} className="menu-wrap" onMouseLeave={() => open === s.n && setOpen(null)}>
               <button className={'navlink' + (path.startsWith(`/sem-${s.n}`) ? ' active' : '')} aria-expanded={open === s.n}
-                onClick={() => setOpen(open === s.n ? null : s.n)} onMouseEnter={() => setOpen(s.n)}>Semester {s.n} ▾</button>
+                onClick={() => setOpen(open === s.n ? null : s.n)} onMouseEnter={() => setOpen(s.n)}>Semester {s.n} <Icon name="chevron-down" size={16} /></button>
               {open === s.n && (
                 <div className="menu">
                   {s.subjects.map((x) => <Link key={x.key} href={`/sem-${s.n}/${x.key}`} className={path.startsWith(`/sem-${s.n}/${x.key}`) ? 'active' : ''}>{x.name}</Link>)}
@@ -80,11 +99,13 @@ export default function TopBar({ semesters }: { semesters: Nav }) {
           <Link href="/dashboard" className={'navlink' + (path === '/dashboard' ? ' active' : '')}>Dashboard</Link>
         </nav>
         <form className="search-box" role="search" onSubmit={(e) => { e.preventDefault(); router.push(`/search?q=${encodeURIComponent(q)}`); }}>
-          <input id="site-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics  /" aria-label="Search" />
+          <Icon name="search" size={16} className="search-icon" />
+          <input id="site-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search" />
+          <kbd className="search-kbd" aria-hidden>/</kbd>
         </form>
         <ThemeToggle />
         <Account />
-        <button className="icon-btn burger" aria-label="Menu" onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}>☰</button>
+        <button className="icon-btn burger" aria-label="Menu" onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}>{open === 'mobile' ? <Icon name="x" /> : <Icon name="menu" />}</button>
       </div>
     </header>
   );

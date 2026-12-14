@@ -16,7 +16,30 @@ type AuthState = {
 const Ctx = createContext<AuthState>({ ready: false, user: null, role: null, syncing: false, error: '', signIn: async () => {}, signOut: async () => {} });
 export const useAuth = () => useContext(Ctx);
 
-const HINT = 'ece-signed-in'; // set after a sign-in, so we only load Firebase on startup for people who use it
+const HINT = 'ece-signed-in';
+
+// Plain-language messages for the sign-in errors people actually hit. Empty string = say nothing.
+function friendly(e: unknown): string {
+  const code = (e as { code?: string }).code ?? '';
+  switch (code) {
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+    case 'auth/user-cancelled':
+      return '';
+    case 'auth/unauthorized-domain':
+      return 'Sign-in is not allowed on this web address yet. Add it under Firebase > Authentication > Settings > Authorized domains.';
+    case 'auth/operation-not-allowed':
+      return 'Google sign-in is turned off in Firebase. Turn it on under Authentication > Sign-in method.';
+    case 'auth/network-request-failed':
+      return 'No internet connection. Check your connection and try again.';
+    case 'auth/too-many-requests':
+      return 'Too many tries. Wait a minute and try again.';
+    case 'auth/web-storage-unsupported':
+      return 'This browser is blocking storage that sign-in needs. Open the site in Chrome or Safari, not inside another app.';
+    default:
+      return (e as Error).message || 'Sign-in failed. Please try again.';
+  }
+} // set after a sign-in, so we only load Firebase on startup for people who use it
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -72,6 +95,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let unsub = () => {};
     const start = () => fb().then(async ({ auth }) => {
       const { onAuthStateChanged } = await import('firebase/auth');
+      const { getRedirectResult } = await import('firebase/auth');
+      getRedirectResult(auth).catch((e) => { const m = friendly(e); if (m) setError(m); });
       unsub = onAuthStateChanged(auth, (u) => { void afterSignIn(u); });
     }).catch(() => setReady(true));
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
@@ -94,16 +119,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
   }, [user, role]);
 
+  // Popup first; if the browser blocks popups (common on phones and in-app browsers), fall back to a full-page redirect.
   const signIn = useCallback(async () => {
     setError('');
     try {
       const { auth } = await fb();
-      const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth');
-      const res = await signInWithPopup(auth, new GoogleAuthProvider());
-      await afterSignIn(res.user);
+      const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = await import('firebase/auth');
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        const res = await signInWithPopup(auth, provider);
+        await afterSignIn(res.user);
+      } catch (e) {
+        const code = (e as { code?: string }).code ?? '';
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          localStorage.setItem(HINT, '1');
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        throw e;
+      }
     } catch (e) {
-      const msg = (e as Error).message;
-      if (!/popup-closed|cancelled-popup/.test(msg)) setError(msg);
+      const msg = friendly(e);
+      if (msg) setError(msg);
     }
   }, [afterSignIn]);
 

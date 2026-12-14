@@ -105,6 +105,7 @@ Example: $\ln 1000 = 2.303 \times 3 = 6.909$ (calculator: $6.908$).`,
         {
           text: String.raw`Worked log: pH $= -\log[\ce{H+}]$. If $[\ce{H+}] = 2.5 \times 10^{-4}$ M,
 $$\text{pH} = -\left(\log 2.5 + \log 10^{-4}\right) = -(0.398 - 4) = 3.602$$`,
+          graph: { kind: 'chem', preset: 'ph', values: { H: 0.00025 }, caption: String.raw`$[\ce{H+}] = 2.5 \times 10^{-4}$ M gives pH $3.602$. Each step of 1 in pH is a factor of 10 in $[\ce{H+}]$.` },
         },
         {
           text: String.raw`SI base units used in chemistry: metre (m), kilogram (kg), second (s), kelvin (K), mole (mol), ampere (A). Derived units: joule $\text{J} = \text{kg m}^2\text{s}^{-2}$, pascal $\text{Pa} = \text{N m}^{-2}$, coulomb $\text{C} = \text{A s}$.`,

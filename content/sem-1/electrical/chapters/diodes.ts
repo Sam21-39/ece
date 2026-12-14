@@ -21,6 +21,7 @@ The gap between them is the forbidden energy gap $E_g$, measured in electron-vol
 - Conductor (copper): bands overlap, $E_g = 0$. Plenty of free electrons.
 - Insulator (diamond, glass): large gap, about 5 eV or more. No electron can jump it at room temperature.
 - Semiconductor: small gap, about 1 eV. Silicon: $E_g \approx 1.1$ eV. Germanium: $E_g \approx 0.7$ eV.`,
+          graph: { kind: 'chem', preset: 'bands', values: { Eg: 1.1, T: 300 }, caption: String.raw`Try copper, silicon and diamond. A bigger gap leaves fewer electrons in the conduction band.` },
         },
         {
           text: String.raw`Intrinsic (pure) semiconductor. At 0 K a silicon crystal is an insulator: all four valence electrons of each atom are locked in covalent bonds. At room temperature heat breaks a few bonds. Each broken bond gives a free electron and leaves behind a hole (a missing electron, which behaves like a positive charge).`,
@@ -75,6 +76,7 @@ We will use $V_T$ again in the diode equation.`,
         },
         {
           text: String.raw`This thin region with no free carriers is the depletion region. Its ions set up an electric field and a potential barrier that stops further diffusion. Barrier potential: about 0.7 V for silicon, about 0.3 V for germanium.`,
+          graph: { kind: 'device', preset: 'pn', values: { V: 0 }, caption: String.raw`Drag the bias. Forward (p to $+$) narrows the depletion region and current flows past about $0.7\ \text{V}$; reverse widens it.` },
         },
         {
           text: String.raw`Forward bias: p side to $+$, n side to $-$. The applied voltage opposes the barrier, the depletion region narrows, and once the voltage passes the cut-in (knee) voltage (≈ 0.7 V Si, ≈ 0.3 V Ge) current rises steeply.`,
@@ -182,6 +184,7 @@ Twice the DC of half-wave and much less ripple. Drawback: PIV of each diode $= 2
         },
         {
           text: String.raw`Bridge rectifier: four diodes in a bridge, no centre tap. In each half-cycle two diodes in series conduct. Same output as the centre-tap ($V_{dc} = 2V_m/\pi$, $r = 0.482$, $\eta = 81.2\%$), but PIV per diode is only $V_m$. Drawback: two diode drops ($2 \times 0.7$ V) in the path.`,
+          graph: { kind: 'device', preset: 'bridge', values: { Vrms: 12 }, caption: String.raw`Fed from $12\ \text{V}$ RMS: $V_m = 16.97\ \text{V}$ and $V_{dc} = 10.80\ \text{V}$, as in the next step.` },
         },
         {
           text: String.raw`Worked example. A bridge rectifier is fed from a 12 V (RMS) secondary. Ideal diodes.
@@ -232,6 +235,7 @@ $$I_Z = I_S - I_L$$`,
 $$I_S = \frac{20 - 10}{200} = 0.05 \text{ A} = 50 \text{ mA}$$
 $$I_L = \frac{10}{1000} = 10 \text{ mA}, \qquad I_Z = 50 - 10 = 40 \text{ mA}$$
 Zener power: $P_Z = V_Z I_Z = 10 \times 0.04 = 0.4$ W.`,
+          graph: { kind: 'device', preset: 'zener', values: { Vin: 20, Vz: 10, Rs: 200, RL: 1000 }, caption: String.raw`Same values: $I_S = 50\ \text{mA}$, $I_L = 10\ \text{mA}$, $I_Z = 40\ \text{mA}$. Lower $V_{in}$ until the Zener turns off.` },
         },
         {
           text: String.raw`How it regulates.
@@ -246,6 +250,7 @@ $$R_{L,min} = \frac{V_Z}{I_S - I_{Z,min}}$$`,
           text: String.raw`Worked example. $V_{in} = 24$ V, $V_Z = 12$ V, $R_S = 120\ \Omega$, and the Zener needs at least 10 mA.
 $$I_S = \frac{24 - 12}{120} = 0.1 \text{ A} = 100 \text{ mA}$$
 $$I_{L,max} = 100 - 10 = 90 \text{ mA}, \qquad R_{L,min} = \frac{12}{0.09} = 133.3\ \Omega$$`,
+          graph: { kind: 'device', preset: 'zener', values: { Vin: 24, Vz: 12, Rs: 120, RL: 133.33 }, caption: String.raw`At $R_L = 133.3\ \Omega$ the Zener has just its $10\ \text{mA}$ minimum. A smaller $R_L$ starves it.` },
         },
         {
           text: String.raw`See the regulation. Below breakdown the Zener is off and the circuit is just a divider, $V_o = V_{in}\frac{R_L}{R_S + R_L}$. Once that would exceed $V_Z$, the output clamps at $V_Z$.`,
@@ -272,6 +277,7 @@ $$I_{L,max} = 100 - 10 = 90 \text{ mA}, \qquad R_{L,min} = \frac{12}{0.09} = 133
           text: String.raw`Colour depends on the band gap. Photon energy $E = hc/\lambda$, so
 $$\lambda = \frac{hc}{E_g} \quad\Rightarrow\quad \lambda\ (\text{nm}) \approx \frac{1240}{E_g\ (\text{eV})}$$
 Example: $E_g = 1.9$ eV gives $\lambda = 1240/1.9 = 653$ nm, red light.`,
+          graph: { kind: 'device', preset: 'led', values: { Eg: 1.9 }, caption: String.raw`$E_g = 1.9\ \text{eV}$ gives $653\ \text{nm}$, red. Slide up for green and blue, down for infrared.` },
         },
         {
           text: String.raw`LED materials are compound semiconductors with a direct band gap: GaAs (infrared, used in TV remotes), GaAsP (red, yellow), GaN (blue; with a phosphor coating, white). Silicon and germanium have an indirect gap: their recombination energy goes mostly into heat, so they are not used for LEDs.`,

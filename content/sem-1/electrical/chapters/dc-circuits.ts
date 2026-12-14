@@ -23,11 +23,13 @@ const chapter: Chapter = {
           text: String.raw`Ohm's law: the current through a resistor is proportional to the voltage across it.
 $$V = IR$$
 Example: $12\ \text{V}$ across $4\ \Omega$ gives $I = 12/4 = 3\ \text{A}$.`,
+          graph: { kind: 'circuit', preset: 'ohm', values: { V: 12, R1: 4 }, caption: String.raw`Drag $V$ or $R$ and watch $I = V/R$. At $12\ \text{V}$ and $4\ \Omega$ the current is $3\ \text{A}$.` },
         },
         {
           text: String.raw`Series: the same current flows through each resistor, and resistances add.
 $$R_{\text{eq}} = R_1 + R_2 + R_3$$
 $2, 3, 5\ \Omega$ in series across $20\ \text{V}$: $R_{\text{eq}} = 10\ \Omega$, $I = 20/10 = 2\ \text{A}$.`,
+          graph: { kind: 'circuit', preset: 'series', values: { V: 20, R1: 2, R2: 3, R3: 5 }, caption: String.raw`The same current flows through all three. The orange numbers are the drops $IR$; they add up to the supply (next step).` },
         },
         {
           text: String.raw`Voltage divider: each resistor in series gets a share of the voltage in proportion to its resistance, $V_k = I R_k$.
@@ -38,6 +40,7 @@ Check: $4 + 6 + 10 = 20\ \text{V}$. For two resistors: $V_1 = V\dfrac{R_1}{R_1 +
           text: String.raw`Parallel: the same voltage is across each resistor, and reciprocals add.
 $$\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2}, \qquad \text{for two: } R_{\text{eq}} = \frac{R_1 R_2}{R_1 + R_2}$$
 $6\ \Omega \parallel 3\ \Omega = \dfrac{6 \times 3}{6 + 3} = \dfrac{18}{9} = 2\ \Omega$.`,
+          graph: { kind: 'circuit', preset: 'parallel', values: { V: 18, R1: 6, R2: 3 }, caption: String.raw`$6\ \Omega \parallel 3\ \Omega = 2\ \Omega$. With $18\ \text{V}$ across, the $9\ \text{A}$ total splits into $3\ \text{A}$ and $6\ \text{A}$, as in the next step.` },
         },
         {
           text: String.raw`Current divider (two branches): the current splits, more going through the smaller resistance.
@@ -54,6 +57,7 @@ $9\ \text{A}$ into $6\ \Omega \parallel 3\ \Omega$: $I_6 = 9 \times \dfrac{3}{9}
           text: String.raw`Practical source example: $E = 12\ \text{V}$, $r = 0.5\ \Omega$, load $R = 5.5\ \Omega$.
 $$I = \frac{E}{R + r} = \frac{12}{5.5 + 0.5} = \frac{12}{6} = 2\ \text{A}$$
 Terminal voltage: $V = E - Ir = 12 - 2 \times 0.5 = 11\ \text{V}$. It falls as the load current rises.`,
+          graph: { kind: 'circuit', preset: 'source', values: { V: 12, R1: 0.5, R2: 5.5 }, caption: String.raw`Make the load $R$ smaller: the current rises and the terminal voltage $V = E - Ir$ falls.` },
         },
         {
           text: String.raw`Source conversion: a voltage source $E$ in series with $R$ is the same, as seen from outside, as a current source $E/R$ in parallel with the same $R$.
@@ -202,6 +206,7 @@ $$R_{\text{th}} = 2 \parallel 2 = \frac{2 \times 2}{2 + 2} = 1\ \Omega$$`,
           text: String.raw`Step 3: put the load back on the equivalent circuit:
 $$I_2 = \frac{V_{\text{th}}}{R_{\text{th}} + R_2} = \frac{8}{1 + 4} = 1.6\ \text{A}$$
 Same answer again ✓. Now changing the load is easy: for a $7\ \Omega$ load, $I = 8/(1 + 7) = 1\ \text{A}$.`,
+          graph: { kind: 'circuit', preset: 'thevenin', values: { V: 8, R1: 1, R2: 4 }, caption: String.raw`Try $R_L = 7\ \Omega$ ($I = 1\ \text{A}$). The load gets the most power when $R_L = R_{\text{th}} = 1\ \Omega$.` },
         },
         {
           text: String.raw`Norton's theorem: the same network can also be replaced by a current source $I_N$ in parallel with $R_N$.
@@ -309,6 +314,7 @@ At $t = 0$, $i = V/R$ (the capacitor acts as a short). As $t \to \infty$, $i \to
           text: String.raw`Example: $V = 10\ \text{V}$, $R = 10\ \text{k}\Omega$, $C = 100\ \mu\text{F}$.
 $$\tau = RC = 10\,000 \times 100 \times 10^{-6} = 1\ \text{s}$$
 At $t = \tau$: $v_C = 10(1 - e^{-1}) = 10(1 - 0.368) = 6.32\ \text{V}$, that is $63.2\%$ of the final value.`,
+          graph: { kind: 'circuit', preset: 'rc', values: { V: 10, R1: 10000, C: 100 }, caption: String.raw`$\tau = RC = 1\ \text{s}$. Pause at $t = \tau$: $v_C = 6.32\ \text{V}$, $63.2\%$ of the final value.` },
         },
         {
           text: String.raw`At $t = 5\tau$: $v_C = 10(1 - e^{-5}) = 10(1 - 0.0067) = 9.93\ \text{V}$ (over $99\%$). Rule of thumb: the transient is over after about $5\tau$.`,

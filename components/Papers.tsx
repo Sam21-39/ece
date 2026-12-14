@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { Paper } from '@/content/types';
 import Tex from './Tex';
+import Icon from './Icon';
 import { useAuth } from '@/lib/auth';
 import { fb, firebaseReady, fs, paperDocId } from '@/lib/firebase';
 
@@ -33,7 +34,8 @@ function Gate({ children }: { children: React.ReactNode }) {
   if (!firebaseReady) return <p className="locked">Papers open once sign-in is set up on this site.</p>;
   if (!ready) return <p className="muted">Checking sign-in…</p>;
   if (!user) return (
-    <div className="intro-card">
+    <div className="intro-card start-card">
+      <span className="start-icon"><Icon name="lock" size={26} /></span>
       <p>The 70-mark papers are kept online. Sign in with Google to see the ones your teacher has opened.</p>
       <button className="primary" onClick={signIn}>Sign in with Google</button>
       {error && <p className="error small">{error}</p>}
@@ -46,9 +48,15 @@ function Gate({ children }: { children: React.ReactNode }) {
 export default function PaperList({ subject, name, base, papers }: { subject: string; name: string; base: string; papers: string[] }) {
   return (
     <main className="page">
-      <h1>70-mark papers <span className="muted">· {name}</span></h1>
-      <p className="lead">Full papers in the MAKAUT pattern: Group A objective, Group B short answers, Group C long answers. Print one or keep it open, write your answers on paper in 3 hours, then hand them over for marking.</p>
-      <Gate><List subject={subject} base={base} papers={papers} /></Gate>
+      <h1 className="page-title"><span className="title-icon"><Icon name="file" size={24} /></span>70-mark papers <span className="muted">· {name}</span></h1>
+      {!papers.length ? (
+        <p className="empty"><Icon name="file" size={28} />This subject has no 70-mark papers. Use the <Link href={`${base}/mock`}>mock test</Link> and each chapter&apos;s exam set to practise.</p>
+      ) : (
+        <>
+          <p className="lead">Full papers in the MAKAUT pattern: Group A objective, Group B short answers, Group C long answers. Print one or keep it open, write your answers on paper in 3 hours, then hand them over for marking.</p>
+          <Gate><List subject={subject} base={base} papers={papers} /></Gate>
+        </>
+      )}
     </main>
   );
 }
@@ -66,12 +74,13 @@ function List({ subject, base, papers }: { subject: string; base: string; papers
         const l = items[id];
         return (
           <li key={id} className={'tool-card' + (l?.state === 'open' ? '' : ' dim')}>
+            <span className="tool-icon"><Icon name={l?.state === 'open' ? 'unlock' : l ? 'lock' : 'file'} size={22} /></span>
             <b>Paper {i + 1}{l?.state === 'open' ? `: ${l.paper.title}` : ''}</b>
             <span className="muted">
-              {!l ? 'Loading…' : l.state === 'open' ? `${l.paper.minutes / 60} hours · ${l.paper.fullMarks} marks` : l.state === 'locked' ? '🔒 Not opened yet' : l.state === 'missing' ? 'Not uploaded yet' : l.msg}
+              {!l ? 'Loading…' : l.state === 'open' ? `${l.paper.minutes / 60} hours · ${l.paper.fullMarks} marks` : l.state === 'locked' ? 'Not opened yet' : l.state === 'missing' ? 'Not uploaded yet' : l.msg}
             </span>
             {l?.state === 'open' && l.marks !== undefined && <span className="badge ok">Your marks: {l.marks} / {l.paper.fullMarks}</span>}
-            {l?.state === 'open' && <Link className="button primary" href={`${base}/papers/${id}`}>Open paper</Link>}
+            {l?.state === 'open' && <Link className="button primary" href={`${base}/papers/${id}`}>Open paper <Icon name="arrow-right" size={16} /></Link>}
           </li>
         );
       })}
@@ -82,7 +91,7 @@ function List({ subject, base, papers }: { subject: string; base: string; papers
 export function PaperView({ subject, name, code, base, paper }: { subject: string; name: string; code: string; base: string; paper: string }) {
   return (
     <main className="page paper">
-      <div className="no-print toolbar"><Link href={`${base}/papers`}>← All papers</Link></div>
+      <div className="no-print toolbar"><Link href={`${base}/papers`}><Icon name="arrow-left" size={16} /> All papers</Link></div>
       <Gate><Sheet subject={subject} name={name} code={code} paper={paper} /></Gate>
     </main>
   );
@@ -93,13 +102,13 @@ function Sheet({ subject, name, code, paper }: { subject: string; name: string; 
   const [l, setL] = useState<Loaded | null>(null);
   useEffect(() => { if (user) loadPaper(user.uid, subject, paper).then(setL); }, [user, subject, paper]);
   if (!l) return <p className="muted">Loading the paper…</p>;
-  if (l.state === 'locked') return <p className="locked">🔒 This paper hasn&apos;t been opened yet.</p>;
+  if (l.state === 'locked') return <p className="locked"><Icon name="lock" size={18} /> This paper hasn&apos;t been opened yet.</p>;
   if (l.state === 'missing') return <p className="locked">This paper hasn&apos;t been uploaded yet.</p>;
   if (l.state === 'error') return <p className="error">{l.msg}</p>;
   const p = l.paper;
   return (
     <>
-      <div className="no-print toolbar right"><button className="primary" onClick={() => window.print()}>Print this paper</button></div>
+      <div className="no-print toolbar right"><button className="primary" onClick={() => window.print()}><Icon name="printer" size={17} /> Print this paper</button></div>
       <header className="paper-head">
         <h1>{name} · {p.title}</h1>
         <div className="paper-meta"><span>Paper code: {code}</span><span>Time allotted: {p.minutes / 60} hours</span><span>Full marks: {p.fullMarks}</span></div>

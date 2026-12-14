@@ -55,11 +55,13 @@ $$A = \varepsilon\, c\, l$$
         {
           text: String.raw`Worked example 1 (find $\varepsilon$): a $1.5\times10^{-4}$ M solution in a 1 cm cell has $A = 0.45$.
 $$\varepsilon = \frac{A}{c\,l} = \frac{0.45}{1.5\times10^{-4} \times 1} = 3000 \text{ L mol}^{-1}\text{cm}^{-1}$$`,
+          graph: { kind: 'chem', preset: 'cuvette', values: { c: 0.00015, l: 1, eps: 3000 }, caption: String.raw`$\varepsilon = 3000$, $c = 1.5 \times 10^{-4}$ M, $l = 1$ cm: $A = 0.45$, so only $35.5\%$ of the light gets through.` },
         },
         {
           text: String.raw`Worked example 2 (find $c$): a dye with $\varepsilon = 12000$ L mol$^{-1}$ cm$^{-1}$ gives $A = 0.60$ in a 1 cm cell.
 $$c = \frac{A}{\varepsilon\, l} = \frac{0.60}{12000 \times 1} = 5.0\times10^{-5} \text{ mol/L}$$
 This is how a colorimeter or spectrophotometer measures concentration.`,
+          graph: { kind: 'chem', preset: 'cuvette', values: { c: 5e-05, l: 1, eps: 12000 }, caption: String.raw`The dye: $\varepsilon = 12000$, $c = 5.0 \times 10^{-5}$ M gives $A = 0.60$.` },
         },
         {
           text: String.raw`Calibration curve: measure $A$ for a few standard solutions of known $c$, plot $A$ vs $c$ (a straight line), then read the unknown's concentration from its $A$.
@@ -254,6 +256,7 @@ Each component is shared between the two phases to a different extent, so compon
           text: String.raw`Retardation factor:
 $$R_f = \frac{\text{distance moved by the solute (spot)}}{\text{distance moved by the solvent front}}$$
 Both distances are measured from the starting line. Since the spot never passes the solvent, $0 \le R_f \le 1$. $R_f$ has no unit.`,
+          graph: { kind: 'chem', preset: 'tlc', values: { front: 6 }, caption: String.raw`Spot B: front $6.0$ cm, spot $3.6$ cm, $R_f = 0.60$ (the next step's example).` },
         },
         {
           text: String.raw`Example: solvent front at $6.0$ cm, spot at $3.6$ cm.

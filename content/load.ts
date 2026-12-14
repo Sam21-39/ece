@@ -6,12 +6,14 @@ import maths from './sem-1/maths';
 import chemistry from './sem-1/chemistry';
 import electrical from './sem-1/electrical';
 import english from './sem-1/english';
+import iks from './sem-1/iks';
 
 const content: Record<string, Chapter[]> = {
   'sem-1/maths': maths,
   'sem-1/chemistry': chemistry,
   'sem-1/electrical': electrical,
   'sem-1/english': english,
+  'sem-1/iks': iks,
 };
 
 export const chaptersOf = (s: SubjectMeta): Chapter[] => content[subjectId(s)] ?? [];

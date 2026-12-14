@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Card, ExamQ } from '@/content/types';
 import Tex from './Tex';
+import Icon from './Icon';
 import { chapterOf, update, useSubject } from '@/lib/store';
 
 export function Revise({ subject, chapterId, cards }: { subject: string; chapterId: string; cards: Card[] }) {
@@ -37,23 +38,27 @@ export function Revise({ subject, chapterId, cards }: { subject: string; chapter
     <div className="revise">
       <div className="ex-head">
         <div className="level-chips">
-          <button className={'chip' + (mode === 'all' ? ' active' : '')} onClick={() => { setMode('all'); setPos(0); setFlipped(false); }}>All cards <span className="count">{cards.length}</span></button>
-          <button className={'chip' + (mode === 'again' ? ' active' : '')} onClick={() => { setMode('again'); setPos(0); setFlipped(false); }}>Still learning <span className="count">{cards.length - known}</span></button>
-          <button className="chip" onClick={() => { setOrder([...order].sort(() => Math.random() - 0.5)); setPos(0); setFlipped(false); }}>Shuffle</button>
+          <button className={'chip' + (mode === 'all' ? ' active' : '')} onClick={() => { setMode('all'); setPos(0); setFlipped(false); }}><Icon name="cards" size={15} />All <span className="count">{cards.length}</span></button>
+          <button className={'chip' + (mode === 'again' ? ' active' : '')} onClick={() => { setMode('again'); setPos(0); setFlipped(false); }}><Icon name="refresh" size={15} />Still learning <span className="count">{cards.length - known}</span></button>
+          <button className="chip" onClick={() => { setOrder([...order].sort(() => Math.random() - 0.5)); setPos(0); setFlipped(false); }}><Icon name="shuffle" size={15} />Shuffle</button>
         </div>
+      </div>
+      <div className="known-line">
+        <span className="bar"><span style={{ width: `${(known / Math.max(1, cards.length)) * 100}%` }} /></span>
         <span className="muted small">{known} of {cards.length} known</span>
       </div>
-      {i === undefined ? <p className="empty">Every card is marked as known. Switch to All cards to go through them again.</p> : (
+      {i === undefined ? <p className="empty"><Icon name="trophy" size={28} />Every card is marked as known. Switch to All cards to go through them again.</p> : (
         <>
-          <button className={'flip' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Show the question side' : 'Show the answer'}>
+          {/* keyed by card, so a new card arrives face up instead of spinning back and showing its answer */}
+          <button key={`${mode}-${i}`} className={'flip' + (flipped ? ' flipped' : '') + (marks[i] === 1 ? ' known' : '')} onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Show the question side' : 'Show the answer'}>
             <span className="flip-in">
-              <span className="face front"><span className="qtype">Card {pos + 1} of {deck.length}{marks[i] === 1 ? ' · known' : ''}</span><Tex text={cards[i].front} /><span className="muted small">Tap or press Space to turn over</span></span>
-              <span className="face back"><span className="qtype">Answer</span><Tex text={cards[i].back} /></span>
+              <span className="face front"><span className="qtype"><Icon name="bulb" size={15} />Card {pos + 1} of {deck.length}{marks[i] === 1 ? <span className="known-tag"><Icon name="check" size={12} stroke={3} /> known</span> : null}</span><Tex text={cards[i].front} /><span className="muted small flip-hint"><Icon name="refresh" size={14} /> Tap or press Space to turn over</span></span>
+              <span className="face back"><span className="qtype"><Icon name="sparkle" size={15} />Answer</span><Tex text={cards[i].back} /></span>
             </span>
           </button>
           <div className="nav center">
-            <button onClick={() => mark(0)} disabled={!flipped}>Again</button>
-            <button className="primary" onClick={() => mark(1)} disabled={!flipped}>Got it</button>
+            <button onClick={() => mark(0)} disabled={!flipped}><Icon name="refresh" size={17} />Again</button>
+            <button className="primary" onClick={() => mark(1)} disabled={!flipped}><Icon name="check" size={17} />Got it</button>
           </div>
         </>
       )}
@@ -82,9 +87,9 @@ function ExamCard({ n, q, saved, onSave }: { n: number; q: ExamQ; saved?: number
   const [ticks, setTicks] = useState<boolean[]>(() => q.points.map(() => false));
   return (
     <li className="qcard exam-q">
-      <div className="qtype">Question {n} <span className="marks-tag">{q.marks} marks</span>{saved !== undefined && <span className="marks-tag ok">you: {Math.round(saved * q.marks * 10) / 10}</span>}</div>
+      <div className="qtype"><Icon name="pen" size={14} />Question {n} <span className="marks-tag">{q.marks} marks</span>{saved !== undefined && <span className="marks-tag ok">you: {Math.round(saved * q.marks * 10) / 10}</span>}</div>
       <Tex text={q.prompt} className="prompt" />
-      {!open ? <button onClick={() => setOpen(true)}>I&apos;ve written my answer: show the model answer</button> : (
+      {!open ? <button onClick={() => setOpen(true)}><Icon name="file" size={17} />I&apos;ve written my answer: show the model answer</button> : (
         <>
           <div className="model"><b>Model answer</b><Tex text={q.model} /></div>
           <p className="muted small">Tick each point your answer covers:</p>
