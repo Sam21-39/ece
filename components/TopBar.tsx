@@ -19,12 +19,29 @@ export function ThemeToggle() {
   );
 }
 
+// Sign-in problems used to hide in a tooltip; show them where people will see them.
+function AuthError({ msg }: { msg: string }) {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <div className="toast error" role="alert">
+      <span>{msg}</span>
+      <button className="link" onClick={() => setHidden(true)} aria-label="Dismiss">✕</button>
+    </div>
+  );
+}
+
 function Account() {
   const { ready, user, role, syncing, signIn, signOut, error } = useAuth();
   const [open, setOpen] = useState(false);
   if (!firebaseReady) return null;
   if (!ready) return <span className="muted small">…</span>;
-  if (!user) return <button className="primary small" onClick={signIn} title={error || 'Sign in to save progress across devices'}>Sign in</button>;
+  if (!user) return (
+    <>
+      <button className="primary small" onClick={signIn} title="Sign in to save progress across devices">Sign in</button>
+      {error && <AuthError msg={error} />}
+    </>
+  );
   return (
     <div className="menu-wrap">
       <button className="avatar" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account">
