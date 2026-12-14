@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# answer keys for paper exams never live in this repo
+exam-keys*
+keys/
+*-keys.md
