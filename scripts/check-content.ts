@@ -38,6 +38,8 @@ function ans(w: string, a: any) {
     if (!checkAnswer(`${a.answer} ${a.unit}`, a)) errs.push(`${w}: answer with unit does not self-match`);
   }
   if (!checkAnswer(a.answer, a)) errs.push(`${w}: answer does not self-match`);
+  // A blind guess must not pass (small answers once matched 0 because tol was read as absolute).
+  for (const g of ['0', '1', '-1', '12345']) if (checkAnswer(g, a) && !checkAnswer(a.answer, { ...a, answer: g })) errs.push(`${w}: the guess ${g} is marked right`);
 }
 function written(w: string, p: any, min = 2, max = 6) {
   if (!p.model?.trim()) errs.push(`${w}: empty model answer`);
