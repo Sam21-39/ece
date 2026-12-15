@@ -394,6 +394,7 @@ a.tool-card:hover .tool-icon { transform: rotate(-6deg) scale(1.06); }
 .dot.current { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 .dot.right { background: var(--ok); }
 .dot.wrong { background: var(--warn); }
+.dot.wrong.redone { box-shadow: inset 0 0 0 3px var(--ok); }
 .quiz > .muted { margin: 8px 0; font-size: .88rem; }
 .quiz-count b { color: var(--ink); }
 .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; box-shadow: var(--shadow); animation: fade .22s var(--ease); }
@@ -440,6 +441,7 @@ a.tool-card:hover .tool-icon { transform: rotate(-6deg) scale(1.06); }
 .solution summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .keys { margin-top: 20px; }
 .run-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 14px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; position: sticky; top: calc(var(--top) + 8px); z-index: 5; box-shadow: var(--shadow); }
+.run .quiz > .dots { position: sticky; top: calc(var(--top) + 8px + var(--runbar, 52px)); z-index: 4; background: var(--bg); padding: 8px 2px; margin: -4px -2px 0; }
 .run-progress { flex: 1; min-width: 110px; display: flex; align-items: center; gap: 8px; }
 .run-progress .bar { flex: 1; }
 .run-progress .bar > span { background: var(--accent); }
@@ -607,6 +609,8 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
   .panes { grid-template-columns: 1fr; }
   /* Step text and Next first, the diagram right under them, so each step needs no scrolling. */
   .graph-pane { position: static; }
+  /* Stacked on phones and tablets: no empty graph box before the step that draws one. */
+  .graph-pane.waiting { display: none; }
   .steps:not(.show-earlier) .step:not(.current) { display: none; }
   .earlier-toggle { display: inline-flex; margin-bottom: 8px; box-shadow: none; color: var(--muted); }
   .steps .step.current { opacity: 1; }
@@ -628,7 +632,7 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
   .hero-art { width: 100%; left: 0; height: 60%; opacity: .7; }
 }
 @media (max-width: 760px) {
-  :root { --bottom: calc(60px + env(safe-area-inset-bottom)); }
+  :root { --bottom: calc(66px + env(safe-area-inset-bottom)); }
   body { font-size: 16px; padding-bottom: var(--bottom); }
   .bottom-nav { display: grid; }
   .burger { display: flex; }
@@ -655,6 +659,8 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
   .nav { justify-content: space-between; }
   .nav > button { min-height: 44px; }
   .nav > button.primary { flex: 1; max-width: 260px; margin-left: auto; }
+  /* In practice and tests Back/Next sit under the card, not pinned over it, so Check is never hidden. */
+  .quiz > .nav { position: static; background: none; }
   .dash-block { padding: 16px; }
   /* Lesson buttons: one row that scrolls sideways, not five rows. */
   .lesson-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding: 2px 16px; scroll-snap-type: x proximity; }
@@ -662,6 +668,8 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
   .lesson-tabs button { flex: none; white-space: nowrap; scroll-snap-align: start; }
   /* Room above the bottom bar, so it never covers the last thing on a page. */
   .site-footer { padding-bottom: 20px; margin-bottom: 8px; }
+  /* Home and Dashboard are already in the bottom bar and search is in the top bar. */
+  .site-footer nav { display: none; }
   .chapter, .page { padding-bottom: 24px; }
   .tabs { top: var(--top); }
   .topbar-in { height: var(--top); min-height: var(--top); }

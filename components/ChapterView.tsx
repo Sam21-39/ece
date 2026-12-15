@@ -143,10 +143,13 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     const t = setTimeout(() => updateLocal((l) => { l.pos[ckey] = { lesson: li, step }; }), 600);
     return () => clearTimeout(t);
   }, [li, step, ckey]);
-  // Furthest step reached in each lesson: a lesson is ticked only once its last step was reached.
+  // Furthest step read in each lesson, counted one step at a time: jumping ahead with a dot
+  // shows the step but does not count it, so a lesson is ticked only once every step was read.
   const reached = p?.reached?.[ckey] ?? [];
   useEffect(() => {
-    if (!restored.current || (p?.reached?.[ckey]?.[li] ?? -1) >= step) return;
+    if (!restored.current) return;
+    const prev = p?.reached?.[ckey]?.[li] ?? -1;
+    if (step <= prev || step > prev + 1) return;
     updateLocal((l) => { const r = [...(l.reached?.[ckey] ?? [])]; r[li] = Math.max(r[li] ?? -1, step); l.reached = { ...l.reached, [ckey]: r }; });
   }, [li, step, ckey, p]);
   const doneLesson = (i: number) => (reached[i] ?? -1) >= ch.lessons[i].steps.length - 1;
@@ -227,7 +230,7 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
             </button>
           </div>
         </section>
-        {hasGraphs && <aside className="graph-pane">{graph ? <Graph key={`${li}-${gIdx}`} g={graph} /> : <p className="muted">The graph appears at the step that uses it.</p>}</aside>}
+        {hasGraphs && <aside className={'graph-pane' + (graph ? '' : ' waiting')}>{graph ? <Graph key={`${li}-${gIdx}`} g={graph} /> : <p className="muted">The graph appears at the step that uses it.</p>}</aside>}
       </div>
     </div>
   );
@@ -255,6 +258,13 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
     for (const [id, p] of Object.entries(session)) if (p.score !== undefined) s[id] = p.score;
     return s;
   }, [ch, stats, session]);
+  // First-try marks: saved ones, then first tries made in this visit.
+  const [firstNow, setFirstNow] = useState<Record<string, number>>({});
+  const firsts = useMemo(() => {
+    const f: Record<string, number> = {};
+    for (const q of ch.questions) { const v = stats?.q[q.id]?.first; if (v != null) f[q.id] = v; }
+    return { ...f, ...firstNow };
+  }, [ch, stats, firstNow]);
   // Her answers: this visit's first, then the latest saved try from earlier visits.
   const priors = useMemo(() => {
     const p: Record<string, Prior> = {};
@@ -283,12 +293,14 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
     const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: { r } }, answers && score !== undefined ? { score } : undefined);
     sent.current[id] = a;
     setSession((s) => ({ ...s, [id]: { r, score, n: a.n } }));
+    if (a.n === 1 && score !== undefined) setFirstNow((f) => ({ ...f, [id]: score }));
   };
   const onMarks = async (id: string, score: number) => {
     const a = sent.current[id];
     if (!user || !a) throw new Error('Signed out. Sign in again.');
     await saveResult(user.uid, a.id, { score, detail: '{}', at: Date.now(), by: 'auto' });
     setSession((s) => (s[id] ? { ...s, [id]: { ...s[id], score } } : s));
+    if (a.n === 1) setFirstNow((f) => ({ ...f, [id]: score }));
   };
 
   return (
@@ -321,7 +333,7 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
         {cs?.done && <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span>}
       </div>
       {!latest ? <div className="qcard skeleton" aria-hidden /> : list.length ? (
-        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={priors} scores={scores} tries={tries} onResult={onResult} onMarks={answers ? onMarks : undefined}
+        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={priors} scores={scores} firsts={firsts} tries={tries} onResult={onResult} onMarks={answers ? onMarks : undefined}
           onRedo={(id) => { setRedoing((r) => new Set(r).add(id)); setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; }); }}
           index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
       ) : <p className="empty">{onlyWrong ? 'Nothing to redo at this level. Well done.' : 'No questions at this level.'}</p>}

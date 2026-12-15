@@ -88,7 +88,7 @@ export function ProgressStrip({ subjects }: { subjects: Sub[] }) {
     <ul className="progress-strip" aria-label="Your progress">
       <li><span className="ps-icon ok"><Icon name="layers" /></span><b>{t.done}<small>/{chapters}</small></b><span>chapters done</span></li>
       <li><span className="ps-icon"><Icon name="target" /></span><b>{t.answered}</b><span>questions answered</span></li>
-      <li><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>days in a row</span></li>
+      <li><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>in a row</span></li>
       <li className="ps-link"><Link href="/dashboard"><Icon name="chart" size={18} /> See charts <Icon name="arrow-right" size={16} /></Link></li>
     </ul>
   );

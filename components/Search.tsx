@@ -6,13 +6,13 @@ import { allSubjects, subjectId } from '@/content/catalog';
 import { useAuth } from '@/lib/auth';
 import { loadBody, loadOutline } from '@/lib/data';
 import Icon from './Icon';
+import { plain } from '@/lib/plain';
 
 const iconFor = (href: string) => allSubjects.find((s) => href.startsWith(`/sem-${s.sem}/${s.key}`))?.icon ?? 'book';
 
 type Item = { t: string; w: string; h: string; x?: string };
 let titles: Promise<Item[]> | null = null;
 const loadTitles = () => (titles ??= fetch('/search-index.json').then((r) => r.json()));
-const plain = (s: string) => s.replace(/\$\$?[^$]*\$\$?/g, ' ').replace(/\\[a-z]+/gi, ' ').replace(/[{}_^*#]/g, ' ').replace(/\s+/g, ' ').trim();
 
 // Lessons and revision cards of every subject, from Firestore (cached by lib/data.ts). Signed in with access only.
 let deep: Promise<Item[]> | null = null;
