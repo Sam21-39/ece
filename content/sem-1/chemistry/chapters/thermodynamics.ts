@@ -236,7 +236,7 @@ $$\ln K = \frac{10000}{8.314 \times 298} = 4.036, \qquad K = e^{4.036} = 56.6$$`
             fns: ['k*x + 2.478*(x*log(x) + (1-x)*log(1-x))'],
             xRange: [0.001, 0.999],
             yRange: [-12, 8],
-            slider: { label: 'ΔG° (kJ/mol)', min: -10, max: 10, step: 1, value: -3 },
+            slider: { label: 'ΔG° (kJ/mol)', sym: String.raw`\Delta G^\circ`, min: -10, max: 10, step: 1, value: -3 },
             caption: String.raw`$G$ (kJ/mol, relative to pure A) against fraction converted to B at $298$ K. The minimum is at $K/(1+K)$.`,
           },
         },

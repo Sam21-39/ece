@@ -72,6 +72,16 @@ for (const f of files) {
   ch.lessons.forEach((l: any) => l.steps.forEach((s: any, i: number) => {
     tex(`${at}/${l.id}#${i}`, s.text);
     if (s.graph?.caption) tex(`${at}/${l.id}#${i} caption`, s.graph.caption);
+    const g = s.graph;
+    if (g?.kind === 'plot') {
+      const w = `${at}/${l.id}#${i} graph`;
+      const sl = g.slider;
+      if (g.fns.some((f: string) => /\bk\b/.test(f)) && !(sl && (sl.sym || /^[A-Za-z]$/.test(sl.label))) && !g.legend)
+        errs.push(`${w}: uses k but the slider has no one-letter label, sym or legend, so the legend would show a bare k`);
+      if (sl && Math.abs((sl.value - sl.min) / sl.step - Math.round((sl.value - sl.min) / sl.step)) > 1e-6)
+        errs.push(`${w}: slider value ${sl.value} is not on its step of ${sl.step}`);
+      (g.legend ?? []).forEach((x: string, j: number) => tex(`${w} legend ${j}`, `$${x}$`));
+    }
   }));
   for (const q of ch.questions) {
     const w = `${at}/${q.id}`;

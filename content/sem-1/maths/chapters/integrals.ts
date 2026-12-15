@@ -18,7 +18,7 @@ const chapter: Chapter = {
         { text: String.raw`So $$\int_0^2 x^2\,dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{2^3}{3}-\frac{0^3}{3} = \frac{8}{3}-0 = \frac{8}{3}.$$` },
         {
           text: String.raw`Area below the x-axis counts as negative. For $\sin x$ from $0$ to $2\pi$, the part above and the part below cancel: $$\int_0^{2\pi}\sin x\,dx = \big[-\cos x\big]_0^{2\pi} = (-1)-(-1) = 0.$$`,
-          graph: { kind: 'plot', fns: ['sin(x)'], xRange: [-0.5, 7], yRange: [-1.5, 1.5], slider: { label: 'k', min: 0, max: 6.28, step: 0.05, value: 3.14 }, shade: { a: 0, b: 'k' }, caption: String.raw`Signed area $\int_0^k \sin x\,dx$` },
+          graph: { kind: 'plot', fns: ['sin(x)'], xRange: [-0.5, 7], yRange: [-1.5, 1.5], slider: { label: 'k', min: 0, max: 6.28, step: 0.01, value: 3.14 }, shade: { a: 0, b: 'k' }, caption: String.raw`Signed area $\int_0^k \sin x\,dx$` },
         },
         { text: String.raw`Property 1: swapping the limits changes the sign, $\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$. Also $\int_a^a f(x)\,dx = 0$.` },
         { text: String.raw`Property 2: we can split at any point $c$: $$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx.$$` },

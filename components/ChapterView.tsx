@@ -296,10 +296,12 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
       <div className="level-chips" role="tablist" aria-label="Level">
         {[...LEVELS, { key: 'all' as const, label: 'All' }].map((l) => {
           const ids = ch.questions.filter((q) => l.key === 'all' || q.level === l.key);
-          const right = ids.filter((q) => scores[q.id] === 1).length;
+          // Same rule as the Practice tab's count: a question counts once it has any saved try, so a redo never lowers it.
+          const tried = ids.filter((q) => stats?.q[q.id] || session[q.id]).length;
+          const right = ids.filter((q) => stats?.q[q.id]?.first === 1).length;
           return (
-            <button key={l.key} role="tab" aria-selected={level === l.key} className={'chip ' + l.key + (level === l.key ? ' active' : '')} onClick={() => { setLevel(l.key); setOnlyWrong(false); }}>
-              {l.label} <span className="count">{stats ? `${right}/${ids.length}` : ids.length}</span>
+            <button key={l.key} role="tab" aria-selected={level === l.key} title={stats ? `${tried} of ${ids.length} answered, ${right} right on the first try` : undefined} className={'chip ' + l.key + (level === l.key ? ' active' : '')} onClick={() => { setLevel(l.key); setOnlyWrong(false); }}>
+              {l.label} <span className="count">{stats ? `${tried}/${ids.length}` : ids.length}</span>
             </button>
           );
         })}

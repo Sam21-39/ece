@@ -72,6 +72,9 @@ table { border-collapse: collapse; width: 100%; }
 .ok-text { color: var(--ok); }
 .tex { white-space: pre-line; overflow-wrap: anywhere; }
 .tex.inline { display: inline; }
+.tex .li { display: flex; gap: .5em; padding-left: .25em; margin: .15em 0; }
+.tex .li-dot { flex: none; color: var(--accent); font-weight: 700; }
+.tex .li-text { flex: 1; min-width: 0; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 8px; }
 .skip:focus { left: 8px; }
