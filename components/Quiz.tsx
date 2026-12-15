@@ -22,7 +22,7 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { 
           autoFocus={autoFocus}
           disabled={disabled}
           spellCheck={false}
-          placeholder={a.text ? 'type your answer' : a.unit ? 'type the number' : 'type your answer, e.g. x^2/2 + sin(x)'}
+          placeholder={a.text ? 'type your answer' : a.unit ? 'type the number' : 'type your answer (^ for powers, / to divide)'}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnter(); } }}
         />
@@ -248,6 +248,14 @@ export default function Quiz({ questions, answers, checks, priors, scores, tries
   const answered = q && priors[q.id] !== undefined;
   // A redo mounts a fresh card for the same question.
   const [round, setRound] = useState<Record<string, number>>({});
+  // On Next or Back, bring the new question's top back into view if it sits under the sticky header.
+  const box = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const el = box.current;
+    if (el && el.getBoundingClientRect().top < 120) el.scrollIntoView({ block: 'start' });
+  }, [index]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) return;
@@ -260,7 +268,7 @@ export default function Quiz({ questions, answers, checks, priors, scores, tries
   if (!q) return null;
   const prior = priors[q.id];
   return (
-    <div className="quiz">
+    <div className="quiz" ref={box}>
       <div className="dots">
         {questions.map((x, i) => (
           <button key={x.id} title={`Question ${i + 1}`} aria-label={`Question ${i + 1}`} onClick={() => setIndex(i)}

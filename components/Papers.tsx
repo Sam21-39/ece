@@ -36,7 +36,7 @@ function Gate({ children }: { children: React.ReactNode }) {
   if (!user) return (
     <div className="intro-card start-card">
       <span className="start-icon"><Icon name="lock" size={26} /></span>
-      <p>The 70-mark papers are kept online. Sign in with Google to see the ones your teacher has opened.</p>
+      <p>The 70-mark papers are kept online. Sign in with Google to see the ones the admin has opened.</p>
       <button className="primary" onClick={signIn}>Sign in with Google</button>
       {error && <p className="error small">{error}</p>}
     </div>

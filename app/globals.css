@@ -33,7 +33,7 @@
 .s-chemistry { --tint: var(--accent-2); } .s-electrical { --tint: var(--medium); } .s-english { --tint: var(--violet); } .s-iks { --tint: var(--pink); }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--top) + 56px); scroll-padding-bottom: calc(var(--bottom) + 72px); -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--top) + 72px); scroll-padding-bottom: calc(var(--bottom) + 140px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 16.5px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; color: var(--ink); background: radial-gradient(900px 360px at 85% -120px, color-mix(in srgb, var(--accent) 9%, transparent), transparent) no-repeat, var(--bg); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -756,3 +756,7 @@ textarea.answer-text { margin-top: 6px; min-height: 5.5em; resize: vertical; lin
   .tex { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
   .katex-display > .katex { max-width: 100%; }
 }
+
+/* Leave room above the sticky Back/Next bar so the last answer box can scroll clear of it. */
+.quiz { padding-bottom: 12px; }
+.quiz { scroll-margin-top: calc(var(--top) + 72px); }

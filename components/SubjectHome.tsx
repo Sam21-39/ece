@@ -111,7 +111,7 @@ function Full({ subject, chapters }: { subject: S; chapters: ChapterSummary[] })
             <span className="tool-icon"><Icon name="file" size={22} /></span>
             <b>70-mark papers</b>
             <span className="muted">{subject.papers} full papers in the MAKAUT pattern, to write on paper.</span>
-            <span className="meta"><Icon name="lock" size={14} /> Opened by your teacher</span>
+            <span className="meta"><Icon name="lock" size={14} /> Opened by the admin</span>
           </Link>
         )}
       </section>

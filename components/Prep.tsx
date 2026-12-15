@@ -165,7 +165,7 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
       <div className="qtype"><Icon name="pen" size={14} />Question {n} <span className="marks-tag">{q.marks} marks</span>
         {stat?.latest != null && <span className="marks-tag ok">you: {Math.round(stat.latest * q.marks * 10) / 10}</span>}
         {stat && stat.latest === null && <span className="marks-tag">waiting for marking</span>}
-        {tries > 0 && state !== 'saved' && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {tries + 1}</span>}
+        {tries > 0 && state !== 'saved' && state !== 'saving' && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {tries + 1}</span>}
       </div>
       <Tex text={q.prompt} className="prompt" />
       {state === 'saved' ? (

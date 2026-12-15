@@ -206,9 +206,9 @@ $n(\ce{MnO4^-}) = 0.02 \times 0.025 = 5 \times 10^{-4}$ mol, so $n(\ce{Fe^2+}) =
       type: 'mcq', level: 'easy',
       id: 'basics-q01',
       prompt: String.raw`The Avogadro constant is`,
-      choices: [String.raw`$6.022 \times 10^{23}\ \text{mol}^{-1}$`, String.raw`$6.626 \times 10^{-34}\ \text{mol}^{-1}$`, String.raw`$1.602 \times 10^{-19}\ \text{mol}^{-1}$`, String.raw`$9.6485 \times 10^{4}\ \text{mol}^{-1}$`],
+      choices: [String.raw`$6.022 \times 10^{23}\ \text{mol}^{-1}$`, String.raw`$6.022 \times 10^{22}\ \text{mol}^{-1}$`, String.raw`$3.011 \times 10^{23}\ \text{mol}^{-1}$`, String.raw`$6.022 \times 10^{24}\ \text{mol}^{-1}$`],
       answer: 0,
-      solution: [String.raw`$N_A = 6.022 \times 10^{23}$ particles per mole. The others are $h$, $e$ and $F$ in disguise.`],
+      solution: [String.raw`$N_A = 6.022 \times 10^{23}$ particles per mole. The others have the power of ten or the first figure wrong, so learn both parts of the number.`],
     },
     {
       type: 'mcq', level: 'easy',
