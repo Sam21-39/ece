@@ -159,7 +159,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
           </div>
         </div>
       )}
-      {run.finished && !answers ? null : paused ? <p className="paused"><Icon name="pause" size={28} />Paused. Press Resume when you are ready.</p> : (
+      {run.finished && !answers ? null : paused && !run.finished ? <p className="paused"><Icon name="pause" size={28} />Paused. Press Resume when you are ready.</p> : (
         <Quiz questions={qs} answers={answers} priors={priors} scores={answers ? run.results : {}} index={Math.min(run.index, qs.length - 1)}
           setIndex={(i) => save((r) => { r.index = i; })}
           onResult={(id, v, sc) => save((r) => {

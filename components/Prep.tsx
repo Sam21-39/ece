@@ -170,7 +170,7 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
         </div>
       ) : (
         <>
-          {!full && (
+          {(
             <div className="photo-box">
               {photos.length > 0 && (
                 <ol className="photo-list">{photos.map((p, k) => (
@@ -230,7 +230,7 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
                   <li key={k}><label><input type="checkbox" checked={ticks[k]} onChange={(e) => setTicks(ticks.map((t, j) => (j === k ? e.target.checked : t)))} /><Tex text={pt} className="inline" /></label></li>
                 ))}
               </ul>
-              <button className="primary" disabled={state === 'saving'} onClick={() => save(sel / full.points.length)}>
+              <button className="primary" disabled={lock} onClick={() => save(sel / full.points.length)}>
                 Save: {Math.round((sel / full.points.length) * q.marks * 10) / 10} of {q.marks}
               </button>
             </>

@@ -51,6 +51,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   onDone: (r: Resp, score?: number) => Promise<unknown> | void; onRedo?: () => void;
 }) {
   const [prior] = useState(given); // as it was when the card opened
+  const [att] = useState(attempt); // fixed when the card opens, so a save doesn't flash a Redo badge
   const shown = answers && 'solution' in q ? (q as Question) : null;
   // full = the question used for marking; shown = the same, with its answers allowed on screen.
   const full = shown ?? (ck ? withCheck(q, ck) : null);
@@ -113,7 +114,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
       <div className="qtype">
         {q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}
         <span className={'lvl ' + q.level}>{LEVELS.find((l) => l.key === q.level)?.label}</span>
-        {attempt !== undefined && attempt > 1 && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {attempt}</span>}
+        {att !== undefined && att > 1 && <span className="redo-tag"><Icon name="refresh" size={12} /> Redo · attempt {att}</span>}
       </div>
       <Tex text={q.prompt} className="prompt" />
       {q.type === 'mcq' && (
