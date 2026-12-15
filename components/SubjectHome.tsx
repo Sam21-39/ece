@@ -4,7 +4,7 @@ import { LEVELS, type ChapterSummary, type Level } from '@/content/types';
 import Gate from './Gate';
 import Icon, { Ring } from './Icon';
 import { useAuth } from '@/lib/auth';
-import { chapterKey, chapterStats, useProgress } from '@/lib/data';
+import { chapterKey, chapterStats, refKey, useAttempts, useProgress } from '@/lib/data';
 import { avg, PASS, today, useLocal } from '@/lib/store';
 
 type S = { id: string; sem: number; name: string; code: string; blurb: string; icon: string; base: string; papers: number };
@@ -75,6 +75,9 @@ function Full({ subject, chapters }: { subject: S; chapters: ChapterSummary[] })
   const next = progress ? chapters.find((_, i) => !per[i]!.done) : chapters.find((c) => c.id === lastHere) ?? chapters[0];
   const started = (id: string) => (progress ? (per[chapters.findIndex((c) => c.id === id)]?.tried ?? 0) > 0 : !!local?.pos[chapterKey(subject.id, id)]);
   const daily = st?.runs.filter((r) => r.ref === `daily:${today()}`).at(-1);
+  // Same rule as the daily test page: it opens once half of some chapter's practice questions are answered.
+  const counts = useAttempts(subject.id);
+  const dailyOpen = !!counts && chapters.some((c) => { const ids = Object.keys(c.levels); return ids.filter((q) => counts[refKey('q', q)]).length * 2 >= ids.length; });
   const lastMock = st?.runs.filter((r) => r.kind === 'mock').at(-1);
   const pct = (x: number | null | undefined) => (x == null ? 'waiting for marking' : `${Math.round(x * 100)}%`);
   return (
@@ -95,7 +98,7 @@ function Full({ subject, chapters }: { subject: S; chapters: ChapterSummary[] })
           <span className="tool-icon"><Icon name="sun" size={22} /></span>
           <b>Daily test</b>
           <span className="muted">12 questions from chapters you have practised, new every day.</span>
-          <span className={'meta' + (daily?.score != null ? ' ok-text' : '')}>{!progress ? ' ' : daily ? <><Icon name="check" size={14} /> Done today: {pct(daily.score)}</> : 'Ready for today'}</span>
+          <span className={'meta' + (daily?.score != null ? ' ok-text' : '')}>{!counts ? ' ' : daily ? <><Icon name="check" size={14} /> Done today: {pct(daily.score)}</> : dailyOpen ? 'Ready for today' : <><Icon name="lock" size={14} /> Opens after more practice</>}</span>
         </Link>
         <Link href={`${subject.base}/mock`} className="tool-card t-mock">
           <span className="tool-icon"><Icon name="timer" size={22} /></span>

@@ -5,13 +5,14 @@ import type { Graph } from '@/content/types';
 import { Arrow, Battery, Capacitor, clamp, Flow, fmt, Node, PlayButton, Readout, Resistor, si, Slider, useClock, Wire, type P } from './ui';
 
 type G = Extract<Graph, { kind: 'circuit' }>;
-const DEF: Record<G['preset'], { V: number; R1: number; R2: number; R3: number; C: number }> = {
+const DEF: Record<G['preset'], { V: number; R1: number; R2: number; R3: number; C: number; V2?: number }> = {
   ohm: { V: 12, R1: 4, R2: 0, R3: 0, C: 0 },
   series: { V: 20, R1: 2, R2: 3, R3: 5, C: 0 },
   parallel: { V: 18, R1: 6, R2: 3, R3: 0, C: 0 },
   source: { V: 12, R1: 0.5, R2: 5.5, R3: 0, C: 0 },
   thevenin: { V: 8, R1: 1, R2: 4, R3: 0, C: 0 },
   rc: { V: 10, R1: 10000, R2: 0, R3: 0, C: 100 },
+  twoloop: { V: 10, R1: 2, R2: 4, R3: 2, C: 0, V2: 6 },
 };
 const ohm = (v: number) => si(v, 'Ω'), amp = (v: number) => si(v, 'A'), volt = (v: number) => si(v, 'V'), watt = (v: number) => si(v, 'W');
 // Dot speed in px/s for a current I, scaled so the starting current moves at about 50 px/s.
@@ -20,11 +21,12 @@ const loop: P[] = [[60, 115], [60, 40], [300, 40], [300, 190], [60, 190], [60, 1
 
 export default function Circuit({ g }: { g: G }) {
   const d = { ...DEF[g.preset], ...g.values };
-  const [V, setV] = useState(d.V), [R1, setR1] = useState(d.R1), [R2, setR2] = useState(d.R2), [R3, setR3] = useState(d.R3), [C, setC] = useState(d.C);
+  const [V, setV] = useState(d.V), [R1, setR1] = useState(d.R1), [R2, setR2] = useState(d.R2), [R3, setR3] = useState(d.R3), [C, setC] = useState(d.C), [V2, setV2] = useState(d.V2 ?? 6);
   const { t, playing, setPlaying } = useClock();
   const [ts, setTs] = useState(d.R1 * d.C * 1e-6);
   const [ref] = useState(() => {
     const p = d;
+    if (g.preset === 'twoloop') return p.V / p.R1;
     return g.preset === 'parallel' ? p.V / ((p.R1 * p.R2) / (p.R1 + p.R2)) : g.preset === 'series' ? p.V / (p.R1 + p.R2 + p.R3) : g.preset === 'rc' ? p.V / p.R1 : p.V / (p.R1 + (g.preset === 'ohm' ? 0 : p.R2));
   });
   const vSlider = <Slider label={g.preset === 'thevenin' ? <>V<sub>th</sub></> : g.preset === 'source' ? 'EMF E' : 'Supply V'} value={V} min={1} max={g.preset === 'series' || g.preset === 'parallel' ? 30 : 24} step={0.5} onChange={setV} show={volt} />;
@@ -88,6 +90,46 @@ export default function Circuit({ g }: { g: G }) {
     );
     controls = <>{vSlider}{rS(<>R<sub>1</sub></>, R1, setR1)}{rS(<>R<sub>2</sub></>, R2, setR2)}</>;
     read = [[<>R<sub>eq</sub> = R<sub>1</sub>R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</>, ohm(Req)], ['Total I = V / Req', amp(I)], [<>I<sub>1</sub> = V/R<sub>1</sub></>, amp(I1)], [<>I<sub>2</sub> = V/R<sub>2</sub></>, amp(I2)], ['Check I1 + I2', amp(I1 + I2), 'ok']];
+  } else if (g.preset === 'twoloop') {
+    // Nodal: only V_B is unknown. Mesh currents are the outer branch currents: i1 = I(R1), i2 = I(R3).
+    const VB = (V / R1 + V2 / R3) / (1 / R1 + 1 / R2 + 1 / R3);
+    const I1 = (V - VB) / R1, I2 = VB / R2, I3 = (VB - V2) / R3;
+    const left: P[] = [[50, 200], [50, 40], [220, 40]], mid: P[] = [[220, 40], [220, 200]], right: P[] = [[220, 40], [390, 40], [390, 200]];
+    view = '0 0 440 240';
+    svg = (
+      <>
+        <Wire p={[[50, 200], [50, 40], [390, 40], [390, 200], [50, 200]]} />
+        <Wire p={mid} />
+        <Flow p={left} t={t} speed={speedOf(I1, ref)} />
+        <Flow p={[[220, 200], [50, 200]]} t={t} speed={speedOf(I1, ref)} />
+        <Flow p={mid} t={t} speed={speedOf(I2, ref)} />
+        <Flow p={right} t={t} speed={speedOf(I3, ref)} />
+        <Flow p={[[390, 200], [220, 200]]} t={t} speed={speedOf(I3, ref)} />
+        <Battery x={50} y={120} label={volt(V)} />
+        <Battery x={390} y={120} label={volt(V2)} />
+        <Resistor x={135} y={40} label={`R1 = ${ohm(R1)}`} />
+        <Resistor x={220} y={120} v label={`R2 = ${ohm(R2)}`} />
+        <Resistor x={305} y={40} label={`R3 = ${ohm(R3)}`} />
+        <Node x={50} y={40} label="A" dx={-14} /><Node x={220} y={40} label="B" /><Node x={390} y={40} label="C" />
+        <Node x={220} y={200} label="G" dy={18} />
+        <text x={135} y={135} textAnchor="middle" className="dg-label b">i₁ ↻</text>
+        <text x={305} y={135} textAnchor="middle" className="dg-label b">i₂ ↻</text>
+        <text x={228} y={232} className="dg-text-4" fontWeight={700}>VB = {volt(VB)}</text>
+      </>
+    );
+    controls = <>
+      <Slider label="Left source" value={V} min={0} max={24} step={0.5} onChange={setV} show={volt} />
+      <Slider label="Right source" value={V2} min={0} max={24} step={0.5} onChange={setV2} show={volt} />
+      {rS(<>R<sub>1</sub></>, R1, setR1)}{rS(<>R<sub>2</sub></>, R2, setR2)}{rS(<>R<sub>3</sub></>, R3, setR3)}
+    </>;
+    read = [
+      [<>V<sub>B</sub> (nodal)</>, volt(VB)],
+      [<>i<sub>1</sub> = current in R<sub>1</sub></>, amp(I1)],
+      [<>i<sub>2</sub> = current in R<sub>3</sub></>, amp(I3)],
+      [<>R<sub>2</sub> carries i<sub>1</sub> − i<sub>2</sub></>, amp(I2)],
+      ['KCL at B', `${fmt(I1)} = ${fmt(I2)} + ${fmt(I3)}`, 'ok'],
+    ];
+    note = 'Both methods give the same answer. A negative current flows the other way round its mesh.';
   } else if (g.preset === 'source' || g.preset === 'thevenin') {
     const th = g.preset === 'thevenin';
     const I = V / (R1 + R2), Vt = I * R2, P = I * I * R2;

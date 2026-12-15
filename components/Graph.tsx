@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { Graph as G } from '@/content/types';
-import { compileFn } from '@/lib/check';
+import { compileFn, preview } from '@/lib/check';
 import Tex from './Tex';
 import Circuit from './diagrams/Circuit';
 import Phasor from './diagrams/Phasor';
@@ -90,7 +90,7 @@ function Plot({ g }: { g: Extract<G, { kind: 'plot' }> }) {
         ))}
       </svg>
       <div className="graph-legend">
-        {g.fns.map((f, i) => <span key={i} style={{ color: COLORS[i % 4] }}>y = {f}</span>)}
+        {g.fns.map((f, i) => <span key={i} style={{ color: COLORS[i % 4] }}><Tex className="inline" text={`$${legendTex(g, i, f)}$`} /></span>)}
         {tangent && Number.isFinite(tangent.m) && <span style={{ color: '#b45309' }}>slope at x = {tangent.x.toFixed(2)}: {tangent.m.toFixed(3)}</span>}
         {g.shade && <span>shaded area ≈ {area(fns[0], bound(g.shade.a), bound(g.shade.b), k).toFixed(4)}</span>}
       </div>
@@ -102,6 +102,13 @@ function Plot({ g }: { g: Extract<G, { kind: 'plot' }> }) {
       )}
     </>
   );
+}
+
+// The curve's legend as maths: "y = x^2", with k written as the slider's own letter (n, t, ...).
+function legendTex(g: Extract<G, { kind: 'plot' }>, i: number, f: string) {
+  if (g.legend?.[i]) return g.legend[i];
+  const sym = g.slider && /^[A-Za-z]$/.test(g.slider.label) ? g.slider.label : 'k';
+  return `y = ${preview(f.replace(/\bk\b/g, sym)) ?? f}`;
 }
 
 // Simpson's rule, signed (counts area below the axis as negative, like the integral does).

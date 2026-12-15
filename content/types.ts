@@ -14,6 +14,9 @@ export type Graph =
       shade?: { a: number | 'k'; b: number | 'k' };
       // Draw tangent to fns[0] at x = at (or "k").
       tangentAt?: number | 'k';
+      // Legend text for each curve, as LaTeX (e.g. "z = x^2 k + k^3"). Default: "y = " + the curve,
+      // with k shown as the slider's letter when the slider is named by one letter.
+      legend?: string[];
       // Extra labelled points.
       points?: { x: number; y: number; label?: string }[];
       caption?: string;
@@ -30,8 +33,9 @@ export type Graph =
       kind: 'circuit';
       // ohm: V, R1. series: V, R1, R2, R3. parallel: V, R1, R2. source: E = V, internal r = R1, load = R2.
       // thevenin: Vth = V, Rth = R1, load RL = R2. rc: V, R1 (Ω), C (µF).
-      preset: 'ohm' | 'series' | 'parallel' | 'source' | 'thevenin' | 'rc';
-      values?: { V?: number; R1?: number; R2?: number; R3?: number; C?: number };
+      // twoloop: left source V (+ at A), R1 A-B, R2 B-G (shared), R3 B-C, right source V2 (+ at C).
+      preset: 'ohm' | 'series' | 'parallel' | 'source' | 'thevenin' | 'rc' | 'twoloop';
+      values?: { V?: number; R1?: number; R2?: number; R3?: number; C?: number; V2?: number };
       caption?: string;
     }
   | {

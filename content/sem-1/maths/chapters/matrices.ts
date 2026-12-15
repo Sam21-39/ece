@@ -53,14 +53,14 @@ So $AB \neq BA$ in general.`,
           text: String.raw`The determinant is a single number made from a square matrix. For a $2 \times 2$ matrix:
 $$\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$
 Example: $\begin{vmatrix} 2 & 1 \\ 0 & 1 \end{vmatrix} = 2 \cdot 1 - 1 \cdot 0 = 2 - 0 = 2.$`,
-          graph: { kind: 'matrix', m: [[2, 1], [0, 1]], caption: 'det = 2: the unit square (area 1) becomes a parallelogram of area 2.' },
+          graph: { kind: 'matrix', m: [[2, 1], [0, 1]], caption: String.raw`$\det = 2$: the unit square (area $1$) becomes a parallelogram of area $2$.` },
         },
         {
           text: String.raw`Meaning of the determinant. A $2 \times 2$ matrix moves every point of the plane. The unit square (area $1$) becomes a parallelogram. Its area is $|\det A|$. Move the slider: the square slants and stretches, and the final area is $2$.`,
         },
         {
           text: String.raw`If $\det A = 0$, the square is flattened onto a line (area $0$). Example: $\begin{vmatrix} 1 & 2 \\ 2 & 4 \end{vmatrix} = 1 \cdot 4 - 2 \cdot 2 = 4 - 4 = 0$. Such a matrix is called singular. A matrix with $\det A \neq 0$ is non-singular.`,
-          graph: { kind: 'matrix', m: [[1, 2], [2, 4]], caption: 'det = 0: the square collapses onto a line.' },
+          graph: { kind: 'matrix', m: [[1, 2], [2, 4]], caption: String.raw`$\det = 0$: the square collapses onto a line.` },
         },
         {
           text: String.raw`$3 \times 3$ determinant (expand along row 1). Signs go $+,-,+$. Each entry multiplies the $2 \times 2$ determinant left after deleting its row and column.
@@ -309,7 +309,7 @@ Useful rules: $(AB)^{-1} = B^{-1}A^{-1}$, $(A^T)^{-1} = (A^{-1})^T$, $\det(A^{-1
           text: String.raw`A matrix usually turns vectors to new directions. But some special non-zero vectors $v$ keep their direction; they only get stretched:
 $$Av = \lambda v$$
 $v$ is an eigenvector and the number $\lambda$ is its eigenvalue (the stretch factor).`,
-          graph: { kind: 'matrix', m: [[2, 1], [1, 2]], showEigen: true, caption: 'A = [[2,1],[1,2]]: vectors on the two marked lines only stretch.' },
+          graph: { kind: 'matrix', m: [[2, 1], [1, 2]], showEigen: true, caption: String.raw`$A = \begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}$: vectors on the two marked lines only stretch.` },
         },
         {
           text: String.raw`Look at the picture for $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$. Move the slider. Most grid lines turn, but the two marked directions stay on their own lines. Those are the eigen-directions.`,
@@ -371,7 +371,7 @@ So $\lambda = 2,\ 1,\ 11$.`,
       steps: [
         {
           text: String.raw`Cayley–Hamilton theorem: every square matrix satisfies its own characteristic equation. Replace $\lambda$ by $A$ and the constant $c$ by $cI$.`,
-          graph: { kind: 'matrix', m: [[2, 1], [1, 2]], showEigen: true, caption: 'A = [[2,1],[1,2]], eigenvalues 1 and 3.' },
+          graph: { kind: 'matrix', m: [[2, 1], [1, 2]], showEigen: true, caption: String.raw`$A = \begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}$, eigenvalues $1$ and $3$.` },
         },
         {
           text: String.raw`For $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ the characteristic equation is $\lambda^2 - 4\lambda + 3 = 0$. So the theorem says
@@ -408,7 +408,7 @@ Then $P^{-1}AP = D$, that is, $A = PDP^{-1}$.`,
         },
         {
           text: String.raw`Why it helps: $A^n = P D^n P^{-1}$, and powers of a diagonal matrix are easy: $D^n = \begin{bmatrix} 3^n & 0 \\ 0 & 1^n \end{bmatrix}$. In the eigenvector directions, $A$ is just a stretch by $3$ and by $1$.`,
-          graph: { kind: 'matrix', m: [[3, 0], [0, 1]], showEigen: true, caption: 'D = diag(3, 1): the same stretches, along the axes.' },
+          graph: { kind: 'matrix', m: [[3, 0], [0, 1]], showEigen: true, caption: String.raw`$D = \operatorname{diag}(3, 1)$: the same stretches, along the axes.` },
         },
         {
           text: String.raw`An $n \times n$ matrix is diagonalisable when it has $n$ independent eigenvectors. This is always true when the $n$ eigenvalues are all different.`,

@@ -10,6 +10,7 @@ import type { Resp } from './grade';
 export type RunState = { ids: string[]; index: number; r: Record<string, Resp>; results: Record<string, number>; seconds: number; finished: boolean; limit?: number; n?: number; sent?: boolean };
 type Local = {
   pos: Record<string, { lesson: number; step: number }>; // chapter key -> place in Learn
+  reached?: Record<string, number[]>; // chapter key -> furthest step reached in each lesson
   cards: Record<string, Record<number, 1 | 0>>; // chapter key -> card index -> 1 known, 0 again
   runs: Record<string, RunState>; // 'sem-1/maths|test:integrals' | '...|daily:2026-12-14' | '...|mock'
   last?: { subject: string; chapter: string };

@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LEVELS, type AnyQuestion, type Question } from '@/content/types';
 import Quiz, { type Prior } from './Quiz';
+import type { Resp } from '@/lib/grade';
 import Icon, { Burst, Ring } from './Icon';
 import { useAuth } from '@/lib/auth';
 import { recordAttempt } from '@/lib/data';
@@ -24,6 +25,7 @@ export function startRun(subject: string, slot: Slot, ids: string[], n: number, 
   updateLocal((l) => { l.runs[keyOf(subject, slot)] = { ids, index: 0, r: {}, results: {}, seconds: 0, finished: false, n, ...(limit ? { limit } : {}) }; });
 }
 const finish = (r: RunState) => { r.finished = true; };
+const identOf = (r: RunState) => `${r.n ?? 1}|${r.ids.join(',')}`;
 // Scores for every question, grading any answered while answers were hidden.
 function scored(run: RunState, pool: Map<string, AnyQuestion>, answers: boolean) {
   const detail: Record<string, number> = {};
@@ -55,14 +57,26 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
     wasOpen.current = !run.finished;
   }, [run]);
 
-  useEffect(() => { if (run && secs === null) { setSecs(run.seconds); secsRef.current = run.seconds; } }, [run, secs]);
+  // The clock follows the run on screen: a redo or a new test starts from its own saved time, not the last one's.
+  const ident = run ? identOf(run) : '';
+  const identRef = useRef('');
+  useEffect(() => {
+    if (run && identRef.current !== ident) { identRef.current = ident; setSecs(run.seconds); secsRef.current = run.seconds; }
+  }, [run, ident]);
 
   const save = (extra?: (r: RunState) => void) => updateLocal((l) => {
     const r = l.runs[key];
     if (!r) return;
-    if (!r.finished) r.seconds = Math.max(r.seconds, secsRef.current);
+    if (!r.finished && identOf(r) === identRef.current) r.seconds = Math.max(r.seconds, secsRef.current);
     extra?.(r);
   });
+  // Answers picked or typed but not checked yet. Finish (or the clock running out) keeps them.
+  const drafts = useRef<Record<string, Resp>>({});
+  useEffect(() => { drafts.current = {}; }, [ident]);
+  const finishAll = (r: RunState) => {
+    for (const [id, v] of Object.entries(drafts.current)) if (r.r[id] === undefined && r.ids.includes(id)) r.r[id] = v;
+    finish(r);
+  };
   const saveRef = useRef(save);
   saveRef.current = save;
 
@@ -87,7 +101,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
     const t = setInterval(() => {
       secsRef.current += 1;
       setSecs(secsRef.current);
-      if (run?.limit && secsRef.current >= run.limit) saveRef.current(finish);
+      if (run?.limit && secsRef.current >= run.limit) saveRef.current(finishAll);
       else if (++n % 15 === 0) saveRef.current();
     }, 1000);
     const away = () => { if (document.visibilityState === 'hidden') saveRef.current(); };
@@ -119,7 +133,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         {!run.finished && (
           <span className="run-actions">
             <button className="small" onClick={() => { setPaused(!paused); saveRef.current(); }}><Icon name={paused ? 'play' : 'pause'} size={16} />{paused ? 'Resume' : 'Pause'}</button>
-            <button className="small" onClick={() => { if (confirm(answers ? 'Finish now? Questions you have not answered count as wrong.' : 'Finish now and send your answers?')) saveRef.current(finish); }}>Finish</button>
+            <button className="small" onClick={() => { if (confirm(answers ? 'Finish now? Questions you have not answered count as wrong.' : 'Finish now and send your answers?')) saveRef.current(finishAll); }}>Finish</button>
           </span>
         )}
       </div>
@@ -151,7 +165,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
               {LEVELS.map((l) => {
                 const ids = qs.filter((q) => q.level === l.key);
                 if (!ids.length) return null;
-                return <li key={l.key}><span className={'lvl ' + l.key}>{l.label}</span> {Math.round(avg(ids.map((q) => g.detail[q.id])) * 100)}% ({ids.length} questions)</li>;
+                return <li key={l.key}><span className={'lvl ' + l.key}>{l.label}</span> {Math.round(avg(ids.map((q) => g.detail[q.id])) * 100)}% ({ids.length} {ids.length === 1 ? 'question' : 'questions'})</li>;
               })}
             </ul>
             <p className="muted">Look back at every question below. Wrong ones show the worked solution.</p>
@@ -160,12 +174,15 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         </div>
       )}
       {run.finished && !answers ? null : paused && !run.finished ? <p className="paused"><Icon name="pause" size={28} />Paused. Press Resume when you are ready.</p> : (
-        <Quiz questions={qs} answers={answers} priors={priors} scores={answers ? run.results : {}} index={Math.min(run.index, qs.length - 1)}
+        <Quiz key={`${ident}|${run.finished ? 'done' : 'live'}`} questions={qs} answers={answers} priors={priors} scores={answers ? run.results : {}} index={Math.min(run.index, qs.length - 1)}
           setIndex={(i) => save((r) => { r.index = i; })}
-          onResult={(id, v, sc) => save((r) => {
+          onDraft={(id, v) => { if (v === null) delete drafts.current[id]; else drafts.current[id] = v; }}
+          onResult={(id, v, sc, pending) => save((r) => {
+            delete drafts.current[id];
             r.r[id] = v;
             if (sc !== undefined) r.results[id] = sc;
-            if (Object.keys(r.r).length === r.ids.length) finish(r);
+            // A question still waiting for her written-part marks doesn't end the run.
+            if (!pending && Object.keys(r.r).length === r.ids.length) finish(r);
           })} />
       )}
     </div>

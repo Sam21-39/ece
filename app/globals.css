@@ -743,3 +743,13 @@ textarea.answer-text { margin-top: 6px; min-height: 5.5em; resize: vertical; lin
 .admin table.history { display: block; overflow-x: auto; max-width: 100%; }
 .admin .student-name { margin: 14px 0 4px; }
 #student { scroll-margin-top: calc(var(--top, 64px) + 12px); }
+
+/* Wide maths (long formulas, matrices, array tables) scrolls inside its own box on narrow screens
+   instead of pushing the page sideways. */
+.tex, .katex-display { min-width: 0; max-width: 100%; }
+.panes > *, .steps, .qcard, .part, .choice, .flip .face, .model, .solution, .verdict { min-width: 0; }
+.choice .tex { flex: 1 1 auto; }
+@media (max-width: 760px) {
+  .tex { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+  .katex-display > .katex { max-width: 100%; }
+}

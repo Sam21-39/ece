@@ -437,7 +437,7 @@ With all four resistors equal, $V_o = V_2 - V_1$: a plain subtractor. Difference
       id: 'transistors-opamps-s02',
       prompt: String.raw`A transistor has $\beta = 100$. Find $\alpha$ (to 4 decimal places).`,
       answer: '0.9901',
-      tol: 0.01,
+      tol: 0.00005,
       solution: [String.raw`$\alpha = \beta/(1 + \beta) = 100/101 = 0.9901$.`],
     },
     {

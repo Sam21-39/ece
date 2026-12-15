@@ -237,7 +237,10 @@ export function OpAmp({ v, inv }: { v: V; inv: boolean }) {
   const [Vin, setVin] = useState(val(v, 'Vin', inv ? 0.2 : 0.3)), [R1, setR1] = useState(val(v, 'R1', 10)), [Rf, setRf] = useState(val(v, 'Rf', inv ? 100 : 90));
   const clock = useClock();
   const gain = inv ? -Rf / R1 : 1 + Rf / R1, ideal = gain * Vin, Vo = clamp(ideal, -13, 13), clip = Vo !== ideal;
-  const Vminus = inv ? 0 : Vin, I = Vin / (R1 * 1e3); // the same current flows through R1 and Rf
+  // No current enters the inputs, so R1 and Rf carry the same current. While the output follows the
+  // gain, V− equals V+; once it clips, V− is just the divider between Vin (or ground) and Vo.
+  const Vminus = inv ? (clip ? (Vin * Rf + Vo * R1) / (R1 + Rf) : 0) : clip ? (Vo * R1) / (R1 + Rf) : Vin;
+  const I = inv ? (Vin - Vminus) / (R1 * 1e3) : Vminus / (R1 * 1e3);
   const sp = clamp((40 * Math.abs(I)) / 2e-5, 0, 120) * Math.sign(I);
   const meter = (x: number, val: number, lab: string, cls: string) => (
     <g>
@@ -251,7 +254,7 @@ export function OpAmp({ v, inv }: { v: V; inv: boolean }) {
   const rPath: P[] = inv ? [[60, 90], [250, 90], [250, 40], [380, 40], [380, 110]] : [[380, 110], [380, 40], [250, 40], [250, 90], [130, 90], [130, 105]];
   return (
     <Frame view="0 0 520 230" label={inv ? 'Inverting amplifier' : 'Non-inverting amplifier'} clock={clock}
-      read={[[inv ? 'gain = −Rf/R1' : 'gain = 1 + Rf/R1', fmt(gain, 4)], ['Vo', volt(Vo), clip ? 'bad' : 'ok'], [inv ? 'V− (virtual ground)' : 'V− = V+ (virtual short)', volt(Vminus)], ['current in R1 and Rf', amp(Math.abs(I))], ...(clip ? [['clipped', 'output saturates at ±13 V', 'bad'] as Row] : [])]}
+      read={[[inv ? 'gain = −Rf/R1' : 'gain = 1 + Rf/R1', fmt(gain, 4)], ['Vo', volt(Vo), clip ? 'bad' : 'ok'], [clip ? 'V− (no longer equal to V+)' : inv ? 'V− (virtual ground)' : 'V− = V+ (virtual short)', volt(Vminus), clip ? 'bad' : undefined], ['current in R1 and Rf', amp(Math.abs(I))], ...(clip ? [['clipped', 'output saturates at ±13 V', 'bad'] as Row] : [])]}
       controls={<>
         <Slider label={<>Input V<sub>in</sub></>} value={Vin} min={-2} max={2} step={0.01} onChange={setVin} show={volt} />
         <Slider label={<>R<sub>1</sub></>} value={R1} min={1} max={100} step={1} onChange={setR1} show={(x) => ohm(x * 1e3)} />
@@ -268,7 +271,7 @@ export function OpAmp({ v, inv }: { v: V; inv: boolean }) {
           <Wire p={[[250, 90], [250, 40], [380, 40], [380, 110]]} />
           <Wire p={[[270, 130], [240, 130], [240, 160]]} /><Ground x={240} y={160} />
           <Resistor x={160} y={90} label={`R1 = ${ohm(R1 * 1e3)}`} />
-          <Node x={250} y={90} label="V− = 0" dx={-50} dy={18} />
+          <Node x={250} y={90} label={clip ? `V− = ${volt(Vminus)}` : 'V− = 0'} dx={-50} dy={18} />
         </>
       ) : (
         <>
