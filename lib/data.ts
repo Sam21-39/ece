@@ -206,8 +206,18 @@ export async function recordAttempt(
   await attemptsOf(uid);
   const list = attempts.get(uid) ?? [];
   const n = list.filter((x) => x.subject === a.subject && x.kind === a.kind && x.ref === a.ref).length + 1;
-  const row: Attempt = { id: '', subject: a.subject, chapter: a.chapter, kind: a.kind, ref: a.ref, n, redo: n > 1, at: Date.now(), data };
+  const tmp = 'local-' + Math.random().toString(36).slice(2);
+  const row: Attempt = { id: tmp, subject: a.subject, chapter: a.chapter, kind: a.kind, ref: a.ref, n, redo: n > 1, at: Date.now(), data };
   attempts.set(uid, [...list, row]); // counted at once, so two quick saves can't both be attempt n
+  // Show an auto mark at once too, so the chapter never flashes "waiting for marking" while it saves.
+  const mark: Result | null = result ? { score: Math.max(0, Math.min(1, result.score)), detail: JSON.stringify(result.detail ?? {}), at: row.at, by: 'auto' } : null;
+  const local = (from: string, to?: string) => {
+    const m = results.get(uid);
+    if (!m || !mark) return;
+    const { [from]: _gone, ...rest } = m;
+    results.set(uid, to ? { ...rest, [to]: mark } : rest);
+  };
+  if (mark) { const m = results.get(uid); if (m) results.set(uid, { ...m, [tmp]: mark }); }
   bump();
   try {
     const { db } = await fb();
@@ -216,16 +226,22 @@ export async function recordAttempt(
       subject: row.subject, chapter: row.chapter, kind: row.kind, ref: row.ref, n: row.n, redo: row.redo, at: row.at, data: row.data,
     });
     row.id = saved.id;
+    local(tmp, saved.id);
     attempts.set(uid, [...(attempts.get(uid) ?? [])]);
     bump();
   } catch (e) {
     attempts.set(uid, (attempts.get(uid) ?? []).filter((x) => x !== row));
+    local(tmp);
     bump();
     throw e;
   }
   if (result) {
     // The answer is saved; if the mark can't be, the admin can still mark it later.
-    await saveResult(uid, row.id, { score: result.score, detail: JSON.stringify(result.detail ?? {}), at: row.at, by: 'auto' }).catch((e) => console.warn('mark not saved', e));
+    await saveResult(uid, row.id, mark!).catch((e) => {
+      console.warn('mark not saved', e);
+      local(row.id); // not saved, so show it as waiting for marking, as the admin will see it
+      bump();
+    });
   }
   return row;
 }
