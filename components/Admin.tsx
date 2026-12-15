@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { docId, fb, fs, paperDocId, subjectFromDoc } from '@/lib/firebase';
 import { forgetLog, loadChapter, loadOutline, saveResult, useLog, type Attempt } from '@/lib/data';
 import { autoGrade, type Resp } from '@/lib/grade';
-import { dayOf, updateLocal } from '@/lib/store';
+import { dayOf, clearLocal } from '@/lib/store';
 import { isWrittenPart, type ChapterKeys, type ExamQ, type Paper, type Question, type WrittenPart } from '@/content/types';
 import { checksOf } from '@/content/split';
 import { loadPhoto } from '@/lib/photo';
@@ -59,12 +59,13 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
 
-  // Student access: the roles doc always holds exactly these six fields (the rules check them).
+  // Student access: the roles doc holds these six fields, plus reset once her progress has been reset
+  // (the rules check them). Merge keeps reset when a switch changes.
   async function setAccess(p: Person, next: Access) {
     const { db } = await fb();
     const { doc, setDoc, deleteDoc } = await fs();
     try {
-      if (next.student) await setDoc(doc(db, 'roles', p.uid), { role: 'student', name: p.name ?? '', email: p.email ?? '', answers: next.answers, feedback: next.feedback, progress: next.progress });
+      if (next.student) await setDoc(doc(db, 'roles', p.uid), { role: 'student', name: p.name ?? '', email: p.email ?? '', answers: next.answers, feedback: next.feedback, progress: next.progress }, { merge: true });
       else await deleteDoc(doc(db, 'roles', p.uid));
       await refresh();
     } catch (e) { setMsg((e as Error).message); }
@@ -459,8 +460,9 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
 
 // ---- Reset one student's progress ----
 // Deletes everything she has saved in Firestore: answers, results, answer photos and paper marks.
-// Her access settings stay. Lesson places and revision-card ticks kept on her own device aren't touched.
-// With self, it resets the admin's own test work, and also clears those browser-only marks in this browser.
+// Her access settings stay. It also stamps roles/{uid}.reset, so the next time her browser reads her
+// access it clears what it keeps itself: lesson places, revision ticks and test runs (lib/store.ts).
+// With self, it resets the admin's own test work, and clears those browser-only marks in this browser.
 const SAVED = [['attempts', 'log'], ['results', 'log'], ['photos', 'log'], ['users', 'marks']] as const;
 
 function ResetProgress({ uid, name, self = false, onDone }: { uid: string; name: string; self?: boolean; onDone: () => void }) {
@@ -471,7 +473,7 @@ function ResetProgress({ uid, name, self = false, onDone }: { uid: string; name:
     setBusy(true); setAsk(false);
     try {
       const { db } = await fb();
-      const { collection, getDocs, writeBatch } = await fs();
+      const { collection, doc, getDocs, updateDoc, writeBatch } = await fs();
       let n = 0;
       for (const [top, sub] of SAVED) {
         setMsg(`Deleting ${top === 'users' ? 'paper marks' : top}…`);
@@ -484,10 +486,22 @@ function ResetProgress({ uid, name, self = false, onDone }: { uid: string; name:
         }
       }
       forgetLog(uid);
-      if (self) updateLocal((l) => { l.pos = {}; l.reached = {}; l.cards = {}; l.runs = {}; delete l.last; });
+      if (self) clearLocal();
+      // Tell her browser to clear its own copy too. Needs the rules that allow roles/{uid}.reset.
+      let device = '';
+      if (!self) {
+        setMsg('Clearing her lesson places and tests on her device…');
+        try { await updateDoc(doc(db, 'roles', uid), { reset: Date.now() }); device = ` Lesson places, revision ticks and tests kept on ${name}'s device clear the next time the site opens there.`; }
+        catch (e) {
+          const code = (e as { code?: string }).code ?? '';
+          device = code === 'not-found' ? '' : code === 'permission-denied'
+            ? ' Lesson places and tests kept on her device were not cleared: publish the latest Firestore rules, then press Reset progress again.'
+            : ` Lesson places and tests kept on her device were not cleared: ${(e as Error).message}. Press Reset progress again to retry.`;
+        }
+      }
       onDone();
       const who = self ? 'your account' : name;
-      setMsg(n ? `Reset done. Deleted ${n} saved item${n === 1 ? '' : 's'} for ${who}${self ? ', and cleared lesson places and revision ticks in this browser' : ''}.` : `Nothing saved to delete for ${who}${self ? '. Lesson places and revision ticks in this browser are cleared' : ''}.`);
+      setMsg((n ? `Reset done. Deleted ${n} saved item${n === 1 ? '' : 's'} for ${who}${self ? ', and cleared lesson places, revision ticks and tests in this browser' : ''}.` : `Nothing saved to delete for ${who}${self ? '. Lesson places, revision ticks and tests in this browser are cleared' : ''}.`) + device);
     } catch (e) {
       setMsg(`Reset stopped part way: ${(e as Error).message}. Try again to delete the rest.`);
     } finally { setBusy(false); }
@@ -497,7 +511,7 @@ function ResetProgress({ uid, name, self = false, onDone }: { uid: string; name:
       <h3>{self ? 'Reset your own progress' : 'Reset progress'}</h3>
       <p className="muted small">{self
         ? 'Deletes your own test work: saved answers, scores, answer photos and paper marks, plus lesson places and revision ticks in this browser. Students are not touched. This can\'t be undone.'
-        : <>Deletes all of {name}&apos;s saved answers, scores, answer photos and paper marks. Access settings stay as they are. This can&apos;t be undone.</>}</p>
+        : <>Deletes all of {name}&apos;s saved answers, scores, answer photos and paper marks, and clears lesson places, revision ticks and tests kept on her device the next time she opens the site. Access settings stay as they are. This can&apos;t be undone.</>}</p>
       {!ask
         ? <button className="small" disabled={busy} onClick={() => { setAsk(true); setMsg(''); }}>{busy ? 'Resetting…' : 'Reset progress'}</button>
         : <span className="reset-ask">

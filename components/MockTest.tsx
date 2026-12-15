@@ -21,8 +21,8 @@ export default function MockTest({ subject, name, chapters }: { subject: string;
 }
 
 function Mock({ subject, chapters }: { subject: string; chapters: Ch[] }) {
-  const { loaded, run } = useRun(subject, slot);
   const counts = useAttempts(subject);
+  const { loaded, run } = useRun(subject, slot, counts ? counts[refKey('mock', 'mock')] ?? 0 : null);
   const progress = useProgress();
   const { data: list, error } = useChapters(subject, chapters.map((c) => c.id));
   const [chosen, setChosen] = useState<string[]>(chapters.map((c) => c.id));

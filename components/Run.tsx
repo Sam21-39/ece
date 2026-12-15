@@ -16,10 +16,19 @@ import { avg, fmtTime, PASS, updateLocal, useLocal, type RunState } from '@/lib/
 export type Slot = { kind: 'test' | 'daily' | 'mock'; ref: string; chapter: string };
 const keyOf = (subject: string, s: Slot) => `${subject}|${s.ref}`;
 
-export function useRun(subject: string, slot: Slot) {
+// tries = how many attempts at this test Firestore holds (null while loading). A run kept in this
+// browser that Firestore no longer knows about (the admin reset her progress) is dropped, so an old
+// result or an old attempt number never shows after a reset.
+export function useRun(subject: string, slot: Slot, tries?: number | null) {
   const l = useLocal();
-  return { loaded: !!l, run: l?.runs[keyOf(subject, slot)] };
+  const key = keyOf(subject, slot);
+  const run = l?.runs[key];
+  const gone = !!run && tries != null && isStale(run, tries);
+  useEffect(() => { if (gone) updateLocal((x) => { delete x.runs[key]; }); }, [gone, key]);
+  return { loaded: !!l, run: gone ? undefined : run };
 }
+// A sent run is attempt n, so Firestore holds at least n. An open one is attempt n, so it holds n - 1.
+const isStale = (r: RunState, tries: number) => (r.finished && r.sent ? tries < (r.n ?? 1) : tries < (r.n ?? 1) - 1);
 // n = which attempt this is (1 = first try, 2+ = redo), shown on the run.
 export function startRun(subject: string, slot: Slot, ids: string[], n: number, limit?: number) {
   updateLocal((l) => { l.runs[keyOf(subject, slot)] = { ids, index: 0, r: {}, results: {}, seconds: 0, finished: false, n, ...(limit ? { limit } : {}) }; });

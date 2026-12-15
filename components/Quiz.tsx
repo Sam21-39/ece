@@ -4,6 +4,7 @@ import { isWrittenPart, LEVELS, type Answer, type AnyQuestion, type AnswerPart, 
 import { preview, unreadable } from '@/lib/check';
 import { partMarks, type Resp } from '@/lib/grade';
 import Tex from './Tex';
+import { keepClear, underTopBars } from '@/lib/clear';
 import Icon from './Icon';
 
 // "min^-1" or "S cm^2 mol^-1" as TeX with raised powers.
@@ -129,6 +130,20 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   useEffect(() => { if (!done) draftRef.current?.(response()); }, [pick, vals]); // eslint-disable-line react-hooks/exhaustive-deps
   const checkRef = useRef(check);
   checkRef.current = check;
+  // On a phone the Check button can sit under the Back/Next bar: bring it up once she picks an answer,
+  // and bring the verdict into view once she checks.
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (pick !== null && !done) keepClear(btn.current); }, [pick]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (status === 'saved' && !prior) requestAnimationFrame(() => keepClear(card.current?.querySelector('.verdict'))); }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A focused answer box stays clear of the bars too (long answers with several parts).
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    const f = (e: FocusEvent) => { const t = e.target as HTMLElement; if (['INPUT', 'TEXTAREA'].includes(t.tagName)) setTimeout(() => keepClear(t), 250); };
+    el.addEventListener('focusin', f);
+    return () => el.removeEventListener('focusin', f);
+  }, []);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -145,7 +160,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   // Animate only a fresh check, not when looking back at an answered question.
   const fresh = !prior && score !== undefined;
   return (
-    <div className={'qcard' + (fresh ? (score === 1 ? ' good' : score === 0 ? ' shake' : '') : '')}>
+    <div ref={card} className={'qcard' + (fresh ? (score === 1 ? ' good' : score === 0 ? ' shake' : '') : '')}>
       <div className="qtype">
         {q.type === 'mcq' ? 'Multiple choice' : q.type === 'short' ? 'Short answer' : 'Long answer'}
         <span className={'lvl ' + q.level}>{LEVELS.find((l) => l.key === q.level)?.label}</span>
@@ -199,7 +214,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
           <ExprInput a={p as { unit?: string; text?: true }} autoFocus={i === 0 && !done} disabled={done} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
         </div>
       ))}
-      {!done && <button className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
+      {!done && <button ref={btn} className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
       {marked && selfMark && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
       {hint && !done && <p className="error small" role="alert">{hint}</p>}
       {status === 'saving' && <p className="muted small" role="status">Saving…</p>}
@@ -254,7 +269,7 @@ export default function Quiz({ questions, answers, checks, priors, scores, tries
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     const el = box.current;
-    if (el && el.getBoundingClientRect().top < 120) el.scrollIntoView({ block: 'start' });
+    if (underTopBars(el)) keepClear(el, 'start');
   }, [index]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {

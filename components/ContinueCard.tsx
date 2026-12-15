@@ -4,7 +4,7 @@ import type { ChapterSummary } from '@/content/types';
 import { useAuth } from '@/lib/auth';
 import { doneCount, useOutlines, useProgress, type Progress } from '@/lib/data';
 import { firebaseReady } from '@/lib/firebase';
-import { dailyStreak, today, useLocal } from '@/lib/store';
+import { dailyStreak, dayOf, today, useLocal } from '@/lib/store';
 import Icon, { Ring } from './Icon';
 
 type Sub = { id: string; name: string; icon: string; href: string; chapters: { id: string; title: string }[] };
@@ -88,14 +88,15 @@ export function ProgressStrip({ subjects }: { subjects: Sub[] }) {
     <ul className="progress-strip" aria-label="Your progress">
       <li><span className="ps-icon ok"><Icon name="layers" /></span><b>{t.done}<small>/{chapters}</small></b><span>chapters done</span></li>
       <li><span className="ps-icon"><Icon name="target" /></span><b>{t.answered}</b><span>questions answered</span></li>
-      <li><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>daily test streak</span></li>
+      <li><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>days in a row</span></li>
       <li className="ps-link"><Link href="/dashboard"><Icon name="chart" size={18} /> See charts <Icon name="arrow-right" size={16} /></Link></li>
     </ul>
   );
 }
 
 export function totals(progress: Progress, ids: string[], outlines: Record<string, ChapterSummary[]>) {
-  const days = new Set(ids.flatMap((id) => (progress[id]?.runs ?? []).filter((r) => r.kind === 'daily').map((r) => r.ref.slice(6))));
+  // Days in a row with anything saved: practice, revision answers, exam sets or tests.
+  const days = new Set(ids.flatMap((id) => (progress[id]?.acts ?? []).map(dayOf)));
   return {
     done: ids.reduce((a, id) => a + doneCount(progress[id], outlines[id]), 0),
     answered: ids.reduce((a, id) => a + Object.keys(progress[id]?.q ?? {}).length, 0),

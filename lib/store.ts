@@ -14,6 +14,7 @@ type Local = {
   cards: Record<string, Record<number, 1 | 0>>; // chapter key -> card index -> 1 known, 0 again
   runs: Record<string, RunState>; // 'sem-1/maths|test:integrals' | '...|daily:2026-12-14' | '...|mock'
   last?: { subject: string; chapter: string };
+  resets?: Record<string, number>; // uid -> the admin reset already applied in this browser
 };
 
 const KEY = 'ece-local-v2';
@@ -36,6 +37,19 @@ export function updateLocal(fn: (l: Local) => void) {
   listeners.forEach((f) => f());
 }
 
+// Clears what this browser keeps about her work: lesson places, revision ticks, test runs, last chapter.
+export function clearLocal() {
+  updateLocal((l) => { l.pos = {}; l.reached = {}; l.cards = {}; l.runs = {}; delete l.last; });
+}
+// The admin reset her progress at time `at` (roles/{uid}.reset). Clear this browser's copy once per reset.
+// Returns true when it cleared something.
+export function applyReset(uid: string, at: number | undefined): boolean {
+  if (!at || typeof window === 'undefined') return false;
+  if ((loadLocal().resets?.[uid] ?? 0) >= at) return false;
+  updateLocal((l) => { l.pos = {}; l.reached = {}; l.cards = {}; l.runs = {}; delete l.last; l.resets = { ...l.resets, [uid]: at }; });
+  return true;
+}
+
 // null until mounted, so static HTML and the first client render match.
 export function useLocal(): Local | null {
   const [v, setV] = useState<Local | null>(null);
@@ -54,7 +68,7 @@ export const PASS = 0.7;
 export const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 export const today = () => new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd, local time
 export const dayOf = (ms: number) => new Date(ms).toLocaleDateString('en-CA');
-// Days in a row with a daily test, counting back from today, or from yesterday while today's is still to do.
+// Days in a row in the set, counting back from today, or from yesterday while today is still to come.
 export function dailyStreak(days: Set<string>) {
   const d = new Date();
   if (!days.has(d.toLocaleDateString('en-CA'))) d.setDate(d.getDate() - 1);
