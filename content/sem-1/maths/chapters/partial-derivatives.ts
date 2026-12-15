@@ -131,7 +131,7 @@ const chapter: Chapter = {
             fns: ['sqrt(k - x^2)'],
             xRange: [-3.5, 3.5],
             yRange: [-1, 3.5],
-            slider: { label: 'k in x^2 + y^2 = k', min: 2, max: 9, step: 0.5, value: 4 },
+            slider: { label: 'k in x^2 + y^2 = k', sym: String.raw`k`, min: 2, max: 9, step: 0.5, value: 4 },
             tangentAt: 1,
             caption: String.raw`Upper half of the circle $x^2 + y^2 = k$. Tangent at $x = 1$ has slope $-x/y$.`,
           },

@@ -9,7 +9,8 @@ export type Graph =
       fns: string[];
       xRange: [number, number];
       yRange: [number, number];
-      slider?: { label: string; min: number; max: number; step: number; value: number };
+      // sym: the slider's value as TeX in the legend (e.g. \phi, R_{th}) when the label is not one letter.
+      slider?: { label: string; sym?: string; min: number; max: number; step: number; value: number };
       // Shade area under fns[0] between a and b. Either bound may be the string "k" to follow the slider.
       shade?: { a: number | 'k'; b: number | 'k' };
       // Draw tangent to fns[0] at x = at (or "k").

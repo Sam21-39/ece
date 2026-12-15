@@ -96,7 +96,7 @@ function Plot({ g }: { g: Extract<G, { kind: 'plot' }> }) {
       </div>
       {g.slider && (
         <label className="slider">
-          {g.slider.label} = <b>{k.toFixed(2)}</b>
+          {g.slider.label} = <b>{stepText(k, g.slider.step)}</b>
           <input type="range" min={g.slider.min} max={g.slider.max} step={g.slider.step} value={k} onChange={(e) => setK(+e.target.value)} />
         </label>
       )}
@@ -104,11 +104,18 @@ function Plot({ g }: { g: Extract<G, { kind: 'plot' }> }) {
   );
 }
 
+// A slider value with as many decimals as its step has (2, 0.5, 0.05).
+function stepText(v: number, step: number) {
+  const d = (String(step).split('.')[1] ?? '').length;
+  return v.toFixed(d);
+}
+
 // The curve's legend as maths: "y = x^2", with k written as the slider's own letter (n, t, ...).
 function legendTex(g: Extract<G, { kind: 'plot' }>, i: number, f: string) {
   if (g.legend?.[i]) return g.legend[i];
-  const sym = g.slider && /^[A-Za-z]$/.test(g.slider.label) ? g.slider.label : 'k';
-  return `y = ${preview(f.replace(/\bk\b/g, sym)) ?? f}`;
+  const sym = g.slider?.sym ?? (g.slider && /^[A-Za-z]$/.test(g.slider.label) ? g.slider.label : 'k');
+  const p = preview(f.replace(/\bk\b/g, 'kSLIDER'));
+  return `y = ${p ? p.replace(/kSLIDER/g, `{${sym}}`) : f}`;
 }
 
 // Simpson's rule, signed (counts area below the axis as negative, like the integral does).
