@@ -105,7 +105,7 @@ export function DashboardBody({ subjects, uid }: { subjects: Sub[]; uid?: string
             {graded.length ? <ScoreLine entries={graded} /> : <ChartEmpty text={entries.length ? 'Tests are waiting for marking.' : 'Finish a daily, chapter or mock test to start this chart.'} />}
           </section>
           <section className="chart-card">
-            <h2><Icon name="target" size={18} /> Accuracy by level <span className="muted small">practice, first tries</span></h2>
+            <h2><Icon name="target" size={18} /> Accuracy by level <span className="muted small">practice, first tries, {ids.length > 1 ? `all ${ids.length} subjects` : 'this subject'}</span></h2>
             <LevelChart stats={levelStats(levels, first)} />
           </section>
         </div>
@@ -249,11 +249,20 @@ function redoStats(st?: SubjectStats) {
   return { first: first.length ? avg(first) : null, latest: latest.length ? avg(latest) : null, redos };
 }
 
+// Exam set answers in a subject: how many, their average mark (latest try), and how many wait for marking.
+function examStats(st?: SubjectStats) {
+  const qs = Object.values(st?.exam ?? {});
+  const marked = qs.filter((q) => q.latest !== null).map((q) => q.latest!);
+  return { answered: qs.length, avg: marked.length ? avg(marked) : null, waiting: qs.length - marked.length };
+}
+
 function SubjectBlock({ s, st, chapters }: { s: Sub; st?: SubjectStats; chapters: ChapterSummary[] }) {
   const first = Object.assign({}, ...chapters.map((c) => chapterStats(st, c).first)) as Record<string, number>;
   const levels = Object.assign({}, ...chapters.map((c) => c.levels));
   const done = doneCount(st, chapters);
   const rs = redoStats(st);
+  const ex = examStats(st);
+  const examTotal = chapters.reduce((a, c) => a + (c.exam ?? 0), 0);
   const recent = (st?.runs ?? []).slice(-6).reverse();
   const label = (r: RunEntry) => (r.kind === 'daily' ? `Daily test ${r.ref.slice(6)}` : r.kind === 'mock' ? 'Mock test' : `Test: ${s.chapters.find((c) => c.id === r.chapter)?.title ?? r.chapter}`);
   const pct = (x: number | null) => (x === null ? '–' : `${Math.round(x * 100)}%`);
@@ -270,6 +279,7 @@ function SubjectBlock({ s, st, chapters }: { s: Sub; st?: SubjectStats; chapters
           <div className="stat-grid">
             <div className="stat stat-levels"><span className="stat-head">Practice by level (first tries)</span><LevelBars stats={levelStats(levels, first)} /></div>
             <div className="stat"><b>{pct(rs.first)}<span> first try</span></b><span>latest {pct(rs.latest)} · {rs.redos} redo{rs.redos === 1 ? '' : 's'}</span></div>
+            {ex.answered > 0 && <div className="stat"><b>{pct(ex.avg)}<span> exam sets</span></b><span>{ex.answered} of {examTotal} answered{ex.waiting ? ` · ${ex.waiting} waiting for marking` : ''}</span></div>}
           </div>
           {recent.length > 0 && (
             <table className="history">
