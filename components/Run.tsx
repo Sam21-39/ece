@@ -43,7 +43,8 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
   const { user, canSeeAnswers: answers } = useAuth();
   const { run } = useRun(subject, slot);
   const key = keyOf(subject, slot);
-  const [paused, setPaused] = useState(false);
+  // Pause is kept with the run, so a reload doesn't start the clock again.
+  const paused = !!run?.paused;
   const [secs, setSecs] = useState<number | null>(null);
   const [sendErr, setSendErr] = useState('');
   const secsRef = useRef(0);
@@ -132,7 +133,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         </span>
         {!run.finished && (
           <span className="run-actions">
-            <button className="small" onClick={() => { setPaused(!paused); saveRef.current(); }}><Icon name={paused ? 'play' : 'pause'} size={16} />{paused ? 'Resume' : 'Pause'}</button>
+            <button className="small" onClick={() => saveRef.current((r) => { r.paused = !r.paused; })}><Icon name={paused ? 'play' : 'pause'} size={16} />{paused ? 'Resume' : 'Pause'}</button>
             <button className="small" onClick={() => { if (confirm(answers ? 'Finish now? Questions you have not answered count as wrong.' : 'Finish now and send your answers?')) saveRef.current(finishAll); }}>Finish</button>
           </span>
         )}

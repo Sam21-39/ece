@@ -219,14 +219,29 @@ export async function recordAttempt(
   };
   if (mark) { const m = results.get(uid); if (m) results.set(uid, { ...m, [tmp]: mark }); }
   bump();
+  const fields = { subject: row.subject, chapter: row.chapter, kind: row.kind, ref: row.ref, n: row.n, redo: row.redo, at: row.at, data: row.data };
+  const { db } = await fb();
+  const { collection, doc, setDoc, writeBatch } = await fs();
+  const ref = doc(collection(db, 'attempts', uid, 'log'));
+  let marked = false;
   try {
-    const { db } = await fb();
-    const { addDoc, collection } = await fs();
-    const saved = await addDoc(collection(db, 'attempts', uid, 'log'), {
-      subject: row.subject, chapter: row.chapter, kind: row.kind, ref: row.ref, n: row.n, redo: row.redo, at: row.at, data: row.data,
-    });
-    row.id = saved.id;
-    local(tmp, saved.id);
+    if (mark) {
+      // The answer and its auto mark are written together, so leaving the page mid-save
+      // can't keep the answer and lose the mark (it would then show as waiting for marking).
+      try {
+        const b = writeBatch(db);
+        b.set(ref, fields);
+        b.set(doc(db, 'results', uid, 'log', ref.id), mark);
+        await b.commit();
+        marked = true;
+      } catch (e) {
+        // The mark may be refused (e.g. "Show answers" just turned off); still save the answer.
+        console.warn('answer and mark not saved together', e);
+        await setDoc(ref, fields);
+      }
+    } else await setDoc(ref, fields);
+    row.id = ref.id;
+    if (marked) local(tmp, ref.id); else local(tmp);
     attempts.set(uid, [...(attempts.get(uid) ?? [])]);
     bump();
   } catch (e) {
@@ -234,14 +249,6 @@ export async function recordAttempt(
     local(tmp);
     bump();
     throw e;
-  }
-  if (result) {
-    // The answer is saved; if the mark can't be, the admin can still mark it later.
-    await saveResult(uid, row.id, mark!).catch((e) => {
-      console.warn('mark not saved', e);
-      local(row.id); // not saved, so show it as waiting for marking, as the admin will see it
-      bump();
-    });
   }
   return row;
 }

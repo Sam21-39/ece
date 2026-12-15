@@ -40,6 +40,15 @@ const chapter: Chapter = {
         },
         {
           text: String.raw`Rules of indices (powers): $$a^m \cdot a^n = a^{m+n}, \quad \frac{a^m}{a^n} = a^{m-n}, \quad (a^m)^n = a^{mn}$$ Example: $2^3 \cdot 2^4 = 2^{3+4} = 2^7$.`,
+          graph: {
+            kind: 'plot',
+            fns: ['k^x'],
+            xRange: [-3, 4],
+            yRange: [-1, 16],
+            slider: { label: 'a', min: 0.5, max: 3, step: 0.5, value: 2 },
+            points: [{ x: 0, y: 1, label: '(0, 1)' }],
+            caption: String.raw`$a^x$: each step of 1 to the right multiplies by $a$, which is why $a^m \cdot a^n = a^{m+n}$. Every curve passes through $(0, 1)$ because $a^0 = 1$.`,
+          },
         },
         {
           text: String.raw`Special powers: $a^0 = 1$, $a^{-n} = \dfrac{1}{a^n}$, $a^{1/n} = \sqrt[n]{a}$. Example: $8^{2/3} = (8^{1/3})^2 = 2^2 = 4$.`,

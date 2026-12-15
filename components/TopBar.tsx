@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { firebaseReady } from '@/lib/firebase';
 import Icon from './Icon';
@@ -36,6 +36,18 @@ function AuthError({ msg }: { msg: string }) {
 function Account() {
   const { ready, user, access, signIn, signOut, error } = useAuth();
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const wrap = useRef<HTMLDivElement>(null);
+  // Close on a tap outside the menu, on Escape and when the page changes.
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const tap = (e: PointerEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', tap);
+    window.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', tap); window.removeEventListener('keydown', key); };
+  }, [open]);
   if (!firebaseReady) return null;
   if (!ready) return <span className="muted small">…</span>;
   if (!user) return (
@@ -45,7 +57,7 @@ function Account() {
     </>
   );
   return (
-    <div className="menu-wrap">
+    <div className="menu-wrap" ref={wrap}>
       <button className="avatar" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account">
         {user.photoURL ? <img src={user.photoURL} alt="" width={30} height={30} referrerPolicy="no-referrer" /> : (user.displayName ?? '?')[0]}
       </button>
