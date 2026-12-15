@@ -44,11 +44,12 @@ function Daily({ subject, base, chapters }: { subject: string; base: string; cha
   const again = `Redo today's test (attempt ${tries + 1})`;
 
   if (!ready.length) {
-    // The chapter closest to unlocking it, and how many more answers that needs.
+    // The chapter closest to unlocking it, and how many more answers that needs. A chapter she
+    // has already started comes first, so the hint points to where she is working, not a shorter chapter.
     const near = list.map((c) => {
       const answered = c.questions.filter((q) => counts[refKey('q', q.id)]).length;
-      return { id: c.id, title: chapters.find((x) => x.id === c.id)?.title ?? c.title, left: Math.max(1, Math.ceil(c.questions.length / 2) - answered) };
-    }).sort((a, b) => a.left - b.left)[0];
+      return { id: c.id, title: chapters.find((x) => x.id === c.id)?.title ?? c.title, answered, left: Math.max(1, Math.ceil(c.questions.length / 2) - answered) };
+    }).sort((a, b) => Number(b.answered > 0) - Number(a.answered > 0) || a.left - b.left)[0];
     return (
       <div className="intro-card start-card">
         <span className="start-icon"><Icon name="lock" size={26} /></span>
@@ -63,7 +64,7 @@ function Daily({ subject, base, chapters }: { subject: string; base: string; cha
       <span className="start-icon"><Icon name="calendar" size={26} /></span>
       <p><b>{date}</b> · 12 questions from {ready.map((c) => c.title).join(', ')}.</p>
       <p>5 multiple choice, 5 short answer and 2 long answer, a fresh set every day. There is no time limit; the clock just shows how long you took. You can pause, and your place is saved.</p>
-      {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak} days of daily tests in a row · keep it going today</p>}
+      {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak} {streak === 1 ? 'day' : 'days'} of daily tests in a row · keep it going today</p>}
       <button className="primary" onClick={begin}><Icon name={tries ? 'refresh' : 'play'} size={16} /> {tries ? again : "Start today's test"}</button>
     </div>
   );

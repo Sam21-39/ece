@@ -23,13 +23,13 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { 
           autoFocus={autoFocus}
           disabled={disabled}
           spellCheck={false}
-          placeholder={a.text ? 'type your answer' : a.unit ? 'type the number' : 'type your answer (^ for powers, / to divide)'}
+          placeholder={a.text || !a.unit ? 'Type your answer' : 'Type the number'}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnter(); } }}
         />
         {a.unit && <span className="unit">{a.unit.includes('^') ? <Tex className="inline" text={unitTex(a.unit)} /> : a.unit}</span>}
       </div>
-      {!a.text && <div className="expr-preview">{value ? (p ? <Tex text={`$${p}$`} /> : <span className="muted">keep typing…</span>) : null}</div>}
+      {!a.text && <div className="expr-preview">{value ? (p ? <Tex text={`$${p}$`} /> : <span className="muted">keep typing…</span>) : !a.unit ? <span className="muted small">Use ^ for powers and / to divide, like x^2/3.</span> : null}</div>}
     </div>
   );
 }
@@ -245,12 +245,21 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
 // Runs a list of questions one at a time. Space / Right arrow moves on after answering.
 // priors: answers already given (locked). scores: known marks, for the dots. tries: earlier attempts
 // (practice only: shows the Redo badge and attempt number).
-export default function Quiz({ questions, answers, checks, priors, scores, tries, onResult, onMarks, onDraft, onRedo, index, setIndex }: {
+// A question's dot: green or amber by its first try; a wrong first try fixed by a right redo gets a green ring.
+function dotClass(latest: number | undefined, first: number | undefined, current: boolean, saved: boolean) {
+  const shown = first ?? latest;
+  return ['dot', current && 'current', shown === 1 && 'right', shown !== undefined && shown < 1 && 'wrong',
+    first !== undefined && first < 1 && latest === 1 && 'redone', shown === undefined && saved && 'saved'].filter(Boolean).join(' ');
+}
+
+export default function Quiz({ questions, answers, checks, priors, scores, firsts, tries, onResult, onMarks, onDraft, onRedo, index, setIndex }: {
   questions: AnyQuestion[];
   answers: boolean;
   checks?: ChapterKeys | null; // practice with "Right or wrong" on
   priors: Record<string, Prior>;
   scores: Record<string, number>;
+  // First-try marks, where known: a dot keeps its first-try colour, and a later right redo adds a green ring.
+  firsts?: Record<string, number>;
   tries?: Record<string, number>;
   onResult: (id: string, r: Resp, score?: number, pending?: boolean) => Promise<unknown> | void;
   onMarks?: (id: string, score: number) => Promise<unknown> | void; // self-marks saved on the try already sent
@@ -286,8 +295,8 @@ export default function Quiz({ questions, answers, checks, priors, scores, tries
     <div className="quiz" ref={box}>
       <div className="dots">
         {questions.map((x, i) => (
-          <button key={x.id} title={`Question ${i + 1}`} aria-label={`Question ${i + 1}`} onClick={() => setIndex(i)}
-            className={['dot', i === index && 'current', scores[x.id] === 1 && 'right', scores[x.id] !== undefined && scores[x.id] < 1 && 'wrong', scores[x.id] === undefined && (priors[x.id] || tries?.[x.id]) && 'saved'].filter(Boolean).join(' ')} />
+          <button key={x.id} title={`Question ${i + 1}${firsts?.[x.id] !== undefined && firsts[x.id] < 1 && scores[x.id] === 1 ? ', wrong first try, right on redo' : ''}`} aria-label={`Question ${i + 1}`} onClick={() => setIndex(i)}
+            className={dotClass(scores[x.id], firsts?.[x.id], i === index, !!(priors[x.id] || tries?.[x.id]))} />
         ))}
       </div>
       <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>

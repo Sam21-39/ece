@@ -120,6 +120,17 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live, run?.limit]);
 
+  // The timer bar stays on screen; the question dots stick just under it, so it never covers them.
+  const runRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = runRef.current, bar = box?.querySelector<HTMLElement>('.run-bar');
+    if (!box || !bar) return;
+    const set = () => box.style.setProperty('--runbar', `${bar.offsetHeight}px`);
+    set();
+    const o = new ResizeObserver(set);
+    o.observe(bar);
+    return () => o.disconnect();
+  }, [!!run]);
   if (!run) return null;
   const qs = run.ids.map((id) => pool.get(id)).filter(Boolean) as AnyQuestion[];
   const s = secs ?? run.seconds;
@@ -130,7 +141,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
   const label = run.n && run.n > 1 ? `Redo · attempt ${run.n}` : '';
 
   return (
-    <div className="run">
+    <div className="run" ref={runRef}>
       <div className="run-bar">
         <span className={'timer' + (left !== null && left < 120 && !run.finished ? ' low' : '')} role="timer">
           <Icon name="timer" size={18} /> {run.finished ? fmtTime(run.seconds) : left !== null ? `${fmtTime(left)} left` : fmtTime(s)}

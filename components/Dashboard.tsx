@@ -85,7 +85,7 @@ export function DashboardBody({ subjects, uid }: { subjects: Sub[]; uid?: string
       <div className="dash-tiles">
         <div className="tile"><span className="ps-icon ok"><Icon name="layers" /></span><b>{t.done}<small>/{total}</small></b><span>chapters done</span></div>
         <div className="tile"><span className="ps-icon"><Icon name="target" /></span><b>{t.answered}</b><span>questions answered</span></div>
-        <div className="tile"><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>days in a row studying</span></div>
+        <div className="tile"><span className={'ps-icon warm' + (t.streak ? ' lit' : '')}><Icon name="flame" /></span><b>{t.streak}<small> {t.streak === 1 ? 'day' : 'days'}</small></b><span>in a row studying</span></div>
         <div className="tile"><span className="ps-icon gold"><Icon name="trophy" /></span><b>{entries.length}</b><span>tests finished{graded.length ? `, ${graded.filter((e) => e.score >= PASS).length} passed` : ''}</span></div>
       </div>
       {!Object.keys(progress).length ? (
