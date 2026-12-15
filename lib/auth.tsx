@@ -6,6 +6,7 @@
 //   feedback = "Right or wrong": practice says whether her answer is right, with no answers or solutions
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { fb, firebaseReady, fs, type User } from './firebase';
+import { applyReset } from './store';
 
 export type Access = 'none' | 'student' | 'admin';
 type AuthState = {
@@ -48,7 +49,7 @@ function friendly(e: unknown): string {
   }
 }
 
-type Roles = { access: Access; answers: boolean; feedback: boolean; progress: boolean };
+type Roles = { access: Access; answers: boolean; feedback: boolean; progress: boolean; reset?: number };
 const NONE: Roles = { access: 'none', answers: false, feedback: false, progress: false };
 const ADMIN: Roles = { access: 'admin', answers: true, feedback: true, progress: true };
 
@@ -60,7 +61,8 @@ async function readRoles(uid: string, admin: boolean): Promise<Roles> {
   if (!r.exists()) return NONE;
   const x = r.data();
   if (x.role === 'admin') return ADMIN;
-  return { access: x.role === 'student' ? 'student' : 'none', answers: x.answers === true, feedback: x.feedback === true, progress: x.progress === true };
+  const reset = typeof x.reset === 'number' ? x.reset : undefined;
+  return { access: x.role === 'student' ? 'student' : 'none', answers: x.answers === true, feedback: x.feedback === true, progress: x.progress === true, reset };
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -84,7 +86,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try { await getDoc(doc(db, 'adminProbe', 'check')); yes = true; } catch { /* permission denied: not an admin */ }
         admin.current = { uid: u.uid, yes };
       }
-      setRoles(await readRoles(u.uid, admin.current.yes));
+      const r = await readRoles(u.uid, admin.current.yes);
+      applyReset(u.uid, r.reset); // the admin reset her progress: clear what this browser keeps too
+      setRoles(r);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -108,7 +112,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // The admin may flip a switch while the site is open: read it again when the tab comes back.
   useEffect(() => {
     if (!user) return;
-    const again = () => { readRoles(user.uid, admin.current?.yes ?? false).then(setRoles).catch(() => {}); };
+    const again = () => {
+      readRoles(user.uid, admin.current?.yes ?? false).then((r) => {
+        // Reset while the site was open: start the page again so nothing old stays in memory.
+        if (applyReset(user.uid, r.reset)) location.reload(); else setRoles(r);
+      }).catch(() => {});
+    };
     window.addEventListener('focus', again);
     return () => window.removeEventListener('focus', again);
   }, [user]);

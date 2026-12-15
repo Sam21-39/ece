@@ -76,6 +76,15 @@ table { border-collapse: collapse; width: 100%; }
 .tex .li-dot { flex: none; color: var(--accent); font-weight: 700; }
 .tex .li-text { flex: 1; min-width: 0; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+/* Display maths set in display style but allowed to break after = or + (components/Tex.tsx). */
+.katex-display.wrap { display: block; text-align: center; margin: .7em 0; }
+.katex-display.wrap > .katex { display: inline; white-space: normal; text-align: center; }
+.katex-display.wrap .katex-html { white-space: normal; }
+.katex-display.wrap .base { margin: .15em 0; }
+/* Exam-style parts (a), (b), (c): each on its own row with the label hanging to the left. */
+.tex .qpart { display: flex; gap: .45em; margin: .45em 0 0; }
+.tex .qpart-label { flex: none; font-weight: 700; color: var(--ink-2); min-width: 1.7em; }
+.tex .qpart-text { flex: 1; min-width: 0; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 8px; }
 .skip:focus { left: 8px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .09em; font-size: .72rem; font-weight: 700; color: var(--accent); margin: 0; }

@@ -13,7 +13,9 @@ export function texHtml(text: string) {
     .split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$[.,;:!?)]*)/g)
     .map((p) => {
       // A newline inside maths is only a space to TeX; dropping it keeps line breaks to the text.
-      if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2).replace(/\n/g, ' '), { displayMode: true, throwOnError: false });
+      // Display maths is set as inline maths in display style, so a long formula can break after = or +
+      // onto the next line on a phone instead of scrolling sideways.
+      if (p.startsWith('$$')) return `<span class="katex-display wrap">${katex.renderToString('\\displaystyle ' + p.slice(2, -2).replace(/\n/g, ' '), { throwOnError: false })}</span>`;
       const m = /^\$([^$]+?)\$([.,;:!?)]*)$/.exec(p);
       if (m) {
         const k = katex.renderToString(m[1].replace(/\n/g, ' '), { throwOnError: false });
@@ -22,7 +24,18 @@ export function texHtml(text: string) {
       return esc(p);
     })
     .join('');
-  return bullets(html);
+  return parts(bullets(html));
+}
+
+// Lines that start with an exam-style part label, "(a) " to "(h) ", sit on their own row with the
+// label hanging to the left, so each part of a question stands apart.
+function parts(html: string) {
+  if ((html.match(/(^|\n)\([a-h]\) /g) ?? []).length < 2) return html; // needs at least (a) and (b)
+  return html.split('\n').map((line, i, all) => {
+    const m = /^\(([a-h])\) ([\s\S]*)$/.exec(line);
+    if (!m) return line + (i < all.length - 1 && !/^\([a-h]\) /.test(all[i + 1]) ? '\n' : '');
+    return `<span class="qpart"><span class="qpart-label">(${m[1]})</span><span class="qpart-text">${m[2]}</span></span>`;
+  }).join('');
 }
 
 export default function Tex({ text, className }: { text: string; className?: string }) {

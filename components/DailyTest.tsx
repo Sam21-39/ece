@@ -22,8 +22,8 @@ export default function DailyTest({ subject, name, base, chapters }: { subject: 
 function Daily({ subject, base, chapters }: { subject: string; base: string; chapters: Ch[] }) {
   const date = today();
   const slot: Slot = { kind: 'daily', ref: `daily:${date}`, chapter: '' };
-  const { loaded, run } = useRun(subject, slot);
   const counts = useAttempts(subject);
+  const { loaded, run } = useRun(subject, slot, counts ? counts[refKey('daily', slot.ref)] ?? 0 : null);
   const progress = useProgress();
   const { data: list, error } = useChapters(subject, chapters.map((c) => c.id));
   const pool = useMemo(() => new Map((list ?? []).flatMap((c) => c.questions.map((q) => [q.id, q as AnyQuestion] as const))), [list]);
@@ -63,7 +63,7 @@ function Daily({ subject, base, chapters }: { subject: string; base: string; cha
       <span className="start-icon"><Icon name="calendar" size={26} /></span>
       <p><b>{date}</b> · 12 questions from {ready.map((c) => c.title).join(', ')}.</p>
       <p>5 multiple choice, 5 short answer and 2 long answer, a fresh set every day. There is no time limit; the clock just shows how long you took. You can pause, and your place is saved.</p>
-      {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak}-day streak · keep it going today</p>}
+      {streak > 0 && <p className="streak-badge"><Icon name="flame" size={18} /> {streak} days of daily tests in a row · keep it going today</p>}
       <button className="primary" onClick={begin}><Icon name={tries ? 'refresh' : 'play'} size={16} /> {tries ? again : "Start today's test"}</button>
     </div>
   );

@@ -332,8 +332,8 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
 
 function ChapterTest({ subject, ch, stats }: { subject: string; ch: ChapterView; stats?: SubjectStats }) {
   const slot: Slot = { kind: 'test', ref: `test:${ch.id}`, chapter: ch.id };
-  const { loaded, run } = useRun(subject, slot);
   const counts = useAttempts(subject);
+  const { loaded, run } = useRun(subject, slot, counts ? counts[refKey('test', slot.ref)] ?? 0 : null);
   const pool = useMemo(() => new Map(ch.questions.map((q) => [q.id, q])), [ch]);
   if (!loaded || !counts) return <div className="intro-card skeleton" aria-hidden />;
   const tries = counts[refKey('test', slot.ref)] ?? 0;
