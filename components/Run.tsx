@@ -132,7 +132,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         <div className="intro-card start-card">
           <span className="start-icon"><Icon name="check" size={26} /></span>
           <b className="result-title">Test submitted.{label ? ` (${label})` : ''}</b>
-          <p>Sumit will see your answers. Time taken: {fmtTime(run.seconds)}.</p>
+          <p>Your admin will see your answers. Time taken: {fmtTime(run.seconds)}.</p>
           {onAgain && run.sent && <button className="primary" onClick={onAgain}><Icon name="refresh" size={16} />{againLabel ?? 'Try another'}</button>}
         </div>
       )}

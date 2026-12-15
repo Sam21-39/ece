@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { isWrittenPart, LEVELS, type Answer, type AnyQuestion, type AnswerPart, type Question, type WrittenPart } from '@/content/types';
+import { isWrittenPart, LEVELS, type Answer, type AnyQuestion, type AnswerPart, type ChapterKeys, type KeyFields, type Question, type WrittenPart } from '@/content/types';
 import { preview } from '@/lib/check';
 import { partMarks, type Resp } from '@/lib/grade';
 import Tex from './Tex';
@@ -32,17 +32,29 @@ const expected = (a: Answer) => (a.text ? a.answer : `$${preview(a.answer) ?? a.
 const letter = (i: number) => String.fromCharCode(97 + i);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
+// A question rebuilt from its body and its check (right option or accepted answers only), so it can be
+// marked right or wrong. Written parts get an empty model answer and are left for the admin to mark.
+function withCheck(q: AnyQuestion, k: KeyFields): Question {
+  const { parts: kp, ...top } = k;
+  if (q.type !== 'long') return { ...q, ...top } as unknown as Question;
+  return { ...q, ...top, solution: [], parts: q.parts.map((p, i) => (isWrittenPart(p) ? { prompt: p.prompt, model: '', points: [] } : { ...p, ...(kp?.[i] ?? {}) })) } as unknown as Question;
+}
+
 // An answer given earlier (in this run, or earlier in this visit). score only when answers are shown.
 export type Prior = { r: Resp; score?: number; n?: number };
 
 // One question. With answers shown it is checked here and onDone gets the score; without, onDone gets
 // only her answer and the card says it was saved. attempt = which try this is (2+ shows a Redo badge).
-export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo }: {
-  q: AnyQuestion; answers: boolean; prior?: Prior; attempt?: number;
+// check (practice with "Right or wrong" on): says right or wrong, never the answer or the solution.
+export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onDone, onRedo }: {
+  q: AnyQuestion; answers: boolean; check?: KeyFields; prior?: Prior; attempt?: number;
   onDone: (r: Resp, score?: number) => Promise<unknown> | void; onRedo?: () => void;
 }) {
   const [prior] = useState(given); // as it was when the card opened
-  const full = answers && 'solution' in q ? (q as Question) : null;
+  const shown = answers && 'solution' in q ? (q as Question) : null;
+  // full = the question used for marking; shown = the same, with its answers allowed on screen.
+  const full = shown ?? (ck ? withCheck(q, ck) : null);
+  const hideKey = !shown;
   const [pick, setPick] = useState<number | null>(typeof prior?.r === 'number' ? prior.r : null);
   const [vals, setVals] = useState<string[]>(() => (q.type === 'long' ? q.parts.map((_, i) => (Array.isArray(prior?.r) ? prior.r[i] ?? '' : '')) : [typeof prior?.r === 'string' ? prior.r : '']));
   const [res, setRes] = useState<number[] | null>(() => (prior && full ? partMarks(full, prior.r).map((m) => m ?? 0) : null));
@@ -52,6 +64,8 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
   const [err, setErr] = useState('');
   const last = useRef<{ r: Resp; score?: number } | null>(null);
   const written = q.type === 'long' && q.parts.some(isWrittenPart);
+  // Right-or-wrong mode can't self-mark written parts: they are saved for the admin.
+  const selfMark = written && !hideKey;
   const done = res !== null || status !== '';
 
   async function send(r: Resp, score?: number) {
@@ -67,7 +81,7 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
     if (!full) { void send(r); return; }
     const m = partMarks(full, r).map((x) => x ?? 0);
     setRes(m);
-    if (!written) { setSaved(true); void send(r, mean(m)); }
+    if (!selfMark) { setSaved(true); void send(r, written ? undefined : mean(m)); }
   }
   // Written parts: score = ticked points / total, saved once she has marked them.
   function saveMarks() {
@@ -91,7 +105,7 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
   }, [q, done]);
 
   const marked = full !== null && res !== null;
-  const score = marked && saved ? (prior?.score ?? mean(res)) : undefined;
+  const score = marked && saved && !(hideKey && written) ? (prior?.score ?? mean(res)) : undefined;
   // Animate only a fresh check, not when looking back at an answered question.
   const fresh = !prior && score !== undefined;
   return (
@@ -105,7 +119,7 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
       {q.type === 'mcq' && (
         <ol className="choices">
           {q.choices.map((c, i) => {
-            const right = marked && full.type === 'mcq' && i === full.answer;
+            const right = marked && full.type === 'mcq' && i === full.answer && (!hideKey || pick === i);
             const wrong = marked && full.type === 'mcq' && pick === i && i !== full.answer;
             return (
               <li key={i}>
@@ -123,10 +137,11 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
       {q.type === 'long' && q.parts.map((p, i) => isWrittenPart(p) ? (
         <div key={i} className="part written">
           <Tex text={`(${letter(i)}) ` + p.prompt} />
-          <p className="qtype">Written answer{full ? ' (self-marked)' : ''}</p>
+          <p className="qtype">Written answer{shown ? ' (self-marked)' : ''}</p>
           <textarea className="answer-text" rows={4} value={vals[i]} disabled={done} placeholder="Write your answer here, or in your notebook"
             onChange={(e) => setVals(vals.map((x, j) => (j === i ? e.target.value : x)))} />
-          {marked && full.type === 'long' && (
+          {marked && hideKey && <p className="muted small">Your admin will mark this part.</p>}
+          {marked && !hideKey && full.type === 'long' && (
             <>
               <div className="model"><b>Model answer</b><Tex text={(full.parts[i] as WrittenPart).model} /></div>
               <p className="muted">{!saved ? 'Tick each point your answer covers:' : 'Points to cover:'}</p>
@@ -149,21 +164,22 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
         </div>
       ))}
       {!done && <button className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
-      {marked && written && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
+      {marked && selfMark && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
       {status === 'saving' && <p className="muted small" role="status">Saving…</p>}
       {status === 'error' && <p className="error small" role="alert">Not saved: {err} <button className="small" onClick={() => last.current && void send(last.current.r, last.current.score)}>Try again</button></p>}
-      {!full && status === 'saved' && <div className="verdict neutral" role="status"><span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span><b>Saved.</b> Sumit will see your answer.</div>}
+      {(!full || (hideKey && written)) && status === 'saved' && <div className="verdict neutral" role="status"><span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span><b>Saved.</b> {written && full ? 'Typed parts are marked above. The admin will mark the written parts.' : 'The admin will see your answer.'}</div>}
       {score !== undefined && full && (
         <div className={'verdict ' + (score === 1 ? 'right' : score > 0 ? 'partial' : 'wrong')} role="status">
           <span className="verdict-icon" aria-hidden><Icon name={score === 1 ? 'check' : score > 0 ? 'trend' : 'x'} size={18} stroke={3} /></span>
           <b>{score === 1 ? 'Correct!' : score > 0 ? `Partly correct (${Math.round(score * 100)}%)` : 'Not quite.'}</b>
-          {full.type === 'short' && score < 1 && <> Expected: <Tex text={expected(full)} className="inline" /></>}
-          {full.type === 'long' && score < 1 && (
+          {hideKey && score < 1 && <> Have another go with Redo. Your answer is saved for the admin.</>}
+          {!hideKey && full.type === 'short' && score < 1 && <> Expected: <Tex text={expected(full)} className="inline" /></>}
+          {!hideKey && full.type === 'long' && score < 1 && (
             <ul>{full.parts.map((p, i) => <li key={i}>({letter(i)}) {isWrittenPart(p) ? 'see the model answer above' : <Tex text={expected(p as AnswerPart)} className="inline" />}</li>)}</ul>
           )}
         </div>
       )}
-      {marked && (
+      {marked && !hideKey && (
         <details className="solution" open={score !== undefined && score < 1}>
           <summary>Worked solution</summary>
           <ol>{full.solution.map((s, i) => <li key={i}><Tex text={s} /></li>)}</ol>
@@ -177,9 +193,10 @@ export function QuestionCard({ q, answers, prior: given, attempt, onDone, onRedo
 // Runs a list of questions one at a time. Space / Right arrow moves on after answering.
 // priors: answers already given (locked). scores: known marks, for the dots. tries: earlier attempts
 // (practice only: shows the Redo badge and attempt number).
-export default function Quiz({ questions, answers, priors, scores, tries, onResult, onRedo, index, setIndex }: {
+export default function Quiz({ questions, answers, checks, priors, scores, tries, onResult, onRedo, index, setIndex }: {
   questions: AnyQuestion[];
   answers: boolean;
+  checks?: ChapterKeys | null; // practice with "Right or wrong" on
   priors: Record<string, Prior>;
   scores: Record<string, number>;
   tries?: Record<string, number>;
@@ -212,7 +229,7 @@ export default function Quiz({ questions, answers, priors, scores, tries, onResu
         ))}
       </div>
       <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>
-      <QuestionCard key={`${q.id}:${round[q.id] ?? 0}`} q={q} answers={answers} prior={prior}
+      <QuestionCard key={`${q.id}:${round[q.id] ?? 0}`} q={q} answers={answers} check={checks?.[q.id]} prior={prior}
         attempt={tries ? prior?.n ?? (tries[q.id] ?? 0) + 1 : undefined}
         onDone={(r, s) => onResult(q.id, r, s)}
         onRedo={onRedo && (() => { onRedo(q.id); setRound({ ...round, [q.id]: (round[q.id] ?? 0) + 1 }); })} />

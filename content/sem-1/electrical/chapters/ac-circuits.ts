@@ -47,7 +47,7 @@ The mean of $\sin^2$ over a cycle is $\tfrac{1}{2}$ (see the graph: $\sin^2$ swi
         {
           text: String.raw`So
 $$V_{\text{rms}} = \sqrt{V_m^2 \times \tfrac{1}{2}} = \frac{V_m}{\sqrt{2}} = 0.707\,V_m$$
-When we say "mains is $230\ \text{V}$", that is the RMS value. Meters read RMS.`,
+When we say "mains is $230\ \text{V}$", that is the RMS value. AC voltmeters and ammeters are marked (calibrated) in RMS values.`,
         },
         {
           text: String.raw`Peak of the $230\ \text{V}$ mains:
@@ -219,7 +219,7 @@ $$P = VI\cos\phi$$
         },
         {
           text: String.raw`Power factor:
-$$\text{pf} = \cos\phi = \frac{P}{VI} = \frac{R}{|Z|}$$
+$$\text{pf} = \cos\phi = \frac{P}{VI} = \frac{R}{|Z|} \quad (R/|Z| \text{ for a series circuit})$$
 Say "lagging" for inductive loads (motors, fans, tube-light chokes) and "leading" for capacitive loads.`,
         },
         {
@@ -297,7 +297,8 @@ $$\text{BW} = f_2 - f_1 = \frac{f_0}{Q}$$
 Example: $\text{BW} = 159.2/10 = 15.9\ \text{Hz}$. Higher $Q$, narrower band: this is how a radio tunes to one station.`,
         },
         {
-          text: String.raw`Parallel resonance (ideal $L$ in parallel with $C$) happens at the same $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$, but there the impedance is maximum and the line current is minimum. It is used in tuned (tank) circuits of oscillators.`,
+          text: String.raw`Parallel resonance (ideal $L$ in parallel with $C$) happens at the same $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$, but there the impedance is maximum and the line current is minimum. It is used in tuned (tank) circuits of oscillators.
+For a practical coil (resistance $R$ in series with $L$) in parallel with $C$: $f_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{1}{LC} - \dfrac{R^2}{L^2}}$, and the impedance at resonance (the dynamic impedance) is $Z_D = \dfrac{L}{CR}$, purely resistive.`,
         },
       ],
     },

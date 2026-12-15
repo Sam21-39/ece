@@ -46,7 +46,7 @@ Example: $9$ g glucose ($M = 180$ g/mol) in $500$ g water. $n = 9/180 = 0.05$ mo
         {
           text: String.raw`Normality $N$ = gram-equivalents per litre. One mole gives $n$-factor equivalents:
 $$N = \text{Molarity} \times n\text{-factor}$$
-For an acid, $n$-factor = number of $\ce{H+}$ it gives; for a base, number of $\ce{OH-}$ it takes up or gives. $\ce{H2SO4}$ has $n$-factor $2$, so $0.1$ M $\ce{H2SO4}$ is $0.2$ N.`,
+For an acid, $n$-factor = number of $\ce{H+}$ it gives; for a base, number of $\ce{OH-}$ it gives (or $\ce{H+}$ it accepts). $\ce{H2SO4}$ has $n$-factor $2$, so $0.1$ M $\ce{H2SO4}$ is $0.2$ N.`,
         },
         {
           text: String.raw`Dilution: adding water does not change the moles of solute, so

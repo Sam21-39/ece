@@ -81,7 +81,7 @@ function Full({ subject, chapters }: { subject: S; chapters: ChapterSummary[] })
     <>
       <Hero subject={subject} cta={<>
         {next && <Link className="button primary" href={`${subject.base}/${next.id}`}><Icon name={started(next.id) ? 'arrow-right' : 'play'} size={16} />{started(next.id) ? 'Continue' : 'Start'}: {next.title}</Link>}
-        {!canSeeProgress && <p className="muted small hero-note"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
+        {!canSeeProgress && <p className="muted small hero-note"><Icon name="lock" size={13} /> Your progress is saved. The admin can show it to you.</p>}
       </>}>
         {progress && (
           <Ring value={done / Math.max(1, chapters.length)} size={92} stroke={8} tone={done === chapters.length ? 'ok' : 'accent'} label={`${done} of ${chapters.length} chapters done`}>

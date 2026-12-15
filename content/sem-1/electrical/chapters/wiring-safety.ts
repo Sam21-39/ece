@@ -11,7 +11,7 @@ const chapter: Chapter = {
       title: 'Supply, wires and wiring types',
       steps: [
         {
-          text: String.raw`In India, electricity reaches a house as AC (alternating current) at $230\ \text{V}$, $50\ \text{Hz}$, single phase. "$50\ \text{Hz}$" means the voltage changes direction $50$ times forward and $50$ times back every second.`,
+          text: String.raw`In India, electricity reaches a house as AC (alternating current) at $230\ \text{V}$, $50\ \text{Hz}$, single phase. "$50\ \text{Hz}$" means the voltage goes through $50$ complete cycles every second. In each cycle it is positive for half the time and negative for the other half, so the current reverses direction $100$ times a second.`,
         },
         {
           text: String.raw`Where does it come from? Power stations generate at about $11$ to $25\ \text{kV}$. It is stepped up for long-distance transmission, then stepped down in stages. The last step is the pole or plinth distribution transformer, which gives $3$-phase, $4$-wire supply: $400\ \text{V}$ between any two phases and $230\ \text{V}$ between a phase and the neutral.`,
@@ -119,10 +119,10 @@ The RCCB senses this difference with a small transformer and trips.`,
         {
           text: String.raw`Example: phase current $5.030\ \text{A}$, neutral current $5.000\ \text{A}$.
 $$I_{\text{leak}} = 5.030 - 5.000 = 0.030\ \text{A} = 30\ \text{mA}$$
-A $30\ \text{mA}$ RCCB trips (within about $30$–$40$ ms). That is the standard rating for protecting people. $100\ \text{mA}$ or $300\ \text{mA}$ RCCBs are used for protection against fire from leakage.`,
+A $30\ \text{mA}$ RCCB trips. The standard (IS/IEC 61008) allows up to $300$ ms at the rated $30$ mA and $40$ ms at five times it ($150$ mA); real RCCBs usually trip in about $20$–$40$ ms. That is the standard rating for protecting people. $100\ \text{mA}$ or $300\ \text{mA}$ RCCBs are used for protection against fire from leakage.`,
         },
         {
-          text: String.raw`ELCB (earth leakage circuit breaker): the older, voltage-operated type senses the voltage on the earth wire. It is now mostly replaced by the current-operated RCCB, which is why many people still call an RCCB an "ELCB".`,
+          text: String.raw`ELCB (earth leakage circuit breaker): the older, voltage-operated type has a trip coil connected between the metal body of the equipment and a separate earth electrode. If a fault raises the body voltage (above about $50$ V), current flows through the coil and the breaker trips. It cannot sense leakage that goes to earth by any other path. It is now mostly replaced by the current-operated RCCB, which is why many people still call an RCCB an "ELCB".`,
         },
         {
           text: String.raw`Who protects against what:
@@ -186,13 +186,13 @@ This is far above a $16\ \text{A}$ MCB's rating, so the MCB trips quickly and th
 3. Protects against lightning and static charge build-up.`,
         },
         {
-          text: String.raw`Plate earthing: a copper or galvanised iron (GI) plate (about $60\ \text{cm} \times 60\ \text{cm}$) is buried vertically deep in the ground. The pit is filled with alternate layers of charcoal and salt, which keep the soil moist and lower its resistance. A GI wire or strip joins the plate to the earth bus of the house; a pipe from the surface is used to pour water in summer.`,
+          text: String.raw`Plate earthing: a copper or galvanised iron (GI) plate (about $60\ \text{cm} \times 60\ \text{cm}$) is buried vertically at a depth of about $1.5$–$3$ m, in moist soil. The pit is filled with alternate layers of charcoal and salt, which keep the soil moist and lower its resistance. A GI wire or strip joins the plate to the earth bus of the house; a pipe from the surface is used to pour water in summer.`,
         },
         {
           text: String.raw`Pipe earthing: a GI pipe with holes is driven vertically into the ground and surrounded by charcoal and salt. It is cheaper than plate earthing and is the most common type for houses. Water poured down the pipe keeps the surrounding soil moist.`,
         },
         {
-          text: String.raw`The earth electrode's resistance should be as low as possible (a few ohms at most). Dry soil raises it, so earth pits are watered and checked with an earth tester.`,
+          text: String.raw`The earth electrode's resistance should be as low as possible: a few ohms at most (below about $5\ \Omega$ is a common target for houses, lower for substations). Dry soil raises it, so earth pits are watered and checked with an earth tester.`,
         },
         {
           text: String.raw`Safety precautions:
@@ -730,6 +730,27 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       ],
     },
     {
+      type: 'mcq', level: 'easy',
+      id: 'wiring-safety-m16',
+      prompt: String.raw`An air conditioner takes a large current for a moment when its compressor starts. Which MCB type suits its circuit?`,
+      choices: ['Type B (trips at 3–5 times rated current)', 'Type C (trips at 5–10 times rated current)', 'A 30 mA RCCB alone', 'A rewirable fuse of twice the rating'],
+      answer: 1,
+      solution: [String.raw`A Type B MCB may trip on the starting surge, because the surge can exceed 5 times the rated current.`, String.raw`Type C trips magnetically only at 5–10 times rated current, so it rides through the starting current but still clears a short circuit.`],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'wiring-safety-m17',
+      prompt: String.raw`Why has the current-operated RCCB replaced the old voltage-operated ELCB?`,
+      choices: [
+        'The ELCB trips only when the body voltage rises, and misses leakage that returns to earth by another path',
+        'The ELCB cannot carry the normal load current',
+        'The RCCB also protects against overload',
+        'The RCCB also trips on a short circuit between phase and neutral',
+      ],
+      answer: 0,
+      solution: [String.raw`A voltage-operated ELCB has its trip coil between the equipment body and a separate earth electrode. It trips only if a fault current flows through that coil path.`, String.raw`An RCCB compares phase and neutral current, so it sees any leakage to earth, whatever path it takes (for example through a person). Neither device protects against overload; the MCB does that.`],
+    },
+    {
       type: 'long', level: 'hard',
       id: 'wiring-safety-l06',
       prompt: String.raw`A kitchen circuit on $230\ \text{V}$ feeds an induction cooktop ($2\ \text{kW}$), a microwave ($1.2\ \text{kW}$) and a kettle ($1.5\ \text{kW}$), all possibly on together. The DB is $25\ \text{m}$ away and the cable is $4\ \text{mm}^2$ copper ($\rho = 1.72 \times 10^{-8}\ \Omega\,\text{m}$).`,
@@ -787,7 +808,7 @@ As a percentage of $230\ \text{V}$: $\dfrac{4.40}{230} \times 100 = 1.91\%$. Lon
       prompt: String.raw`Explain the working principle of an RCCB (residual current circuit breaker). Why is a $30\ \text{mA}$ RCCB used in houses?`,
       model: String.raw`The phase and neutral wires both pass through a toroidal (ring) core. In a healthy circuit the current going out in the phase equals the current returning in the neutral, so their magnetic fields cancel and the core has no net flux.
 
-If some current leaks to earth (for example through a person or damaged insulation), the neutral current is less than the phase current. The difference (residual current) produces a net flux in the core, which induces a voltage in a sensing (search) coil wound on it. This energises a trip relay that opens both phase and neutral contacts within about $30$–$40\ \text{ms}$.
+If some current leaks to earth (for example through a person or damaged insulation), the neutral current is less than the phase current. The difference (residual current) produces a net flux in the core, which induces a voltage in a sensing (search) coil wound on it. This energises a trip relay that opens both phase and neutral contacts, typically in about $20$–$40\ \text{ms}$ (the standard allows up to $300$ ms at the rated current).
 
 $30\ \text{mA}$ is chosen because currents above roughly $30$–$50\ \text{mA}$ through the body can cause ventricular fibrillation; tripping below this, quickly, protects people. A test button creates an artificial imbalance to check that it works.`,
       points: [String.raw`Phase and neutral pass through a toroidal core`, String.raw`Healthy circuit: equal currents, fluxes cancel`, String.raw`Leakage to earth gives a residual current and net flux`, String.raw`Sensing coil and relay trip both poles quickly`, String.raw`30 mA chosen to stay below the fibrillation level`],

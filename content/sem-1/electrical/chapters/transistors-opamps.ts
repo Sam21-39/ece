@@ -79,10 +79,10 @@ So in CE: $I_C = \beta I_B + (1 + \beta) I_{CBO}$. Example: $\beta = 99$, $I_{CB
 - Output characteristic: $I_C$ against $V_{CB}$ at fixed $I_E$. Nearly flat lines with $I_C \approx \alpha I_E$; $I_C$ is almost independent of $V_{CB}$.`,
         },
         {
-          text: String.raw`Common emitter (the most used). Input between base and emitter, output between collector and emitter. Input characteristic: $I_B$ against $V_{BE}$ at fixed $V_{CE}$. It is a diode curve: almost no current below about 0.5 V, then a steep rise near 0.7 V.`,
+          text: String.raw`Common emitter (the most used). Input between base and emitter, output between collector and emitter. Input characteristic: $I_B$ against $V_{BE}$ at fixed $V_{CE}$. It is a diode curve: almost no current below about 0.6 V (the cut-in voltage for silicon is about 0.5–0.6 V), then a steep rise; in the active region $V_{BE} \approx 0.7$ V.`,
           graph: {
             kind: 'plot',
-            fns: ['1e-6*(e^(x/0.026)-1)'],
+            fns: ['2e-10*(e^(x/0.026)-1)'],
             xRange: [0, 0.8],
             yRange: [0, 100],
             caption: String.raw`CE input characteristic (sketch): base current $I_B$ in µA against $V_{BE}$ in V.`,
@@ -220,7 +220,7 @@ Example: $I_{DSS} = 12$ mA, $V_P = -6$ V gives $g_{m0} = 24/6 = 4$ mS.`,
           text: String.raw`Depletion MOSFET (D-MOSFET): a channel is built in. Negative $V_{GS}$ depletes it (less current), positive $V_{GS}$ enhances it (more current). It follows the same Shockley equation as the JFET but can also work with $V_{GS} > 0$.`,
         },
         {
-          text: String.raw`Enhancement MOSFET (E-MOSFET): no channel at $V_{GS} = 0$, so it is normally OFF. When $V_{GS}$ passes the threshold voltage $V_T$, a channel forms (is induced) under the gate. In saturation:
+          text: String.raw`Enhancement MOSFET (E-MOSFET): no channel at $V_{GS} = 0$, so it is normally OFF. When $V_{GS}$ passes the threshold voltage $V_T$ (also written $V_{GS(th)}$; not the thermal voltage $V_T$ of a diode), a channel forms (is induced) under the gate. In saturation:
 $$I_D = k\,(V_{GS} - V_T)^2 \quad (V_{GS} > V_T)$$
 Example: $k = 0.5$ mA/V², $V_T = 2$ V, $V_{GS} = 5$ V: $I_D = 0.5 \times 3^2 = 4.5$ mA.`,
           graph: {
@@ -233,7 +233,7 @@ Example: $k = 0.5$ mA/V², $V_T = 2$ V, $V_{GS} = 5$ V: $I_D = 0.5 \times 3^2 = 
           },
         },
         {
-          text: String.raw`BJT or FET? FETs have very high input resistance, are voltage controlled, less noisy and take little space on a chip, so almost all digital ICs (microprocessors, memory) are built from MOSFETs (CMOS). BJTs give higher gain for the same size and are faster in some analog uses.`,
+          text: String.raw`BJT or FET? FETs have very high input resistance, are voltage controlled, less noisy and take little space on a chip, so almost all digital ICs (microprocessors, memory) are built from MOSFETs (CMOS). BJTs give higher transconductance (more gain for the same bias current) and can drive larger currents, so they are still used in many analog and power circuits.`,
         },
       ],
     },

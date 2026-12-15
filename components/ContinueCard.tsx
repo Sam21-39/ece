@@ -31,7 +31,7 @@ export default function ContinueCard({ subjects }: { subjects: Sub[] }) {
     <aside className="continue">
       <p className="eyebrow"><Icon name="timer" size={14} /> Almost there</p>
       <b>Your account is waiting for access.</b>
-      <p className="muted">Sumit will let you in. Signed in as {user.email}.</p>
+      <p className="muted">The admin will let you in. Signed in as {user.email}.</p>
       <button onClick={signOut}>Sign out</button>
     </aside>
   );
@@ -48,7 +48,7 @@ export default function ContinueCard({ subjects }: { subjects: Sub[] }) {
         </span>
         <p className="muted">Open the first chapter and press Space (or tap Next) to move through it one step at a time.</p>
         {first && <Link className="button primary" href={`${first.href}/${first.chapters[0]?.id}`}><Icon name="play" size={16} /> Start {first.chapters[0]?.title}</Link>}
-        {!canSeeProgress && <p className="small muted"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
+        {!canSeeProgress && <p className="small muted"><Icon name="lock" size={13} /> Your progress is saved. The admin can show it to you.</p>}
       </aside>
     );
   }
@@ -70,7 +70,7 @@ export default function ContinueCard({ subjects }: { subjects: Sub[] }) {
         <Link className="button primary" href={`${s.href}/${next.id}`}>Continue <Icon name="arrow-right" size={16} /></Link>
         <Link className={'button' + (daily ? ' done' : '')} href={`${s.href}/daily`}><Icon name={daily ? 'check' : 'sun'} size={16} />{daily ? 'Daily test done' : 'Daily test'}</Link>
       </div>
-      {!canSeeProgress && <p className="small muted"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
+      {!canSeeProgress && <p className="small muted"><Icon name="lock" size={13} /> Your progress is saved. The admin can show it to you.</p>}
       {recent.length > 1 && <p className="small muted">Also started: {recent.slice(1).map((x) => <Link key={x.id} href={x.href}>{x.name}</Link>).reduce<React.ReactNode[]>((a, el, i) => (i ? [...a, ', ', el] : [el]), [])}</p>}
     </aside>
   );

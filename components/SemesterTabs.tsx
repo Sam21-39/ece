@@ -28,7 +28,7 @@ export default function SemesterTabs({ semesters }: { semesters: Sem[] }) {
         ))}
       </div>
       <div className="sem-panel" role="tabpanel" key={tab}>
-        {access !== 'none' && !canSeeProgress && s.subjects.length > 0 && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
+        {access !== 'none' && !canSeeProgress && s.subjects.length > 0 && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. The admin can show it to you.</p>}
         {s.subjects.length > 0 && (
           <ul className="subject-grid">
             {s.subjects.map((x) => {

@@ -2,7 +2,8 @@
 // Signed-in user and what they may see. Signed out, the site shows semester, subject and chapter names only.
 // Access comes from Firestore (rules enforce it; this only decides what to show):
 //   admin   = a read of adminProbe/check succeeds (the rules allow it to admins only)
-//   student = roles/{uid} exists; its answers / progress switches are set by the admin
+//   student = roles/{uid} exists; its answers / feedback / progress switches are set by the admin
+//   feedback = "Right or wrong": practice says whether her answer is right, with no answers or solutions
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { fb, firebaseReady, fs, type User } from './firebase';
 
@@ -12,12 +13,13 @@ type AuthState = {
   user: User | null;
   access: Access;
   canSeeAnswers: boolean;
+  canSeeFeedback: boolean; // right or wrong in practice only (true whenever canSeeAnswers is)
   canSeeProgress: boolean;
   error: string;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
 };
-const Ctx = createContext<AuthState>({ ready: false, user: null, access: 'none', canSeeAnswers: false, canSeeProgress: false, error: '', signIn: async () => {}, signOut: async () => {} });
+const Ctx = createContext<AuthState>({ ready: false, user: null, access: 'none', canSeeAnswers: false, canSeeFeedback: false, canSeeProgress: false, error: '', signIn: async () => {}, signOut: async () => {} });
 export const useAuth = () => useContext(Ctx);
 
 const HINT = 'ece-signed-in'; // set after a sign-in, so we only load Firebase on startup for people who use it
@@ -46,9 +48,9 @@ function friendly(e: unknown): string {
   }
 }
 
-type Roles = { access: Access; answers: boolean; progress: boolean };
-const NONE: Roles = { access: 'none', answers: false, progress: false };
-const ADMIN: Roles = { access: 'admin', answers: true, progress: true };
+type Roles = { access: Access; answers: boolean; feedback: boolean; progress: boolean };
+const NONE: Roles = { access: 'none', answers: false, feedback: false, progress: false };
+const ADMIN: Roles = { access: 'admin', answers: true, feedback: true, progress: true };
 
 async function readRoles(uid: string, admin: boolean): Promise<Roles> {
   if (admin) return ADMIN;
@@ -58,7 +60,7 @@ async function readRoles(uid: string, admin: boolean): Promise<Roles> {
   if (!r.exists()) return NONE;
   const x = r.data();
   if (x.role === 'admin') return ADMIN;
-  return { access: x.role === 'student' ? 'student' : 'none', answers: x.answers === true, progress: x.progress === true };
+  return { access: x.role === 'student' ? 'student' : 'none', answers: x.answers === true, feedback: x.feedback === true, progress: x.progress === true };
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -151,6 +153,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     ready, user, error, signIn, signOut,
     access: user ? roles.access : 'none',
     canSeeAnswers: !!user && (roles.access === 'admin' || (roles.access === 'student' && roles.answers)),
+    canSeeFeedback: !!user && (roles.access === 'admin' || (roles.access === 'student' && (roles.answers || roles.feedback))),
     canSeeProgress: !!user && (roles.access === 'admin' || (roles.access === 'student' && roles.progress)),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

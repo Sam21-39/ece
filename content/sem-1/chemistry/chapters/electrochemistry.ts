@@ -288,7 +288,8 @@ A heat engine burning the same fuel does far worse. Fuel cells powered the Apoll
         {
           text: String.raw`Dry (chemical) corrosion: direct attack by gases like $\ce{O2}$ at the surface, often at high temperature, forming an oxide film. Whether the film protects depends on the Pilling–Bedworth ratio (volume of oxide / volume of metal used):
 - Ratio less than 1 (e.g. $\ce{Na}$, $\ce{K}$, $\ce{Mg}$): porous film, corrosion continues.
-- Ratio greater than 1 (e.g. $\ce{Al}$, $\ce{Cr}$): compact film that protects the metal underneath.`,
+- Ratio from 1 to about 2 (e.g. $\ce{Al}$, $\ce{Ni}$, $\ce{Cr}$): compact, non-porous film that protects the metal underneath.
+- Ratio well above 2: the film is strained, cracks and flakes off, so it protects poorly.`,
         },
         {
           text: String.raw`Wet (electrochemical) corrosion: in the presence of water and an electrolyte, small anodic and cathodic areas form on the same metal, like tiny short-circuited cells.

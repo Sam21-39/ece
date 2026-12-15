@@ -3,6 +3,7 @@
 //   outline/{sem-1__maths}            chapter summaries (JSON in data, pack version in v)
 //   content/{sem-1__maths__integrals} chapter body: lessons, questions without answers
 //   keys/{sem-1__maths__integrals}    answers and solutions (admin, or "Show answers" on)
+//   checks/{sem-1__maths__integrals}  right options and accepted answers only ("Right or wrong" on)
 //   attempts/{uid}/log/{id}           every answer she saves; never changed afterwards
 //   results/{uid}/log/{same id}       its mark (her browser when "Show answers" is on, else the admin)
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
@@ -54,6 +55,10 @@ export const loadBody = (subject: string, chapter: string) => {
 export const loadKeys = (subject: string, chapter: string) =>
   once<ChapterKeys | null>('k:' + chapterKey(subject, chapter), async () => (await read<ChapterKeys>('keys', chapterKey(subject, chapter)))?.data ?? null);
 
+// Marking data only, for "Right or wrong" in practice. Memory only, like the keys.
+export const loadChecks = (subject: string, chapter: string) =>
+  once<ChapterKeys | null>('ck:' + chapterKey(subject, chapter), async () => (await read<ChapterKeys>('checks', chapterKey(subject, chapter)))?.data ?? null);
+
 export async function loadChapter(subject: string, chapter: string, withKeys: boolean): Promise<ChapterView | null> {
   const body = await loadBody(subject, chapter);
   if (!body || !withKeys) return body;
@@ -91,6 +96,11 @@ export function useOutlines(subjects: string[]): Record<string, ChapterSummary[]
 export function useChapter(subject: string, chapter: string) {
   const { access, canSeeAnswers } = useAuth();
   return useLoad(access !== 'none' ? `c:${subject}:${chapter}:${canSeeAnswers}` : null, () => loadChapter(subject, chapter, canSeeAnswers));
+}
+// Checks for a chapter when she may see right or wrong but not the answers; null otherwise.
+export function useChecks(subject: string, chapter: string, need: boolean): ChapterKeys | null {
+  const { access } = useAuth();
+  return useLoad(access !== 'none' && need ? `ck:${subject}:${chapter}` : null, () => loadChecks(subject, chapter)).data ?? null;
 }
 export function useChapters(subject: string, ids: string[]) {
   const { access, canSeeAnswers } = useAuth();
@@ -131,6 +141,13 @@ export const resultsOf = (uid: string) => once<void>('r:' + uid, async () => {
   results.set(uid, out);
   bump();
 });
+
+// Drop one student's cached log (after the admin resets it) so the next read fetches it again.
+export function forgetLog(uid: string) {
+  mem.delete('a:' + uid); mem.delete('r:' + uid);
+  attempts.delete(uid); results.delete(uid);
+  bump();
+}
 
 export function useLog(uid: string | undefined, withResults: boolean) {
   useVersion();
@@ -203,14 +220,16 @@ export async function recordAttempt(
 // ---- Progress (only when "Show progress" is on, or for the admin) ----
 export type QStat = { first: number | null; latest: number | null; tries: number }; // null = waiting for marking
 export type RunEntry = { id: string; subject: string; kind: 'test' | 'daily' | 'mock'; ref: string; chapter: string; n: number; at: number; redo: boolean; score: number | null; seconds: number };
-export type SubjectStats = { q: Record<string, QStat>; exam: Record<string, QStat>; runs: RunEntry[]; last: number };
+// acts: the time of every saved answer or test (practice included), for the activity chart.
+export type SubjectStats = { q: Record<string, QStat>; exam: Record<string, QStat>; runs: RunEntry[]; last: number; acts: number[] };
 export type Progress = Record<string, SubjectStats>;
 
 export function buildProgress(list: Attempt[], res: Record<string, Result>): Progress {
   const out: Progress = {};
   for (const a of list) {
-    const s = (out[a.subject] ??= { q: {}, exam: {}, runs: [], last: 0 });
+    const s = (out[a.subject] ??= { q: {}, exam: {}, runs: [], last: 0, acts: [] });
     s.last = Math.max(s.last, a.at);
+    s.acts.push(a.at);
     const score = res[a.id]?.score ?? null;
     if (a.kind === 'q' || a.kind === 'exam') {
       const st = ((a.kind === 'q' ? s.q : s.exam)[a.ref] ??= { first: null, latest: null, tries: 0 });
@@ -226,10 +245,15 @@ export function buildProgress(list: Attempt[], res: Record<string, Result>): Pro
 }
 
 export function useProgress(uid?: string): Progress | null {
+  return useProgressState(uid).progress;
+}
+// Same, with the read error (if any), so a page can say what went wrong instead of loading forever.
+export function useProgressState(uid?: string): { progress: Progress | null; error: string } {
   const { user, access, canSeeProgress } = useAuth();
   const allowed = uid ? access === 'admin' : canSeeProgress;
-  const { attempts: a, results: r } = useLog(allowed ? uid ?? user?.uid : undefined, true);
-  return useMemo(() => (a && r ? buildProgress(a, r) : null), [a, r]);
+  const { attempts: a, results: r, error } = useLog(allowed ? uid ?? user?.uid : undefined, true);
+  const progress = useMemo(() => (a && r ? buildProgress(a, r) : null), [a, r]);
+  return { progress, error };
 }
 
 // A chapter's marks: the average FIRST-attempt score over all its practice questions.

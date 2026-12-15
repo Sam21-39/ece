@@ -20,7 +20,7 @@ const chapter: Chapter = {
       title: 'Ohm, series-parallel, sources, KCL and KVL',
       steps: [
         {
-          text: String.raw`Ohm's law: the current through a resistor is proportional to the voltage across it.
+          text: String.raw`Ohm's law: at constant temperature, the current through a resistor is proportional to the voltage across it.
 $$V = IR$$
 Example: $12\ \text{V}$ across $4\ \Omega$ gives $I = 12/4 = 3\ \text{A}$.`,
           graph: { kind: 'circuit', preset: 'ohm', values: { V: 12, R1: 4 }, caption: String.raw`Drag $V$ or $R$ and watch $I = V/R$. At $12\ \text{V}$ and $4\ \Omega$ the current is $3\ \text{A}$.` },
@@ -51,7 +51,23 @@ $9\ \text{A}$ into $6\ \Omega \parallel 3\ \Omega$: $I_6 = 9 \times \dfrac{3}{9}
           text: String.raw`Sources.
 - Ideal voltage source: fixed voltage whatever the current. Internal resistance $0$.
 - Ideal current source: fixed current whatever the voltage. Internal resistance infinite.
-- Practical voltage source (a battery): EMF $E$ in series with a small internal resistance $r$.`,
+- Practical voltage source (a battery): EMF $E$ in series with a small internal resistance $r$.
+- Practical current source: an ideal current source with a large resistance in parallel.
+- Dependent (controlled) source: its value is set by a voltage or current elsewhere in the circuit (used in transistor models).`,
+        },
+        {
+          text: String.raw`Circuit elements. The three passive elements and their $v$–$i$ relations:
+- Resistor: $v = Ri$. It turns electrical energy into heat; it stores none.
+- Inductor: $v = L\,\dfrac{di}{dt}$. It stores energy in its magnetic field: $W = \tfrac12 L i^2$.
+- Capacitor: $i = C\,\dfrac{dv}{dt}$. It stores energy in its electric field: $W = \tfrac12 C v^2$.
+Example: $L = 0.5$ H carrying $4$ A stores $\tfrac12 \times 0.5 \times 4^2 = 4$ J.`,
+        },
+        {
+          text: String.raw`Ways to classify elements:
+- Active (can deliver net energy to the circuit: voltage and current sources) or passive (only absorb or store energy: $R$, $L$, $C$).
+- Linear (the $v$–$i$ relation is a straight line: $R$, $L$, $C$) or nonlinear (a diode).
+- Bilateral (behaves the same for either direction of current: $R$, $L$, $C$) or unilateral (a diode).
+- Lumped (in one place, like a resistor) or distributed (spread out, like a long transmission line).`,
         },
         {
           text: String.raw`Practical source example: $E = 12\ \text{V}$, $r = 0.5\ \Omega$, load $R = 5.5\ \Omega$.
@@ -727,6 +743,23 @@ At $t = 0.5\ \text{s}$: $i = 3(1 - e^{-1}) = 3 \times 0.632 = 1.90\ \text{A}$.`,
         String.raw`$v(t) = 12 + (2 - 12)e^{-t/0.5} = 12 - 10e^{-2t}$.`,
         String.raw`At $t = 1$: $v = 12 - 10e^{-2} = 12 - 1.353 = 10.647\ \text{V}$.`,
       ],
+    },
+    {
+      type: 'mcq', level: 'easy',
+      id: 'dc-circuits-m16',
+      prompt: String.raw`Which element is nonlinear and unilateral?`,
+      choices: ['Resistor', 'Inductor', 'Capacitor', 'p-n junction diode'],
+      answer: 3,
+      solution: [String.raw`$R$, $L$ and $C$ have straight-line relations ($v = Ri$, $v = L\,di/dt$, $i = C\,dv/dt$) and behave the same for either current direction, so they are linear and bilateral.`, String.raw`A diode conducts easily one way only and its $V$–$I$ curve is exponential, so it is nonlinear and unilateral.`],
+    },
+    {
+      type: 'short', level: 'easy',
+      id: 'dc-circuits-s18',
+      prompt: String.raw`A $100\ \mu\text{F}$ capacitor is charged to $200\ \text{V}$. Find the energy stored in it, in joules.`,
+      answer: '2',
+      unit: 'J',
+      tol: 0.01,
+      solution: [String.raw`$W = \tfrac12 C V^2 = \tfrac12 \times 100 \times 10^{-6} \times 200^2$.`, String.raw`$W = 0.5 \times 10^{-4} \times 40000 = 2\ \text{J}$.`],
     },
     {
       type: 'long', level: 'hard',

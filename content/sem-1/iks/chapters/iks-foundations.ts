@@ -190,7 +190,7 @@ A faulty reason is called hetvabhasa. Example: mistaking mist over a lake for sm
           text: String.raw`Itihasa ("so indeed it was") means the two great epics:
 - Ramayana, attributed to Valmiki: about 24,000 verses in 7 books (kandas).
 - Mahabharata, attributed to Vyasa: about 100,000 verses in 18 books (parvas), one of the longest poems in the world.
-Both grew over several centuries; the period c. 4th century BCE to c. 4th century CE is commonly given for their main composition.`,
+Both grew over several centuries; most scholars place their main composition roughly between c. 500 BCE and c. 400 CE (dates are approximate and debated).`,
         },
         {
           text: String.raw`The Bhagavad Gita is a part of the Mahabharata (in the Bhishma Parva): 700 verses in 18 chapters, a dialogue between Krishna and Arjuna before the battle.

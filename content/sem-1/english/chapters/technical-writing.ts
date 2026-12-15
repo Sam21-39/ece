@@ -61,7 +61,7 @@ const chapter: Chapter = {
             `2. Two or three key figures that prove it (highest, lowest, biggest change).`,
             `3. Concluding sentence: what the data suggests.`,
             ``,
-            `Example: "Most students in the survey study on their phones. Of 200 students, 140 (70%) use a phone daily for study, while only 30 use a laptop. ..."`,
+            `Example: "Most students in the survey study on their phones. Of 200 students, 140 (70%) use a phone daily for study, while only 30 (15%) use a laptop. The remaining 30 rely mainly on printed books and notes. Study material that works well on a phone would therefore reach most students."`,
           ),
         },
       ],
@@ -124,6 +124,7 @@ const chapter: Chapter = {
             `"Dear Sir/Madam" (name not known)  →  "Yours faithfully"`,
             `"Dear Mr Sen" / "Dear Dr Iyer" (name known)  →  "Yours sincerely"`,
             `Write a comma after both. Never write "Yours faithfully" after a named salutation.`,
+            `In Indian colleges you may see "Respected Sir/Madam" in applications to the Principal. "Dear Sir/Madam" is the standard business form and is always correct. Close either with "Yours faithfully" (avoid the old "Yours obediently").`,
           ),
         },
         {
@@ -385,7 +386,7 @@ const chapter: Chapter = {
         },
         {
           text: L(
-            `Model informative abstract (about 110 words):`,
+            `Model informative abstract (about 100 words):`,
             ``,
             `Many rural homes in West Bengal still use kerosene lamps after dark. This project aimed to design a low-cost solar lamp for such homes. A 10 W solar panel, a 12 V lithium-ion battery and a 5 W LED module were combined with a simple charge controller. The lamp was tested for seven days in a village near Bankura. It gave an average of 6.5 hours of light per night, and the total cost of parts was ₹1,450. The results show that a small solar lamp can replace a kerosene lamp at a low one-time cost.`,
             ``,
@@ -615,7 +616,7 @@ const chapter: Chapter = {
       prompt: `In which voice (active or passive) is a process description usually written?`,
       answer: 'passive',
       text: true,
-      accept: ['passive voice', 'the passive voice', 'passive'],
+      accept: ['passive voice', 'the passive voice'],
       solution: [`Process descriptions focus on the action, not the doer, so they use the passive voice: "The board is dipped in ferric chloride."`],
     },
     // ---------- Long (written) ----------
@@ -623,7 +624,7 @@ const chapter: Chapter = {
       type: 'long', level: 'hard',
       id: 'technical-writing-l01',
       prompt: L(
-        `You are Sneha Paul, a resident of Flat 3B, Green View Apartments, Durgapur 713 205. You bought an electric kettle (model EK-150, invoice no. 4521, ₹1,299) from Shree Electricals, City Centre, Durgapur, on 2 December 2026. It stopped heating after three days. You returned it once; the shop said it would be repaired, but nothing has happened in ten days.`,
+        `You are Sneha Paul, a resident of Flat 3B, Green View Apartments, Durgapur 713 205. You bought an electric kettle (model EK-150, invoice no. 4521, ₹1,299) from Shree Electricals, City Centre, Durgapur, on 2 December 2026. It stopped heating within three days. You returned it to the shop on 4 December; the shop said it would be repaired, but nothing has happened in ten days.`,
       ),
       parts: [
         {
@@ -644,7 +645,7 @@ const chapter: Chapter = {
             ``,
             `I am writing to complain about an electric kettle, model EK-150, which I bought from your shop on 2 December 2026 for ₹1,299 (invoice no. 4521).`,
             ``,
-            `The kettle stopped heating after only three days of normal use. I returned it to your shop on 4 December, and I was told it would be repaired within a week. Ten days have passed and I have received no update.`,
+            `The kettle stopped heating within three days of normal use. I returned it to your shop on 4 December, and I was told it would be repaired within a week. Ten days have passed and I have received no update.`,
             ``,
             `As the product failed within days of purchase, I request you to replace it with a new kettle by 21 December 2026.`,
             ``,
@@ -841,7 +842,7 @@ const chapter: Chapter = {
       parts: [
         {
           prompt: `Write a paragraph (100-120 words) on how students travel to college, using the survey data. Include a topic sentence, key figures and a concluding sentence.`,
-          model: `Most first-year students at our college depend on public transport to reach the campus. Of the 200 students surveyed, 90 (45%) travel by bus and another 50 (25%) by local train. Only 30 students walk, as they live in the hostel or close by, while 20 cycle and just 10 use a private car or bike. Travel also takes a long time: 120 students, or 60%, spend more than 45 minutes on the journey. These figures suggest that better bus and train connections, or more hostel seats, would save many students a large part of their day.`,
+          model: `Most first-year students at our college depend on public transport to reach the campus. Of the 200 students surveyed, 90 (45%) travel by bus and another 50 (25%) by local train. Only 30 students walk, as they live in the hostel or close by, while 20 cycle and just 10 use a private car or bike. Travel also takes a long time for most of them: 120 students, or 60%, say the journey takes more than 45 minutes. These figures suggest that better bus and train connections, or more hostel seats, would save many students a large part of their day.`,
           points: [
             'Topic sentence states the overall trend',
             'Key figures selected (largest groups, percentages), not every number listed mechanically',
@@ -1133,7 +1134,7 @@ Phone: 98XXX XXXXX`,
 (c) Distinguish between conclusions and recommendations in a report with one example each. [3]`,
       model: String.raw`(a) A diode can be checked with a digital multimeter to find out whether it conducts in one direction only. First, the circuit is switched off and the diode is removed from it. Next, the selector of the meter is turned to the diode-test range. The red probe is then placed on the anode and the black probe on the cathode, and the reading is noted; a healthy silicon diode shows about 0.6 to 0.7 V. After that, the probes are reversed, and the display should show "OL" (open). Finally, the two readings are compared. If the diode conducts in one direction only, it is declared good; if it reads zero both ways or "OL" both ways, it is shorted or open and must be replaced.
 (b) Watering college gardens by hand often wastes water. This project aimed to supply water only when the plants need it. A soil-moisture sensor and a microcontroller were used to switch a 12 V pump on when the soil was dry and off when it was moist. In a four-week trial in the college garden, the system used 35% less water than manual watering. The results show that low-cost automatic irrigation can save a large amount of water.
-(c) Conclusions state what the facts mean, without proposing action: "Manual watering uses about one-third more water than the garden needs." Recommendations state what should be done: "The smart irrigation system should be installed in all college gardens."`,
+(c) Conclusions state what the facts mean, without proposing action: "Manual watering wastes water: the sensor-controlled system, which waters only when the soil is dry, used 35% less." Recommendations state what should be done: "The smart irrigation system should be installed in all college gardens."`,
       points: [
         '(a) introduction stating the purpose of the test',
         '(a) steps in correct order with forward and reverse readings',

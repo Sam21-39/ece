@@ -12,7 +12,7 @@ import Quiz, { type Prior } from './Quiz';
 import RunView, { startRun, useRun, type Slot } from './Run';
 import { Revise, ExamSet } from './Prep';
 import { useAuth } from '@/lib/auth';
-import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useChapter, useProgress, type SubjectStats } from '@/lib/data';
+import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useChapter, useChecks, useProgress, type SubjectStats } from '@/lib/data';
 import type { Resp } from '@/lib/grade';
 import { PASS, pick, rng, updateLocal, useLocal } from '@/lib/store';
 
@@ -98,7 +98,7 @@ function Chapter({ subject, base, subjectName, n, sum }: { subject: string; base
           {cs && (cs.done ? <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Done</span> : <span className="badge">{Math.round(cs.score * 100)}% of marks{cs.waiting ? ` · ${cs.waiting} waiting for marking` : ''}</span>)}
         </div>
         <p className="muted">{sum.blurb}</p>
-        {!canSeeProgress && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. Sumit can show it to you.</p>}
+        {!canSeeProgress && <p className="muted small"><Icon name="lock" size={13} /> Your progress is saved. The admin can show it to you.</p>}
         <div className="tabs" role="tablist" ref={tabsRef}>
           {TABS.filter((t) => (t.key !== 'revise' || sum.cards) && (t.key !== 'exam' || sum.exam)).map((t) => (
             <button key={t.key} role="tab" aria-selected={tab === t.key} className={'tab' + (tab === t.key ? ' active' : '')} onClick={() => setTab(t.key)} title={t.hint}>
@@ -112,7 +112,7 @@ function Chapter({ subject, base, subjectName, n, sum }: { subject: string; base
       {error ? <p className="error">Could not load this chapter: {error}</p> : ch === null ? <p className="locked">This chapter&apos;s lessons aren&apos;t uploaded yet.</p> : !ch ? <div className="intro-card skeleton gate-skel" aria-hidden /> : (
         <div className="tab-pane" key={tab}>
           {tab === 'learn' && <Learn ckey={ckey} ch={ch} onFinish={() => setTab('practice')} />}
-          {tab === 'practice' && <Practice subject={subject} ch={ch} answers={answers} stats={progress ? stats ?? { q: {}, exam: {}, runs: [], last: 0 } : undefined} sum={sum} />}
+          {tab === 'practice' && <Practice subject={subject} ch={ch} answers={answers} stats={progress ? stats ?? { q: {}, exam: {}, runs: [], last: 0, acts: [] } : undefined} sum={sum} />}
           {tab === 'revise' && ch.revision && <Revise cardKey={ckey} cards={ch.revision} />}
           {tab === 'test' && <ChapterTest subject={subject} ch={ch} stats={progress ? stats : undefined} />}
           {tab === 'exam' && ch.examSet && <ExamSet subject={subject} chapterId={ch.id} set={ch.examSet} answers={answers} stats={progress ? stats?.exam ?? {} : undefined} />}
@@ -126,7 +126,10 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
   const p = useLocal();
   const [li, setLi] = useState(0);
   const [step, setStep] = useState(0);
+  // Phones and tablets show only the current step above the diagram; earlier steps open on request.
+  const [earlier, setEarlier] = useState(false);
   const restored = useRef(false);
+  const lessonTabs = useRef<HTMLDivElement>(null);
 
   // Carry on from the last step she reached, once.
   useEffect(() => {
@@ -167,6 +170,12 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
   }, []);
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [step, li]);
+  useEffect(() => { setEarlier(false); }, [li]);
+  // Keep the open lesson's button in view when the lesson buttons scroll sideways (phones).
+  useEffect(() => {
+    const box = lessonTabs.current, el = box?.querySelector<HTMLElement>('button.active');
+    if (box && el && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' });
+  }, [li]);
 
   let gIdx = -1;
   for (let i = 0; i <= step; i++) if (lesson.steps[i]?.graph) gIdx = i;
@@ -174,7 +183,7 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
 
   return (
     <div className="learn">
-      <div className="lesson-tabs" role="tablist" aria-label="Lessons">
+      <div className="lesson-tabs" role="tablist" aria-label="Lessons" ref={lessonTabs}>
         {ch.lessons.map((l, i) => (
           <button key={l.id} role="tab" aria-selected={li === i} className={li === i ? 'active' : i < li ? 'past' : ''} onClick={() => { setLi(i); setStep(0); }}>
             <span className="num">{i < li ? <Icon name="check" size={12} stroke={3} /> : i + 1}</span>{l.title}
@@ -188,7 +197,12 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
         <span className="muted small">{step + 1}/{lesson.steps.length}</span>
       </div>
       <div className={'panes' + (hasGraphs ? '' : ' single')}>
-        <section className="steps" aria-live="polite">
+        <section className={'steps' + (earlier ? ' show-earlier' : '')} aria-live="polite">
+          {step > 0 && (
+            <button className="small earlier-toggle" onClick={() => setEarlier(!earlier)} aria-expanded={earlier}>
+              <Icon name={earlier ? 'chevron-up' : 'chevron-down'} size={15} /> {earlier ? 'Hide earlier steps' : `Show earlier steps (${step})`}
+            </button>
+          )}
           {lesson.steps.slice(0, step + 1).map((s, i) => (
             <div key={i} className={'step' + (i === step ? ' current' : '')} onClick={() => setStep(i)}>
               <span className="n">{i + 1}</span>
@@ -211,7 +225,10 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
 }
 
 function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: ChapterView; answers: boolean; stats?: SubjectStats; sum: ChapterSummary }) {
-  const { user } = useAuth();
+  const { user, canSeeFeedback } = useAuth();
+  // "Right or wrong" without "Show answers": marking data only, never the solutions.
+  const checks = useChecks(subject, ch.id, canSeeFeedback && !answers);
+  const feedback = answers || !!checks;
   const counts = useAttempts(subject);
   // Answers given during this visit, so going back to a question shows it answered.
   const [session, setSession] = useState<Record<string, Prior>>({});
@@ -251,7 +268,7 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
             </button>
           );
         })}
-        {answers && (
+        {feedback && (
           <label className="toggle">
             <input type="checkbox" checked={onlyWrong} onChange={(e) => { setOnlyWrong(e.target.checked); setRedo(qs.filter((q) => scores[q.id] !== undefined && scores[q.id] < 1).map((q) => q.id)); }} />
             <Icon name="refresh" size={15} /> Only ones I got wrong
@@ -262,16 +279,16 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
         {cs ? (
           <p className="muted small">Chapter marks so far (first tries): <b>{Math.round(cs.score * 100)}%</b>{cs.waiting ? `, ${cs.waiting} waiting for marking` : ''}. It counts as done at {PASS * 100}%. Redos don&apos;t change it.</p>
         ) : (
-          <p className="muted small">{answers ? 'Each answer is checked and saved.' : 'Each answer is saved for Sumit to mark.'} Answering a question again counts as a redo; your first try is kept.</p>
+          <p className="muted small">{answers ? 'Each answer is checked and saved.' : feedback ? 'Each answer shows right or wrong and is saved for the admin.' : 'Each answer is saved for the admin to mark.'} Answering a question again counts as a redo; your first try is kept.</p>
         )}
         {cs?.done && <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span>}
       </div>
       {list.length ? (
-        <Quiz key={key} questions={list} answers={answers} priors={session} scores={scores} tries={tries} onResult={onResult}
+        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={session} scores={scores} tries={tries} onResult={onResult}
           onRedo={(id) => setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; })}
           index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
       ) : <p className="empty">{onlyWrong ? 'Nothing to redo at this level. Well done.' : 'No questions at this level.'}</p>}
-      <p className="muted keys small">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an option, <kbd>Enter</kbd> {answers ? 'check' : 'save'}, <kbd>Space</kbd> next question.</p>
+      <p className="muted keys small">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an option, <kbd>Enter</kbd> {feedback ? 'check' : 'save'}, <kbd>Space</kbd> next question.</p>
     </div>
   );
 }

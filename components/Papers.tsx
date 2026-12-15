@@ -53,7 +53,7 @@ export default function PaperList({ subject, name, base, papers }: { subject: st
         <p className="empty"><Icon name="file" size={28} />This subject has no 70-mark papers. Use the <Link href={`${base}/mock`}>mock test</Link> and each chapter&apos;s exam set to practise.</p>
       ) : (
         <>
-          <p className="lead">Full papers in the MAKAUT pattern: Group A objective, Group B short answers, Group C long answers. Print one or keep it open, write your answers on paper in 3 hours, then hand them over for marking.</p>
+          <p className="lead">Full papers in the MAKAUT pattern: Group A objective, Group B short answers, Group C long answers. The admin opens each paper when it&apos;s time to try it. Print it or keep it open, write your answers on paper in 3 hours, then hand them over for marking.</p>
           <Gate><List subject={subject} base={base} papers={papers} /></Gate>
         </>
       )}
@@ -77,7 +77,7 @@ function List({ subject, base, papers }: { subject: string; base: string; papers
             <span className="tool-icon"><Icon name={l?.state === 'open' ? 'unlock' : l ? 'lock' : 'file'} size={22} /></span>
             <b>Paper {i + 1}{l?.state === 'open' ? `: ${l.paper.title}` : ''}</b>
             <span className="muted">
-              {!l ? 'Loading…' : l.state === 'open' ? `${l.paper.minutes / 60} hours · ${l.paper.fullMarks} marks` : l.state === 'locked' ? 'Not opened yet' : l.state === 'missing' ? 'Not uploaded yet' : l.msg}
+              {!l ? 'Loading…' : l.state === 'open' ? `${l.paper.minutes / 60} hours · ${l.paper.fullMarks} marks` : l.state === 'locked' ? 'The admin opens this paper when it’s time to try it' : l.state === 'missing' ? 'Not uploaded yet' : l.msg}
             </span>
             {l?.state === 'open' && l.marks !== undefined && <span className="badge ok">Your marks: {l.marks} / {l.paper.fullMarks}</span>}
             {l?.state === 'open' && <Link className="button primary" href={`${base}/papers/${id}`}>Open paper <Icon name="arrow-right" size={16} /></Link>}
@@ -102,7 +102,7 @@ function Sheet({ subject, name, code, paper }: { subject: string; name: string; 
   const [l, setL] = useState<Loaded | null>(null);
   useEffect(() => { if (user) loadPaper(user.uid, subject, paper, false).then(setL); }, [user, subject, paper]);
   if (!l) return <p className="muted">Loading the paper…</p>;
-  if (l.state === 'locked') return <p className="locked"><Icon name="lock" size={18} /> This paper hasn&apos;t been opened yet.</p>;
+  if (l.state === 'locked') return <p className="locked"><Icon name="lock" size={18} /> The admin hasn&apos;t opened this paper yet. The admin opens each paper when it&apos;s time to try it.</p>;
   if (l.state === 'missing') return <p className="locked">This paper hasn&apos;t been uploaded yet.</p>;
   if (l.state === 'error') return <p className="error">{l.msg}</p>;
   const p = l.paper;

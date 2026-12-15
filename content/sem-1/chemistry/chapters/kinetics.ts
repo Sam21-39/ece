@@ -172,11 +172,11 @@ Plot $1/[\ce{A}]$ against $t$: straight line, slope $k$. Half-life: $\frac{2}{[\
 $$t_{1/2} = \frac{1}{k[\ce{A}]_0}$$`,
           graph: {
             kind: 'plot',
-            fns: ['exp(-k*x)', '1/(1 + k*x)', 'max(1 - k*x/2, 0)'],
+            fns: ['exp(-k*x)', '1/(1 + k*x)', 'max(1 - k*x, 0)'],
             xRange: [0, 10],
             yRange: [0, 1.1],
             slider: { label: 'k', min: 0.1, max: 1.5, step: 0.1, value: 0.5 },
-            caption: String.raw`Same starting slope: first order, second order (falls slower later) and zero order (straight line).`,
+            caption: String.raw`All three start at 1 with the same slope $-k$: first order (exponential), second order (falls slower later) and zero order (straight line, reaches 0 at $t = 1/k$).`,
           },
         },
         {

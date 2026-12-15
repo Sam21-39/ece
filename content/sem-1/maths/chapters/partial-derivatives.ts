@@ -3,7 +3,7 @@ import type { Chapter } from '../../../types';
 const chapter: Chapter = {
   id: 'partial-derivatives',
   title: 'Partial derivatives and Jacobians',
-  blurb: 'Functions of two variables: partial derivatives, chain rule, Euler theorem and Jacobians.',
+  blurb: 'Functions of two variables: partial derivatives, chain rule, Euler theorem, Jacobians, errors, maxima and minima, and Lagrange multipliers.',
   lessons: [
     {
       id: 'pd-first',
@@ -82,7 +82,7 @@ const chapter: Chapter = {
         { text: String.raw`$f_{xy}$: differentiate $f_x = 3x^2 y^2 + 2y$ in $y$. $3x^2 \cdot 2y = 6x^2 y$ and $2y$ gives $2$. So $f_{xy} = 6x^2 y + 2$.` },
         { text: String.raw`$f_{yx}$: differentiate $f_y = 2x^3 y + 2x$ in $x$. $2y \cdot 3x^2 = 6x^2 y$ and $2x$ gives $2$. So $f_{yx} = 6x^2 y + 2$.` },
         { text: String.raw`The two mixed derivatives are equal: $f_{xy} = f_{yx} = 6x^2 y + 2$. This is not luck.` },
-        { text: String.raw`Theorem (Schwarz / Clairaut): if $f_{xy}$ and $f_{yx}$ exist and are continuous near a point, then $f_{xy} = f_{yx}$ there. All functions in this course satisfy this.` },
+        { text: String.raw`Theorem (Schwarz / Clairaut): if $f_{xy}$ and $f_{yx}$ exist and are continuous near a point, then $f_{xy} = f_{yx}$ there. All the functions in this course satisfy this wherever they and their derivatives are defined.` },
         { text: String.raw`Check with $f = e^{xy}$. $f_x = y e^{xy}$. Then $f_{xy} = \dfrac{\partial}{\partial y}(y e^{xy}) = 1 \cdot e^{xy} + y \cdot x e^{xy} = e^{xy}(1 + xy)$ by the product rule.` },
         { text: String.raw`Other order: $f_y = x e^{xy}$. Then $f_{yx} = \dfrac{\partial}{\partial x}(x e^{xy}) = 1 \cdot e^{xy} + x \cdot y e^{xy} = e^{xy}(1 + xy)$. Same answer.` },
         { text: String.raw`Laplace's equation is $u_{xx} + u_{yy} = 0$. A classic exam question: show $u = \log(x^2 + y^2)$ satisfies it. ($\log$ means natural log.)` },
@@ -194,6 +194,32 @@ const chapter: Chapter = {
         { text: String.raw`Example: $u = x + 2y$, $v = 2x + 4y$. $J = 1 \cdot 4 - 2 \cdot 2 = 0$. Indeed $v = 2u$. The graph squashes the square flat.` },
         { text: String.raw`Non-linear example: $u = x + y$, $v = x^2 + 2xy + y^2$. $u_x = 1$, $u_y = 1$, $v_x = 2x + 2y$, $v_y = 2x + 2y$.` },
         { text: String.raw`$J = 1 \cdot (2x + 2y) - 1 \cdot (2x + 2y) = 0$. So they are dependent; in fact $v = (x + y)^2 = u^2$.` },
+      ],
+    },
+    {
+      id: 'pd-extrema',
+      title: 'Errors, maxima and minima, Lagrange multipliers',
+      steps: [
+        { text: String.raw`Errors. If $x$ and $y$ are measured with small errors $\delta x$ and $\delta y$, the error in $z = f(x, y)$ is about the total differential: $$\delta z \approx \frac{\partial z}{\partial x}\,\delta x + \frac{\partial z}{\partial y}\,\delta y.$$ Relative error $= \dfrac{\delta z}{z}$. Percentage error $= \dfrac{\delta z}{z} \times 100$.` },
+        { text: String.raw`Example: $z = x^2y^3$ at $x = 1$, $y = 2$ with $\delta x = 0.01$, $\delta y = 0.02$. $z_x = 2xy^3 = 16$ and $z_y = 3x^2y^2 = 12$. So $\delta z \approx 16(0.01) + 12(0.02) = 0.16 + 0.24 = 0.4$.` },
+        { text: String.raw`Log trick for products of powers. If $z = k\,x^m y^n$, take $\log$: $\log z = \log k + m\log x + n\log y$. Take differentials: $$\frac{\delta z}{z} = m\,\frac{\delta x}{x} + n\,\frac{\delta y}{y}.$$ So percentage error in $z$ $= m \times$ (percentage error in $x$) $+ n \times$ (percentage error in $y$).` },
+        { text: String.raw`Example: a cylinder has $V = \pi r^2 h$. If $r$ is measured $1\%$ too large and $h$ $2\%$ too large, then $\%V = 2(1) + 1(2) = 4\%$. (Errors with opposite signs would partly cancel. The largest possible error comes when they add.)` },
+        { text: String.raw`Example: a pendulum has period $T = 2\pi\sqrt{l/g} = 2\pi\, l^{1/2} g^{-1/2}$. So $\%T = \dfrac12\%l - \dfrac12\%g$. If $l$ is increased by $2\%$ and $g$ decreases by $1\%$ ($\%g = -1$): $\%T = \dfrac12(2) - \dfrac12(-1) = 1 + 0.5 = 1.5\%$.` },
+        {
+          text: String.raw`Maxima and minima in two variables. $f(a, b)$ is a local maximum if $f(a, b) \ge f(x, y)$ for all $(x, y)$ near $(a, b)$, and a local minimum if $f(a, b) \le f(x, y)$ there. If the partial derivatives exist there, both must be zero: $f_x = 0$ and $f_y = 0$. Such points are called stationary points.`,
+          graph: { kind: 'plot', fns: ['2*x^3 - 3*x^2', 'x^3'], xRange: [-1.5, 2], yRange: [-2, 2], tangentAt: 1, points: [{ x: 1, y: -1, label: 'x = 1, f = -1' }, { x: 0, y: 0, label: 'origin' }], caption: String.raw`Two slices of $f = x^3 + y^3 - 3xy$. Along $y = x$: $f = 2x^3 - 3x^2$, lowest at $x = 1$ (value $-1$). Along $y = 0$: $f = x^3$, which rises through the origin. So the origin is a saddle point.` },
+        },
+        { text: String.raw`Test. At a stationary point write $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$.
+- $rt - s^2 > 0$ and $r < 0$: local maximum.
+- $rt - s^2 > 0$ and $r > 0$: local minimum.
+- $rt - s^2 < 0$: saddle point (neither maximum nor minimum).
+- $rt - s^2 = 0$: the test fails; the point needs further study.` },
+        { text: String.raw`Example: $f = x^3 + y^3 - 3xy$. $f_x = 3x^2 - 3y = 0$ gives $y = x^2$. $f_y = 3y^2 - 3x = 0$ gives $x = y^2$. So $x = x^4$, that is $x(x^3 - 1) = 0$: $x = 0$ or $x = 1$. Stationary points: $(0, 0)$ and $(1, 1)$.` },
+        { text: String.raw`$r = 6x$, $s = -3$, $t = 6y$. At $(0, 0)$: $rt - s^2 = 0 - 9 = -9 < 0$, a saddle point. At $(1, 1)$: $rt - s^2 = 36 - 9 = 27 > 0$ and $r = 6 > 0$, a minimum, with value $f(1, 1) = 1 + 1 - 3 = -1$.` },
+        { text: String.raw`The simplest saddle: $f = x^2 - y^2$ at $(0, 0)$. $r = 2$, $s = 0$, $t = -2$, so $rt - s^2 = -4 < 0$. Along the $x$-axis $f = x^2$ (a valley), along the $y$-axis $f = -y^2$ (a hill): like a horse saddle.` },
+        { text: String.raw`Lagrange's method of multipliers (outline). To find the stationary values of $f(x, y, z)$ when $x, y, z$ must satisfy a condition $\varphi(x, y, z) = 0$: form $F = f + \lambda\varphi$, then solve $$F_x = 0,\quad F_y = 0,\quad F_z = 0,\quad \varphi = 0$$ together. The number $\lambda$ is the Lagrange multiplier. The method gives the candidate points; whether each is a maximum or a minimum is usually clear from the problem.` },
+        { text: String.raw`Example: largest $xy$ when $x + y = 10$. $F = xy + \lambda(x + y - 10)$. $F_x = y + \lambda = 0$ and $F_y = x + \lambda = 0$, so $x = y$. With $x + y = 10$: $x = y = 5$, and the largest value is $25$ (the square, as for a rectangle of perimeter $20$).` },
+        { text: String.raw`Example: smallest $x^2 + y^2 + z^2$ when $x + y + z = 3$. $F = x^2 + y^2 + z^2 + \lambda(x + y + z - 3)$. $F_x = 2x + \lambda = 0$, so $x = -\dfrac{\lambda}{2}$; in the same way $y = z = -\dfrac{\lambda}{2}$. So $x = y = z$, and $x + y + z = 3$ gives $x = y = z = 1$. Smallest value $1 + 1 + 1 = 3$: the point $(1, 1, 1)$ of the plane is nearest the origin.` },
       ],
     },
   ],
@@ -662,6 +688,111 @@ const chapter: Chapter = {
         String.raw`So $4v = 1 - u^2$, giving $v = \dfrac{1 - u^2}{4}$.`,
       ],
     },
+    {
+      type: 'mcq', level: 'easy',
+      id: 'pd-m15',
+      prompt: String.raw`At a stationary point of $f(x, y)$, $rt - s^2 > 0$ and $r > 0$ (where $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$). The point is`,
+      choices: ['a local maximum', 'a local minimum', 'a saddle point', 'a point where the test fails'],
+      answer: 1,
+      solution: [
+        String.raw`$rt - s^2 > 0$ means it is a maximum or a minimum.`,
+        String.raw`$r > 0$ means the surface bends upward, so it is a local minimum.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'pd-m16',
+      prompt: String.raw`$z = xy$. If $x$ and $y$ are each measured $1\%$ too large, the percentage error in $z$ is about`,
+      choices: [String.raw`$1\%$`, String.raw`$2\%$`, String.raw`$0.5\%$`, String.raw`$0.01\%$`],
+      answer: 1,
+      solution: [
+        String.raw`$\log z = \log x + \log y$, so $\dfrac{\delta z}{z} = \dfrac{\delta x}{x} + \dfrac{\delta y}{y}$.`,
+        String.raw`Percentage error in $z$ $= 1\% + 1\% = 2\%$.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'pd-m17',
+      prompt: String.raw`For $f(x, y) = x^2 - y^2$, the point $(0, 0)$ is`,
+      choices: ['a local maximum', 'a local minimum', 'a saddle point', 'not a stationary point'],
+      answer: 2,
+      solution: [
+        String.raw`$f_x = 2x$ and $f_y = -2y$ are both $0$ at $(0, 0)$, so it is a stationary point.`,
+        String.raw`$r = 2$, $s = 0$, $t = -2$, so $rt - s^2 = -4 < 0$.`,
+        String.raw`So $(0, 0)$ is a saddle point.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'pd-s17',
+      prompt: String.raw`The volume of a cylinder is $V = \pi r^2 h$. If $r$ is measured $2\%$ too large and $h$ is measured $1\%$ too large, find the percentage error in $V$.`,
+      answer: '5',
+      unit: '%',
+      tol: 0.001,
+      solution: [
+        String.raw`$\log V = \log\pi + 2\log r + \log h$.`,
+        String.raw`So $\dfrac{\delta V}{V} = 2\dfrac{\delta r}{r} + \dfrac{\delta h}{h}$.`,
+        String.raw`Percentage error $= 2(2) + 1(1) = 5\%$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'pd-s18',
+      prompt: String.raw`Find the minimum value of $f(x, y) = x^2 + y^2 - 4x + 6y$.`,
+      answer: '-13',
+      solution: [
+        String.raw`$f_x = 2x - 4 = 0$ gives $x = 2$. $f_y = 2y + 6 = 0$ gives $y = -3$.`,
+        String.raw`$r = 2$, $s = 0$, $t = 2$: $rt - s^2 = 4 > 0$ and $r > 0$, so a minimum.`,
+        String.raw`$f(2, -3) = 4 + 9 - 8 - 18 = -13$.`,
+      ],
+    },
+    {
+      type: 'short', level: 'hard',
+      id: 'pd-s19',
+      prompt: String.raw`Use Lagrange's method to find the maximum value of $xyz$ for positive $x, y, z$ with $x + y + z = 12$.`,
+      answer: '64',
+      hint: String.raw`Take $F = xyz + \lambda(x + y + z - 12)$.`,
+      solution: [
+        String.raw`$F_x = yz + \lambda = 0$, $F_y = xz + \lambda = 0$, $F_z = xy + \lambda = 0$.`,
+        String.raw`So $yz = xz = xy$. Since $x, y, z > 0$: $yz = xz$ gives $x = y$, and $xz = xy$ gives $y = z$.`,
+        String.raw`$x = y = z$ and $x + y + z = 12$ give $x = y = z = 4$.`,
+        String.raw`Maximum value $4 \cdot 4 \cdot 4 = 64$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'hard',
+      id: 'pd-l7',
+      prompt: String.raw`Let $f(x, y) = x^3 + y^3 - 3xy$. Its stationary points are $(0, 0)$ and $(1, 1)$.`,
+      parts: [
+        { prompt: String.raw`(a) Find $f_x$.`, answer: '3*x^2 - 3*y' },
+        { prompt: String.raw`(b) Find $rt - s^2$ at $(0, 0)$.`, answer: '-9' },
+        { prompt: String.raw`(c) Find $rt - s^2$ at $(1, 1)$.`, answer: '27' },
+        { prompt: String.raw`(d) Find the minimum value of $f$.`, answer: '-1' },
+      ],
+      solution: [
+        String.raw`(a) $f_x = 3x^2 - 3y$ (and $f_y = 3y^2 - 3x$). Both are $0$ at $(0, 0)$ and $(1, 1)$.`,
+        String.raw`$r = f_{xx} = 6x$, $s = f_{xy} = -3$, $t = f_{yy} = 6y$.`,
+        String.raw`(b) At $(0, 0)$: $rt - s^2 = 0 - 9 = -9 < 0$, so a saddle point.`,
+        String.raw`(c) At $(1, 1)$: $rt - s^2 = 6 \cdot 6 - 9 = 27 > 0$, and $r = 6 > 0$, so a minimum.`,
+        String.raw`(d) $f(1, 1) = 1 + 1 - 3 = -1$.`,
+      ],
+    },
+    {
+      type: 'long', level: 'medium',
+      id: 'pd-l8',
+      prompt: String.raw`Errors and approximations.`,
+      parts: [
+        { prompt: String.raw`(a) $z = x^2y^3$. Find the approximate change $\delta z$ at $x = 1$, $y = 2$ when $\delta x = 0.01$ and $\delta y = 0.02$.`, answer: '0.4', tol: 0.001 },
+        { prompt: String.raw`(b) $T = 2\pi\sqrt{l/g}$. Find the percentage error in $T$ when $l$ is measured $1\%$ too large and $g$ is exact.`, answer: '0.5', unit: '%', tol: 0.001 },
+        { prompt: String.raw`(c) Same $T$: find the percentage change in $T$ when $l$ increases by $2\%$ and $g$ decreases by $1\%$.`, answer: '1.5', unit: '%', tol: 0.001 },
+      ],
+      solution: [
+        String.raw`(a) $z_x = 2xy^3 = 2 \cdot 1 \cdot 8 = 16$ and $z_y = 3x^2y^2 = 3 \cdot 1 \cdot 4 = 12$.`,
+        String.raw`$\delta z \approx 16(0.01) + 12(0.02) = 0.16 + 0.24 = 0.4$.`,
+        String.raw`(b) $\log T = \log 2\pi + \dfrac12\log l - \dfrac12\log g$, so $\%T = \dfrac12\%l - \dfrac12\%g = \dfrac12(1) - 0 = 0.5\%$.`,
+        String.raw`(c) $\%l = 2$, $\%g = -1$: $\%T = \dfrac12(2) - \dfrac12(-1) = 1 + 0.5 = 1.5\%$.`,
+      ],
+    },
   ],
   revision: [
     { front: String.raw`What is $\dfrac{\partial f}{\partial x}$?`, back: String.raw`The rate of change of $f$ when only $x$ changes: differentiate in $x$ and treat every other variable as a constant.` },
@@ -678,6 +809,9 @@ const chapter: Chapter = {
     { front: 'Two Jacobian properties', back: String.raw`$JJ' = 1$, i.e. $\dfrac{\partial(u, v)}{\partial(x, y)}\cdot\dfrac{\partial(x, y)}{\partial(u, v)} = 1$. Chain: $\dfrac{\partial(u, v)}{\partial(r, s)}\cdot\dfrac{\partial(r, s)}{\partial(x, y)} = \dfrac{\partial(u, v)}{\partial(x, y)}$.` },
     { front: 'Functional dependence test', back: String.raw`$u$ and $v$ are functionally dependent (one is a function of the other) exactly when $\dfrac{\partial(u, v)}{\partial(x, y)} = 0$ everywhere.` },
     { front: 'Standard Jacobians', back: String.raw`Polar $x = r\cos\theta$, $y = r\sin\theta$: $J = r$. Spherical: $J = r^2\sin\theta$.` },
+    { front: 'Errors with the total differential', back: String.raw`$\delta z \approx z_x\,\delta x + z_y\,\delta y$. For $z = kx^my^n$: $\%z = m\,\%x + n\,\%y$ (take logs first).` },
+    { front: 'Max / min test in two variables', back: String.raw`Solve $f_x = 0$, $f_y = 0$. With $r = f_{xx}$, $s = f_{xy}$, $t = f_{yy}$: $rt - s^2 > 0$, $r < 0$: maximum; $rt - s^2 > 0$, $r > 0$: minimum; $rt - s^2 < 0$: saddle; $rt - s^2 = 0$: test fails.` },
+    { front: "Lagrange's multipliers", back: String.raw`Extreme values of $f$ subject to $\varphi = 0$: form $F = f + \lambda\varphi$ and solve $F_x = F_y = F_z = 0$ together with $\varphi = 0$.` },
   ],
   examSet: [
     {
@@ -774,6 +908,47 @@ Relation: $u^2 = (x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx) = v + 2w$.`,
         String.raw`(b) Column operations and expansion showing it equals $0$`,
         'States that a zero Jacobian means functional dependence',
         String.raw`(b) Relation $u^2 = v + 2w$`,
+      ],
+    },
+    {
+      id: 'pd-ex6', marks: 5,
+      prompt: String.raw`Find the maximum and minimum values (if any) of $f(x, y) = x^3 + y^3 - 3axy$, where $a > 0$.`,
+      model: String.raw`$f_x = 3x^2 - 3ay = 0$ gives $x^2 = ay$; $f_y = 3y^2 - 3ax = 0$ gives $y^2 = ax$.
+So $x^4 = a^2y^2 = a^3x$, that is $x(x^3 - a^3) = 0$: $x = 0$ or $x = a$. Stationary points $(0, 0)$ and $(a, a)$.
+$r = 6x$, $s = -3a$, $t = 6y$.
+At $(0, 0)$: $rt - s^2 = -9a^2 < 0$, a saddle point (no extreme value).
+At $(a, a)$: $rt - s^2 = 36a^2 - 9a^2 = 27a^2 > 0$ and $r = 6a > 0$, so a minimum.
+Minimum value $f(a, a) = a^3 + a^3 - 3a^3 = -a^3$. There is no maximum.`,
+      points: [
+        String.raw`Sets $f_x = 0$, $f_y = 0$`,
+        String.raw`Finds stationary points $(0, 0)$ and $(a, a)$`,
+        String.raw`Correct $r = 6x$, $s = -3a$, $t = 6y$`,
+        String.raw`$(0, 0)$: $rt - s^2 < 0$, saddle point`,
+        String.raw`$(a, a)$: minimum, value $-a^3$`,
+      ],
+    },
+    {
+      id: 'pd-ex7', marks: 15,
+      prompt: String.raw`(a) The period of a simple pendulum is $T = 2\pi\sqrt{l/g}$. Find the largest possible percentage error in $T$ if the possible errors in $l$ and $g$ are $1\%$ and $2\%$. [5]
+(b) An open rectangular box (no lid) has total surface area $108$ square units. Using Lagrange's method, find its dimensions when its volume is greatest, and the greatest volume. [10]`,
+      model: String.raw`(a) $\log T = \log 2\pi + \dfrac12\log l - \dfrac12\log g$, so $\dfrac{\delta T}{T}\times 100 = \dfrac12\left(\dfrac{\delta l}{l}\times 100\right) - \dfrac12\left(\dfrac{\delta g}{g}\times 100\right)$.
+The error is largest when the two terms add (for example $l$ too large by $1\%$ and $g$ too small by $2\%$): $\dfrac12(1) + \dfrac12(2) = 1.5\%$.
+
+(b) Let the sides be $x, y$ and height $z$. Maximise $V = xyz$ subject to $\varphi = xy + 2xz + 2yz - 108 = 0$.
+$F = xyz + \lambda(xy + 2xz + 2yz - 108)$.
+$F_x = yz + \lambda(y + 2z) = 0$, $F_y = xz + \lambda(x + 2z) = 0$, $F_z = xy + \lambda(2x + 2y) = 0$.
+From the first two: $\lambda = -\dfrac{yz}{y + 2z} = -\dfrac{xz}{x + 2z}$, so $y(x + 2z) = x(y + 2z)$, giving $2yz = 2xz$ and $x = y$.
+With $y = x$ the third gives $x^2 + 4\lambda x = 0$, so $\lambda = -\dfrac{x}{4}$. Put in the first: $xz - \dfrac{x}{4}(x + 2z) = 0 \Rightarrow z - \dfrac{x}{4} - \dfrac{z}{2} = 0 \Rightarrow z = \dfrac{x}{2}$.
+Surface: $x^2 + 2x\cdot\dfrac{x}{2} + 2x\cdot\dfrac{x}{2} = 3x^2 = 108$, so $x = 6$.
+Dimensions $6 \times 6 \times 3$, greatest volume $6 \cdot 6 \cdot 3 = 108$ cubic units.`,
+      points: [
+        String.raw`(a) Takes logs: $\%T = \frac12\%l - \frac12\%g$`,
+        String.raw`(a) Largest error $\frac12(1) + \frac12(2) = 1.5\%$`,
+        String.raw`(b) Sets up $F = xyz + \lambda(xy + 2xz + 2yz - 108)$`,
+        String.raw`(b) Three equations $F_x = F_y = F_z = 0$`,
+        String.raw`(b) Shows $x = y$ and $z = \frac{x}{2}$`,
+        String.raw`(b) Uses the surface condition: $3x^2 = 108$, $x = 6$`,
+        String.raw`(b) Dimensions $6, 6, 3$ and greatest volume $108$`,
       ],
     },
   ],
