@@ -12,7 +12,7 @@ import Quiz, { type Prior } from './Quiz';
 import RunView, { startRun, useRun, type Slot } from './Run';
 import { Revise, ExamSet } from './Prep';
 import { useAuth } from '@/lib/auth';
-import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useChapter, useChecks, useProgress, type SubjectStats } from '@/lib/data';
+import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useLatestAttempts, useChapter, useChecks, useProgress, type SubjectStats } from '@/lib/data';
 import type { Resp } from '@/lib/grade';
 import { PASS, pick, rng, updateLocal, useLocal } from '@/lib/store';
 
@@ -230,8 +230,11 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
   const checks = useChecks(subject, ch.id, canSeeFeedback && !answers);
   const feedback = answers || !!checks;
   const counts = useAttempts(subject);
+  const latest = useLatestAttempts(subject);
   // Answers given during this visit, so going back to a question shows it answered.
   const [session, setSession] = useState<Record<string, Prior>>({});
+  // Questions she pressed Redo on in this visit: show a blank card, not her earlier answer.
+  const [redoing, setRedoing] = useState<Set<string>>(() => new Set());
   const [level, setLevel] = useState<Level | 'all'>('easy');
   const [idx, setIdx] = useState<Record<string, number>>({});
   const [onlyWrong, setOnlyWrong] = useState(false);
@@ -243,6 +246,20 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
     for (const [id, p] of Object.entries(session)) if (p.score !== undefined) s[id] = p.score;
     return s;
   }, [ch, stats, session]);
+  // Her answers: this visit's first, then the latest saved try from earlier visits.
+  const priors = useMemo(() => {
+    const p: Record<string, Prior> = {};
+    for (const q of ch.questions) {
+      if (session[q.id]) { p[q.id] = session[q.id]; continue; }
+      const a = latest?.[refKey('q', q.id)];
+      if (!a || redoing.has(q.id)) continue;
+      try {
+        const r = (JSON.parse(a.data) as { r?: Resp }).r;
+        if (r !== undefined) p[q.id] = { r, n: a.n, score: stats?.q[q.id]?.latest ?? undefined };
+      } catch { /* unreadable old answer: show the question fresh */ }
+    }
+    return p;
+  }, [ch, session, latest, redoing, stats]);
   const qs = useMemo(() => ch.questions.filter((q) => (level === 'all' || q.level === level)), [ch, level]);
   // "Only the ones to redo" is fixed when switched on, so questions don't vanish as she gets them right.
   const [redo, setRedo] = useState<string[] | null>(null);
@@ -283,9 +300,9 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
         )}
         {cs?.done && <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span>}
       </div>
-      {list.length ? (
-        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={session} scores={scores} tries={tries} onResult={onResult}
-          onRedo={(id) => setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; })}
+      {!latest ? <div className="qcard skeleton" aria-hidden /> : list.length ? (
+        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={priors} scores={scores} tries={tries} onResult={onResult}
+          onRedo={(id) => { setRedoing((r) => new Set(r).add(id)); setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; }); }}
           index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
       ) : <p className="empty">{onlyWrong ? 'Nothing to redo at this level. Well done.' : 'No questions at this level.'}</p>}
       <p className="muted keys small">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an option, <kbd>Enter</kbd> {feedback ? 'check' : 'save'}, <kbd>Space</kbd> next question.</p>

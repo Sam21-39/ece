@@ -43,13 +43,21 @@ function Daily({ subject, base, chapters }: { subject: string; base: string; cha
   };
   const again = `Redo today's test (attempt ${tries + 1})`;
 
-  if (!ready.length) return (
-    <div className="intro-card start-card">
-      <span className="start-icon"><Icon name="lock" size={26} /></span>
-      <p>The daily test uses questions from chapters you have practised. Answer at least half of a chapter&apos;s practice questions and come back.</p>
-      <Link className="button primary" href={`${base}/${chapters[0]?.id}#practice`}><Icon name="play" size={16} /> Open {chapters[0]?.title}</Link>
-    </div>
-  );
+  if (!ready.length) {
+    // The chapter closest to unlocking it, and how many more answers that needs.
+    const near = list.map((c) => {
+      const answered = c.questions.filter((q) => counts[refKey('q', q.id)]).length;
+      return { id: c.id, title: chapters.find((x) => x.id === c.id)?.title ?? c.title, left: Math.max(1, Math.ceil(c.questions.length / 2) - answered) };
+    }).sort((a, b) => a.left - b.left)[0];
+    return (
+      <div className="intro-card start-card">
+        <span className="start-icon"><Icon name="lock" size={26} /></span>
+        <p>The daily test uses questions from chapters you have practised (at least half of a chapter&apos;s practice questions answered).</p>
+        {near && <p><b>{near.left} more practice answer{near.left === 1 ? '' : 's'}</b> in {near.title} unlock{near.left === 1 ? 's' : ''} it.</p>}
+        <Link className="button primary" href={`${base}/${near?.id ?? chapters[0]?.id}#practice`}><Icon name="play" size={16} /> Practise {near?.title ?? chapters[0]?.title}</Link>
+      </div>
+    );
+  }
   if (!run) return (
     <div className="intro-card start-card">
       <span className="start-icon"><Icon name="calendar" size={26} /></span>

@@ -172,6 +172,19 @@ export function useAttempts(subject: string): Record<string, number> | null {
   }, [list, subject]);
 }
 
+// Her latest saved attempt at each question or test in a subject: key refKey(kind, ref).
+// Lets practice show what she answered before, after a reload or on another day.
+export function useLatestAttempts(subject: string): Record<string, Attempt> | null {
+  const { user, access } = useAuth();
+  const { attempts: list } = useLog(access !== 'none' ? user?.uid : undefined, false);
+  return useMemo(() => {
+    if (!list) return null;
+    const out: Record<string, Attempt> = {};
+    for (const a of list) if (a.subject === subject) out[refKey(a.kind, a.ref)] = a; // oldest first, so the last wins
+    return out;
+  }, [list, subject]);
+}
+
 export async function saveResult(uid: string, id: string, r: Result) {
   const { db } = await fb();
   const { doc, setDoc } = await fs();
