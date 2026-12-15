@@ -765,7 +765,7 @@ const chapter: Chapter = {
         String.raw`(c) $f(-1) = (-1)^3 - 3(-1) = -1 + 3 = 2$. (This is the top of the hump of the curve.)`,
         String.raw`(d) $\int (x^3 - 3x)\,dx = \dfrac{x^4}{4} - \dfrac{3x^2}{2}$.`,
         String.raw`At $x = 2$: $\dfrac{16}{4} - \dfrac{3 \cdot 4}{2} = 4 - 6 = -2$. At $x = 0$: $0$.`,
-        String.raw`So $\int_0^2 f(x)\,dx = -2$. It is negative because more of the curve lies below the x-axis on $[0, 2]$.`,
+        String.raw`So $\int_0^2 f(x)\,dx = -2$. It is negative because the curve is below the x-axis from $0$ to $\sqrt 3$ (area $\dfrac{9}{4}$) and above it only from $\sqrt 3$ to $2$ (area $\dfrac{1}{4}$): $\dfrac{1}{4} - \dfrac{9}{4} = -2$.`,
       ],
     },
     {

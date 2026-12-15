@@ -9,7 +9,8 @@ rules_version = '2';
 // Who can do what:
 //   signed out          nothing here (the site shows only semester, subject and chapter names)
 //   signed in, no role  their own profile only ("waiting for access")
-//   student             lessons and questions; answers only if roles.answers; own scores only if roles.progress
+//   student             lessons and questions; right or wrong in practice if roles.feedback (or answers);
+//                       answers only if roles.answers; own scores only if roles.progress
 //   admin               everything
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -24,6 +25,7 @@ service cloud.firestore {
     function isAdmin() { return emailAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'admin'); }
     function hasAccess() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'student'); }
     function canAnswers() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).answers == true); }
+    function canFeedback() { return canAnswers() || (hasRoleDoc() && roleDoc(request.auth.uid).get('feedback', false) == true); }
     function canProgress() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).progress == true); }
     function packDoc() {
       return request.resource.data.keys().hasOnly(['data', 'v'])
@@ -36,17 +38,18 @@ service cloud.firestore {
       allow get: if isAdmin();
     }
 
-    // Student access, with the two switches the admin sets. Admin role documents can't be changed here.
+    // Student access, with the switches the admin sets. Admin role documents can't be changed here.
     match /roles/{uid} {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
       allow create, update: if isAdmin() && !isSelf(uid)
         && (resource == null || resource.data.role == 'student')
-        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'answers', 'progress'])
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'answers', 'feedback', 'progress'])
         && request.resource.data.role == 'student'
         && request.resource.data.name is string && request.resource.data.name.size() < 200
         && request.resource.data.email is string && request.resource.data.email.size() < 200
         && request.resource.data.answers is bool
+        && request.resource.data.get('feedback', false) is bool
         && request.resource.data.progress is bool;
       allow delete: if isAdmin() && !isSelf(uid) && resource.data.role == 'student';
     }
@@ -82,6 +85,11 @@ service cloud.firestore {
       allow read: if hasAccess() && canAnswers();
       allow write: if isAdmin() && packDoc();
     }
+    // Right options and accepted answers only (no solutions or model answers), for "Right or wrong".
+    match /checks/{chapter} {
+      allow read: if hasAccess() && canFeedback();
+      allow write: if isAdmin() && packDoc();
+    }
 
     // Every attempt is kept. The student adds her own and can't change or delete them,
     // so a redo never replaces the first try.
@@ -97,6 +105,20 @@ service cloud.firestore {
         && request.resource.data.redo == (request.resource.data.n > 1)
         && request.resource.data.at is number
         && request.resource.data.data is string && request.resource.data.data.size() < 100000;
+      allow delete: if isAdmin();
+    }
+
+    // Photos of written exam-set answers (JPEG, made smaller in her browser). The attempt lists their ids.
+    // She can add her own but not change or delete them.
+    match /photos/{uid}/log/{id} {
+      allow get: if isAdmin() || (isSelf(uid) && hasAccess());
+      allow list: if isAdmin(); // reset progress lists them to delete
+      allow create: if isSelf(uid) && hasAccess()
+        && request.resource.data.keys().hasOnly(['at', 'data'])
+        && request.resource.data.at is number
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000
+        && request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+');
       allow delete: if isAdmin();
     }
 

@@ -99,7 +99,7 @@ Frequency does not change: 50 Hz in gives 50 Hz out.`,
             fns: ['sin(x)', '-cos(x)'],
             xRange: [0, 12.6],
             yRange: [-1.3, 1.3],
-            caption: String.raw`Blue: flux $\Phi$. Second curve: induced EMF $e = -N\,d\Phi/dt$. The EMF lags the flux by $90^\circ$ and is largest where the flux changes fastest (at the zero crossings).`,
+            caption: String.raw`First curve: flux $\Phi$. Second curve: induced EMF $e = -N\,d\Phi/dt$. The EMF lags the flux by $90^\circ$ and is largest where the flux changes fastest (at the zero crossings).`,
           },
         },
         {
@@ -223,6 +223,11 @@ $V_{NL}$ = secondary voltage at no load, $V_{FL}$ = at full load. Smaller is bet
           text: String.raw`Worked example. Secondary voltage is 240 V at no load and 230 V at full load.
 $$\%\ \text{reg} = \frac{240 - 230}{240} \times 100 = \frac{10}{240} \times 100 = 4.17\%$$
 With a leading (capacitive) power-factor load, the voltage can actually rise with load, so regulation can be negative.`,
+        },
+        {
+          text: String.raw`Approximate formula from the equivalent circuit. Let $\varepsilon_r = \dfrac{I_2 R_{eq}}{V_2} \times 100$ (per cent resistance) and $\varepsilon_x = \dfrac{I_2 X_{eq}}{V_2} \times 100$ (per cent reactance) at full load, both referred to the same side. At a fraction $x$ of full load and power factor $\cos\phi$:
+$$\%\ \text{reg} \approx x\,(\varepsilon_r \cos\phi \pm \varepsilon_x \sin\phi)$$
+Use $+$ for a lagging pf and $-$ for a leading pf. Example: $\varepsilon_r = 2\%$, $\varepsilon_x = 4\%$, full load. At 0.8 lagging: $2(0.8) + 4(0.6) = 4.0\%$. At 0.8 leading: $1.6 - 2.4 = -0.8\%$ (the voltage rises).`,
         },
       ],
     },
@@ -772,6 +777,16 @@ Example: step angle $1.8^\circ$ gives $360/1.8 = 200$ steps per revolution. Spee
         String.raw`Subtract: $0.75P_c = 102.04 \Rightarrow P_c = 136.05$ W.`,
         String.raw`$P_i = 204.08 - 136.05 = 68.03$ W.`,
       ],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'transformers-machines-s18',
+      prompt: String.raw`A transformer has 1.5% resistance and 3.5% reactance (at full load). Find its approximate full-load regulation, in per cent, at 0.8 power factor lagging.`,
+      answer: '3.3',
+      unit: '%',
+      tol: 0.01,
+      hint: String.raw`$\%\ \text{reg} \approx \varepsilon_r\cos\phi + \varepsilon_x\sin\phi$ for a lagging load.`,
+      solution: [String.raw`$\cos\phi = 0.8$, so $\sin\phi = 0.6$.`, String.raw`$\%\ \text{reg} \approx 1.5 \times 0.8 + 3.5 \times 0.6 = 1.2 + 2.1 = 3.3\%$.`],
     },
     {
       type: 'long', level: 'hard',

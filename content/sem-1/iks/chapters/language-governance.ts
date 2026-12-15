@@ -80,7 +80,7 @@ Try it: say "ka, kha, ga, gha" with a hand in front of your mouth; you feel the 
 - James Prinsep, working at the Asiatic Society in Calcutta, deciphered Brahmi in 1837, which made Ashoka's edicts readable again.`,
         },
         {
-          text: String.raw`Yaska's Nirukta (c. 5th century BCE) explains difficult Vedic words by tracing them to verb roots. Yaska divided words into four classes:
+          text: String.raw`Yaska's Nirukta (before Panini; often placed c. 6th to 5th century BCE, date uncertain) explains difficult Vedic words by tracing them to verb roots. Yaska divided words into four classes:
 - nama: nouns
 - akhyata: verbs
 - upasarga: prefixes
@@ -175,7 +175,7 @@ Its rasa theory: a performance makes the audience taste an aesthetic emotion (ra
 - The seven svaras: sa re ga ma pa dha ni; the octave is also divided into 22 shrutis (microtones).
 - Raga (melodic framework) and tala (rhythmic cycle) are the two pillars.
 - Sharngadeva's Sangita Ratnakara (13th century) is a key text. From about that time Hindustani (north) and Carnatic (south) music developed as two traditions.
-Dance: the Sangeet Natak Akademi recognises eight classical dance forms, including Bharatanatyam, Kathak, Odissi, Kathakali, Kuchipudi, Manipuri, Mohiniyattam and Sattriya.`,
+Dance: the Sangeet Natak Akademi recognises eight classical dance forms: Bharatanatyam, Kathak, Odissi, Kathakali, Kuchipudi, Manipuri, Mohiniyattam and Sattriya.`,
         },
         {
           text: String.raw`The 64 arts (chatuh-shashti kala): traditional lists of 64 skills an educated person might learn, given in texts such as the Kamasutra. They include singing, instrumental music, dance, painting, garland making, cooking, carpentry, architecture, perfume mixing, riddles and knowledge of languages. Education was meant to be broad: practical skills alongside learning.`,

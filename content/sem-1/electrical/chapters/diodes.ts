@@ -163,7 +163,8 @@ Half-wave: $I_{rms}/I_{dc} = \frac{I_m/2}{I_m/\pi} = \frac{\pi}{2} = 1.571$, so 
         },
         {
           text: String.raw`Rectification efficiency $\eta = P_{dc}/P_{ac}$:
-$$\eta = \frac{I_{dc}^2 R_L}{I_{rms}^2 R_L} = \frac{(I_m/\pi)^2}{(I_m/2)^2} = \frac{4}{\pi^2} = 0.406 = 40.6\%$$
+$$\eta = \frac{I_{dc}^2 R_L}{I_{rms}^2 R_L} = \frac{(I_m/\pi)^2}{(I_m/2)^2} = \frac{4}{\pi^2} = 0.405 = 40.5\%$$
+Many books round this to 40.6%.
 Peak inverse voltage (PIV), the largest reverse voltage across the diode: $V_m$. Ripple frequency = supply frequency = 50 Hz.`,
         },
         {
@@ -179,11 +180,12 @@ Peak inverse voltage (PIV), the largest reverse voltage across the diode: $V_m$.
         {
           text: String.raw`Full-wave results:
 $$V_{dc} = \frac{2V_m}{\pi}, \qquad I_{rms} = \frac{I_m}{\sqrt 2}$$
-$$r = \sqrt{\left(\frac{\pi}{2\sqrt2}\right)^2 - 1} = 0.482, \qquad \eta = \frac{8}{\pi^2} = 81.2\%$$
+$$r = \sqrt{\left(\frac{\pi}{2\sqrt2}\right)^2 - 1} = 0.483, \qquad \eta = \frac{8}{\pi^2} = 81.1\%$$
+(Many books print 0.482 and 81.2%; the exact values are 0.4834 and 81.06%.)
 Twice the DC of half-wave and much less ripple. Drawback: PIV of each diode $= 2V_m$, and a centre-tapped transformer is needed.`,
         },
         {
-          text: String.raw`Bridge rectifier: four diodes in a bridge, no centre tap. In each half-cycle two diodes in series conduct. Same output as the centre-tap ($V_{dc} = 2V_m/\pi$, $r = 0.482$, $\eta = 81.2\%$), but PIV per diode is only $V_m$. Drawback: two diode drops ($2 \times 0.7$ V) in the path.`,
+          text: String.raw`Bridge rectifier: four diodes in a bridge, no centre tap. In each half-cycle two diodes in series conduct. Same output as the centre-tap ($V_{dc} = 2V_m/\pi$, $r = 0.483$, $\eta = 81.1\%$), but PIV per diode is only $V_m$. Drawback: two diode drops ($2 \times 0.7$ V) in the path.`,
           graph: { kind: 'device', preset: 'bridge', values: { Vrms: 12 }, caption: String.raw`Fed from $12\ \text{V}$ RMS: $V_m = 16.97\ \text{V}$ and $V_{dc} = 10.80\ \text{V}$, as in the next step.` },
         },
         {
@@ -210,6 +212,12 @@ Ripple factor for full-wave: $r = \dfrac{1}{4\sqrt3\, f C R_L}$ (half-wave: $\df
         {
           text: String.raw`Worked example. Full-wave rectifier, 50 Hz mains, load current 100 mA, $C = 1000\ \mu$F.
 $$V_{r(pp)} = \frac{I_{dc}}{2fC} = \frac{0.1}{2 \times 50 \times 1000 \times 10^{-6}} = \frac{0.1}{0.1} = 1 \text{ V}$$`,
+        },
+        {
+          text: String.raw`Other filters (full-wave, supply angular frequency $\omega = 2\pi f$):
+Inductor (choke) filter: an inductor $L$ in series with $R_L$. It opposes changes in current, so it smooths the current. $r \approx \dfrac{R_L}{3\sqrt2\,\omega L}$, so it works best with a heavy load (small $R_L$), the opposite of the capacitor filter.
+LC (choke-input) filter: series $L$ followed by shunt $C$. $r \approx \dfrac{1}{6\sqrt2\,\omega^2 LC}$, which does not depend on the load.
+$\pi$ (CLC) filter: shunt $C_1$, series $L$, shunt $C_2$. It gives the smallest ripple and a high output voltage (near $V_m$), but poor regulation when the load changes.`,
         },
       ],
     },
@@ -372,9 +380,9 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       type: 'mcq', level: 'easy',
       id: 'diodes-m09',
       prompt: String.raw`The maximum rectification efficiency of a half-wave rectifier is`,
-      choices: ['40.6%', '81.2%', '100%', '121%'],
+      choices: ['40.5%', '81.1%', '100%', '121%'],
       answer: 0,
-      solution: [String.raw`$\eta = 4/\pi^2 = 0.406 = 40.6\%$. Full-wave gives $8/\pi^2 = 81.2\%$.`],
+      solution: [String.raw`$\eta = 4/\pi^2 = 0.405 = 40.5\%$ (often rounded to 40.6%). Full-wave gives $8/\pi^2 = 81.1\%$.`],
     },
     {
       type: 'mcq', level: 'easy',
@@ -688,6 +696,22 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
       solution: [String.raw`$V_{r(pp)} = \dfrac{I_{dc}}{2fC} \Rightarrow C = \dfrac{I_{dc}}{2fV_{r(pp)}}$.`, String.raw`$C = \dfrac{0.2}{2 \times 50 \times 0.5} = \dfrac{0.2}{50} = 4 \times 10^{-3}$ F $= 4000\ \mu$F.`],
     },
     {
+      type: 'mcq', level: 'easy',
+      id: 'diodes-m15',
+      prompt: String.raw`Which filter gets better (less ripple) as the load current increases?`,
+      choices: ['Shunt capacitor filter', 'Series inductor (choke) filter', 'No filter at all', 'A series resistor'],
+      answer: 1,
+      solution: [String.raw`Choke filter: $r \approx R_L/(3\sqrt2\,\omega L)$, so a smaller $R_L$ (more load current) gives less ripple.`, String.raw`A capacitor filter is the opposite: $r \approx 1/(4\sqrt3\,fCR_L)$ grows as $R_L$ falls.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'diodes-s18',
+      prompt: String.raw`A full-wave rectifier on 50 Hz mains feeds a $1$ kΩ load through a $10$ H choke filter. Find the ripple factor, using $r = R_L/(3\sqrt2\,\omega L)$.`,
+      answer: '0.07503',
+      tol: 0.01,
+      solution: [String.raw`$\omega = 2\pi \times 50 = 314.16$ rad/s, so $\omega L = 3141.6\ \Omega$.`, String.raw`$r = \dfrac{1000}{3\sqrt2 \times 3141.6} = \dfrac{1000}{13328} = 0.0750$ (7.5%).`],
+    },
+    {
       type: 'long', level: 'hard',
       id: 'diodes-l06',
       prompt: String.raw`A bridge rectifier uses silicon diodes (0.7 V each) and is fed from a transformer giving 15 V RMS. The load is $500\ \Omega$ with no filter.`,
@@ -731,8 +755,8 @@ Example: 5 V supply, red LED drop 2 V, 15 mA: $R = (5 - 2)/0.015 = 200\ \Omega$.
     { front: String.raw`Barrier potential`, back: String.raw`About 0.7 V (Si), 0.3 V (Ge). Forward bias narrows the depletion region; reverse bias widens it.` },
     { front: String.raw`Diode equation`, back: String.raw`$I = I_S\left(e^{V/\eta V_T} - 1\right)$, $V_T = kT/q \approx 26$ mV at 300 K. $I_S$ doubles every 10 °C.` },
     { front: String.raw`Zener vs avalanche`, back: String.raw`Zener: heavy doping, thin depletion, field ionisation, below about 5 V. Avalanche: light doping, impact ionisation, above about 6 V.` },
-    { front: String.raw`Half-wave rectifier`, back: String.raw`$V_{dc} = V_m/\pi$, $I_{rms} = I_m/2$, ripple factor 1.21, efficiency 40.6%, PIV $= V_m$, ripple frequency $f$.` },
-    { front: String.raw`Full-wave rectifier`, back: String.raw`$V_{dc} = 2V_m/\pi$, $I_{rms} = I_m/\sqrt2$, ripple factor 0.482, efficiency 81.2%, ripple frequency $2f$.` },
+    { front: String.raw`Half-wave rectifier`, back: String.raw`$V_{dc} = V_m/\pi$, $I_{rms} = I_m/2$, ripple factor 1.21, efficiency 40.5%, PIV $= V_m$, ripple frequency $f$.` },
+    { front: String.raw`Full-wave rectifier`, back: String.raw`$V_{dc} = 2V_m/\pi$, $I_{rms} = I_m/\sqrt2$, ripple factor 0.483, efficiency 81.1%, ripple frequency $2f$.` },
     { front: String.raw`PIV of each diode`, back: String.raw`Half-wave: $V_m$. Centre-tap: $2V_m$. Bridge: $V_m$ (but two diodes conduct, so two drops of 0.7 V).` },
     { front: String.raw`Capacitor filter ripple`, back: String.raw`$V_{r(pp)} \approx \dfrac{I_{dc}}{fC}$ (half-wave), $\dfrac{I_{dc}}{2fC}$ (full-wave). Bigger C or load resistance, less ripple.` },
     { front: String.raw`Zener regulator`, back: String.raw`$I_S = \dfrac{V_{in} - V_Z}{R_S}$, $I_L = V_Z/R_L$, $I_Z = I_S - I_L$. Keep $I_Z$ between $I_{Z,\min}$ and $I_{Z,\max}$.` },
@@ -777,10 +801,10 @@ $P_{Z,\max} = V_ZI_{Z,\max} = 9 \times 0.035 = 0.315$ W, so choose a Zener rated
       model: String.raw`(a) The transformer secondary has a centre tap, which is the common return of the load. Diode D1 is connected to one end and D2 to the other; their cathodes join at the top of the load. In the positive half-cycle the upper end is positive, D1 conducts and D2 is reverse biased; current flows through the load from top to bottom. In the negative half-cycle the lower end is positive, D2 conducts and D1 is off; the current again flows through the load in the same direction. Waveforms: input sine; output is a train of positive half-sine pulses, two per input cycle (ripple frequency $2f$).
 $V_{dc} = \dfrac{1}{\pi}\int_0^{\pi}V_m\sin\theta\,d\theta = \dfrac{2V_m}{\pi} = 0.637V_m$. Each diode must withstand PIV $= 2V_m$.
 
-(b) $I_{dc} = 2I_m/\pi$, $I_{rms} = I_m/\sqrt2$. Ripple factor $r = \sqrt{(I_{rms}/I_{dc})^2 - 1} = \sqrt{\pi^2/8 - 1} = \sqrt{0.2337} = 0.482$.
-Efficiency $\eta = \dfrac{I_{dc}^2R_L}{I_{rms}^2R_L} = \dfrac{4I_m^2/\pi^2}{I_m^2/2} = \dfrac{8}{\pi^2} = 81.2\%$ (ignoring diode resistance).
+(b) $I_{dc} = 2I_m/\pi$, $I_{rms} = I_m/\sqrt2$. Ripple factor $r = \sqrt{(I_{rms}/I_{dc})^2 - 1} = \sqrt{\pi^2/8 - 1} = \sqrt{0.2337} = 0.483$ (often printed as 0.482).
+Efficiency $\eta = \dfrac{I_{dc}^2R_L}{I_{rms}^2R_L} = \dfrac{4I_m^2/\pi^2}{I_m^2/2} = \dfrac{8}{\pi^2} = 81.1\%$ (ignoring diode resistance).
 Numbers: $I_m = 30/1000 = 30$ mA; $I_{dc} = 2 \times 30/\pi = 19.10$ mA; $I_{rms} = 30/\sqrt2 = 21.21$ mA; $P_{dc} = 0.01910^2 \times 1000 = 0.365$ W; $P_{ac} = 0.02121^2 \times 1000 = 0.45$ W; $\eta = 0.365/0.45 = 81.1\%$.`,
-      points: [String.raw`Centre-tap circuit: D1 and D2 conduct in alternate half-cycles`, String.raw`Load current in one direction; output waveform at $2f$`, String.raw`$V_{dc} = 2V_m/\pi$ derived`, String.raw`Ripple factor 0.482 derived`, String.raw`Efficiency $8/\pi^2 = 81.2\%$`, String.raw`$I_{dc} = 19.10$ mA, $I_{rms} = 21.21$ mA`, String.raw`$P_{dc} = 0.365$ W and $\eta \approx 81\%$`],
+      points: [String.raw`Centre-tap circuit: D1 and D2 conduct in alternate half-cycles`, String.raw`Load current in one direction; output waveform at $2f$`, String.raw`$V_{dc} = 2V_m/\pi$ derived`, String.raw`Ripple factor 0.483 derived`, String.raw`Efficiency $8/\pi^2 = 81.1\%$`, String.raw`$I_{dc} = 19.10$ mA, $I_{rms} = 21.21$ mA`, String.raw`$P_{dc} = 0.365$ W and $\eta \approx 81\%$`],
     },
     {
       id: 'diodes-ex5', marks: 15,
@@ -792,7 +816,7 @@ p-type: a trivalent impurity (B, Ga) leaves a missing bond (hole); it creates ac
 Mass action law: $np = n_i^2$ at a given temperature.
 
 (b) LED: a forward-biased p-n junction of a direct band-gap material (GaAs, GaAsP, GaN). Electrons from the n side recombine with holes in or near the junction, and the energy (about $E_g$) is given out as a photon. The colour depends on $E_g$: $\lambda = hc/E_g$, i.e. $\lambda\ (\text{nm}) = 1240/E_g\ (\text{eV})$.
-$R = \dfrac{12 - 1.8}{0.02} = 510\ \Omega$. Power in $R$: $I^2R = 0.02^2 \times 510 = 0.204$ W (use a $\tfrac14$ W or $\tfrac12$ W resistor).
+$R = \dfrac{12 - 1.8}{0.02} = 510\ \Omega$. Power in $R$: $I^2R = 0.02^2 \times 510 = 0.204$ W (a $\tfrac14$ W resistor would run too close to its limit, so use a $\tfrac12$ W resistor).
 $\lambda = 1240/1.97 = 629.4$ nm (red-orange).`,
       points: [String.raw`Intrinsic vs extrinsic distinguished`, String.raw`n-type: donor level just below conduction band`, String.raw`p-type: acceptor level just above valence band`, String.raw`Mass action law $np = n_i^2$`, String.raw`LED: forward-biased recombination gives photons; direct-gap material`, String.raw`$R = 510\ \Omega$, $P = 0.204$ W`, String.raw`$\lambda = 629.4$ nm`],
     },

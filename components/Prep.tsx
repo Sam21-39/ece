@@ -7,6 +7,11 @@ import Icon from './Icon';
 import { useAuth } from '@/lib/auth';
 import { recordAttempt, refKey, useAttempts, type QStat } from '@/lib/data';
 import { updateLocal, useLocal } from '@/lib/store';
+import { rotate, savePhoto, shrink } from '@/lib/photo';
+
+const MAX_PHOTOS = 4;
+type Page = { key: number; url: string | null; was?: string | null };
+let nextKey = 1;
 
 // Card marks ("got it" / "again") are her own flashcard notes, kept on this device only.
 export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
@@ -70,7 +75,7 @@ export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
 }
 
 // Exam-style set. She writes each answer (here or on paper). With answers shown she compares it with the
-// model answer and ticks the points she covered; otherwise the answer is saved for Sumit to mark.
+// model answer and ticks the points she covered; otherwise the answer is saved for the admin to mark.
 export function ExamSet({ subject, chapterId, set, answers, stats }: { subject: string; chapterId: string; set: (ExamQ | ExamBody)[]; answers: boolean; stats?: Record<string, QStat> }) {
   const total = set.reduce((a, q) => a + q.marks, 0);
   const graded = set.filter((q) => stats?.[q.id]?.latest != null);
@@ -80,7 +85,7 @@ export function ExamSet({ subject, chapterId, set, answers, stats }: { subject: 
       <div className="ex-head">
         <p className="muted">{answers
           ? 'Write each answer below or in your notebook as you would in the exam, then open the model answer and tick the points you covered.'
-          : 'Write each answer below as you would in the exam and save it. Sumit will mark it.'} Group B style questions are 5 marks, Group C style are 15.</p>
+          : 'Write each answer on paper as you would in the exam and add a photo of it, or type it below. The admin will mark it.'} Group B style questions are 5 marks, Group C style are 15.</p>
         {stats && graded.length > 0 && <span className="badge">{Math.round(got * 10) / 10} of {total} marks</span>}
       </div>
       <ol className="exam-list">{set.map((q, i) => <ExamCard key={q.id} n={i + 1} subject={subject} chapterId={chapterId} q={q} answers={answers} stat={stats?.[q.id]} />)}</ol>
@@ -94,19 +99,60 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
   const tries = counts?.[refKey('exam', q.id)] ?? 0;
   const full = answers && 'model' in q ? q : null;
   const [text, setText] = useState('');
+  // Pages of a handwritten answer: JPEG data URLs made smaller on the phone, not saved until Save.
+  // A page with url null is still being prepared.
+  const [photos, setPhotos] = useState<Page[]>([]);
+  const [view, setView] = useState<number | null>(null);
+  const [saving, setSaving] = useState('');
+  const [err, setErr] = useState('');
   const [open, setOpen] = useState(false);
   const [ticks, setTicks] = useState<boolean[]>(() => (full ? full.points.map(() => false) : []));
   const [state, setState] = useState<'' | 'saving' | 'saved' | 'error'>('');
-  const [err, setErr] = useState('');
+  const busy = photos.some((p) => !p.url);
+  const lock = busy || state === 'saving';
+  const fail = (m: string) => { setState('error'); setErr(m); };
+  const patch = (key: number, url: string | null) => setPhotos((ps) => (url === null ? ps.filter((p) => p.key !== key) : ps.map((p) => (p.key === key ? { ...p, url } : p))));
+  // Add new pages, or replace one page (replace = its key).
+  const addPhotos = async (files: FileList | null, replace?: number) => {
+    if (!files?.length) return;
+    setErr(''); if (state === 'error') setState('');
+    const room = replace === undefined ? MAX_PHOTOS - photos.length : 1;
+    const list = [...files].slice(0, room);
+    if (files.length > room) fail(`Up to ${MAX_PHOTOS} pages per answer.`);
+    const keys = list.map(() => nextKey++);
+    if (replace === undefined) setPhotos((ps) => [...ps, ...keys.map((key) => ({ key, url: null }))]);
+    else { keys[0] = replace; setPhotos((ps) => ps.map((p) => (p.key === replace ? { ...p, url: null, was: p.url ?? p.was } : p))); }
+    for (let i = 0; i < list.length; i++) {
+      try { patch(keys[i], await shrink(list[i])); } catch (e) {
+        fail((e as Error).message);
+        if (replace === undefined) patch(keys[i], null);
+        else setPhotos((ps) => ps.flatMap((p) => (p.key !== replace ? [p] : p.was ? [{ ...p, url: p.was }] : [])));
+      }
+    }
+  };
+  const turn = async (key: number) => {
+    const p = photos.find((x) => x.key === key);
+    if (!p?.url) return;
+    setPhotos((ps) => ps.map((x) => (x.key === key ? { ...x, url: null, was: p.url } : x)));
+    try { patch(key, await rotate(p.url)); } catch (e) { patch(key, p.url); fail((e as Error).message); }
+  };
+  const move = (k: number, by: number) => setPhotos((ps) => { const a = [...ps]; [a[k], a[k + by]] = [a[k + by], a[k]]; return a; });
   const save = async (score?: number) => {
     if (!user) return;
     setState('saving');
     try {
-      await recordAttempt(user.uid, { subject, chapter: chapterId, kind: 'exam', ref: q.id, data: { text } }, score === undefined ? undefined : { score });
+      // Photos first, so the attempt can list them. A photo saved without its attempt is only ever unused.
+      const ids: string[] = [];
+      for (let k = 0; k < photos.length; k++) {
+        setSaving(`Saving page ${k + 1} of ${photos.length}…`);
+        ids.push(await savePhoto(user.uid, photos[k].url!));
+      }
+      setSaving('');
+      await recordAttempt(user.uid, { subject, chapter: chapterId, kind: 'exam', ref: q.id, data: ids.length ? { text, photos: ids } : { text } }, score === undefined ? undefined : { score });
       setState('saved'); setOpen(false);
-    } catch (e) { setState('error'); setErr((e as Error).message); }
+    } catch (e) { setSaving(''); fail(`Not saved: ${(e as Error).message}`); }
   };
-  const again = () => { setText(''); setTicks(ticks.map(() => false)); setState(''); };
+  const again = () => { setText(''); setPhotos([]); setView(null); setTicks(ticks.map(() => false)); setState(''); };
   const sel = ticks.filter(Boolean).length;
   return (
     <li className="qcard exam-q">
@@ -119,15 +165,62 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
       {state === 'saved' ? (
         <div className="verdict neutral" role="status">
           <span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span>
-          <b>Saved{tries > 1 ? ` (attempt ${tries})` : ''}.</b>{full ? '' : ' Sumit will mark it.'}
+          <b>Saved{tries > 1 ? ` (attempt ${tries})` : ''}.</b>{full ? '' : ' The admin will mark it.'}
           <button className="small" onClick={again}><Icon name="refresh" size={15} /> Write it again</button>
         </div>
       ) : (
         <>
-          <textarea className="answer-text" rows={6} value={text} onChange={(e) => setText(e.target.value)} disabled={state === 'saving'}
-            placeholder={full ? 'Write your answer here (optional), or in your notebook' : 'Write your answer here'} />
+          {!full && (
+            <div className="photo-box">
+              {photos.length > 0 && (
+                <ol className="photo-list">{photos.map((p, k) => (
+                  <li key={p.key}>
+                    <span className="photo-page">Page {k + 1}</span>
+                    {p.url ? (
+                      <button className="photo-open" onClick={() => setView(k)} aria-label={`Show page ${k + 1} bigger`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.url} alt={`Page ${k + 1} of your answer`} />
+                      </button>
+                    ) : <div className="photo-wait" role="status">Preparing photo…</div>}
+                    <div className="photo-tools">
+                      <button className="small" disabled={!p.url || lock} onClick={() => void turn(p.key)} aria-label={`Rotate page ${k + 1}`}><Icon name="refresh" size={14} /> Rotate</button>
+                      <label className={'button small' + (!p.url || lock ? ' disabled' : '')}>
+                        <Icon name="camera" size={14} /> Replace
+                        <input type="file" accept="image/*" hidden disabled={!p.url || lock} onChange={(e) => { void addPhotos(e.target.files, p.key); e.target.value = ''; }} />
+                      </label>
+                      <button className="small" disabled={k === 0 || lock} onClick={() => move(k, -1)} aria-label={`Move page ${k + 1} up`}><Icon name="chevron-up" size={14} /></button>
+                      <button className="small" disabled={k === photos.length - 1 || lock} onClick={() => move(k, 1)} aria-label={`Move page ${k + 1} down`}><Icon name="chevron-down" size={14} /></button>
+                      <button className="small danger" disabled={!p.url || lock} onClick={() => setPhotos(photos.filter((x) => x.key !== p.key))} aria-label={`Remove page ${k + 1}`}><Icon name="x" size={14} /> Remove</button>
+                    </div>
+                  </li>
+                ))}</ol>
+              )}
+              {photos.length < MAX_PHOTOS && (
+                <div className="photo-add">
+                  <label className={'button' + (lock ? ' disabled' : '')}>
+                    <Icon name="camera" size={17} /> {photos.length ? 'Take another page' : 'Take a photo'}
+                    <input type="file" accept="image/*" capture="environment" hidden disabled={lock} onChange={(e) => { void addPhotos(e.target.files); e.target.value = ''; }} />
+                  </label>
+                  <label className={'button' + (lock ? ' disabled' : '')}>
+                    <Icon name="file" size={17} /> Choose from gallery
+                    <input type="file" accept="image/*" multiple hidden disabled={lock} onChange={(e) => { void addPhotos(e.target.files); e.target.value = ''; }} />
+                  </label>
+                </div>
+              )}
+              <p className="muted small">Up to {MAX_PHOTOS} pages. Photos are made smaller on your phone before they are saved.</p>
+              {view !== null && photos[view]?.url && (
+                <div className="photo-view" role="dialog" aria-modal="true" aria-label={`Page ${view + 1}`} onClick={() => setView(null)} onKeyDown={(e) => { if (e.key === 'Escape') setView(null); }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photos[view].url!} alt={`Page ${view + 1} of your answer`} />
+                  <button className="small" autoFocus onClick={() => setView(null)}><Icon name="x" size={14} /> Close</button>
+                </div>
+              )}
+            </div>
+          )}
+          <textarea className="answer-text" rows={full ? 6 : 3} value={text} onChange={(e) => setText(e.target.value)} disabled={state === 'saving'}
+            placeholder={full ? 'Write your answer here (optional), or in your notebook' : 'Or type your answer here'} />
           {!full ? (
-            <button className="primary" disabled={!text.trim() || state === 'saving'} onClick={() => save()}><Icon name="file" size={17} /> Save answer</button>
+            <button className="primary" disabled={(!text.trim() && !photos.length) || lock} onClick={() => save()}><Icon name="file" size={17} /> {state === 'saving' ? saving || 'Saving…' : 'Save answer'}</button>
           ) : !open ? <button onClick={() => setOpen(true)}><Icon name="file" size={17} />I&apos;ve written my answer: show the model answer</button> : (
             <>
               <div className="model"><b>Model answer</b><Tex text={full.model} /></div>
@@ -142,7 +235,7 @@ function ExamCard({ n, subject, chapterId, q, answers, stat }: { n: number; subj
               </button>
             </>
           )}
-          {state === 'error' && <p className="error small" role="alert">Not saved: {err}</p>}
+          {state === 'error' && <p className="error small" role="alert">{err}</p>}
         </>
       )}
     </li>

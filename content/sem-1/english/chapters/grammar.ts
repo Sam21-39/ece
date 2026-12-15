@@ -3,7 +3,7 @@ import type { Chapter } from '../../../types';
 const chapter: Chapter = {
   id: 'grammar',
   title: 'Grammar',
-  blurb: 'Tenses, agreement, articles, prepositions, voice, narration, transformation and common errors.',
+  blurb: 'Sentence structure, tenses, agreement, articles, prepositions, voice, narration, transformation and common errors.',
   lessons: [
     // ───────────────────────── Lesson 1 ─────────────────────────
     {
@@ -19,7 +19,7 @@ Take the verb "test":
         },
         {
           text: String.raw`Present tense, one form at a time:
-- Simple present: habits and facts that are always true. "Copper conducts electricity." "We have lab on Tuesdays."
+- Simple present: habits and facts that are always true. "Copper conducts electricity." "We have a lab class on Tuesdays."
 - Present continuous: happening right now. "The lab assistant is checking the CRO."
 - Present perfect: an action in the past whose result matters now. "I have submitted the assignment." (it is submitted now)
 - Present perfect continuous: started in the past and still going on. "The motor has been running for two hours."`,
@@ -180,7 +180,8 @@ When the reporting verb is in the past (said, told, asked), the tense moves one 
 - present continuous → past continuous
 - present perfect → past perfect
 - simple past → past perfect
-- will → would, can → could, may → might, shall → should`,
+- will → would, can → could, may → might, shall → should
+Past perfect and past perfect continuous do not change. "must" usually becomes "had to" (or stays "must").`,
         },
         {
           text: String.raw`Other changes in indirect speech:
@@ -322,6 +323,57 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
         },
       ],
     },
+    // ───────────────────────── Lesson 6 ─────────────────────────
+    {
+      id: 'sentence-structure',
+      title: 'Sentence structure: parts, patterns and fragments',
+      steps: [
+        {
+          text: String.raw`A sentence is a group of words that has a subject and a finite verb (a verb with a tense) and gives a complete thought.
+The parts of a sentence:
+- Subject (S): who or what the sentence is about. "The technician …"
+- Verb (V): the action or state. "… repaired …"
+- Object (O): who or what receives the action. "… the motor."
+- Complement (C): a word that describes the subject or the object. "The output is unstable."
+- Adverbial (A): where, when, how or why. "… in the workshop", "… yesterday".`,
+        },
+        {
+          text: String.raw`English sentences are built on a few basic patterns:
+- S V: "The motor stopped."
+- S V O: "The technician repaired the motor."
+- S V C: "The output is unstable." (C describes the subject; common after be, seem, become)
+- S V A: "The lab is on the second floor."
+- S V O O: "The instructor gave us a circuit diagram." (us = indirect object, a circuit diagram = direct object)
+- S V O C: "The students found the test easy." (C describes the object)
+- S V O A: "She put the probe in the socket."
+Longer sentences are these patterns with extra phrases and clauses added.`,
+        },
+        {
+          text: String.raw`Phrase or clause?
+- A phrase has no subject + finite verb of its own: "in the lab", "after the test", "a well-designed circuit".
+- A clause has a subject and a finite verb: "after we finished the test".
+- A main clause can stand alone as a sentence. A subordinate clause (starting with because, although, when, if, which, who, that …) cannot.`,
+        },
+        {
+          text: String.raw`Four kinds of sentence by purpose:
+- Declarative (statement), ends with a full stop: "The fuse has blown."
+- Interrogative (question), ends with a question mark: "Has the fuse blown?"
+- Imperative (command or request), subject "you" is understood: "Replace the fuse."
+- Exclamatory (strong feeling), ends with an exclamation mark: "What a loud bang that was!"`,
+        },
+        {
+          text: String.raw`Two structure errors to avoid:
+1. Fragment: a piece of a sentence written as if it were complete. "Because the fuse blew." ✗ (a subordinate clause alone). Fix: join it to a main clause: "The lights went out because the fuse blew."
+2. Run-on: two main clauses with no punctuation or joining word. "The fuse blew the lights went out." ✗ Fix: "The fuse blew, so the lights went out." or "The fuse blew. The lights went out."`,
+        },
+        {
+          text: String.raw`Word order rules that Indian learners often break:
+- In a direct question, put the helping verb before the subject: "Why you are late?" ✗ → "Why are you late?" ✓
+- In an indirect (embedded) question, keep statement order and no question mark inside: "Can you tell me where is the lab?" ✗ → "Can you tell me where the lab is?" ✓
+- Adverbs of frequency (always, often, never) go before the main verb but after "be": "We always check the fuse." / "He is always late."`,
+        },
+      ],
+    },
   ],
   questions: [
     // ───── MCQ ─────
@@ -400,6 +452,7 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       solution: [
         String.raw`"I" becomes "he" because the speaker is reported in the third person.`,
         String.raw`The reporting verb "said" is past, so present continuous "am testing" moves back to past continuous "was testing".`,
+        String.raw`(In everyday English "he is testing" is sometimes kept if it is still true, but exam answers follow the backshift rule.)`,
       ],
     },
     {
@@ -618,9 +671,8 @@ Same trap: they're (they are) / their (belonging to them) / there (that place); 
       prompt: String.raw`Fill in the reporting verb: Mou said to the instructor, "May I leave early?" → Mou ___ the instructor if she might leave early. (one word, past tense)`,
       answer: 'asked',
       text: true,
-      accept: ['requested'],
       solution: [
-        String.raw`A question is reported with "asked" (or "requested" for a polite request).`,
+        String.raw`A question is reported with "asked". ("requested" does not fit here, because it cannot be followed by "if".)`,
         String.raw`"may" moves back to "might" because the reporting verb is past.`,
       ],
     },
@@ -758,7 +810,7 @@ the multimeter is a useful instrument it can measure voltage current and resista
           prompt: String.raw`Which punctuation mark should come after "instrument" if you do not want to start a new sentence? (one word)`,
           answer: 'semicolon',
           text: true,
-          accept: ['semi colon', 'semi-colon'],
+          accept: ['semi colon', 'semi-colon', 'colon'],
         },
         {
           prompt: String.raw`Rewrite the note with correct punctuation and capitals.`,
@@ -773,7 +825,7 @@ the multimeter is a useful instrument it can measure voltage current and resista
         },
       ],
       solution: [
-        String.raw`(a) "the multimeter is a useful instrument" and "it can measure …" are both main clauses; a semicolon joins them (a full stop also works if you start a new sentence).`,
+        String.raw`(a) "the multimeter is a useful instrument" and "it can measure …" are both main clauses; a semicolon joins them. A colon is also correct, because the second clause explains the first. (A full stop also works if you start a new sentence.)`,
         String.raw`(b) "its probes" means the probes belonging to the multimeter, so no apostrophe.`,
       ],
     },
@@ -885,6 +937,71 @@ the multimeter is a useful instrument it can measure voltage current and resista
         String.raw`(c) In "not only … but also", put both parts before the same kind of word (here both before verbs: repaired / tuned).`,
       ],
     },
+    // ───── Added: sentence structure ─────
+    {
+      type: 'mcq', level: 'medium',
+      id: 'grammar-q17',
+      prompt: String.raw`"The instructor gave the students a circuit diagram." Which pattern does this sentence follow?`,
+      choices: ['S V O', 'S V C', 'S V O O', 'S V O C'],
+      answer: 2,
+      solution: [
+        String.raw`Subject: "The instructor". Verb: "gave".`,
+        String.raw`"the students" is the indirect object (who receives) and "a circuit diagram" is the direct object (what is given).`,
+        String.raw`Two objects, so the pattern is S V O O.`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'easy',
+      id: 'grammar-q18',
+      prompt: String.raw`Which of these is a sentence fragment (not a complete sentence)?`,
+      choices: [
+        'The fuse blew.',
+        'Because the fuse blew.',
+        'The fuse blew, so the lights went out.',
+        'When the fuse blew, the lights went out.',
+      ],
+      answer: 1,
+      solution: [
+        String.raw`"Because the fuse blew" is a subordinate clause. It cannot stand alone; it needs a main clause.`,
+        String.raw`Fix: "The lights went out because the fuse blew."`,
+      ],
+    },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'grammar-q19',
+      prompt: String.raw`Choose the correct sentence.`,
+      choices: [
+        'Can you tell me where is the seminar hall?',
+        'Can you tell me where the seminar hall is?',
+        'Can you tell me where the seminar hall is located at?',
+        'Can you tell me that where the seminar hall is?',
+      ],
+      answer: 1,
+      solution: [
+        String.raw`"where the seminar hall is" is an embedded (indirect) question inside a question, so it keeps statement word order: subject before verb.`,
+        String.raw`Choice 1 uses question order inside; choice 3 adds an unneeded "at"; choice 4 adds "that" before "where".`,
+      ],
+    },
+    {
+      type: 'short', level: 'easy',
+      id: 'grammar-s12',
+      prompt: String.raw`"Switch off the soldering iron after use." What kind of sentence is this by purpose? (one word)`,
+      answer: 'imperative',
+      text: true,
+      accept: ['imperative sentence', 'command'],
+      solution: [String.raw`It gives a command, with the subject "you" understood, so it is an imperative sentence.`],
+    },
+    {
+      type: 'short', level: 'medium',
+      id: 'grammar-s13',
+      prompt: String.raw`"The test results made the team happy." Which word is the complement that describes the object? (one word)`,
+      answer: 'happy',
+      text: true,
+      solution: [
+        String.raw`Subject "The test results", verb "made", object "the team".`,
+        String.raw`"happy" describes the object (the team), so it is the object complement. Pattern: S V O C.`,
+      ],
+    },
   ],
   revision: [
     { front: String.raw`Present perfect vs simple past`, back: String.raw`No present perfect with a finished time. "I met him yesterday" ✓, "I have met him yesterday" ✗.` },
@@ -900,6 +1017,8 @@ the multimeter is a useful instrument it can measure voltage current and resista
     { front: String.raw`Indirect speech: tense shift`, back: String.raw`After a past reporting verb move one step back: am → was, has done → had done, did → had done, will → would. Universal truths stay present.` },
     { front: String.raw`Indirect speech: time words`, back: String.raw`now → then, today → that day, yesterday → the previous day, tomorrow → the next day, ago → before, here → there.` },
     { front: String.raw`Comma splice`, back: String.raw`Two main clauses joined only by a comma ✗. Fix with a full stop, a semicolon, or ", and / but / so".` },
+    { front: String.raw`Basic sentence patterns`, back: String.raw`S V, S V O, S V C, S V A, S V O O, S V O C, S V O A. "The instructor gave us a diagram" = S V O O; "They found the test easy" = S V O C.` },
+    { front: String.raw`Fragment and run-on`, back: String.raw`Fragment: part of a sentence alone ("Because the fuse blew."). Run-on: two main clauses with no punctuation. Join or split them.` },
     { front: String.raw`Although … but`, back: String.raw`Never together. "Although he worked hard, he failed." or "He worked hard, but he failed."` },
   ],
   examSet: [
@@ -960,7 +1079,7 @@ The mechanic said, "What a noisy motor this is!"`,
 Ritu said that she would finish the project the next day.
 The guard requested us to show our ID cards.
 Amit asked me whether I was coming to the seminar.
-The mechanic exclaimed that that was a very noisy motor.`,
+The mechanic exclaimed that it was a very noisy motor. (or: … that that was a very noisy motor.)`,
       points: [
         'universal truth kept in the present tense',
         'will → would; tomorrow → the next day; I → she',

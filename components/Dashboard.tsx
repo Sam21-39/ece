@@ -4,10 +4,10 @@ import type { ChapterSummary } from '@/content/types';
 import { levelStats, LevelBars } from './SubjectHome';
 import Gate from './Gate';
 import Icon, { Ring } from './Icon';
-import { totals } from './ContinueCard';
+import ContinueCard, { totals } from './ContinueCard';
 import { useAuth } from '@/lib/auth';
-import { chapterStats, doneCount, useOutlines, useProgress, type RunEntry, type SubjectStats } from '@/lib/data';
-import { avg, dayOf, fmtTime, PASS } from '@/lib/store';
+import { chapterStats, doneCount, useLog, useOutlines, useProgressState, type RunEntry, type SubjectStats } from '@/lib/data';
+import { avg, dayOf, fmtTime, PASS, today } from '@/lib/store';
 
 type Sub = { id: string; sem: number; name: string; icon: string; base: string; chapters: { id: string; title: string }[] };
 type Kind = 'daily' | 'test' | 'mock';
@@ -22,18 +22,49 @@ export default function Dashboard({ subjects }: { subjects: Sub[] }) {
     <main className="page wide dashboard">
       <h1 className="page-title"><span className="title-icon"><Icon name="chart" size={24} /></span>Your dashboard</h1>
       <Gate>
-        {canSeeProgress ? <DashboardBody subjects={subjects} /> : (
-          <p className="locked"><Icon name="lock" size={18} /> Your progress is saved but hidden. Sumit can turn it on.</p>
-        )}
+        {canSeeProgress ? <DashboardBody subjects={subjects} /> : <HiddenBody subjects={subjects} />}
       </Gate>
     </main>
   );
 }
 
+// Progress hidden: no scores, but where she left off and today's daily tests, so the page is still useful.
+function HiddenBody({ subjects }: { subjects: Sub[] }) {
+  const { user } = useAuth();
+  const { attempts } = useLog(user?.uid, false);
+  const date = today();
+  const done = new Set((attempts ?? []).filter((a) => a.kind === 'daily' && a.ref === `daily:${date}`).map((a) => a.subject));
+  const sems = [...new Set(subjects.map((s) => s.sem))];
+  return (
+    <div className="hidden-dash">
+      <ContinueCard subjects={subjects.map((s) => ({ id: s.id, name: s.name, icon: s.icon, href: s.base, chapters: s.chapters }))} />
+      <section className="dash-block">
+        <h2><Icon name="sun" size={18} /> Today&apos;s daily tests</h2>
+        <p className="muted small">A few questions from chapters you have practised. Each subject has a new one every day.</p>
+        {sems.map((sem) => (
+          <ul key={sem} className="daily-list">
+            {subjects.filter((s) => s.sem === sem).map((s) => (
+              <li key={s.id}>
+                <Link className={'daily-link' + (done.has(s.id) ? ' done' : '')} href={`${s.base}/daily`}>
+                  <span className="subject-icon" aria-hidden><Icon name={s.icon} size={18} /></span>
+                  <span className="daily-name">{s.name}</span>
+                  {attempts === null ? <span className="muted small">…</span> : done.has(s.id) ? <span className="badge ok"><Icon name="check" size={13} stroke={3} /> Done today</span> : <span className="daily-go">Start <Icon name="arrow-right" size={15} /></span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </section>
+      <p className="muted small"><Icon name="lock" size={13} /> Scores and charts are saved but hidden. The admin can turn them on.</p>
+    </div>
+  );
+}
+
 // Charts and subject blocks. uid = a student's, for the admin page; omitted = the signed-in user.
 export function DashboardBody({ subjects, uid }: { subjects: Sub[]; uid?: string }) {
-  const progress = useProgress(uid);
+  const { progress, error } = useProgressState(uid);
   const outlines = useOutlines(subjects.map((s) => s.id));
+  if (error) return <p className="error" role="alert">Couldn&apos;t load {uid ? 'this student\'s' : 'your'} progress: {error}</p>;
   if (!progress || !outlines) return (
     <>
       <div className="dash-tiles">{[0, 1, 2, 3].map((i) => <div key={i} className="tile skeleton" aria-hidden />)}</div>
@@ -61,13 +92,13 @@ export function DashboardBody({ subjects, uid }: { subjects: Sub[]; uid?: string
         <div className="empty dash-empty">
           <EmptyArt />
           <b>Nothing to chart yet</b>
-          <span>Open a chapter from the <Link href="/#semesters">semester list</Link>. Scores, streak and activity show up here as you go.</span>
+          {uid ? <span>Nothing is saved for this student yet. Scores, streak and activity show up here once she answers something.</span> : <span>Open a chapter from the <Link href="/#semesters">semester list</Link>. Scores, streak and activity show up here as you go.</span>}
         </div>
       ) : (
         <div className="chart-grid">
           <section className="chart-card">
             <h2><Icon name="calendar" size={18} /> Activity <span className="muted small">last 12 weeks</span></h2>
-            <Heatmap entries={entries} />
+            <Heatmap times={ids.flatMap((id) => progress[id]?.acts ?? [])} />
           </section>
           <section className="chart-card">
             <h2><Icon name="trend" size={18} /> Scores over time</h2>
@@ -100,9 +131,10 @@ function EmptyArt() {
 }
 
 // GitHub-style grid: 12 columns of weeks (Monday at the top), darker = more tests that day.
-function Heatmap({ entries }: { entries: Entry[] }) {
+// Every saved answer or test per day, practice included.
+function Heatmap({ times }: { times: number[] }) {
   const count: Record<string, number> = {};
-  entries.forEach((e) => { const k = dayOf(e.at); count[k] = (count[k] ?? 0) + 1; });
+  times.forEach((t) => { const k = dayOf(t); count[k] = (count[k] ?? 0) + 1; });
   const now = new Date();
   const todayKey = dayKey(now);
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) - 11 * 7);
@@ -124,7 +156,7 @@ function Heatmap({ entries }: { entries: Entry[] }) {
       if (n) active++;
       cells.push(
         <rect key={k} x={L + w * (C + G)} y={T + d * (C + G)} width={C} height={C} rx={3} className={'hm h' + Math.min(4, n) + (k === todayKey ? ' today' : '')}>
-          <title>{`${day.toLocaleDateString('en', { day: 'numeric', month: 'short' })}: ${n ? `${n} test${n > 1 ? 's' : ''}` : 'no tests'}`}</title>
+          <title>{`${day.toLocaleDateString('en', { day: 'numeric', month: 'short' })}: ${n ? `${n} answer${n > 1 ? 's' : ''} or test${n > 1 ? 's' : ''}` : 'nothing saved'}`}</title>
         </rect>,
       );
     }
@@ -132,12 +164,12 @@ function Heatmap({ entries }: { entries: Entry[] }) {
   const W = L + 12 * (C + G), H = T + 7 * (C + G);
   return (
     <div className="heatmap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Tests finished on ${active} days in the last 12 weeks`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Active on ${active} days in the last 12 weeks`}>
         {months}
         {['Mon', 'Wed', 'Fri'].map((t, i) => <text key={t} x={0} y={T + (i * 2) * (C + G) + 11} className="hm-label">{t}</text>)}
         {cells}
       </svg>
-      <div className="hm-legend muted small"><span>{active ? `Tests finished on ${active} day${active > 1 ? 's' : ''}` : 'No tests in these weeks yet'}</span><span className="hm-scale">Less {[0, 1, 2, 3, 4].map((i) => <i key={i} className={'hm h' + i} />)} More</span></div>
+      <div className="hm-legend muted small"><span>{active ? `Active on ${active} day${active > 1 ? 's' : ''}` : 'Nothing saved in these weeks yet'}</span><span className="hm-scale">Less {[0, 1, 2, 3, 4].map((i) => <i key={i} className={'hm h' + i} />)} More</span></div>
     </div>
   );
 }

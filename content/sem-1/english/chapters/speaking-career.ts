@@ -32,9 +32,9 @@ const chapter: Chapter = {
         {
           text: L(
             `Three useful stress rules:`,
-            `1. Words ending in -tion, -sion, -ic, -ical, -ity: stress the syllable just BEFORE the ending.`,
-            `   com-mu-ni-CA-tion, e-lec-TRON-ic, e-lec-TRIC-i-ty`,
-            `2. Words ending in -eer, -ee, -ese: stress the ending itself.`,
+            `1. Words ending in -tion, -sion, -ical, -ity: stress the syllable just BEFORE the ending. Words ending in -ic: stress the second-to-last syllable.`,
+            `   com-mu-ni-CA-tion, TECH-ni-cal, e-lec-TRIC-i-ty; e-lec-TRON-ic, e-LEC-tric`,
+            `2. Words ending in -eer, -ee, -ese: stress the ending itself (a few exceptions, such as com-MIT-tee and COF-fee).`,
             `   en-gi-NEER, em-ploy-EE, Jap-a-NESE`,
             `3. Two-syllable words used as noun and verb: noun stresses the first, verb the second.`,
             `   a RE-cord / to re-CORD;  a PRE-sent / to pre-SENT;  an OB-ject / to ob-JECT`,
@@ -124,6 +124,14 @@ const chapter: Chapter = {
           text: L(
             `Listening tasks in a lab or exam: before the audio starts, read the questions so you know what to listen for (a number, a name, a time). This is scanning by ear.`,
             `Write short forms while listening (e.g. "temp", "approx", "→" for "leads to") and complete them afterwards.`,
+          ),
+        },
+        {
+          text: L(
+            `Practice. Imagine you HEAR this announcement once:`,
+            `"Attention, first-year ECE students. The Basic Electrical lab test for Group A has been moved from Monday to Wednesday, at 10 a.m., in Lab 2. Please bring your lab record and a scientific calculator. Mobile phones are not allowed inside the lab."`,
+            `What to note: who (Group A), what (lab test), when (Wednesday 10 a.m.), where (Lab 2), bring (record, calculator), rule (no phones).`,
+            `Watch for change words such as "moved from … to", "instead of", "not … but": the NEW value is the one that counts (Wednesday, not Monday).`,
           ),
         },
       ],
@@ -615,7 +623,7 @@ const chapter: Chapter = {
             ``,
             `Yours sincerely,`,
             `(Name)`,
-            `Phone: 98XXX XXXXX | E-mail: firstname.lastname@email.com`,
+            `Phone: 98XXX XXXXX | E-mail: firstname.lastname@example.com`,
           ),
           points: [
             'Specific subject line with the post and reference number',
@@ -689,7 +697,7 @@ const chapter: Chapter = {
       prompt: `GD topic: "Mobile phones should be allowed in college classrooms."`,
       parts: [
         {
-          prompt: `Write what you would say as the initiator (about 80 words).`,
+          prompt: `Write what you would say as the initiator (about 60 words).`,
           model: `Good morning, everyone. Our topic is whether mobile phones should be allowed in college classrooms. Before we take sides, let us look at what "allowed" could mean: free use at all times, or use only for class work such as looking up data sheets or answering online quizzes. On one hand, phones give instant access to information; on the other, they can distract students and disturb the class. I suggest we discuss three areas: learning, discipline and fairness to students who cannot afford smartphones.`,
           points: [
             'Greets the group and restates the topic',
@@ -722,7 +730,7 @@ const chapter: Chapter = {
       prompt: `You must give a 5-minute presentation in class on "Rooftop solar panels for Indian homes".`,
       parts: [
         {
-          prompt: `Write the opening (about 70 words) and a slide-by-slide outline (4-5 slides with titles).`,
+          prompt: `Write the opening (about 60 words) and a slide-by-slide outline (4-5 slides with titles).`,
           model: L(
             `Opening: "Good morning, everyone. I am Arjun from ECE first year. How many of you know your family's electricity bill last month? For many families it is a big monthly expense. Today I will show how a rooftop solar panel can reduce that bill. I will cover how it works, what it costs and how quickly it pays for itself."`,
             ``,
@@ -886,14 +894,14 @@ const chapter: Chapter = {
       id: 'speaking-career-l07',
       prompt: L(
         String.raw`Here is part of a first-year student's CV:`,
-        String.raw`Name: Rohit Kumar | E-mail: rockstar_rohit99@mail.com | Religion: Hindu | Father's name: S. Kumar`,
+        String.raw`Name: Rohit Kumar | E-mail: rockstar_rohit99@example.com | Religion: Hindu | Father's name: S. Kumar`,
         String.raw`EDUCATION: Class X (2024) 88% | Class XII (2026) 84% | B.Tech ECE (2026-2030), SGPA 8.1`,
         String.raw`PROJECTS: Was responsible for a temperature sensor project. Did some work on a website.`,
       ),
       parts: [
         {
           prompt: String.raw`Point out four mistakes in this CV and say how to correct each.`,
-          model: String.raw`1. Unprofessional e-mail address: use one like rohit.kumar@mail.com.
+          model: String.raw`1. Unprofessional e-mail address: use one like rohit.kumar@example.com.
 2. Personal details (religion, father's name) belong in a biodata, not a CV for a company: remove them.
 3. Education is in chronological order: list it in reverse chronological order, B.Tech first, then Class XII, then Class X.
 4. Project lines are vague and passive ("was responsible for", "did some work"): start with action verbs and state what was built and the result.`,
@@ -924,9 +932,31 @@ A first-year ECE student seeking an embedded systems internship where I can appl
         String.raw`(b) Strong CV lines follow "action verb + what you did + result".`,
       ],
     },
+    // ---------- Added: listening practice ----------
+    {
+      type: 'mcq', level: 'medium',
+      id: 'speaking-career-m18',
+      prompt: String.raw`You hear this announcement once: "Attention, second-year students. The industrial visit planned for Thursday has been postponed. It will now take place on Saturday. The bus leaves the main gate at 7:30 a.m., not 8 a.m. as announced earlier."
+On which day, and at what time, does the bus leave?`,
+      choices: ['Thursday, 7:30 a.m.', 'Saturday, 8 a.m.', 'Saturday, 7:30 a.m.', 'Thursday, 8 a.m.'],
+      answer: 2,
+      solution: [
+        String.raw`Listen for the change words: "postponed … will now take place on Saturday" and "7:30 a.m., not 8 a.m.".`,
+        String.raw`The new values count: Saturday, 7:30 a.m. The old values (Thursday, 8 a.m.) are traps.`,
+      ],
+    },
+    {
+      type: 'short', level: 'easy',
+      id: 'speaking-career-s12',
+      prompt: String.raw`You hear: "The Basic Electrical lab test for Group A has been moved from Monday to Wednesday, at 10 a.m., in Lab 2." On which day is the test now? (one word)`,
+      answer: 'Wednesday',
+      text: true,
+      accept: ['wed'],
+      solution: [String.raw`"moved from Monday to Wednesday": the day after "to" is the new day, so Wednesday.`],
+    },
   ],
   revision: [
-    { front: String.raw`Stress before -tion, -ic, -ity`, back: String.raw`Stress the syllable just before the ending: com-mu-ni-CA-tion, e-lec-TRON-ic, e-lec-TRIC-i-ty.` },
+    { front: String.raw`Stress with -tion, -ity, -ical, -ic`, back: String.raw`-tion, -ity, -ical: stress the syllable just before the ending (com-mu-ni-CA-tion, e-lec-TRIC-i-ty, TECH-ni-cal). -ic: stress the second-to-last syllable (e-lec-TRON-ic, e-LEC-tric).` },
     { front: String.raw`Stress on -eer, -ee, -ese`, back: String.raw`The ending itself is stressed: en-gi-NEER, em-ploy-EE, Jap-a-NESE.` },
     { front: String.raw`Noun–verb stress pairs`, back: String.raw`Noun stresses the first syllable, verb the second: a RE-cord / to re-CORD; a PRE-sent / to pre-SENT.` },
     { front: String.raw`Three sounds of -ed`, back: String.raw`/t/ after voiceless sounds (walked), /d/ after voiced sounds (played), /id/ after t or d (needed).` },
@@ -968,7 +998,7 @@ Practising active listening (eye contact, note-taking, questions) removes most o
       model: String.raw`en-gi-NEER; pho-to-GRAPH-ic; e-CON-o-my; e-LEC-tric; re-CORD; OB-ject; Jap-a-NESE; TECH-ni-cal; in-for-MA-tion; de-VEL-op-er`,
       points: [
         'en-gi-NEER and Jap-a-NESE (stressed endings)',
-        'pho-to-GRAPH-ic, e-LEC-tric, TECH-ni-cal (syllable before -ic / -ical)',
+        'pho-to-GRAPH-ic and e-LEC-tric (-ic: second-to-last syllable); TECH-ni-cal (syllable before -ical)',
         'in-for-MA-tion (syllable before -tion)',
         're-CORD (verb) and OB-ject (noun)',
         'e-CON-o-my and de-VEL-op-er',
@@ -995,7 +1025,7 @@ Don'ts: shout or interrupt rudely; attack a person instead of a point; repeat wh
 (a) Prepare a one-page CV for yourself suitable for this internship. You may invent suitable details. [10]
 (b) Write a cover letter (as an e-mail body with a subject line) to go with your CV. [5]`,
       model: String.raw`(a) ANKITA DAS
-Kolkata | 98XXX XXXXX | ankita.das@email.com | github.com/ankitadas
+Kolkata | 98XXX XXXXX | ankita.das@example.com | github.com/username
 CAREER OBJECTIVE
 ECE undergraduate seeking a VLSI testing internship to apply my knowledge of digital electronics and gain experience in industry test practices.
 EDUCATION

@@ -3,7 +3,7 @@ import type { Chapter } from '../../../types';
 const chapter: Chapter = {
   id: 'health-wellness',
   title: 'Health, Wellness and Yoga',
-  blurb: 'Ayurveda principles, daily routine and food, Sushruta\'s surgery, Patanjali\'s yoga and Indian ideas of the mind.',
+  blurb: 'Ayurveda principles, daily routine and food, Sushruta\'s surgery, Patanjali\'s yoga, Indian ideas of the mind, and sustainability.',
   lessons: [
     // ───────────────────────── Lesson 1 ─────────────────────────
     {
@@ -86,8 +86,8 @@ Millets (ragi, jowar, bajra) are traditional Indian grains; at India's proposal 
         },
         {
           text: String.raw`Sushruta, the surgeon. The Sushruta Samhita:
-- describes over 300 surgical procedures and lists over 100 blunt instruments (yantras) and 20 sharp instruments (shastras)
-- describes reconstructing a nose using a flap of skin from the cheek; ancient India is often called the cradle of plastic surgery
+- is often said to describe over 300 surgical procedures, and lists 101 blunt instruments (yantras) and 20 sharp instruments (shastras)
+- describes reconstructing a nose using a flap of skin from the cheek, one of the earliest written accounts of plastic surgery
 - describes couching for cataract: pushing the clouded lens out of the line of sight.`,
         },
         {
@@ -200,6 +200,39 @@ Buddhist meditation on mindful attention (sati) inspired modern programmes such 
         },
       ],
     },
+    // ───────────────────────── Lesson 5 ─────────────────────────
+    {
+      id: 'sustainability',
+      title: 'Health and sustainability: an outline',
+      steps: [
+        {
+          text: String.raw`Ayurveda links a person's health with the health of their surroundings:
+- The same five elements make up the body and the world outside it.
+- Ritucharya and the advice to eat food that suits the place (desha) and season (kala) tie daily life to local nature.
+- The Charaka Samhita (Vimana Sthana, chapter 3) explains epidemics that strike a whole region (janapadodhvamsa) by the spoiling of four shared things: air (vayu), water (jala), land (desha) and season (kala). It traces this back to wrong human conduct (adharma).
+The idea for today: clean air, water and land are part of public health.`,
+        },
+        {
+          text: String.raw`Respect for the earth in early texts and edicts:
+- The Bhumi Sukta of the Atharvaveda (12.1) calls the earth a mother: "mata bhumih putro aham prithivyah", "the earth is my mother, I am her son".
+- Ashoka's fifth Pillar Edict (3rd century BCE) lists animals that must not be killed and forbids burning forests without reason.
+- The Arthashastra describes forests kept for elephants and for timber and forest produce, and sanctuaries (abhayaranya) where animals were protected, with fines for harming them.`,
+        },
+        {
+          text: String.raw`Communities that protect nature:
+- Sacred groves (devrai in Maharashtra, kavu in Kerala, sarna groves in Jharkhand, the law kyntang of Meghalaya): patches of forest left uncut for religious reasons. They now shelter rare plants and protect springs.
+- The Bishnoi community of Rajasthan follows rules that forbid cutting green trees and harming animals. In 1730 at Khejarli, Amrita Devi and 363 Bishnois are remembered for giving their lives to stop the felling of khejri trees.
+- The Chipko movement (1973 onwards, in the Himalayan hills of present Uttarakhand) saw villagers, many of them women, hug trees to stop commercial logging.`,
+        },
+        {
+          text: String.raw`Everyday habits that waste little:
+- leaf plates (pattal) and clay cups (kulhad) that return to the soil
+- repairing, reusing and handing down clothes and tools
+- storing rainwater in tanks and stepwells (see the chapter on science and engineering).
+India's Mission LiFE ("Lifestyle for Environment", launched 2022) asks people to choose such habits. A fair view: old practices were shaped by small populations and local needs, so they guide our thinking but do not solve modern problems on their own.`,
+        },
+      ],
+    },
   ],
   questions: [
     // ───── MCQ ─────
@@ -301,6 +334,19 @@ Buddhist meditation on mindful attention (sati) inspired modern programmes such 
         String.raw`But many remedies lack trial evidence and some have contained heavy metals.`,
       ],
     },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'iks4-m11',
+      prompt: String.raw`In the Charaka Samhita, epidemics that strike a whole region (janapadodhvamsa) are explained by the spoiling of`,
+      choices: [
+        'the three doshas of one person',
+        'air, water, land and season, which everyone shares',
+        'the seven dhatus',
+        'the six tastes in food',
+      ],
+      answer: 1,
+      solution: [String.raw`Charaka (Vimana Sthana 3): when air, water, land and season are spoiled, many people fall ill together, whatever their own constitution.`],
+    },
     // ───── Short ─────
     {
       type: 'short', level: 'easy',
@@ -382,6 +428,15 @@ Buddhist meditation on mindful attention (sati) inspired modern programmes such 
       text: true,
       accept: ['agada tantra', 'agadatantra', 'agad tantra', 'agad'],
       solution: [String.raw`Agada tantra, toxicology.`],
+    },
+    {
+      type: 'short', level: 'easy',
+      id: 'iks4-s11',
+      prompt: String.raw`Name the Rajasthan community known for protecting trees and animals, remembered for the Khejarli sacrifice of 1730. (one word)`,
+      answer: 'Bishnoi',
+      text: true,
+      accept: ['bishnois', 'vishnoi', 'bishnoi community'],
+      solution: [String.raw`The Bishnois. At Khejarli in 1730, Amrita Devi and 363 Bishnois are remembered for dying to save khejri trees.`],
     },
     // ───── Long ─────
     {
@@ -487,6 +542,8 @@ Buddhist meditation on mindful attention (sati) inspired modern programmes such 
     { front: String.raw`Ashtanga yoga`, back: String.raw`Yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi. Last three = samyama.` },
     { front: String.raw`Yamas / Niyamas`, back: String.raw`Ahimsa, satya, asteya, brahmacharya, aparigraha / shaucha, santosha, tapas, svadhyaya, ishvara pranidhana.` },
     { front: String.raw`Triguna`, back: String.raw`Sattva (clarity), rajas (restlessness), tamas (inertia).` },
+    { front: String.raw`Health and environment`, back: String.raw`Charaka: regional epidemics from spoiled air, water, land and season. Bhumi Sukta: "the earth is my mother".` },
+    { front: String.raw`Traditions of conservation`, back: String.raw`Sacred groves, Bishnois (Khejarli 1730), Ashoka's fifth Pillar Edict, Chipko (1973), Mission LiFE (2022).` },
     { front: String.raw`Panchakosha`, back: String.raw`Annamaya, pranamaya, manomaya, vijnanamaya, anandamaya (Taittiriya Upanishad).` },
   ],
   examSet: [

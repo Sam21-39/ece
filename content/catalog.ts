@@ -15,10 +15,10 @@ export type SubjectMeta = {
 export type Semester = { n: number; subjects: SubjectMeta[]; upcoming?: string[]; note?: string };
 
 const sem1: SubjectMeta[] = [
-  { sem: 1, key: 'maths', name: 'Mathematics-I', short: 'Maths-I', code: '26-BS-M101', icon: 'sigma', blurb: 'Calculus refresher, integrals, matrices and partial derivatives, with live graphs.', papers: ['paper-1', 'paper-2', 'paper-3'] },
+  { sem: 1, key: 'maths', name: 'Mathematics-I', short: 'Maths-I', code: '26-BS-M101', icon: 'sigma', blurb: 'Calculus refresher, one-variable calculus, integrals, matrices and partial derivatives, with live graphs.', papers: ['paper-1', 'paper-2', 'paper-3'] },
   { sem: 1, key: 'chemistry', name: 'Chemistry', short: 'Chemistry', code: '26-BS-CH101', icon: 'flask', blurb: 'Atomic structure, thermodynamics, kinetics, electrochemistry, water and instrumental methods.', papers: ['paper-1', 'paper-2', 'paper-3'] },
   { sem: 1, key: 'electrical', name: 'Basic Electrical and Electronics Engineering', short: 'Electrical', code: '26-ES-EE101', icon: 'zap', blurb: 'Safety and wiring, DC and AC circuits, machines, diodes, transistors and op-amps.', papers: ['paper-1', 'paper-2', 'paper-3'] },
-  { sem: 1, key: 'iks', name: 'Indian Knowledge System', short: 'IKS', code: 'MC-181', icon: 'lotus', blurb: 'Vedic texts, Indian maths and astronomy, science and engineering, health and yoga, language and governance. Notes and quizzes; no 70-mark papers.', papers: [] },
+  { sem: 1, key: 'iks', name: 'Indian Knowledge System', short: 'IKS', code: '26-MC-182', icon: 'lotus', blurb: 'Vedic texts, Indian maths and astronomy, science and engineering, health and yoga, language and governance. Notes and quizzes; no 70-mark papers.', papers: [] },
   { sem: 1, key: 'english', name: 'English for Communication Skills', short: 'English', code: '26-AEC-101', icon: 'pen', blurb: 'Grammar, vocabulary, reading, technical writing, speaking and careers.', papers: ['paper-1', 'paper-2', 'paper-3'] },
 ];
 

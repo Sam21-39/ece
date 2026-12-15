@@ -86,7 +86,7 @@ const chapter: Chapter = {
           text: String.raw`Improper integral (infinite limit): we take a limit. $$\int_0^\infty e^{-x}\,dx = \lim_{t\to\infty}\big[-e^{-x}\big]_0^t = \lim_{t\to\infty}(1-e^{-t}) = 1-0 = 1.$$`,
           graph: { kind: 'plot', fns: ['e^(-x)'], xRange: [-0.5, 8], yRange: [-0.2, 1.2], slider: { label: 't', min: 0, max: 8, step: 0.1, value: 2 }, shade: { a: 0, b: 'k' }, caption: String.raw`Area from $0$ to $t$ gets close to $1$` },
         },
-        { text: String.raw`Improper integral (function blows up): $\frac{1}{\sqrt x}$ is infinite at $x=0$. $$\int_0^1\frac{dx}{\sqrt x} = \lim_{t\to 0^+}\big[2\sqrt x\big]_t^1 = \lim_{t\to 0^+}(2-2\sqrt t) = 2.$$ If the limit is infinite, we say the integral diverges.` },
+        { text: String.raw`Improper integral (function blows up): $\frac{1}{\sqrt x}$ is infinite at $x=0$. $$\int_0^1\frac{dx}{\sqrt x} = \lim_{t\to 0^+}\big[2\sqrt x\big]_t^1 = \lim_{t\to 0^+}(2-2\sqrt t) = 2.$$ If the limit is infinite or does not exist, we say the integral diverges.` },
         { text: String.raw`Gamma function: for $n>0$, $\Gamma(n) = \int_0^\infty e^{-x}x^{n-1}\,dx$. Facts: $\Gamma(1)=1$, $\Gamma(n+1) = n\,\Gamma(n)$, so $\Gamma(n+1) = n!$ for whole numbers $n$. Also $\Gamma(\frac{1}{2}) = \sqrt\pi$.` },
         { text: String.raw`Example: $\int_0^\infty x^3e^{-x}\,dx$. Here $n-1=3$, so $n=4$. Answer $=\Gamma(4) = 3! = 6$.` },
         { text: String.raw`Beta function: for $m,n>0$, $B(m,n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$.` },

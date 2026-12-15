@@ -762,7 +762,7 @@ In wavenumbers: $1/\lambda = 1/(500 \times 10^{-7}\ \text{cm}) = 20000\ \text{cm
 $E_1 = \dfrac{(6.626 \times 10^{-34})^2}{8 \times 9.109 \times 10^{-31} \times (0.5 \times 10^{-9})^2} = \dfrac{4.390 \times 10^{-67}}{1.822 \times 10^{-48}} = 2.41 \times 10^{-19}$ J.
 In eV: $2.41 \times 10^{-19}/1.602 \times 10^{-19} = 1.50$ eV.
 
-$E_3 - E_2 = (9 - 4)E_1 = 5E_1 = 5 \times 1.50 = 7.52$ eV.`,
+$E_3 - E_2 = (9 - 4)E_1 = 5E_1 = 5 \times 1.504 = 7.52$ eV.`,
       points: [String.raw`Correct formula $E_n = n^2h^2/8mL^2$`, String.raw`$L$ converted to $0.5 \times 10^{-9}$ m`, String.raw`$E_1 = 2.41 \times 10^{-19}$ J $= 1.50$ eV`, String.raw`$E_3 - E_2 = 5E_1$`, String.raw`$= 7.52$ eV`],
     },
     {

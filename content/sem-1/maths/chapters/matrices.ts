@@ -422,7 +422,7 @@ $$R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}, \quad R^T R = \begin{bmatri
           text: String.raw`Real symmetric matrices ($A^T = A$) are special:
 - all eigenvalues are real;
 - eigenvectors for different eigenvalues are perpendicular (for our $A$: $(1,1)\cdot(1,-1) = 1 - 1 = 0$);
-- dividing each eigenvector by its length makes $P$ orthogonal, so $A = PDP^T$.`,
+- when the eigenvalues are all different, dividing each eigenvector by its length makes $P$ orthogonal, so $A = PDP^T$ (with repeated eigenvalues this is still possible, by choosing perpendicular eigenvectors).`,
         },
       ],
     },

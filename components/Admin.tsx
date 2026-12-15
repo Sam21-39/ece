@@ -5,16 +5,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { docId, fb, fs, paperDocId, subjectFromDoc } from '@/lib/firebase';
-import { loadChapter, loadOutline, saveResult, useLog, type Attempt } from '@/lib/data';
+import { forgetLog, loadChapter, loadOutline, saveResult, useLog, type Attempt } from '@/lib/data';
 import { autoGrade, type Resp } from '@/lib/grade';
 import { dayOf } from '@/lib/store';
-import { isWrittenPart, type ExamQ, type Paper, type Question, type WrittenPart } from '@/content/types';
+import { isWrittenPart, type ChapterKeys, type ExamQ, type Paper, type Question, type WrittenPart } from '@/content/types';
+import { checksOf } from '@/content/split';
+import { loadPhoto } from '@/lib/photo';
 import { DashboardBody } from './Dashboard';
 import Tex from './Tex';
 import Icon from './Icon';
 
 type Sub = { id: string; sem: number; name: string; icon: string; base: string; papers: string[]; chapters: { id: string; title: string }[] };
-type Person = { uid: string; name: string; email: string; seen: number; role: string | null; answers: boolean; progress: boolean };
+type Person = { uid: string; name: string; email: string; seen: number; role: string | null; answers: boolean; feedback: boolean; progress: boolean };
+type Access = { student: boolean; answers: boolean; feedback: boolean; progress: boolean };
 type PaperRow = { key: string; subject: string; id: string; title: string; unlocked: boolean };
 
 export default function Admin({ subjects }: { subjects: Sub[] }) {
@@ -30,18 +33,23 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   const [papers, setPapers] = useState<PaperRow[]>([]);
   const [msg, setMsg] = useState('');
   const [student, setStudent] = useState('');
+  // "View progress" picks the student and brings the progress section into view.
+  const viewStudent = (uid: string) => {
+    setStudent(uid);
+    requestAnimationFrame(() => document.getElementById('student')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
 
   const refresh = useCallback(async () => {
     try {
       const { db } = await fb();
       const { collection, getDocs } = await fs();
       const [u, r, p] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'roles')), getDocs(collection(db, 'papers'))]);
-      const roles: Record<string, { role: string; answers?: boolean; progress?: boolean }> = {};
+      const roles: Record<string, { role: string; answers?: boolean; feedback?: boolean; progress?: boolean }> = {};
       r.forEach((d) => { roles[d.id] = d.data() as { role: string }; });
       const list: Person[] = [];
       u.forEach((d) => {
         const x = d.data(), rl = roles[d.id];
-        list.push({ uid: d.id, name: x.name, email: x.email, seen: x.seen ?? 0, role: rl?.role ?? null, answers: rl?.answers === true, progress: rl?.progress === true });
+        list.push({ uid: d.id, name: x.name, email: x.email, seen: x.seen ?? 0, role: rl?.role ?? null, answers: rl?.answers === true, feedback: rl?.feedback === true, progress: rl?.progress === true });
       });
       setPeople(list.sort((a, b) => b.seen - a.seen));
       const pr: PaperRow[] = [];
@@ -51,12 +59,12 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
 
-  // Student access: the roles doc always holds exactly these five fields (the rules check them).
-  async function setAccess(p: Person, next: { student: boolean; answers: boolean; progress: boolean }) {
+  // Student access: the roles doc always holds exactly these six fields (the rules check them).
+  async function setAccess(p: Person, next: Access) {
     const { db } = await fb();
     const { doc, setDoc, deleteDoc } = await fs();
     try {
-      if (next.student) await setDoc(doc(db, 'roles', p.uid), { role: 'student', name: p.name ?? '', email: p.email ?? '', answers: next.answers, progress: next.progress });
+      if (next.student) await setDoc(doc(db, 'roles', p.uid), { role: 'student', name: p.name ?? '', email: p.email ?? '', answers: next.answers, feedback: next.feedback, progress: next.progress });
       else await deleteDoc(doc(db, 'roles', p.uid));
       await refresh();
     } catch (e) { setMsg((e as Error).message); }
@@ -99,21 +107,22 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
 
       <section className="admin-box">
         <h2>People</h2>
-        <p className="muted small">Everyone who has signed in. Student opens the lessons. Show answers lets her see right and wrong, solutions and model answers (and marks her own work straight away). Show progress shows her scores, rings and dashboard. Both are off until you turn them on; her answers are saved either way.</p>
+        <p className="muted small">Everyone who has signed in. Student opens the lessons. Right or wrong tells her in practice whether each answer is right, without the answer or the worked solution. Show answers also shows solutions and model answers (and marks her own work straight away). Show progress shows her scores, rings and dashboard. All three are off until you turn them on; her answers are saved either way.</p>
         <table className="history">
-          <thead><tr><th>Name</th><th>Email</th><th>Last seen</th><th>Access</th><th>Show answers</th><th>Show progress</th><th /></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Last seen</th><th>Access</th><th>Right or wrong</th><th>Show answers</th><th>Show progress</th><th /></tr></thead>
           <tbody>{people.map((p) => {
             const st = p.role === 'student';
-            const set = (patch: Partial<{ student: boolean; answers: boolean; progress: boolean }>) => setAccess(p, { student: st, answers: p.answers, progress: p.progress, ...patch });
+            const set = (patch: Partial<Access>) => setAccess(p, { student: st, answers: p.answers, feedback: p.feedback, progress: p.progress, ...patch });
             return (
               <tr key={p.uid}>
                 <td>{p.name || '–'}</td><td>{p.email}</td><td>{p.seen ? new Date(p.seen).toLocaleDateString() : '–'}</td>
-                {p.uid === me || p.role === 'admin' ? <td colSpan={4}>{p.uid === me ? 'Admin (you)' : 'Admin'}</td> : (
+                {p.uid === me || p.role === 'admin' ? <td colSpan={5}>{p.uid === me ? 'Admin (you)' : 'Admin'}</td> : (
                   <>
-                    <td><label className="toggle"><input type="checkbox" checked={st} onChange={(e) => set({ student: e.target.checked, answers: false, progress: false })} /> Student</label></td>
+                    <td><label className="toggle"><input type="checkbox" checked={st} onChange={(e) => set({ student: e.target.checked, answers: false, feedback: false, progress: false })} /> Student</label></td>
+                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.feedback || p.answers} onChange={(e) => set({ feedback: e.target.checked })} /> {p.feedback || p.answers ? 'On' : 'Off'}</label></td>
                     <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.answers} onChange={(e) => set({ answers: e.target.checked })} /> {p.answers ? 'On' : 'Off'}</label></td>
                     <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.progress} onChange={(e) => set({ progress: e.target.checked })} /> {p.progress ? 'On' : 'Off'}</label></td>
-                    <td>{st && <button className="small" onClick={() => setStudent(p.uid)}><Icon name="chart" size={15} /> View progress</button>}</td>
+                    <td>{st && <button className="small" onClick={() => viewStudent(p.uid)}><Icon name="chart" size={15} /> View progress</button>}</td>
                   </>
                 )}
               </tr>
@@ -147,7 +156,8 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
               <option value="">Choose a student</option>
               {students.map((s) => <option key={s.uid} value={s.uid}>{s.name || s.email}</option>)}
             </select>
-            {student && <StudentView key={student} uid={student} subjects={subjects} papers={papers} />}
+            {student && <h3 className="student-name">{(() => { const x = students.find((s) => s.uid === student); return x?.name || x?.email; })()}</h3>}
+            {student && <StudentView key={student} uid={student} name={(() => { const x = students.find((s) => s.uid === student); return x?.name || x?.email || 'this student'; })()} subjects={subjects} papers={papers} />}
           </>
         )}
       </section>
@@ -156,7 +166,7 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
 }
 
 // ---- Content pack upload ----
-type Pack = { format: string; v: number; outline: Record<string, unknown>; content: Record<string, unknown>; keys: Record<string, unknown> };
+type Pack = { format: string; v: number; outline: Record<string, unknown>; content: Record<string, unknown>; keys: Record<string, ChapterKeys> };
 const MAX_DOC = 900_000;
 
 function ContentCard({ subjects }: { subjects: Sub[] }) {
@@ -187,6 +197,8 @@ function ContentCard({ subjects }: { subjects: Sub[] }) {
       const docs: [string, string, string][] = [
         ...Object.entries(p.content).map(([k, d]) => ['content', k, JSON.stringify(d)] as [string, string, string]),
         ...Object.entries(p.keys).map(([k, d]) => ['keys', k, JSON.stringify(d)] as [string, string, string]),
+        // Right options and accepted answers only, for "Right or wrong" (no solutions or model answers).
+        ...Object.entries(p.keys).map(([k, d]) => ['checks', k, JSON.stringify(checksOf(d))] as [string, string, string]),
         ...Object.entries(p.outline).map(([k, d]) => ['outline', k, JSON.stringify(d)] as [string, string, string]),
       ];
       for (const [c, k, d] of docs) if (d.length > MAX_DOC) throw new Error(`${c}/${k} is too big for one Firestore document.`);
@@ -223,7 +235,7 @@ function ContentCard({ subjects }: { subjects: Sub[] }) {
 }
 
 // ---- One student ----
-function StudentView({ uid, subjects, papers }: { uid: string; subjects: Sub[]; papers: PaperRow[] }) {
+function StudentView({ uid, name, subjects, papers }: { uid: string; name: string; subjects: Sub[]; papers: PaperRow[] }) {
   const [marks, setMarks] = useState<Record<string, number>>({});
   const [msg, setMsg] = useState('');
   useEffect(() => {
@@ -248,6 +260,7 @@ function StudentView({ uid, subjects, papers }: { uid: string; subjects: Sub[]; 
   return (
     <div className="student-view">
       {msg && <p className="notice">{msg}</p>}
+      <ResetProgress uid={uid} name={name} onDone={() => setMarks({})} />
       <Marking uid={uid} subjects={subjects} />
       <h3>Paper marks</h3>
       {subjects.filter((s) => s.papers.length).map((s) => (
@@ -288,7 +301,7 @@ async function loadBank(subjects: string[]): Promise<Record<string, Bank>> {
 }
 
 type Suggest = { score: number; detail: Record<string, number>; manual: boolean; max: number; note?: string };
-const parse = (a: Attempt) => { try { return JSON.parse(a.data) as { r?: Resp; ids?: string[]; text?: string; seconds?: number } & { r?: Record<string, Resp> }; } catch { return {}; } };
+const parse = (a: Attempt) => { try { return JSON.parse(a.data) as { r?: Resp; ids?: string[]; text?: string; photos?: string[]; seconds?: number } & { r?: Record<string, Resp> }; } catch { return {}; } };
 function suggest(a: Attempt, b?: Bank): Suggest {
   const d = parse(a);
   if (a.kind === 'exam') return { score: 0, detail: {}, manual: true, max: b?.exam.get(a.ref)?.marks ?? 10 };
@@ -323,20 +336,27 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
   const chapterTitle = (s: string, c: string) => subjects.find((x) => x.id === s)?.chapters.find((x) => x.id === c)?.title ?? c;
   const what = (a: Attempt) => a.kind === 'q' ? `Practice · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'exam' ? `Exam set · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'test' ? `Chapter test · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'daily' ? `Daily test ${a.ref.slice(6)}` : 'Mock test';
 
-  if (error) return <p className="error">{error}</p>;
-  if (!attempts || !results) return <p className="muted">Loading attempts…</p>;
   const ready = !!bank && need.split(',').every((s) => !s || bank[s]);
-  const rows = pending.map((a) => ({ a, s: suggest(a, bank?.[a.subject]) }));
+  const rows = useMemo(() => pending.map((a) => ({ a, s: suggest(a, bank?.[a.subject]) })), [pending, bank]);
   const auto = rows.filter((x) => !x.s.manual);
   const manual = rows.filter((x) => x.s.manual);
+  const [busy, setBusy] = useState(false);
 
-  async function gradeAll() {
-    setMsg('');
+  async function gradeAll(list = auto) {
+    setMsg(''); setBusy(true);
     try {
-      for (const { a, s } of auto) await saveResult(uid, a.id, { score: s.score, detail: JSON.stringify(s.detail), at: Date.now(), by: 'auto' });
-      setMsg(`Marked ${auto.length} answers.`);
+      for (const { a, s } of list) await saveResult(uid, a.id, { score: s.score, detail: JSON.stringify(s.detail), at: Date.now(), by: 'auto' });
+      if (list.length) setMsg(`Marked ${list.length} answer${list.length > 1 ? 's' : ''} automatically.`);
     } catch (e) { setMsg((e as Error).message); }
+    setBusy(false);
   }
+  // Answers with a fixed key (choices, numbers, short text) are marked as soon as the admin opens her,
+  // so her progress and charts show real scores. Written answers still wait for the admin.
+  const autoKey = ready ? auto.map((x) => x.a.id).join(',') : '';
+  useEffect(() => { if (autoKey && !busy) void gradeAll(); }, [autoKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (error) return <p className="error">Couldn&apos;t load her answers: {error}</p>;
+  if (!attempts || !results) return <p className="muted">Loading attempts…</p>;
 
   return (
     <>
@@ -345,12 +365,13 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
       {!pending.length ? <p className="muted small">Nothing waiting for marking.</p> : !ready ? <p className="muted small">Loading questions and answers…</p> : (
         <>
           <p className="small">{pending.length} waiting: {auto.length} can be marked automatically, {manual.length} need you.
-            {auto.length > 0 && <> <button className="primary small" onClick={gradeAll}><Icon name="check" size={15} /> Mark {auto.length} automatically</button></>}
+            {auto.length > 0 && <> <button className="primary small" disabled={busy} onClick={() => gradeAll()}><Icon name="check" size={15} /> {busy ? 'Marking…' : `Mark ${auto.length} automatically`}</button></>}
           </p>
           <ol className="marking-list">{manual.map(({ a, s }) => <MarkRow key={a.id} uid={uid} a={a} s={s} bank={bank![a.subject]} title={`${name(a.subject)} · ${what(a)}`} />)}</ol>
         </>
       )}
-      <h3>Attempts</h3>
+      <h3>Recent activity</h3>
+      {!attempts.length && <p className="muted small">Nothing saved yet.</p>}
       <table className="history">
         <thead><tr><th>Date</th><th>What</th><th>Attempt</th><th>Score</th></tr></thead>
         <tbody>{[...attempts].reverse().slice(0, 60).map((a) => {
@@ -369,6 +390,21 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
   );
 }
 
+// A photo of her written answer. Tap to open it full size in a new tab.
+function PhotoView({ uid, id, n }: { uid: string; id: string; n: number }) {
+  const [src, setSrc] = useState<string | null | undefined>(undefined);
+  useEffect(() => { loadPhoto(uid, id).then(setSrc, () => setSrc(null)); }, [uid, id]);
+  const open = () => { if (!src) return; const w = window.open(); if (w) { w.document.title = `Photo ${n}`; const img = w.document.createElement('img'); img.src = src; img.style.maxWidth = '100%'; w.document.body.appendChild(img); } };
+  return (
+    <li>
+      {src === undefined ? <span className="muted small">Loading photo {n}…</span> : src === null ? <span className="error small">Photo {n} could not be loaded.</span> : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <button className="photo-open" onClick={open} aria-label={`Open photo ${n} full size`}><img src={src} alt={`Her answer, photo ${n}`} /></button>
+      )}
+    </li>
+  );
+}
+
 // One attempt that needs a person: her written text, the model answer, and a marks box.
 function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Suggest; bank: Bank; title: string }) {
   const d = parse(a);
@@ -380,8 +416,8 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
     try { await saveResult(uid, a.id, { score: n / s.max, detail: JSON.stringify(s.detail), at: Date.now(), by: 'admin' }); } catch (e) { setErr((e as Error).message); }
   };
   // Questions to show: the one question, or in a test the ones with written parts.
-  const shown: { q?: Question; e?: ExamQ; r?: Resp; text?: string }[] =
-    a.kind === 'exam' ? [{ e: bank.exam.get(a.ref), text: d.text }]
+  const shown: { q?: Question; e?: ExamQ; r?: Resp; text?: string; photos?: string[] }[] =
+    a.kind === 'exam' ? [{ e: bank.exam.get(a.ref), text: d.text, photos: d.photos }]
       : a.kind === 'q' ? [{ q: bank.q.get(a.ref), r: d.r as Resp }]
         : (d.ids ?? []).map((id) => ({ q: bank.q.get(id), r: (d.r as Record<string, Resp> | undefined)?.[id] })).filter((x) => x.q?.type === 'long' && x.q.parts.some(isWrittenPart) && x.r !== undefined);
   return (
@@ -392,7 +428,8 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
         <div key={i} className="mark-q">
           {x.e && <>
             <Tex text={x.e.prompt} className="prompt" />
-            <pre className="her-text">{x.text || '(no text written)'}</pre>
+            {x.photos?.length ? <ul className="photo-list">{x.photos.map((id, k) => <PhotoView key={id} uid={uid} id={id} n={k + 1} />)}</ul> : null}
+            {(x.text || !x.photos?.length) && <pre className="her-text">{x.text || '(no text written)'}</pre>}
             <details className="solution"><summary>Model answer and points</summary><Tex text={x.e.model} /><ul>{x.e.points.map((p, k) => <li key={k}><Tex text={p} className="inline" /></li>)}</ul></details>
           </>}
           {x.q && <>
@@ -416,5 +453,53 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
       </div>
       {err && <p className="error small">{err}</p>}
     </li>
+  );
+}
+
+// ---- Reset one student's progress ----
+// Deletes everything she has saved in Firestore: answers, results, answer photos and paper marks.
+// Her access settings stay. Lesson places and revision-card ticks kept on her own device aren't touched.
+const SAVED = [['attempts', 'log'], ['results', 'log'], ['photos', 'log'], ['users', 'marks']] as const;
+
+function ResetProgress({ uid, name, onDone }: { uid: string; name: string; onDone: () => void }) {
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  async function reset() {
+    setBusy(true); setAsk(false);
+    try {
+      const { db } = await fb();
+      const { collection, getDocs, writeBatch } = await fs();
+      let n = 0;
+      for (const [top, sub] of SAVED) {
+        setMsg(`Deleting ${top === 'users' ? 'paper marks' : top}…`);
+        const snap = await getDocs(collection(db, top, uid, sub));
+        for (let i = 0; i < snap.docs.length; i += 400) {
+          const b = writeBatch(db);
+          snap.docs.slice(i, i + 400).forEach((d) => b.delete(d.ref));
+          await b.commit();
+          n += Math.min(400, snap.docs.length - i);
+        }
+      }
+      forgetLog(uid);
+      onDone();
+      setMsg(n ? `Reset done. Deleted ${n} saved item${n === 1 ? '' : 's'} for ${name}.` : `Nothing to reset: ${name} has no saved work.`);
+    } catch (e) {
+      setMsg(`Reset stopped part way: ${(e as Error).message}. Try again to delete the rest.`);
+    } finally { setBusy(false); }
+  }
+  return (
+    <div className="reset-box">
+      <h3>Reset progress</h3>
+      <p className="muted small">Deletes all of {name}&apos;s saved answers, scores, answer photos and paper marks. Access settings stay as they are. This can&apos;t be undone.</p>
+      {!ask
+        ? <button className="small" disabled={busy} onClick={() => { setAsk(true); setMsg(''); }}>{busy ? 'Resetting…' : 'Reset progress'}</button>
+        : <span className="reset-ask">
+            <b>Delete all of {name}&apos;s saved work?</b>
+            <button className="small danger" onClick={() => void reset()}>Yes, reset</button>
+            <button className="small" onClick={() => setAsk(false)}>Cancel</button>
+          </span>}
+      {msg && <p className="notice small" role="status">{msg}</p>}
+    </div>
   );
 }

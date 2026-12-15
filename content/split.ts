@@ -59,3 +59,18 @@ export const summarize = (c: Chapter): ChapterSummary => ({
   cards: c.revision?.length ?? 0,
   exam: c.examSet?.length ?? 0,
 });
+
+// What marking needs and nothing more: the right option or the accepted answers, without worked
+// solutions, model answers or points. Stored as checks/{chapter} for "Right or wrong" (practice shows
+// only whether her answer is right). Exam-set entries hold only model answers, so they are left out.
+const CHECK = ['answer', 'accept', 'tol', 'upToConstant'];
+export function checksOf(keys: ChapterKeys): ChapterKeys {
+  const out: ChapterKeys = {};
+  for (const [id, k] of Object.entries(keys)) {
+    const top = Object.fromEntries(Object.entries(k).filter(([f]) => CHECK.includes(f)));
+    const parts = Array.isArray(k.parts) ? k.parts.map((p) => Object.fromEntries(Object.entries(p).filter(([f]) => CHECK.includes(f)))) : undefined;
+    if (!Object.keys(top).length && !parts) continue;
+    out[id] = parts ? { ...top, parts } : top;
+  }
+  return out;
+}

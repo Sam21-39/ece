@@ -104,7 +104,7 @@ increase / decrease, amplify / attenuate, maximum / minimum, permanent / tempora
         {
           text: String.raw`Confusable pairs, set 3:
 - fewer (countable nouns) / less (uncountable nouns): "fewer components", "less noise"
-- lead (present tense, rhymes with "feed"; also the metal Pb) / led (past tense of lead): "She led the team."
+- lead (verb, present tense, rhymes with "feed") / led (its past tense): "She leads the team now; last year she led it too." Careful: the metal lead (Pb) is spelt "lead" but sounds like "led".
 - ensure (make certain) / insure (take insurance)
 - accept (receive, agree) / except (excluding)
 - eminent (famous) / imminent (about to happen)

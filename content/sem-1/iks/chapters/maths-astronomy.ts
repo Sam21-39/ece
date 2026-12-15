@@ -3,7 +3,7 @@ import type { Chapter } from '../../../types';
 const chapter: Chapter = {
   id: 'maths-astronomy',
   title: 'Mathematics and Astronomy',
-  blurb: 'Place value and zero, Pingala and the Shulba Sutras, Aryabhata to the Kerala school, and the Indian calendar.',
+  blurb: 'Place value and zero, Pingala and the Shulba Sutras, Aryabhata, Brahmagupta, the two Bhaskaras, the Kerala school, and the Indian calendar.',
   lessons: [
     // ───────────────────────── Lesson 1 ─────────────────────────
     {
@@ -119,13 +119,21 @@ He called the value asanna, "approximate", which suggests he knew it was not exa
 Where "sine" comes from: Sanskrit jya / jiva → Arabic jiba → misread as jaib ("fold, pocket") → Latin sinus → "sine".`,
         },
         {
+          text: String.raw`Bhaskara I (c. 600 to c. 680 CE) explained and extended Aryabhata's work:
+- Aryabhatiyabhashya (629 CE), a commentary on the mathematical part of the Aryabhatiya. In it he writes numbers in the decimal place-value system with a small circle for zero, one of the earliest such uses in a dated text.
+- Mahabhaskariya and Laghubhaskariya, books on astronomy.
+His Mahabhaskariya gives a simple fraction that approximates the sine without any table. With the angle $x$ in degrees:
+$$\sin x^\circ \approx \frac{4x(180 - x)}{40500 - x(180 - x)}$$
+Check $x = 30$: $\frac{4\cdot 30\cdot 150}{40500 - 4500} = \frac{18000}{36000} = 0.5$, exactly right. Between $0^\circ$ and $180^\circ$ the answer is never off by more than about 0.002.`,
+        },
+        {
           text: String.raw`Brahmagupta (598 to c. 668 CE) wrote the Brahmasphutasiddhanta (628 CE) at Bhinmal in Rajasthan. Besides the rules for zero and negatives, he gave the area of a cyclic quadrilateral (all four corners on a circle) with sides $a, b, c, d$:
 $$s = \frac{a+b+c+d}{2}, \qquad \text{Area} = \sqrt{(s-a)(s-b)(s-c)(s-d)}$$
 Check with a square of side 5: $s = 10$, Area $= \sqrt{5\cdot 5\cdot 5\cdot 5} = 25$. Correct.`,
         },
         {
           text: String.raw`Brahmagupta studied equations like $Nx^2 + 1 = y^2$ (today called Pell's equation) and found a way (bhavana) to make new solutions from old ones.
-Bhaskara II (1114 to c. 1185) completed this with the chakravala ("cyclic") method. A famous case is $61x^2 + 1 = y^2$, whose smallest solution is $x = 226153980$, $y = 1766319049$. Fermat posed the same problem as a challenge in 1657.`,
+The chakravala ("cyclic") method, which finds a solution for any such $N$, was given by Jayadeva (c. 11th century) and set out fully by Bhaskara II (1114 to c. 1185). A famous case is $61x^2 + 1 = y^2$, whose smallest solution is $x = 226153980$, $y = 1766319049$. Fermat posed the same problem as a challenge in 1657.`,
         },
         {
           text: String.raw`Bhaskara II wrote the Siddhanta Shiromani (1150) in four parts: Lilavati (arithmetic), Bijaganita (algebra), Grahaganita and Goladhyaya (astronomy). Lilavati teaches through verse puzzles. One: a lotus stands $\tfrac12$ hasta above a pond; the wind pushes it over until its tip touches the water 2 hastas away. How deep is the water?
@@ -135,7 +143,7 @@ Earlier, Mahavira (9th century, Ganitasarasangraha) gave a clear general rule fo
         {
           text: String.raw`The Kerala school (c. 14th to 16th century) found infinite series. Madhava of Sangamagrama (c. 1340 to 1425) gave series for sine, cosine and arctangent, and for $\pi$:
 $$\frac{\pi}{4} = 1 - \frac13 + \frac15 - \frac17 + \cdots$$
-In Europe this is credited to Gregory and Leibniz (1670s), about 250 years later. Madhava also added correction terms so that a few terms give an accurate value; a value of $\pi$ correct to 11 decimal places is attributed to him.`,
+In Europe this is credited to Gregory and Leibniz (1670s), more than 250 years later. Madhava also added correction terms so that a few terms give an accurate value; a value of $\pi$ correct to 11 decimal places is attributed to him.`,
         },
         {
           text: String.raw`The work continued through students:
@@ -195,7 +203,7 @@ To catch up, an extra month (adhika masa) is added about once every 32 to 33 mon
 - The Bengali calendar (Bangabda) is a solar calendar; its new year, Pohela Boishakh, falls on 14 or 15 April.`,
         },
         {
-          text: String.raw`Observatories: in the early 18th century Sawai Jai Singh II built Jantar Mantar observatories at Jaipur, Delhi, Ujjain, Varanasi and Mathura. They use huge masonry instruments. The Samrat Yantra at Jaipur, a sundial whose gnomon is about 27 m high, can tell local time to about 2 seconds. The Jaipur Jantar Mantar is a UNESCO World Heritage Site (2010).`,
+          text: String.raw`Observatories: between about 1724 and 1738 Sawai Jai Singh II built Jantar Mantar observatories at Jaipur, Delhi, Ujjain, Varanasi and Mathura. They use huge masonry instruments. The Samrat Yantra at Jaipur is a huge sundial about 27 m high; it is reported to give local time to about 2 seconds. The Jaipur Jantar Mantar is a UNESCO World Heritage Site (2010).`,
         },
       ],
     },
@@ -300,6 +308,14 @@ To catch up, an extra month (adhika masa) is added about once every 32 to 33 mon
       answer: 1,
       solution: [String.raw`Precession moves the equinox about 50 arc-seconds a year against the stars; the accumulated gap is the ayanamsha, now about 24°.`],
     },
+    {
+      type: 'mcq', level: 'medium',
+      id: 'iks2-m11',
+      prompt: String.raw`Which mathematician wrote a commentary on the Aryabhatiya in 629 CE and gave a simple fraction formula for the sine?`,
+      choices: ['Bhaskara I', 'Bhaskara II', 'Brahmagupta', 'Madhava'],
+      answer: 0,
+      solution: [String.raw`Bhaskara I (c. 600–680 CE): Aryabhatiyabhashya (629 CE) and the sine approximation in the Mahabhaskariya. Bhaskara II lived in the 12th century.`],
+    },
     // ───── Short ─────
     {
       type: 'short', level: 'easy',
@@ -392,6 +408,19 @@ To catch up, an extra month (adhika masa) is added about once every 32 to 33 mon
       hint: String.raw`$M(n) = M(n-1) + M(n-2)$, $M(1)=1$, $M(2)=2$.`,
       solution: [String.raw`1, 2, 3, 5, 8, 13: $M(6) = 13$.`],
     },
+    {
+      type: 'short', level: 'hard',
+      id: 'iks2-s11',
+      prompt: String.raw`Use Bhaskara I's formula $\sin x^\circ \approx \frac{4x(180-x)}{40500 - x(180-x)}$ to estimate $\sin 60^\circ$ (4 decimal places).`,
+      answer: '28800/33300',
+      tol: 0.0002,
+      hint: String.raw`First find $x(180 - x) = 60 \times 120$.`,
+      solution: [
+        String.raw`$x(180 - x) = 60 \times 120 = 7200$.`,
+        String.raw`$\sin 60^\circ \approx \frac{4 \times 7200}{40500 - 7200} = \frac{28800}{33300} \approx 0.8649$.`,
+        String.raw`The true value is $0.8660$, so the error is about 0.1%.`,
+      ],
+    },
     // ───── Long ─────
     {
       type: 'long', level: 'medium',
@@ -477,7 +506,8 @@ To catch up, an extra month (adhika masa) is added about once every 32 to 33 mon
     { front: String.raw`Matra-meru`, back: String.raw`Rhythms of n beats: 1, 2, 3, 5, 8, 13 … ($M(n)=M(n-1)+M(n-2)$). Virahanka, Gopala, Hemachandra before Fibonacci.` },
     { front: String.raw`Shulba Sutras`, back: String.raw`Altar geometry (Baudhayana c. 800–500 BCE): $d^2 = a^2 + b^2$ as a rule; $\sqrt2 \approx 577/408$.` },
     { front: String.raw`Aryabhata (499 CE)`, back: String.raw`Aryabhatiya: $\pi \approx 3.1416$ (asanna), sine table, kuttaka, earth rotates, eclipses by shadows.` },
-    { front: String.raw`Bhaskara II (1150)`, back: String.raw`Siddhanta Shiromani: Lilavati, Bijaganita, Grahaganita, Goladhyaya. Chakravala method for $Nx^2 + 1 = y^2$.` },
+    { front: String.raw`Bhaskara I (c. 600–680 CE)`, back: String.raw`Aryabhatiyabhashya (629 CE), with zero as a small circle; Mahabhaskariya. Sine formula $\sin x^\circ \approx \frac{4x(180-x)}{40500 - x(180-x)}$.` },
+    { front: String.raw`Bhaskara II (1150)`, back: String.raw`Siddhanta Shiromani: Lilavati, Bijaganita, Grahaganita, Goladhyaya. Chakravala method for $Nx^2 + 1 = y^2$ (after Jayadeva).` },
     { front: String.raw`Kerala school`, back: String.raw`Madhava (c. 1340–1425): series for $\pi$, sin, cos, arctan. Nilakantha (Tantrasangraha), Jyeshthadeva (Yuktibhasha, proofs).` },
     { front: String.raw`Panchanga`, back: String.raw`Tithi ($12^\circ$ moon–sun), vara, nakshatra, yoga, karana (half tithi).` },
     { front: String.raw`Lunisolar calendar`, back: String.raw`12 lunar months ≈ 354 days, 11 short of the solar year; adhika masa added ~every 32–33 months (7 in 19 years).` },

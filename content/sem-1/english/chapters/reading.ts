@@ -546,7 +546,7 @@ In which room will classes resume? (number only)`,
 Compared with copper cables, fibres can carry far more data, lose much less signal over long distances, and are not affected by electrical interference from nearby motors or power lines. They are also lighter. For these reasons, India's BharatNet project uses optical fibre to bring broadband to village panchayats."`,
       parts: [
         { prompt: String.raw`What is the layer around the core called? (one word)`, answer: 'cladding', text: true, accept: ['the cladding'] },
-        { prompt: String.raw`Name the effect that keeps light inside the fibre. (three words)`, answer: 'total internal reflection', text: true },
+        { prompt: String.raw`Name the effect that keeps light inside the fibre. (three words)`, answer: 'total internal reflection', text: true, accept: ['TIR'] },
         {
           prompt: String.raw`According to the passage, why are optical fibres preferred to copper cables? Give the reasons in your own words.`,
           model: String.raw`Fibres can carry much more data than copper, they lose far less signal over long distances, they are not disturbed by electrical interference from nearby machines or power lines, and they weigh less.`,
@@ -868,7 +868,7 @@ $$\begin{array}{l|r}
 2025 & 96
 \end{array}$$
 Write a paragraph of about 80 words describing the data.`,
-      model: String.raw`The table shows the number of students of a college placed in core electronics jobs from 2021 to 2025. Overall, placements rose strongly over the five years. They went up from 40 in 2021 to 55 in 2022, and then dipped slightly to 52 in 2023. After that they climbed sharply, to 80 in 2024 and a peak of 96 in 2025, which is 2.4 times the 2021 figure. In short, apart from a small fall in 2023, core placements grew steadily throughout the period.`,
+      model: String.raw`The table shows the number of students of a college placed in core electronics jobs from 2021 to 2025. Overall, placements rose strongly over the five years. They went up from 40 in 2021 to 55 in 2022, and then dipped slightly to 52 in 2023. After that they climbed sharply, to 80 in 2024 and a peak of 96 in 2025, which is 2.4 times the 2021 figure. In short, apart from a small fall in 2023, core placements grew strongly over the period.`,
       points: [
         'introduction: what the data shows and the period',
         'overall trend stated (strong rise)',

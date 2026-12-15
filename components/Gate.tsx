@@ -37,7 +37,7 @@ export function Waiting() {
     <div className="intro-card start-card gate">
       <span className="start-icon"><Icon name="timer" size={26} /></span>
       <h2>Your account is waiting for access</h2>
-      <p>Sumit will let you in. Signed in as {user?.email}.</p>
+      <p>The admin will let you in. Signed in as {user?.email}.</p>
       <button onClick={signOut}>Sign out</button>
     </div>
   );
