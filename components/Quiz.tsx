@@ -1,10 +1,16 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { isWrittenPart, LEVELS, type Answer, type AnyQuestion, type AnswerPart, type ChapterKeys, type KeyFields, type Question, type WrittenPart } from '@/content/types';
-import { preview } from '@/lib/check';
+import { preview, unreadable } from '@/lib/check';
 import { partMarks, type Resp } from '@/lib/grade';
 import Tex from './Tex';
 import Icon from './Icon';
+
+// "min^-1" or "S cm^2 mol^-1" as TeX with raised powers.
+function unitTex(u: string) {
+  const parts = u.trim().split(/\s+/).map((t) => `\\mathrm{${t.replace(/%/g, '\\%').replace(/\^(-?\d+)/g, '^{$1}')}}`);
+  return `$${parts.join('\\,')}$`;
+}
 
 function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { unit?: string; text?: true }; value: string; onChange: (v: string) => void; onEnter: () => void; autoFocus?: boolean; disabled?: boolean }) {
   const p = value && !a.text ? preview(value) : null;
@@ -20,7 +26,7 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { 
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); onEnter(); } }}
         />
-        {a.unit && <span className="unit">{a.unit}</span>}
+        {a.unit && <span className="unit">{a.unit.includes('^') ? <Tex className="inline" text={unitTex(a.unit)} /> : a.unit}</span>}
       </div>
       {!a.text && <div className="expr-preview">{value ? (p ? <Tex text={`$${p}$`} /> : <span className="muted">keep typing…</span>) : null}</div>}
     </div>
@@ -28,8 +34,10 @@ function ExprInput({ a, value, onChange, onEnter, autoFocus, disabled }: { a: { 
 }
 
 // "Expected" text for an auto-checked answer.
-const expected = (a: Answer) => (a.text ? a.answer : `$${preview(a.answer) ?? a.answer}$` + (a.unit ? ` ${a.unit}` : ''));
+const expected = (a: Answer) => (a.text ? a.answer : `$${preview(a.answer) ?? a.answer}$` + (a.unit ? ` ${a.unit.includes('^') ? unitTex(a.unit) : a.unit}` : ''));
 const letter = (i: number) => String.fromCharCode(97 + i);
+// "(a) Find …" for part i, without doubling a label the prompt already starts with.
+const partText = (i: number, prompt: string) => `(${letter(i)}) ` + prompt.replace(/^\s*\([a-z]\)\s*/, '');
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 // A question rebuilt from its body and its check (right option or accepted answers only), so it can be
@@ -46,9 +54,13 @@ export type Prior = { r: Resp; score?: number; n?: number };
 // One question. With answers shown it is checked here and onDone gets the score; without, onDone gets
 // only her answer and the card says it was saved. attempt = which try this is (2+ shows a Redo badge).
 // check (practice with "Right or wrong" on): says right or wrong, never the answer or the solution.
-export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onDone, onRedo }: {
+// Written parts she marks herself: onDone runs at Check with the typed parts' mark (pending = true), then
+// again, or onMarks when given, once she saves her marks. onDraft gets her answer before she checks it.
+export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onDone, onMarks, onDraft, onRedo }: {
   q: AnyQuestion; answers: boolean; check?: KeyFields; prior?: Prior; attempt?: number;
-  onDone: (r: Resp, score?: number) => Promise<unknown> | void; onRedo?: () => void;
+  onDone: (r: Resp, score?: number, pending?: boolean) => Promise<unknown> | void;
+  onMarks?: (score: number) => Promise<unknown> | void;
+  onDraft?: (r: Resp | null) => void; onRedo?: () => void;
 }) {
   const [prior] = useState(given); // as it was when the card opened
   const [att] = useState(attempt); // fixed when the card opens, so a save doesn't flash a Redo badge
@@ -63,26 +75,44 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   const [saved, setSaved] = useState(!!prior);
   const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>(prior ? 'saved' : '');
   const [err, setErr] = useState('');
+  const [hint, setHint] = useState('');
   const last = useRef<{ r: Resp; score?: number } | null>(null);
   const written = q.type === 'long' && q.parts.some(isWrittenPart);
   // Right-or-wrong mode can't self-mark written parts: they are saved for the admin.
   const selfMark = written && !hideKey;
   const done = res !== null || status !== '';
 
-  async function send(r: Resp, score?: number) {
+  async function send(r: Resp, score?: number, pending?: boolean, marks?: boolean) {
     last.current = { r, score };
     setStatus('saving'); setErr('');
-    try { await onDone(r, score); setStatus('saved'); } catch (e) { setStatus('error'); setErr((e as Error).message); }
+    try { await (marks && onMarks ? onMarks(score ?? 0) : onDone(r, score, pending)); setStatus('saved'); } catch (e) { setStatus('error'); setErr((e as Error).message); }
+  }
+  const response = (): Resp | null => (q.type === 'mcq' ? pick : q.type === 'short' ? (vals[0].trim() ? vals[0] : null) : vals.some((v) => v.trim()) ? vals : null);
+  // A typed answer that can't be read is sent back to her, not marked wrong.
+  function problem(): string {
+    const typed = q.type === 'short' ? [{ i: 0, v: vals[0], a: q, k: full?.type === 'short' ? full : null }]
+      : q.type === 'long' ? q.parts.map((p, i) => ({ i, v: vals[i], a: p, k: full?.type === 'long' ? full.parts[i] : null })).filter((x) => !isWrittenPart(x.a) && x.v.trim()) : [];
+    for (const { i, v, a, k } of typed) {
+      const ans = (k && !isWrittenPart(k) ? k : { answer: 'x', ...(a as { unit?: string; text?: true }) }) as Answer;
+      const why = unreadable(v, ans);
+      if (why) return q.type === 'long' ? `Part (${letter(i)}): ${why}` : why;
+    }
+    return '';
   }
   function check() {
     if (done) return;
-    const r: Resp | null = q.type === 'mcq' ? pick : q.type === 'short' ? (vals[0].trim() ? vals[0] : null) : vals;
+    const r = response();
     if (r === null) return;
+    const why = problem();
+    setHint(why);
+    if (why) return;
     (document.activeElement as HTMLElement | null)?.blur();
     if (!full) { void send(r); return; }
     const m = partMarks(full, r).map((x) => x ?? 0);
     setRes(m);
-    if (!selfMark) { setSaved(true); void send(r, written ? undefined : mean(m)); }
+    // Self-marked written parts count 0 until she saves her marks, so the typed parts are saved now.
+    if (selfMark) void send(r, mean(m), true);
+    else { setSaved(true); void send(r, written ? undefined : mean(m)); }
   }
   // Written parts: score = ticked points / total, saved once she has marked them.
   function saveMarks() {
@@ -90,8 +120,11 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
     const r = res.map((x, i) => (ticks[i]?.length ? ticks[i].filter(Boolean).length / ticks[i].length : x));
     setRes(r);
     setSaved(true);
-    void send(vals, mean(r));
+    void send(vals, mean(r), false, true);
   }
+  const draftRef = useRef(onDraft);
+  draftRef.current = onDraft;
+  useEffect(() => { if (!done) draftRef.current?.(response()); }, [pick, vals]); // eslint-disable-line react-hooks/exhaustive-deps
   const checkRef = useRef(check);
   checkRef.current = check;
 
@@ -137,7 +170,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
       {q.type === 'short' && <ExprInput a={q} autoFocus={!done} disabled={done} value={vals[0]} onChange={(v) => setVals([v])} onEnter={check} />}
       {q.type === 'long' && q.parts.map((p, i) => isWrittenPart(p) ? (
         <div key={i} className="part written">
-          <Tex text={`(${letter(i)}) ` + p.prompt} />
+          <Tex text={partText(i, p.prompt)} />
           <p className="qtype">Written answer{shown ? ' (self-marked)' : ''}</p>
           <textarea className="answer-text" rows={4} value={vals[i]} disabled={done} placeholder="Write your answer here, or in your notebook"
             onChange={(e) => setVals(vals.map((x, j) => (j === i ? e.target.value : x)))} />
@@ -160,12 +193,13 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
         </div>
       ) : (
         <div key={i} className={'part ' + (marked ? (res[i] ? 'right' : 'wrong') : '')}>
-          <Tex text={`(${letter(i)}) ` + p.prompt} />
+          <Tex text={partText(i, p.prompt)} />
           <ExprInput a={p as { unit?: string; text?: true }} autoFocus={i === 0 && !done} disabled={done} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
         </div>
       ))}
       {!done && <button className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
       {marked && selfMark && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
+      {hint && !done && <p className="error small" role="alert">{hint}</p>}
       {status === 'saving' && <p className="muted small" role="status">Saving…</p>}
       {status === 'error' && <p className="error small" role="alert">Not saved: {err} <button className="small" onClick={() => last.current && void send(last.current.r, last.current.score)}>Try again</button></p>}
       {(!full || (hideKey && written)) && status === 'saved' && <div className="verdict neutral" role="status"><span className="verdict-icon" aria-hidden><Icon name="check" size={18} stroke={3} /></span><b>Saved.</b> {written && full ? 'Typed parts are marked above. The admin will mark the written parts.' : 'The admin will see your answer.'}</div>}
@@ -186,7 +220,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
           <ol>{full.solution.map((s, i) => <li key={i}><Tex text={s} /></li>)}</ol>
         </details>
       )}
-      {onRedo && status === 'saved' && <button className="small redo-btn" onClick={onRedo}><Icon name="refresh" size={15} /> Redo this question</button>}
+      {onRedo && status === 'saved' && (!selfMark || saved) && <button className="small redo-btn" onClick={onRedo}><Icon name="refresh" size={15} /> Redo this question</button>}
     </div>
   );
 }
@@ -194,14 +228,16 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
 // Runs a list of questions one at a time. Space / Right arrow moves on after answering.
 // priors: answers already given (locked). scores: known marks, for the dots. tries: earlier attempts
 // (practice only: shows the Redo badge and attempt number).
-export default function Quiz({ questions, answers, checks, priors, scores, tries, onResult, onRedo, index, setIndex }: {
+export default function Quiz({ questions, answers, checks, priors, scores, tries, onResult, onMarks, onDraft, onRedo, index, setIndex }: {
   questions: AnyQuestion[];
   answers: boolean;
   checks?: ChapterKeys | null; // practice with "Right or wrong" on
   priors: Record<string, Prior>;
   scores: Record<string, number>;
   tries?: Record<string, number>;
-  onResult: (id: string, r: Resp, score?: number) => Promise<unknown> | void;
+  onResult: (id: string, r: Resp, score?: number, pending?: boolean) => Promise<unknown> | void;
+  onMarks?: (id: string, score: number) => Promise<unknown> | void; // self-marks saved on the try already sent
+  onDraft?: (id: string, r: Resp | null) => void;
   onRedo?: (id: string) => void;
   index: number;
   setIndex: (i: number) => void;
@@ -232,7 +268,9 @@ export default function Quiz({ questions, answers, checks, priors, scores, tries
       <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>
       <QuestionCard key={`${q.id}:${round[q.id] ?? 0}`} q={q} answers={answers} check={checks?.[q.id]} prior={prior}
         attempt={tries ? prior?.n ?? (tries[q.id] ?? 0) + 1 : undefined}
-        onDone={(r, s) => onResult(q.id, r, s)}
+        onDone={(r, s, pending) => onResult(q.id, r, s, pending)}
+        onMarks={onMarks && ((s) => onMarks(q.id, s))}
+        onDraft={onDraft && ((r) => onDraft(q.id, r))}
         onRedo={onRedo && (() => { onRedo(q.id); setRound({ ...round, [q.id]: (round[q.id] ?? 0) + 1 }); })} />
       <div className="nav">
         <button disabled={index === 0} onClick={() => setIndex(index - 1)} aria-label="Previous question"><Icon name="arrow-left" size={18} /><span className="hide-sm">Back</span></button>

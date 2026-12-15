@@ -402,8 +402,8 @@ Longer sentences are these patterns with extra phrases and clauses added.`,
     {
       type: 'mcq', level: 'easy',
       id: 'grammar-q03',
-      prompt: String.raw`Fill in the article: "___ LED glows when it is forward biased."`,
-      choices: ['A', 'An', 'The', 'no article'],
+      prompt: String.raw`Fill in "a" or "an": "___ LED glows when it is forward biased."`,
+      choices: ['A', 'An', 'Either one', 'No article'],
       answer: 1,
       solution: [
         String.raw`"LED" is read letter by letter: "el-ee-dee". It starts with a vowel sound "e".`,

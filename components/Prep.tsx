@@ -1,6 +1,6 @@
 'use client';
 // Preparation sets inside a chapter: revision flip cards and the exam-style set.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Card, ExamBody, ExamQ } from '@/content/types';
 import Tex from './Tex';
 import Icon from './Icon';
@@ -21,6 +21,8 @@ export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
   const [order, setOrder] = useState<number[]>(() => cards.map((_, i) => i));
   const [pos, setPos] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const card = useRef<HTMLButtonElement>(null);
+  useEffect(() => { card.current?.focus({ preventScroll: true }); }, []);
   const deck = useMemo(() => (mode === 'again' ? order.filter((i) => marks[i] !== 1) : order), [mode, order, marks]);
   const i = deck[Math.min(pos, deck.length - 1)];
   const known = Object.values(marks).filter((v) => v === 1).length;
@@ -30,10 +32,14 @@ export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
     setFlipped(false);
     // In "again" mode a known card leaves the deck, so the same position shows the next one.
     if (!(mode === 'again' && v === 1)) setPos((x) => (x + 1) % Math.max(1, deck.length));
+    setTimeout(() => card.current?.focus({ preventScroll: true }), 0); // so Space turns the next card
   };
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input,textarea,button')) return;
+      const t = e.target as HTMLElement;
+      if (t.closest('input,textarea,select')) return;
+      // A focused button in the cards area keeps its own Space; elsewhere (e.g. the tab just clicked) Space turns the card.
+      if (t.closest('.revise button, .revise a')) return;
       if (e.key === ' ') { e.preventDefault(); setFlipped((f) => !f); }
       if (e.key === 'ArrowRight') { setFlipped(false); setPos((x) => (x + 1) % Math.max(1, deck.length)); }
       if (e.key === 'ArrowLeft') { setFlipped(false); setPos((x) => (x - 1 + deck.length) % Math.max(1, deck.length)); }
@@ -58,7 +64,7 @@ export function Revise({ cardKey, cards }: { cardKey: string; cards: Card[] }) {
       {i === undefined ? <p className="empty"><Icon name="trophy" size={28} />Every card is marked as known. Switch to All cards to go through them again.</p> : (
         <>
           {/* keyed by card, so a new card arrives face up instead of spinning back and showing its answer */}
-          <button key={`${mode}-${i}`} className={'flip' + (flipped ? ' flipped' : '') + (marks[i] === 1 ? ' known' : '')} onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Show the question side' : 'Show the answer'}>
+          <button ref={card} key={`${mode}-${i}`} className={'flip' + (flipped ? ' flipped' : '') + (marks[i] === 1 ? ' known' : '')} onClick={() => setFlipped(!flipped)} aria-label={flipped ? 'Show the question side' : 'Show the answer'}>
             <span className="flip-in">
               <span className="face front"><span className="qtype"><Icon name="bulb" size={15} />Card {pos + 1} of {deck.length}{marks[i] === 1 ? <span className="known-tag"><Icon name="check" size={12} stroke={3} /> known</span> : null}</span><Tex text={cards[i].front} /><span className="muted small flip-hint"><Icon name="refresh" size={14} /> Tap or press Space to turn over</span></span>
               <span className="face back"><span className="qtype"><Icon name="sparkle" size={15} />Answer</span><Tex text={cards[i].back} /></span>

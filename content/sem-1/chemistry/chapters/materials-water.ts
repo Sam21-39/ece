@@ -12,7 +12,7 @@ const chapter: Chapter = {
       steps: [
         {
           text: String.raw`A polymer is a very large molecule (a macromolecule) made by joining many small molecules called monomers. "Poly" means many, "mer" means unit.
-$$n\,\ce{CH2=CH2 -> -(CH2-CH2)_{n}-}$$
+$$n\,\ce{CH2=CH2 -> \bond{-}(CH2-CH2)_{n}\bond{-}}$$
 Ethene (monomer) becomes polyethene (polymer).`,
         },
         {
@@ -28,7 +28,7 @@ $$DP = \frac{28000}{28} = 1000$$`,
         },
         {
           text: String.raw`Nylon-6,6 is made from hexamethylenediamine and adipic acid. Each amide link releases one water molecule:
-$$\ce{n H2N-(CH2)6-NH2 + n HOOC-(CH2)4-COOH -> -[NH-(CH2)6-NH-CO-(CH2)4-CO]_{n}- + 2n H2O}$$
+$$\ce{n H2N-(CH2)6-NH2 + n HOOC-(CH2)4-COOH -> \bond{-}[NH-(CH2)6-NH-CO-(CH2)4-CO]_{n}\bond{-} + 2n H2O}$$
 The "6,6" means 6 carbons in the diamine and 6 carbons in the acid.`,
         },
         {
@@ -661,7 +661,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
       prompt: String.raw`A polymer sample contains 2 mol of chains of molar mass $10000$ g/mol and 3 mol of chains of molar mass $20000$ g/mol.`,
       parts: [
         { prompt: String.raw`Weight-average molar mass $\bar{M}_w$.`, answer: '17500', unit: 'g/mol', tol: 0.01 },
-        { prompt: String.raw`Polydispersity index (3 decimal places).`, answer: '1.094', tol: 0.01 },
+        { prompt: String.raw`Polydispersity index (3 decimal places).`, answer: '1.094', tol: 0.0005 },
         {
           prompt: String.raw`Explain how a polymer like polyacetylene is made electrically conducting.`,
           model: String.raw`Polyacetylene has a conjugated backbone of alternating single and double bonds, so its $\pi$ electrons are spread along the chain. Doping creates mobile charge carriers: p-doping with an oxidising agent (e.g. iodine) removes electrons and leaves positive holes; n-doping with a reducing agent (e.g. sodium) adds electrons. These charges move along the conjugated chain, so the conductivity rises enormously, close to that of metals.`,
@@ -771,7 +771,7 @@ Adding chlorine just beyond the break point ensures complete disinfection, remov
     {
       type: 'short', level: 'hard',
       id: 'materials-water-q33',
-      prompt: String.raw`A nylon-6,6 sample has molar mass $22600$ g/mol. Find the number of repeat units $\ce{-[NH-(CH2)6-NH-CO-(CH2)4-CO]-}$ in one chain. (C = 12, H = 1, N = 14, O = 16)`,
+      prompt: String.raw`A nylon-6,6 sample has molar mass $22600$ g/mol. Find the number of repeat units $\ce{\bond{-}[NH-(CH2)6-NH-CO-(CH2)4-CO]\bond{-}}$ in one chain. (C = 12, H = 1, N = 14, O = 16)`,
       hint: 'Repeat unit = diamine + diacid − 2 water.',
       answer: '100',
       tol: 0.01,

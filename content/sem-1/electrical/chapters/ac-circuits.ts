@@ -18,10 +18,11 @@ $$v(t) = V_m \sin(\omega t)$$
           graph: {
             kind: 'plot',
             fns: ['k*sin(2*pi*x/20)'],
+            legend: [String.raw`v = V_m \sin(2\pi t / 20)`],
             xRange: [0, 40],
             yRange: [-400, 400],
             slider: { label: 'peak V_m (V)', min: 50, max: 350, step: 5, value: 325 },
-            caption: String.raw`$v = V_m \sin(2\pi \cdot 50\, t)$ with $t$ in ms. Two full cycles in $40$ ms.`,
+            caption: String.raw`Horizontal axis: $t$ in ms. At $50$ Hz one cycle takes $20$ ms, so $v = V_m \sin(2\pi \cdot 50\, t)$ with $t$ in seconds is $V_m \sin(2\pi t/20)$ with $t$ in ms. Two full cycles in $40$ ms.`,
           },
         },
         {

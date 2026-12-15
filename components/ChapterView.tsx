@@ -12,7 +12,7 @@ import Quiz, { type Prior } from './Quiz';
 import RunView, { startRun, useRun, type Slot } from './Run';
 import { Revise, ExamSet } from './Prep';
 import { useAuth } from '@/lib/auth';
-import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, useAttempts, useLatestAttempts, useChapter, useChecks, useProgress, type SubjectStats } from '@/lib/data';
+import { chapterKey, chapterStats, hasKeys, recordAttempt, refKey, saveResult, type Attempt, useAttempts, useLatestAttempts, useChapter, useChecks, useProgress, type SubjectStats } from '@/lib/data';
 import type { Resp } from '@/lib/grade';
 import { PASS, pick, rng, updateLocal, useLocal } from '@/lib/store';
 
@@ -143,6 +143,15 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     const t = setTimeout(() => updateLocal((l) => { l.pos[ckey] = { lesson: li, step }; }), 600);
     return () => clearTimeout(t);
   }, [li, step, ckey]);
+  // Furthest step reached in each lesson: a lesson is ticked only once its last step was reached.
+  const reached = p?.reached?.[ckey] ?? [];
+  useEffect(() => {
+    if (!restored.current || (p?.reached?.[ckey]?.[li] ?? -1) >= step) return;
+    updateLocal((l) => { const r = [...(l.reached?.[ckey] ?? [])]; r[li] = Math.max(r[li] ?? -1, step); l.reached = { ...l.reached, [ckey]: r }; });
+  }, [li, step, ckey, p]);
+  const doneLesson = (i: number) => (reached[i] ?? -1) >= ch.lessons[i].steps.length - 1;
+  // Opening a lesson goes back to where she left it, or to its start once it is done.
+  const open = (i: number) => { setLi(i); setStep(doneLesson(i) ? 0 : Math.max(0, Math.min(reached[i] ?? 0, ch.lessons[i].steps.length - 1))); };
 
   const lesson = ch.lessons[li];
   const hasGraphs = lesson.steps.some((s) => s.graph);
@@ -185,8 +194,8 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     <div className="learn">
       <div className="lesson-tabs" role="tablist" aria-label="Lessons" ref={lessonTabs}>
         {ch.lessons.map((l, i) => (
-          <button key={l.id} role="tab" aria-selected={li === i} className={li === i ? 'active' : i < li ? 'past' : ''} onClick={() => { setLi(i); setStep(0); }}>
-            <span className="num">{i < li ? <Icon name="check" size={12} stroke={3} /> : i + 1}</span>{l.title}
+          <button key={l.id} role="tab" aria-selected={li === i} className={li === i ? 'active' : doneLesson(i) ? 'past' : ''} onClick={() => open(i)}>
+            <span className="num">{doneLesson(i) ? <Icon name="check" size={12} stroke={3} /> : i + 1}</span>{l.title}
           </button>
         ))}
       </div>
@@ -267,10 +276,19 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
   const key = `${level}${onlyWrong ? '-redo' : ''}`;
   const cs = stats ? chapterStats(stats, sum) : null;
 
+  // The try just saved for each question, so self-marks on its written parts update that same try.
+  const sent = useRef<Record<string, Attempt>>({});
   const onResult = async (id: string, r: Resp, score?: number) => {
     if (!user) throw new Error('Signed out. Sign in again.');
     const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: { r } }, answers && score !== undefined ? { score } : undefined);
+    sent.current[id] = a;
     setSession((s) => ({ ...s, [id]: { r, score, n: a.n } }));
+  };
+  const onMarks = async (id: string, score: number) => {
+    const a = sent.current[id];
+    if (!user || !a) throw new Error('Signed out. Sign in again.');
+    await saveResult(user.uid, a.id, { score, detail: '{}', at: Date.now(), by: 'auto' });
+    setSession((s) => (s[id] ? { ...s, [id]: { ...s[id], score } } : s));
   };
 
   return (
@@ -301,7 +319,7 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
         {cs?.done && <span className="badge ok"><Icon name="check" size={14} stroke={3} /> Chapter done</span>}
       </div>
       {!latest ? <div className="qcard skeleton" aria-hidden /> : list.length ? (
-        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={priors} scores={scores} tries={tries} onResult={onResult}
+        <Quiz key={key} questions={list} answers={answers} checks={answers ? null : checks} priors={priors} scores={scores} tries={tries} onResult={onResult} onMarks={answers ? onMarks : undefined}
           onRedo={(id) => { setRedoing((r) => new Set(r).add(id)); setSession((s) => { const { [id]: _gone, ...rest } = s; return rest; }); }}
           index={Math.min(idx[key] ?? 0, list.length - 1)} setIndex={(i) => setIdx({ ...idx, [key]: i })} />
       ) : <p className="empty">{onlyWrong ? 'Nothing to redo at this level. Well done.' : 'No questions at this level.'}</p>}

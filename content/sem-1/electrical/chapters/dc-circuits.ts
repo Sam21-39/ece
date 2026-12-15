@@ -103,6 +103,7 @@ $$20 = 2I + 3I = 5I \quad \Rightarrow \quad I = 4\ \text{A}$$`,
           text: String.raw`We now solve one network by several methods. Read it carefully:
 ${NET}
 So the left loop is: 10 V source, $R_1$, $R_2$. The right loop is: $R_2$, $R_3$, 6 V source. $R_2$ is shared.`,
+          graph: { kind: 'circuit', preset: 'twoloop', values: { V: 10, R1: 2, R2: 4, R3: 2, V2: 6 }, caption: String.raw`The network for this lesson. At the starting values $V_B = 6.4\ \text{V}$, $i_1 = 1.8\ \text{A}$ and $i_2 = 0.2\ \text{A}$, as worked out below. Change any value and both answers follow.` },
         },
         {
           text: String.raw`Nodal analysis: pick a reference node (G $= 0$). Unknown node voltages are the other nodes not fixed by a source. Here $V_A = 10\ \text{V}$ and $V_C = 6\ \text{V}$ are fixed by the sources, so only $V_B$ is unknown. With $n$ nodes we need at most $n - 1$ KCL equations.`,
