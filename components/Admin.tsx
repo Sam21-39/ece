@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { docId, fb, fs, paperDocId, subjectFromDoc } from '@/lib/firebase';
 import { forgetLog, loadChapter, loadOutline, saveResult, useLog, type Attempt } from '@/lib/data';
 import { autoGrade, type Resp } from '@/lib/grade';
-import { dayOf } from '@/lib/store';
+import { dayOf, updateLocal } from '@/lib/store';
 import { isWrittenPart, type ChapterKeys, type ExamQ, type Paper, type Question, type WrittenPart } from '@/content/types';
 import { checksOf } from '@/content/split';
 import { loadPhoto } from '@/lib/photo';
@@ -129,6 +129,7 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
             );
           })}</tbody>
         </table>
+        <ResetProgress uid={me} name="your" self onDone={() => undefined} />
       </section>
 
       <section className="admin-box">
@@ -459,9 +460,10 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
 // ---- Reset one student's progress ----
 // Deletes everything she has saved in Firestore: answers, results, answer photos and paper marks.
 // Her access settings stay. Lesson places and revision-card ticks kept on her own device aren't touched.
+// With self, it resets the admin's own test work, and also clears those browser-only marks in this browser.
 const SAVED = [['attempts', 'log'], ['results', 'log'], ['photos', 'log'], ['users', 'marks']] as const;
 
-function ResetProgress({ uid, name, onDone }: { uid: string; name: string; onDone: () => void }) {
+function ResetProgress({ uid, name, self = false, onDone }: { uid: string; name: string; self?: boolean; onDone: () => void }) {
   const [ask, setAsk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -482,20 +484,24 @@ function ResetProgress({ uid, name, onDone }: { uid: string; name: string; onDon
         }
       }
       forgetLog(uid);
+      if (self) updateLocal((l) => { l.pos = {}; l.reached = {}; l.cards = {}; l.runs = {}; delete l.last; });
       onDone();
-      setMsg(n ? `Reset done. Deleted ${n} saved item${n === 1 ? '' : 's'} for ${name}.` : `Nothing to reset: ${name} has no saved work.`);
+      const who = self ? 'your account' : name;
+      setMsg(n ? `Reset done. Deleted ${n} saved item${n === 1 ? '' : 's'} for ${who}${self ? ', and cleared lesson places and revision ticks in this browser' : ''}.` : `Nothing saved to delete for ${who}${self ? '. Lesson places and revision ticks in this browser are cleared' : ''}.`);
     } catch (e) {
       setMsg(`Reset stopped part way: ${(e as Error).message}. Try again to delete the rest.`);
     } finally { setBusy(false); }
   }
   return (
     <div className="reset-box">
-      <h3>Reset progress</h3>
-      <p className="muted small">Deletes all of {name}&apos;s saved answers, scores, answer photos and paper marks. Access settings stay as they are. This can&apos;t be undone.</p>
+      <h3>{self ? 'Reset your own progress' : 'Reset progress'}</h3>
+      <p className="muted small">{self
+        ? 'Deletes your own test work: saved answers, scores, answer photos and paper marks, plus lesson places and revision ticks in this browser. Students are not touched. This can\'t be undone.'
+        : <>Deletes all of {name}&apos;s saved answers, scores, answer photos and paper marks. Access settings stay as they are. This can&apos;t be undone.</>}</p>
       {!ask
         ? <button className="small" disabled={busy} onClick={() => { setAsk(true); setMsg(''); }}>{busy ? 'Resetting…' : 'Reset progress'}</button>
         : <span className="reset-ask">
-            <b>Delete all of {name}&apos;s saved work?</b>
+            <b>{self ? 'Delete all of your own saved work?' : <>Delete all of {name}&apos;s saved work?</>}</b>
             <button className="small danger" onClick={() => void reset()}>Yes, reset</button>
             <button className="small" onClick={() => setAsk(false)}>Cancel</button>
           </span>}
