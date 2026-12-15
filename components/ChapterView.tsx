@@ -204,7 +204,7 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
       </div>
       <div className="step-track">
         <div className="step-bar" role="progressbar" aria-label="Steps in this lesson" aria-valuemin={1} aria-valuemax={lesson.steps.length} aria-valuenow={step + 1}>
-          {lesson.steps.map((_, i) => <button key={i} tabIndex={-1} aria-hidden className={i < step ? 'past' : i === step ? 'now' : ''} onClick={() => setStep(i)} />)}
+          {lesson.steps.map((_, i) => <button key={i} tabIndex={-1} aria-hidden className={i === step ? 'now' : i <= (reached[li] ?? -1) ? 'past' : i < step ? 'skipped' : ''} title={i === step ? undefined : i <= (reached[li] ?? -1) ? 'Read' : 'Not read yet'} onClick={() => setStep(i)} />)}
         </div>
         <span className="muted small">{step + 1}/{lesson.steps.length}</span>
       </div>

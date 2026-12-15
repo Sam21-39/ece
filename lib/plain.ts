@@ -63,4 +63,7 @@ export function texText(s: string): string {
 
 // Markdown and TeX as one line of plain text.
 export const plain = (s: string) =>
-  s.replace(/\$\$?([^$]*)\$\$?/g, (_, m: string) => ` ${texText(m)} `).replace(/[*#]/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:)])/g, '$1').trim();
+  s.replace(/\$\$?([^$]*)\$\$?/g, (_, m: string) => texText(m)) // the text around a formula already has its own spaces
+    .replace(/[*#]/g, ' ').replace(/\s+/g, ' ')
+    .replace(/ ([.,;:)\u00b2\u00b3\u00b9\u2070-\u209f])/g, '$1') // no space before punctuation or a raised/lowered digit
+    .replace(/\( /g, '(').trim();
