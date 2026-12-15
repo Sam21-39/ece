@@ -76,6 +76,8 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>(prior ? 'saved' : '');
   const [err, setErr] = useState('');
   const [hint, setHint] = useState('');
+  // A message about an empty or unreadable answer goes away once she changes the answer.
+  useEffect(() => setHint(''), [vals, pick]);
   const last = useRef<{ r: Resp; score?: number } | null>(null);
   const written = q.type === 'long' && q.parts.some(isWrittenPart);
   // Right-or-wrong mode can't self-mark written parts: they are saved for the admin.
@@ -102,7 +104,7 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   function check() {
     if (done) return;
     const r = response();
-    if (r === null) return;
+    if (r === null) { setHint(q.type === 'mcq' ? 'Pick an answer first.' : 'Type an answer first.'); return; }
     const why = problem();
     setHint(why);
     if (why) return;
