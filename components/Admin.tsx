@@ -329,7 +329,7 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
   const { attempts, results, error } = useLog(uid, true);
   const [bank, setBank] = useState<Record<string, Bank> | null>(null);
   const [msg, setMsg] = useState('');
-  const pending = useMemo(() => (attempts && results ? attempts.filter((a) => a.id && !results[a.id]) : []), [attempts, results]);
+  const pending = useMemo(() => (attempts && results ? attempts.filter((a) => a.id && !a.id.startsWith('local-') && !results[a.id]) : []), [attempts, results]);
   const need = useMemo(() => [...new Set(pending.map((a) => a.subject))].sort().join(','), [pending]);
   useEffect(() => { if (need) loadBank(need.split(',')).then(setBank).catch((e) => setMsg((e as Error).message)); }, [need]);
   const name = (s: string) => subjects.find((x) => x.id === s)?.name ?? s;
@@ -377,7 +377,7 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
         <tbody>{[...attempts].reverse().slice(0, 60).map((a) => {
           const r = results[a.id];
           return (
-            <tr key={a.id || a.at}>
+            <tr key={a.id}>
               <td>{dayOf(a.at)}</td>
               <td>{name(a.subject)} · {what(a)}</td>
               <td>{a.redo ? <span className="redo-tag">Redo · attempt {a.n}</span> : 'First try'}</td>

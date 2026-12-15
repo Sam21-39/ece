@@ -57,7 +57,12 @@ export function parses(s: string): boolean {
   try { splitTop(clean(s)).forEach((p) => math.parse(p)); return true; } catch { return false; }
 }
 
-function same(user: string, ans: string, upToConstant = false, tol = 1e-6): boolean {
+// tol given by the question is relative (0.01 = within 1% of the answer). Without one, a tiny
+// tolerance that is absolute for small values, so exact forms like 1/3 or 0.5 still match.
+function same(user: string, ans: string, upToConstant = false, tol?: number): boolean {
+  const rel = tol !== undefined;
+  const eps = tol ?? 1e-6;
+  const scale = (y: number) => (rel && y !== 0 ? Math.abs(y) : Math.max(1, Math.abs(y)));
   let u: MathNode, a: MathNode;
   try { u = math.parse(clean(user)); a = math.parse(clean(ans)); } catch { return false; }
   const vars = [...new Set([...symbols(u), ...symbols(a)])];
@@ -75,15 +80,15 @@ function same(user: string, ans: string, upToConstant = false, tol = 1e-6): bool
     const diff = x.map((n, i) => n - y![i]);
     if (upToConstant) {
       if (!offset) offset = diff;
-      else if (diff.some((d, i) => Math.abs(d - offset![i]) > tol * Math.max(1, Math.abs(y![i])))) return false;
-    } else if (diff.some((d, i) => Math.abs(d) > tol * Math.max(1, Math.abs(y![i])))) return false;
+      else if (diff.some((d, i) => Math.abs(d - offset![i]) > eps * scale(y![i]))) return false;
+    } else if (diff.some((d, i) => Math.abs(d) > eps * scale(y![i]))) return false;
     good++;
   }
   return good >= 2;
 }
 
 // True when the typed answer matches. Comma lists are compared ignoring order.
-export function equivalent(user: string, ans: string, upToConstant = false, tol = 1e-6): boolean {
+export function equivalent(user: string, ans: string, upToConstant = false, tol?: number): boolean {
   const us = splitTop(clean(user)), as = splitTop(ans);
   if (us.length !== as.length || us.length === 0) return false;
   if (us.length === 1) return same(us[0], as[0], upToConstant, tol);
