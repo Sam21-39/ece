@@ -164,7 +164,7 @@ function Heatmap({ times }: { times: number[] }) {
   const W = L + 12 * (C + G), H = T + 7 * (C + G);
   return (
     <div className="heatmap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Active on ${active} days in the last 12 weeks`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Active on ${active} ${active === 1 ? 'day' : 'days'} in the last 12 weeks`}>
         {months}
         {['Mon', 'Wed', 'Fri'].map((t, i) => <text key={t} x={0} y={T + (i * 2) * (C + G) + 11} className="hm-label">{t}</text>)}
         {cells}
