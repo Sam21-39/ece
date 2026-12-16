@@ -34,7 +34,7 @@ function AuthError({ msg }: { msg: string }) {
 }
 
 function Account() {
-  const { ready, user, access, signIn, signOut, error } = useAuth();
+  const { ready, user, access, superAdmin, signIn, signOut, error } = useAuth();
   const [open, setOpen] = useState(false);
   const path = usePathname();
   const wrap = useRef<HTMLDivElement>(null);
@@ -63,7 +63,7 @@ function Account() {
       </button>
       {open && (
         <div className="menu right" onClick={() => setOpen(false)}>
-          <div className="menu-head"><b>{user.displayName}</b><span className="muted small">{access === 'admin' ? 'Admin' : access === 'student' ? 'Your work is saved online' : 'Waiting for access from the admin'}</span></div>
+          <div className="menu-head"><b>{user.displayName}</b><span className="muted small">{access === 'admin' ? (superAdmin ? 'Super admin' : 'Admin (view only)') : access === 'student' ? 'Your work is saved online' : 'Waiting for access from the admin'}</span></div>
           <Link href="/dashboard"><Icon name="chart" size={18} /> My dashboard</Link>
           {access === 'admin' && <Link href="/admin"><Icon name="user" size={18} /> Admin</Link>}
           <button className="link" onClick={signOut}>Sign out</button>

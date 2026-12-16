@@ -11,7 +11,11 @@ rules_version = '2';
 //   signed in, no role  their own profile only ("waiting for access")
 //   student             lessons and questions; right or wrong in practice if roles.feedback (or answers);
 //                       answers only if roles.answers; own scores only if roles.progress
-//   admin               everything
+//   admin (view only)   roles.role 'admin', set by the super admin: reads everything the super admin
+//                       reads (people, progress, attempts, marks, papers, content) but changes nothing
+//                       an admin manages; can still practise with their own account
+//   super admin         the email in emailAdmin(): reads and changes everything, and is the only one
+//                       who gives, changes or removes access
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -22,6 +26,9 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email_verified == true
         && request.auth.token.email == 'ADMIN_EMAIL';
     }
+    // Super admin: the only account that changes roles, switches, content, papers, marks or saved work.
+    function isSuper() { return emailAdmin(); }
+    // Any admin (super or view only): reads everything an admin can see.
     function isAdmin() { return emailAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'admin'); }
     function hasAccess() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).role == 'student'); }
     function canAnswers() { return isAdmin() || (hasRoleDoc() && roleDoc(request.auth.uid).answers == true); }
@@ -33,19 +40,22 @@ service cloud.firestore {
         && request.resource.data.v is number;
     }
 
-    // Lets the site find out whether this account is the admin. The document need not exist.
+    // Lets the site find out whether this account is an admin. The documents need not exist.
+    // adminProbe/super holds the super admin's uid, so the People list can name it for view-only admins.
     match /adminProbe/{d} {
       allow get: if isAdmin();
+      allow create, update: if isSuper() && d == 'super'
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
     }
 
-    // Student access, with the switches the admin sets. Admin role documents can't be changed here.
+    // Access, set by the super admin only: 'student' with its switches, or 'admin' (view only, switches off).
+    // Nobody can write their own, so the super admin never has one.
     match /roles/{uid} {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
-      allow create, update: if isAdmin() && !isSelf(uid)
-        && (resource == null || resource.data.role == 'student')
+      allow create, update: if isSuper() && !isSelf(uid)
         && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'answers', 'feedback', 'progress', 'reset'])
-        && request.resource.data.role == 'student'
+        && request.resource.data.role in ['student', 'admin']
         && request.resource.data.name is string && request.resource.data.name.size() < 200
         && request.resource.data.email is string && request.resource.data.email.size() < 200
         && request.resource.data.answers is bool
@@ -53,7 +63,7 @@ service cloud.firestore {
         && request.resource.data.progress is bool
         // reset: when the admin last reset her progress; her browser then clears what it keeps itself.
         && request.resource.data.get('reset', 0) is number;
-      allow delete: if isAdmin() && !isSelf(uid) && resource.data.role == 'student';
+      allow delete: if isSuper() && !isSelf(uid);
     }
 
     // Profile written at each sign-in, so the admin can see who has signed in.
@@ -70,27 +80,27 @@ service cloud.firestore {
       // 70-mark paper marks, entered by the admin. The student sees them only with "Show progress" on.
       match /marks/{paper} {
         allow read: if isAdmin() || (isSelf(uid) && hasAccess() && canProgress());
-        allow write: if isAdmin();
+        allow write: if isSuper();
       }
     }
 
     // Lesson content and answer keys, uploaded by the admin from the content pack.
     match /outline/{subject} {
       allow read: if hasAccess();
-      allow write: if isAdmin() && packDoc();
+      allow write: if isSuper() && packDoc();
     }
     match /content/{chapter} {
       allow read: if hasAccess();
-      allow write: if isAdmin() && packDoc();
+      allow write: if isSuper() && packDoc();
     }
     match /keys/{chapter} {
       allow read: if hasAccess() && canAnswers();
-      allow write: if isAdmin() && packDoc();
+      allow write: if isSuper() && packDoc();
     }
     // Right options and accepted answers only (no solutions or model answers), for "Right or wrong".
     match /checks/{chapter} {
       allow read: if hasAccess() && canFeedback();
-      allow write: if isAdmin() && packDoc();
+      allow write: if isSuper() && packDoc();
     }
 
     // Every attempt is kept. The student adds her own and can't change or delete them,
@@ -107,7 +117,7 @@ service cloud.firestore {
         && request.resource.data.redo == (request.resource.data.n > 1)
         && request.resource.data.at is number
         && request.resource.data.data is string && request.resource.data.data.size() < 100000;
-      allow delete: if isAdmin();
+      allow delete: if isSuper();
     }
 
     // Photos of written exam-set answers (JPEG, made smaller in her browser). The attempt lists their ids.
@@ -121,26 +131,27 @@ service cloud.firestore {
         && request.resource.data.data is string
         && request.resource.data.data.size() < 900000
         && request.resource.data.data.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+');
-      allow delete: if isAdmin();
+      allow delete: if isSuper();
     }
 
     // Marks for each attempt. Written by the admin, or by the student's own browser when answers are shown.
     // The student reads them only with "Show progress" on.
     match /results/{uid}/log/{id} {
       allow read: if isAdmin() || (isSelf(uid) && hasAccess() && canProgress());
-      allow create, update: if (isAdmin() || (isSelf(uid) && hasAccess() && canAnswers()))
+      allow create, update: if (isSuper() || (isSelf(uid) && hasAccess() && canAnswers()))
         && request.resource.data.keys().hasOnly(['score', 'detail', 'at', 'by'])
         && request.resource.data.score is number && request.resource.data.score >= 0 && request.resource.data.score <= 1
         && request.resource.data.detail is string && request.resource.data.detail.size() < 100000
         && request.resource.data.at is number
         && request.resource.data.by in ['auto', 'admin'];
-      allow delete: if isAdmin();
+      allow delete: if isSuper();
     }
 
     // 70-mark papers (questions only). Students open a paper only once it is unlocked.
     match /papers/{paper} {
       allow get: if isAdmin() || (hasAccess() && resource.data.unlocked == true);
-      allow list, write: if isAdmin();
+      allow list: if isAdmin();
+      allow write: if isSuper();
     }
   }
 }
