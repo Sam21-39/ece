@@ -72,7 +72,31 @@ export type Step = {
   graph?: Graph; // right pane; if absent the previous step's graph stays
 };
 
-export type Lesson = { id: string; title: string; steps: Step[] };
+// Book-style lesson: pages (sections) read one at a time, each a run of blocks with graphs inline.
+// A lesson has either steps (older short lessons) or sections.
+export type Block =
+  | { kind: 'p'; text: string } // paragraph
+  | { kind: 'h'; text: string } // small heading inside a page
+  // statement: the exact exam statement; definition; tip: exam tip; note: a side remark; hook: everyday picture.
+  | { kind: 'box'; style: 'statement' | 'definition' | 'tip' | 'note' | 'hook'; title?: string; text: string }
+  | { kind: 'list'; style?: 'mistakes' | 'plain'; title?: string; items: string[] }
+  | { kind: 'graph'; graph: Graph }
+  // Worked example: the prompt, then steps shown one at a time.
+  | { kind: 'example'; title: string; prompt: string; steps: string[] }
+  // Quick check: 4 choices. answer and why are answers: they live in the keys (content/split.ts).
+  | { kind: 'check'; id: string; prompt: string; choices: string[]; answer?: number; why?: string };
+export type CheckBlock = Extract<Block, { kind: 'check' }>;
+export type Section = { title: string; blocks: Block[] };
+
+export type Lesson = { id: string; title: string; steps?: Step[]; sections?: Section[] };
+// Pages in a lesson: sections for a book lesson, steps otherwise.
+export const lessonLength = (l: Lesson) => l.sections?.length ?? l.steps?.length ?? 0;
+// All the readable text of a lesson, for search.
+export const lessonText = (l: Lesson) =>
+  l.sections
+    ? l.sections.flatMap((s) => [s.title, ...s.blocks.flatMap((b) =>
+        b.kind === 'list' ? [b.title ?? '', ...b.items] : b.kind === 'example' ? [b.title, b.prompt, ...b.steps] : b.kind === 'check' ? [b.prompt] : b.kind === 'graph' ? [b.graph.caption ?? ''] : [('title' in b && b.title) || '', b.text])]).join(' ')
+    : (l.steps ?? []).map((s) => s.text).join(' ');
 
 // Answer checking for 'short' and long parts:
 // - answer is a mathjs expression ("x^2/2 + sin(x)", "3*pi/4", "e^2 - 1", "log(2)" = natural log).

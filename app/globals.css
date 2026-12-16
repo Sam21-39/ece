@@ -599,6 +599,16 @@ rect.hm.today { stroke: var(--ink-2); stroke-width: 1.5; }
 .paper-section ol { padding-left: 1.6em; }
 .paper-section li { margin: 12px 0; }
 .paper-section li .tex { display: inline; }
+/* 70-mark paper: the 3-hour clock and the answer-sheet upload */
+.paper-timer { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 14px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.paper-timer span { display: inline-flex; align-items: center; gap: 8px; }
+.paper-timer b { font-variant-numeric: tabular-nums; font-size: 1.1em; }
+.paper-timer.low { border-color: var(--warn); background: var(--warn-soft); color: var(--warn-ink); }
+.paper-timer.over { border-color: var(--bad); background: var(--bad-soft); color: var(--bad-ink); }
+.paper-upload { margin: 28px 0 8px; padding: 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); display: grid; gap: 12px; }
+.paper-upload h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; }
+.paper-upload p { margin: 0; }
+.paper-upload > button { justify-self: start; }
 .marks { float: right; font-weight: 600; margin-left: 12px; }
 
 /* Sign-in error toast */
@@ -783,3 +793,35 @@ textarea.answer-text { margin-top: 6px; min-height: 5.5em; resize: vertical; lin
 /* Leave room above the sticky Back/Next bar so the last answer box can scroll clear of it. */
 .quiz { padding-bottom: 12px; }
 .quiz { scroll-margin-top: calc(var(--top) + 72px); }
+
+/* Book-style lesson pages */
+.book { max-width: 820px; margin-top: 16px; }
+.book-page { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 26px; box-shadow: var(--shadow-sm); display: grid; gap: 14px; animation: fade .22s var(--ease); }
+.book-kicker { margin: 0; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+.book-title { margin: 0; font-size: 1.35rem; }
+.book-h { margin: 6px 0 0; font-size: 1.05rem; }
+.book-p { line-height: 1.65; }
+.book-box, .book-list, .book-example, .book-check { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); display: grid; gap: 8px; }
+.book-box-head { display: flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.book-box.hook { background: color-mix(in srgb, var(--violet) 9%, var(--surface)); border-color: color-mix(in srgb, var(--violet) 30%, var(--line)); }
+.book-box.hook .book-box-head { color: var(--violet); }
+.book-box.statement, .book-box.definition { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); border-left: 4px solid var(--accent); }
+.book-box.statement .book-box-head, .book-box.definition .book-box-head { color: var(--accent); }
+.book-box.tip { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); }
+.book-box.tip .book-box-head { color: var(--warn-ink); }
+.book-box.note { background: var(--surface-2, var(--surface)); }
+.book-list ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.book-list.mistakes { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 30%, var(--line)); }
+.book-list.mistakes .book-box-head { color: var(--bad-ink); }
+.book-graph { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--surface); }
+.book-example { background: color-mix(in srgb, var(--accent-2) 7%, var(--surface)); border-color: color-mix(in srgb, var(--accent-2) 30%, var(--line)); }
+.book-example .book-box-head { color: var(--accent-2); }
+.book-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.book-steps li.new { animation: fade .3s var(--ease); }
+.book-check { background: var(--surface); }
+.book-choices { display: grid; gap: 8px; }
+.book-feedback { border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; }
+.book-feedback.ok { background: var(--ok-soft); color: var(--ok-ink); }
+.book-feedback.bad { background: var(--bad-soft); color: var(--bad-ink); }
+.book .nav { margin-top: 16px; }
+@media (max-width: 640px) { .book-page { padding: 16px 14px; } }

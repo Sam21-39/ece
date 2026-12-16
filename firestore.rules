@@ -111,7 +111,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['subject', 'chapter', 'kind', 'ref', 'n', 'redo', 'at', 'data'])
         && request.resource.data.subject is string && request.resource.data.subject.size() < 100
         && request.resource.data.chapter is string && request.resource.data.chapter.size() < 100
-        && request.resource.data.kind in ['q', 'test', 'daily', 'mock', 'exam']
+        && request.resource.data.kind in ['q', 'test', 'daily', 'mock', 'exam', 'paper']
         && request.resource.data.ref is string && request.resource.data.ref.size() < 200
         && request.resource.data.n is int && request.resource.data.n >= 1
         && request.resource.data.redo == (request.resource.data.n > 1)
