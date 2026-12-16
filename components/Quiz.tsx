@@ -6,6 +6,8 @@ import { partMarks, type Resp } from '@/lib/grade';
 import Tex from './Tex';
 import { keepClear, underTopBars } from '@/lib/clear';
 import Icon from './Icon';
+import PhotoPicker, { pagesBusy, savePages, type Page } from './PhotoPicker';
+import { useAuth } from '@/lib/auth';
 
 // "min^-1" or "S cm^2 mol^-1" as TeX with raised powers.
 function unitTex(u: string) {
@@ -59,7 +61,7 @@ export type Prior = { r: Resp; score?: number; n?: number };
 // again, or onMarks when given, once she saves her marks. onDraft gets her answer before she checks it.
 export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onDone, onMarks, onDraft, onRedo }: {
   q: AnyQuestion; answers: boolean; check?: KeyFields; prior?: Prior; attempt?: number;
-  onDone: (r: Resp, score?: number, pending?: boolean) => Promise<unknown> | void;
+  onDone: (r: Resp, score?: number, pending?: boolean, photos?: string[]) => Promise<unknown> | void;
   onMarks?: (score: number) => Promise<unknown> | void;
   onDraft?: (r: Resp | null) => void; onRedo?: () => void;
 }) {
@@ -84,11 +86,28 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   // Right-or-wrong mode can't self-mark written parts: they are saved for the admin.
   const selfMark = written && !hideKey;
   const done = res !== null || status !== '';
+  // Optional photos of her working (short and long answers). Saved once, with the answer.
+  const { user } = useAuth();
+  const canPhoto = q.type !== 'mcq' && !prior;
+  const [pages, setPages] = useState<Page[]>([]);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const [photoErr, setPhotoErr] = useState('');
+  const photoIds = useRef<string[] | null>(null);
 
   async function send(r: Resp, score?: number, pending?: boolean, marks?: boolean) {
     last.current = { r, score };
     setStatus('saving'); setErr('');
-    try { await (marks && onMarks ? onMarks(score ?? 0) : onDone(r, score, pending)); setStatus('saved'); } catch (e) { setStatus('error'); setErr((e as Error).message); }
+    try {
+      if (marks && onMarks) await onMarks(score ?? 0);
+      else {
+        if (photoIds.current === null && pages.length) {
+          if (!user) throw new Error('Signed out. Sign in again.');
+          photoIds.current = await savePages(user.uid, pages);
+        }
+        await onDone(r, score, pending, photoIds.current ?? undefined);
+      }
+      setStatus('saved');
+    } catch (e) { setStatus('error'); setErr((e as Error).message); }
   }
   const response = (): Resp | null => (q.type === 'mcq' ? pick : q.type === 'short' ? (vals[0].trim() ? vals[0] : null) : vals.some((v) => v.trim()) ? vals : null);
   // A typed answer that can't be read is sent back to her, not marked wrong.
@@ -104,7 +123,9 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
   }
   function check() {
     if (done) return;
-    const r = response();
+    if (pagesBusy(pages)) { setHint('Wait a moment, the photo is still being prepared.'); return; }
+    // A written answer can be just the photo of her notebook.
+    const r = response() ?? (written && pages.length ? vals : null);
     if (r === null) { setHint(q.type === 'mcq' ? 'Pick an answer first.' : 'Type an answer first.'); return; }
     const why = problem();
     setHint(why);
@@ -214,6 +235,14 @@ export function QuestionCard({ q, answers, check: ck, prior: given, attempt, onD
           <ExprInput a={p as { unit?: string; text?: true }} autoFocus={i === 0 && !done} disabled={done} value={vals[i]} onChange={(v) => setVals(vals.map((x, j) => (j === i ? v : x)))} onEnter={check} />
         </div>
       ))}
+      {canPhoto && (!done || pages.length > 0) && (
+        <div className="q-photo">
+          {!photoOpen && !pages.length
+            ? <button className="small" disabled={done} onClick={() => setPhotoOpen(true)}><Icon name="camera" size={15} /> Add a photo of your working (optional)</button>
+            : <PhotoPicker pages={pages} setPages={setPages} max={4} disabled={done} onError={setPhotoErr} note="Optional. The admin sees these photos with your answer." />}
+          {photoErr && <p className="error small" role="alert">{photoErr}</p>}
+        </div>
+      )}
       {!done && <button ref={btn} className="primary check-btn" onClick={check}><Icon name={full ? 'check' : 'file'} size={18} /> {full ? 'Check' : 'Save answer'} <kbd className="hide-sm">Enter</kbd></button>}
       {marked && selfMark && !saved && <button className="primary" onClick={saveMarks}>Save my marks</button>}
       {hint && !done && <p className="error small" role="alert">{hint}</p>}
@@ -261,7 +290,7 @@ export default function Quiz({ questions, answers, checks, priors, scores, first
   // First-try marks, where known: a dot keeps its first-try colour, and a later right redo adds a green ring.
   firsts?: Record<string, number>;
   tries?: Record<string, number>;
-  onResult: (id: string, r: Resp, score?: number, pending?: boolean) => Promise<unknown> | void;
+  onResult: (id: string, r: Resp, score?: number, pending?: boolean, photos?: string[]) => Promise<unknown> | void;
   onMarks?: (id: string, score: number) => Promise<unknown> | void; // self-marks saved on the try already sent
   onDraft?: (id: string, r: Resp | null) => void;
   onRedo?: (id: string) => void;
@@ -302,7 +331,7 @@ export default function Quiz({ questions, answers, checks, priors, scores, first
       <p className="muted quiz-count">Question <b>{index + 1}</b> of {questions.length}</p>
       <QuestionCard key={`${q.id}:${round[q.id] ?? 0}`} q={q} answers={answers} check={checks?.[q.id]} prior={prior}
         attempt={tries ? prior?.n ?? (tries[q.id] ?? 0) + 1 : undefined}
-        onDone={(r, s, pending) => onResult(q.id, r, s, pending)}
+        onDone={(r, s, pending, photos) => onResult(q.id, r, s, pending, photos)}
         onMarks={onMarks && ((s) => onMarks(q.id, s))}
         onDraft={onDraft && ((r) => onDraft(q.id, r))}
         onRedo={onRedo && (() => { onRedo(q.id); setRound({ ...round, [q.id]: (round[q.id] ?? 0) + 1 }); })} />

@@ -4,8 +4,9 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { LEVELS, type ChapterSummary, type ChapterView, type Level } from '@/content/types';
+import { LEVELS, lessonLength, type ChapterSummary, type ChapterView, type Level } from '@/content/types';
 import Tex from './Tex';
+import BookPage from './Book';
 import Icon from './Icon';
 import Gate from './Gate';
 import Quiz, { type Prior } from './Quiz';
@@ -21,7 +22,7 @@ const Graph = dynamic(() => import('./Graph'), { ssr: false, loading: () => <div
 
 type Tab = 'learn' | 'practice' | 'revise' | 'test' | 'exam';
 const TABS: { key: Tab; label: string; hint: string; icon: string }[] = [
-  { key: 'learn', label: 'Learn', hint: 'Lessons in small steps', icon: 'book' },
+  { key: 'learn', label: 'Learn', hint: 'Lessons page by page', icon: 'book' },
   { key: 'practice', label: 'Practice', hint: 'Beginner, medium and hard', icon: 'target' },
   { key: 'revise', label: 'Revise', hint: 'Flip cards', icon: 'cards' },
   { key: 'test', label: 'Chapter test', hint: '10 questions, 20 minutes', icon: 'timer' },
@@ -111,7 +112,7 @@ function Chapter({ subject, base, subjectName, n, sum }: { subject: string; base
 
       {error ? <p className="error">Could not load this chapter: {error}</p> : ch === null ? <p className="locked">This chapter&apos;s lessons aren&apos;t uploaded yet.</p> : !ch ? <div className="intro-card skeleton gate-skel" aria-hidden /> : (
         <div className="tab-pane" key={tab}>
-          {tab === 'learn' && <Learn ckey={ckey} ch={ch} onFinish={() => setTab('practice')} />}
+          {tab === 'learn' && <Learn subject={subject} ckey={ckey} ch={ch} answers={answers} onFinish={() => setTab('practice')} />}
           {tab === 'practice' && <Practice subject={subject} ch={ch} answers={answers} stats={progress ? stats ?? { q: {}, exam: {}, runs: [], last: 0, acts: [] } : undefined} sum={sum} />}
           {tab === 'revise' && ch.revision && <Revise cardKey={ckey} cards={ch.revision} />}
           {tab === 'test' && <ChapterTest subject={subject} ch={ch} stats={progress ? stats : undefined} />}
@@ -122,8 +123,10 @@ function Chapter({ subject, base, subjectName, n, sum }: { subject: string; base
   );
 }
 
-function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish: () => void }) {
+function Learn({ subject, ckey, ch, answers, onFinish }: { subject: string; ckey: string; ch: ChapterView; answers: boolean; onFinish: () => void }) {
   const p = useLocal();
+  const { canSeeFeedback } = useAuth();
+  const len = (i: number) => lessonLength(ch.lessons[i]);
   const [li, setLi] = useState(0);
   const [step, setStep] = useState(0);
   // Phones and tablets show only the current step above the diagram; earlier steps open on request.
@@ -136,7 +139,7 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     if (!p || restored.current) return;
     restored.current = true;
     const c = p.pos[ckey];
-    if (c) { const l = Math.min(c.lesson, ch.lessons.length - 1); setLi(l); setStep(Math.min(c.step, ch.lessons[l].steps.length - 1)); }
+    if (c) { const l = Math.min(c.lesson, ch.lessons.length - 1); setLi(l); setStep(Math.max(0, Math.min(c.step, len(l) - 1))); }
   }, [p, ch]);
   useEffect(() => {
     if (!restored.current) return;
@@ -152,19 +155,24 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     if (step <= prev || step > prev + 1) return;
     updateLocal((l) => { const r = [...(l.reached?.[ckey] ?? [])]; r[li] = Math.max(r[li] ?? -1, step); l.reached = { ...l.reached, [ckey]: r }; });
   }, [li, step, ckey, p]);
-  const doneLesson = (i: number) => (reached[i] ?? -1) >= ch.lessons[i].steps.length - 1;
+  const doneLesson = (i: number) => (reached[i] ?? -1) >= len(i) - 1;
   // Opening a lesson goes back to where she left it, or to its start once it is done.
-  const open = (i: number) => { setLi(i); setStep(doneLesson(i) ? 0 : Math.max(0, Math.min(reached[i] ?? 0, ch.lessons[i].steps.length - 1))); };
+  const open = (i: number) => { setLi(i); setStep(doneLesson(i) ? 0 : Math.max(0, Math.min(reached[i] ?? 0, len(i) - 1))); };
 
   const lesson = ch.lessons[li];
-  const hasGraphs = lesson.steps.some((s) => s.graph);
+  const n = len(li);
+  const steps = lesson.steps ?? [];
+  const book = lesson.sections;
+  // Quick checks in book pages: "Right or wrong" without "Show answers" marks from the marking data.
+  const checks = useChecks(subject, ch.id, canSeeFeedback && !answers && ch.lessons.some((l) => l.sections));
+  const hasGraphs = !book && steps.some((s) => s.graph);
   const go = (d: number) => {
     if (d > 0) {
-      if (step < lesson.steps.length - 1) setStep(step + 1);
+      if (step < n - 1) setStep(step + 1);
       else if (li < ch.lessons.length - 1) { setLi(li + 1); setStep(0); }
       else onFinish();
     } else if (step > 0) setStep(step - 1);
-    else if (li > 0) { setLi(li - 1); setStep(ch.lessons[li - 1].steps.length - 1); }
+    else if (li > 0) { setLi(li - 1); setStep(len(li - 1) - 1); }
   };
   const goRef = useRef(go);
   goRef.current = go;
@@ -181,7 +189,12 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
     return () => window.removeEventListener('keydown', k);
   }, []);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [step, li]);
+  const top = useRef<HTMLDivElement>(null);
+  // Steps grow downwards, so follow the newest; a book page is read from its top.
+  useEffect(() => {
+    if (book) { const t = top.current; if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else end.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [step, li]);
   useEffect(() => { setEarlier(false); }, [li]);
   // Keep the open lesson's button in view when the lesson buttons scroll sideways (phones).
   useEffect(() => {
@@ -190,11 +203,20 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
   }, [li]);
 
   let gIdx = -1;
-  for (let i = 0; i <= step; i++) if (lesson.steps[i]?.graph) gIdx = i;
-  const graph = gIdx >= 0 ? lesson.steps[gIdx].graph : undefined;
+  for (let i = 0; i <= step; i++) if (steps[i]?.graph) gIdx = i;
+  const graph = gIdx >= 0 ? steps[gIdx].graph : undefined;
+  const nav = (
+    <div className="nav">
+      <button disabled={step === 0 && li === 0} onClick={() => go(-1)} aria-label="Back"><Icon name="arrow-left" size={18} /><span className="hide-sm">Back</span></button>
+      <span className="muted small nav-hint">Lesson {li + 1} of {ch.lessons.length} · <kbd>←</kbd> <kbd>→</kbd></span>
+      <button className="primary" onClick={() => go(1)}>
+        {step < n - 1 ? (book ? 'Next page' : 'Next step') : li < ch.lessons.length - 1 ? 'Next lesson' : 'Start practice'} <Icon name={step < n - 1 ? 'arrow-right' : li < ch.lessons.length - 1 ? 'chevron-right' : 'target'} size={18} />
+      </button>
+    </div>
+  );
 
   return (
-    <div className="learn">
+    <div className="learn" ref={top}>
       <div className="lesson-tabs" role="tablist" aria-label="Lessons" ref={lessonTabs}>
         {ch.lessons.map((l, i) => (
           <button key={l.id} role="tab" aria-selected={li === i} className={li === i ? 'active' : doneLesson(i) ? 'past' : ''} onClick={() => open(i)}>
@@ -203,11 +225,17 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
         ))}
       </div>
       <div className="step-track">
-        <div className="step-bar" role="progressbar" aria-label="Steps in this lesson" aria-valuemin={1} aria-valuemax={lesson.steps.length} aria-valuenow={step + 1}>
-          {lesson.steps.map((_, i) => <button key={i} tabIndex={-1} aria-hidden className={i === step ? 'now' : i <= (reached[li] ?? -1) ? 'past' : i < step ? 'skipped' : ''} title={i === step ? undefined : i <= (reached[li] ?? -1) ? 'Read' : 'Not read yet'} onClick={() => setStep(i)} />)}
+        <div className="step-bar" role="progressbar" aria-label={book ? 'Pages in this lesson' : 'Steps in this lesson'} aria-valuemin={1} aria-valuemax={n} aria-valuenow={step + 1}>
+          {Array.from({ length: n }, (_, i) => <button key={i} tabIndex={-1} aria-hidden className={i === step ? 'now' : i <= (reached[li] ?? -1) ? 'past' : i < step ? 'skipped' : ''} title={book ? `${i + 1}. ${book[i].title.replace(/\$/g, '')}` : i === step ? undefined : i <= (reached[li] ?? -1) ? 'Read' : 'Not read yet'} onClick={() => setStep(i)} />)}
         </div>
-        <span className="muted small">{step + 1}/{lesson.steps.length}</span>
+        <span className="muted small">{step + 1}/{n}</span>
       </div>
+      {book ? (
+        <div className="book" aria-live="polite">
+          <BookPage key={`${li}-${step}`} page={book[Math.min(step, n - 1)]} n={step + 1} total={n} checks={checks} />
+          {nav}
+        </div>
+      ) : (
       <div className={'panes' + (hasGraphs ? '' : ' single')}>
         <section className={'steps' + (earlier ? ' show-earlier' : '')} aria-live="polite">
           {step > 0 && (
@@ -215,23 +243,18 @@ function Learn({ ckey, ch, onFinish }: { ckey: string; ch: ChapterView; onFinish
               <Icon name={earlier ? 'chevron-up' : 'chevron-down'} size={15} /> {earlier ? 'Hide earlier steps' : `Show earlier steps (${step})`}
             </button>
           )}
-          {lesson.steps.slice(0, step + 1).map((s, i) => (
+          {steps.slice(0, step + 1).map((s, i) => (
             <div key={i} className={'step' + (i === step ? ' current' : '')} onClick={() => setStep(i)}>
               <span className="n">{i + 1}</span>
               <Tex text={s.text} />
             </div>
           ))}
           <div ref={end} />
-          <div className="nav">
-            <button disabled={step === 0 && li === 0} onClick={() => go(-1)} aria-label="Back"><Icon name="arrow-left" size={18} /><span className="hide-sm">Back</span></button>
-            <span className="muted small nav-hint">Lesson {li + 1} of {ch.lessons.length} · <kbd>←</kbd> <kbd>→</kbd></span>
-            <button className="primary" onClick={() => go(1)}>
-              {step < lesson.steps.length - 1 ? 'Next step' : li < ch.lessons.length - 1 ? 'Next lesson' : 'Start practice'} <Icon name={step < lesson.steps.length - 1 ? 'arrow-right' : li < ch.lessons.length - 1 ? 'chevron-right' : 'target'} size={18} />
-            </button>
-          </div>
+          {nav}
         </section>
         {hasGraphs && <aside className={'graph-pane' + (graph ? '' : ' waiting')}>{graph ? <Graph key={`${li}-${gIdx}`} g={graph} /> : <p className="muted">The graph appears at the step that uses it.</p>}</aside>}
       </div>
+      )}
     </div>
   );
 }
@@ -288,9 +311,9 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
 
   // The try just saved for each question, so self-marks on its written parts update that same try.
   const sent = useRef<Record<string, Attempt>>({});
-  const onResult = async (id: string, r: Resp, score?: number) => {
+  const onResult = async (id: string, r: Resp, score?: number, _pending?: boolean, photos?: string[]) => {
     if (!user) throw new Error('Signed out. Sign in again.');
-    const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: { r } }, answers && score !== undefined ? { score } : undefined);
+    const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: photos?.length ? { r, photos } : { r } }, answers && score !== undefined ? { score } : undefined);
     sent.current[id] = a;
     setSession((s) => ({ ...s, [id]: { r, score, n: a.n } }));
     if (a.n === 1 && score !== undefined) setFirstNow((f) => ({ ...f, [id]: score }));

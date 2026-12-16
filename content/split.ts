@@ -3,7 +3,7 @@
 import type { Chapter, ChapterBody, ChapterKeys, ChapterSummary, KeyFields } from './types';
 
 type Obj = Record<string, unknown>;
-const KEYS = { mcq: ['answer', 'solution'], short: ['answer', 'accept', 'tol', 'upToConstant', 'solution'], long: ['solution'], part: ['answer', 'accept', 'tol', 'upToConstant'], written: ['model', 'points'], exam: ['model', 'points'] };
+const KEYS = { mcq: ['answer', 'solution'], short: ['answer', 'accept', 'tol', 'upToConstant', 'solution'], long: ['solution'], part: ['answer', 'accept', 'tol', 'upToConstant'], written: ['model', 'points'], exam: ['model', 'points'], check: ['answer', 'why'] };
 function cut(o: Obj, fields: string[]): [Obj, Obj] {
   const keep: Obj = {}, gone: Obj = {};
   for (const [k, v] of Object.entries(o)) (fields.includes(k) ? gone : keep)[k] = v;
@@ -31,7 +31,17 @@ export function split(ch: Chapter): { body: ChapterBody; keys: ChapterKeys } {
     keys[e.id] = k as KeyFields;
     return b;
   });
-  const body = { ...ch, questions } as Obj;
+  // Quick checks inside book lessons: the right choice and its reason go to the keys.
+  const lessons = ch.lessons.map((l) => !l.sections ? l : {
+    ...l,
+    sections: l.sections.map((s) => ({ ...s, blocks: s.blocks.map((b) => {
+      if (b.kind !== 'check') return b;
+      const [bb, k] = cut(b as unknown as Obj, KEYS.check);
+      keys[b.id] = k as KeyFields;
+      return bb;
+    }) })),
+  });
+  const body = { ...ch, lessons, questions } as Obj;
   if (examSet) body.examSet = examSet;
   return { body: body as unknown as ChapterBody, keys };
 }
@@ -44,7 +54,11 @@ export function merge(body: ChapterBody, keys: ChapterKeys): Chapter {
     if (q.type === 'long') out.parts = q.parts.map((p, i) => { const { written: _w, ...pb } = p as Obj; return { ...pb, ...(kp?.[i] ?? {}) }; });
     return out;
   });
-  const out: Obj = { ...body, questions };
+  const lessons = body.lessons.map((l) => !l.sections ? l : {
+    ...l,
+    sections: l.sections.map((s) => ({ ...s, blocks: s.blocks.map((b) => (b.kind === 'check' ? { ...b, ...(keys[b.id] ?? {}) } : b)) })),
+  });
+  const out: Obj = { ...body, lessons, questions };
   if (body.examSet) out.examSet = body.examSet.map((e) => ({ ...e, ...(keys[e.id] ?? {}) }));
   return out as unknown as Chapter;
 }

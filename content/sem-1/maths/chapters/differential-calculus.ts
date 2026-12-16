@@ -1,5 +1,7 @@
 import type { Chapter } from '../../../types';
 
+const r = String.raw;
+
 const chapter: Chapter = {
   id: 'differential-calculus',
   title: 'Calculus of one variable',
@@ -9,57 +11,106 @@ const chapter: Chapter = {
     {
       id: 'dc-nth',
       title: "Continuity, repeated derivatives and Leibnitz's theorem",
-      steps: [
+      sections: [
         {
-          text: String.raw`Continuity. $f$ is continuous at $x = a$ when three things hold: (1) $f(a)$ is defined; (2) the left limit and the right limit at $a$ are equal, so $\lim_{x \to a} f(x)$ exists; (3) this limit equals $f(a)$. In pictures: you can draw the graph through $x = a$ without lifting the pen.`,
-          graph: { kind: 'plot', fns: ['abs(x)'], xRange: [-3, 3], yRange: [-1, 3], points: [{ x: 0, y: 0, label: '(0, 0)' }], caption: String.raw`$y = |x|$ is continuous at $0$ but has a sharp corner there.` },
+          title: 'Why differentiate again and again?',
+          blocks: [
+            { kind: 'box', style: 'hook', text: r`You ride a scooter. Your position changes, so you have a speed. Your speed changes, so you have an acceleration. When you brake suddenly, even the acceleration changes, and you feel a jerk. Each one is the derivative of the one before.` },
+            { kind: 'p', text: r`In maths we write $y_1 = \dfrac{dy}{dx}$, $y_2 = \dfrac{d^2y}{dx^2}$, $y_3 = \dfrac{d^3y}{dx^3}$, and so on. The $n$th derivative is $y_n = \dfrac{d^ny}{dx^n}$.` },
+            { kind: 'p', text: r`Differentiating ten times by hand is slow. This lesson gives you shortcuts: a ready formula for $y_n$ of common functions, and Leibnitz's theorem for $y_n$ of a product.` },
+            { kind: 'p', text: r`Before any of that, the function must be smooth enough to differentiate at all. So we start with continuity.` },
+          ],
         },
         {
-          text: String.raw`Example: $f(x) = \dfrac{x^2 - 1}{x - 1}$ for $x \ne 1$, and $f(1) = 2$. For $x \ne 1$, $f(x) = \dfrac{(x-1)(x+1)}{x-1} = x + 1$, so $\lim_{x \to 1} f(x) = 1 + 1 = 2 = f(1)$. So $f$ is continuous at $1$. If instead $f(1) = 5$, it would not be.`,
+          title: 'First step: continuous and differentiable',
+          blocks: [
+            { kind: 'p', text: r`A function is continuous at a point if you can draw its graph through that point without lifting your pen.` },
+            { kind: 'box', style: 'definition', title: 'Continuity at $x = a$', text: r`$f$ is continuous at $x = a$ when all three hold:
+- $f(a)$ is defined;
+- $\lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x)$, so $\lim_{x \to a} f(x)$ exists;
+- $\lim_{x \to a} f(x) = f(a)$.` },
+            { kind: 'p', text: r`Example: $f(x) = \dfrac{x^2 - 1}{x - 1}$ for $x \ne 1$ and $f(1) = 2$. For $x \ne 1$, $f(x) = \dfrac{(x-1)(x+1)}{x-1} = x + 1$, so the limit at $1$ is $2 = f(1)$. It is continuous. If $f(1)$ were $5$, it would not be.` },
+            { kind: 'p', text: r`Differentiable is stronger. It means the graph has one clear tangent at the point, with no sharp corner. Move the point on $y = |x|$ below and watch the tangent.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['abs(x)'], xRange: [-3, 3], yRange: [-1, 3], tangentAt: 'k', slider: { label: 'a', min: -2, max: 2, step: 0.25, value: -1 }, legend: [r`y = |x|`], caption: r`Left of $0$ the slope is $-1$, right of $0$ it is $+1$. At the corner there is no single tangent, so $|x|$ is continuous at $0$ but not differentiable there.` } },
+            { kind: 'box', style: 'statement', title: 'Remember', text: r`If $f$ is differentiable at $a$, then $f$ is continuous at $a$. The reverse is false: $|x|$ at $0$ is continuous but not differentiable.` },
+          ],
         },
         {
-          text: String.raw`Differentiable means continuous, but not the other way round. For $f(x) = |x|$ at $0$: the slope from the right is $\lim_{h \to 0^+}\dfrac{|h| - 0}{h} = 1$ and from the left is $\lim_{h \to 0^-}\dfrac{|h|}{h} = -1$. They differ, so $f'(0)$ does not exist, even though $f$ is continuous at $0$.`,
+          title: 'Ready-made $n$th derivatives',
+          blocks: [
+            { kind: 'p', text: r`Differentiate a few times, spot the pattern, and write it for $n$. Take $y = \dfrac{1}{x + 2} = (x+2)^{-1}$.` },
+            { kind: 'p', text: r`$y_1 = -(x+2)^{-2}$, $y_2 = (-1)(-2)(x+2)^{-3} = 2(x+2)^{-3}$, $y_3 = -6(x+2)^{-4}$. The signs alternate and the numbers are $1!, 2!, 3!$. So $$y_n = \frac{(-1)^n\, n!}{(x+2)^{n+1}}.$$` },
+            { kind: 'box', style: 'statement', title: 'Standard $n$th derivatives (learn these)', text: r`$$\frac{d^n}{dx^n}e^{ax} = a^n e^{ax}, \qquad \frac{d^n}{dx^n}\frac{1}{ax+b} = \frac{(-1)^n\, n!\, a^n}{(ax+b)^{n+1}},$$
+$$\frac{d^n}{dx^n}\log(ax+b) = \frac{(-1)^{n-1}(n-1)!\, a^n}{(ax+b)^n},$$
+$$\frac{d^n}{dx^n}\sin(ax+b) = a^n\sin\!\left(ax+b+\frac{n\pi}{2}\right), \qquad \frac{d^n}{dx^n}\cos(ax+b) = a^n\cos\!\left(ax+b+\frac{n\pi}{2}\right).$$` },
+            { kind: 'p', text: r`Why $\dfrac{n\pi}{2}$ for sine? Because $\dfrac{d}{dx}\sin x = \cos x = \sin\!\left(x + \dfrac{\pi}{2}\right)$. Each derivative pushes the wave a quarter turn to the left. Slide $n$ and see it.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['sin(x)', 'sin(x + k*pi/2)'], xRange: [-6.5, 6.5], yRange: [-1.6, 1.6], slider: { label: 'n', min: 0, max: 4, step: 1, value: 1 }, legend: [r`y = \sin x`, r`y_n = \sin\left(x + \tfrac{n\pi}{2}\right)`], caption: r`At $n = 4$ the shift is $2\pi$, a full turn, so $y_4 = \sin x$ again.` } },
+          ],
         },
         {
-          text: String.raw`Repeated differentiation. Differentiate again and again: $y_1 = \dfrac{dy}{dx}$, $y_2 = \dfrac{d^2y}{dx^2}$, ..., $y_n = \dfrac{d^ny}{dx^n}$ (the $n$th derivative). The aim is a formula for $y_n$ in terms of $n$.`,
+          title: "The main idea: Leibnitz's theorem",
+          blocks: [
+            { kind: 'p', text: r`For a product $y = uv$, the product rule gives $y_1 = u_1v + uv_1$. Differentiate again and again, and the pattern is exactly the binomial expansion $(a + b)^n$, with powers replaced by derivatives.` },
+            { kind: 'box', style: 'statement', title: "Leibnitz's theorem", text: r`If $u$ and $v$ have $n$th derivatives, then
+$$(uv)_n = u_n v + {}^nC_1\, u_{n-1} v_1 + {}^nC_2\, u_{n-2} v_2 + \cdots + {}^nC_r\, u_{n-r} v_r + \cdots + u\, v_n.$$` },
+            { kind: 'p', text: r`In simple words: share the $n$ derivatives between $u$ and $v$ in every possible way, and weight each share by $\,{}^nC_r$.` },
+            { kind: 'box', style: 'tip', title: 'Which one is $v$?', text: r`Take $v$ to be the polynomial. Its derivatives become $0$ after a few steps, so only a few terms survive. For $v = x^2$ only three terms survive; for $v = x^3$, four.` },
+            { kind: 'p', text: r`For $y = x^2e^x$, Leibnitz gives $y_n = e^x\big(x^2 + 2nx + n(n-1)\big)$. Slide $n$ to watch the derivatives grow.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['x^2*e^x', 'e^x*(x^2 + 2*k*x + k*(k-1))'], xRange: [-5, 1.5], yRange: [-2, 12], slider: { label: 'n', min: 1, max: 5, step: 1, value: 2 }, legend: [r`y = x^2e^x`, r`y_n = e^x\big(x^2 + 2nx + n(n-1)\big)`], caption: r`At $n = 1$ the second curve is $e^x(x^2 + 2x)$, the product rule answer.` } },
+          ],
         },
         {
-          text: String.raw`Example: $y = \dfrac{1}{x + 2} = (x+2)^{-1}$. $y_1 = -(x+2)^{-2}$, $y_2 = (-1)(-2)(x+2)^{-3} = 2(x+2)^{-3}$, $y_3 = 2 \cdot (-3)(x+2)^{-4} = -6(x+2)^{-4}$. The pattern is $$y_n = \frac{(-1)^n\, n!}{(x+2)^{n+1}}.$$`,
+          title: 'Before you use a formula: check the shape',
+          blocks: [
+            { kind: 'p', text: r`The shortcuts only work when the function has the right shape. Check this first.` },
+            { kind: 'list', style: 'plain', title: 'Fix the shape first', items: [
+              r`A fraction with a factorised bottom is not in the list. Split it into partial fractions. For $y = \dfrac{1}{(x-1)(x-2)} = \dfrac{1}{x-2} - \dfrac{1}{x-1}$, so $y_n = (-1)^n n!\left[\dfrac{1}{(x-2)^{n+1}} - \dfrac{1}{(x-1)^{n+1}}\right]$.`,
+              r`A power of sine or cosine is not in the list. Rewrite it: $\sin^2 x = \dfrac{1 - \cos 2x}{2}$, so $y_n = -2^{n-1}\cos\!\left(2x + \dfrac{n\pi}{2}\right)$ for $n \ge 1$.`,
+              r`A product of two sines or cosines: use $2\sin A\cos B = \sin(A+B) + \sin(A-B)$ first, then the sine formula.`,
+              r`Leibnitz needs a product $uv$. If neither factor is a polynomial (like $e^x\sin x$), every term survives, so use $e^{ax}\sin(bx+c)$ formula from your notes instead.`,
+            ] },
+            { kind: 'box', style: 'note', text: r`$\log(ax+b)$ needs $ax + b > 0$, and $\dfrac{1}{ax+b}$ needs $ax + b \ne 0$. The formulas hold only where the function itself is defined.` },
+          ],
         },
         {
-          text: String.raw`Standard $n$th derivatives (learn these):
-$$\frac{d^n}{dx^n}e^{ax} = a^n e^{ax}, \qquad \frac{d^n}{dx^n}\frac{1}{ax+b} = \frac{(-1)^n\, n!\, a^n}{(ax+b)^{n+1}},$$
-$$\frac{d^n}{dx^n}\log(ax+b) = \frac{(-1)^{n-1}(n-1)!\, a^n}{(ax+b)^n}, \qquad \frac{d^n}{dx^n}\sin(ax+b) = a^n\sin\!\left(ax+b+\frac{n\pi}{2}\right).$$
-In the same way $\dfrac{d^n}{dx^n}\cos(ax+b) = a^n\cos\!\left(ax+b+\dfrac{n\pi}{2}\right)$.`,
+          title: 'Worked examples',
+          blocks: [
+            { kind: 'example', title: 'Example 1: $y = x^2 e^{3x}$', prompt: r`Find $y_n$.`, steps: [
+              r`Take $u = e^{3x}$, so $u_k = 3^k e^{3x}$. Take $v = x^2$, so $v_1 = 2x$, $v_2 = 2$, $v_3 = 0$.`,
+              r`Leibnitz with only three terms left: $$y_n = 3^n e^{3x} x^2 + n \cdot 3^{n-1} e^{3x} \cdot 2x + \frac{n(n-1)}{2}\cdot 3^{n-2} e^{3x}\cdot 2.$$`,
+              r`Take out $3^{n-2}e^{3x}$: $$y_n = 3^{n-2}e^{3x}\big(9x^2 + 6nx + n(n-1)\big).$$`,
+              r`Check with $n = 1$: $3^{-1}e^{3x}(9x^2 + 6x) = e^{3x}(3x^2 + 2x)$. The product rule gives the same ✓.`,
+            ] },
+            { kind: 'example', title: r`Example 2: $y = e^{a\sin^{-1}x}$ (a twist)`, prompt: r`Show that $(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - (n^2 + a^2)y_n = 0$.`, steps: [
+              r`$y_1 = e^{a\sin^{-1}x}\cdot\dfrac{a}{\sqrt{1-x^2}} = \dfrac{ay}{\sqrt{1-x^2}}$, so $\sqrt{1-x^2}\,y_1 = ay$.`,
+              r`The twist: a square root makes the next derivative messy. Square both sides first: $(1-x^2)y_1^2 = a^2y^2$.`,
+              r`Differentiate: $(1-x^2)\cdot 2y_1y_2 - 2x\,y_1^2 = 2a^2y\,y_1$. Divide by $2y_1$ (not zero): $(1-x^2)y_2 - x\,y_1 - a^2y = 0$.`,
+              r`Leibnitz on each term, $n$ times: $\big[(1-x^2)y_2\big]_n = (1-x^2)y_{n+2} - 2nx\,y_{n+1} - n(n-1)y_n$ and $\big[x\,y_1\big]_n = x\,y_{n+1} + n\,y_n$.`,
+              r`Collect: $(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - \big(n(n-1) + n + a^2\big)y_n = 0$, and $n(n-1) + n = n^2$. Done ✓.`,
+            ] },
+          ],
         },
         {
-          text: String.raw`Use partial fractions first when the bottom factorises. $y = \dfrac{1}{(x-1)(x-2)}$. Check: $\dfrac{1}{x-2} - \dfrac{1}{x-1} = \dfrac{(x-1) - (x-2)}{(x-1)(x-2)} = \dfrac{1}{(x-1)(x-2)}$ ✓. So $$y_n = (-1)^n n!\left[\frac{1}{(x-2)^{n+1}} - \frac{1}{(x-1)^{n+1}}\right].$$`,
+          title: 'Common mistakes and the exam',
+          blocks: [
+            { kind: 'list', style: 'mistakes', title: 'Common mistakes', items: [
+              r`Forgetting the $a^n$ in $\dfrac{d^n}{dx^n}\sin(ax+b) = a^n\sin\!\left(ax+b+\dfrac{n\pi}{2}\right)$.`,
+              r`Writing $(n-1)!$ for $\dfrac{1}{ax+b}$ or $n!$ for $\log(ax+b)$. It is the other way round.`,
+              r`Taking the polynomial as $u$ in Leibnitz, so no term vanishes.`,
+              r`Dropping the binomial weights $\,{}^nC_r$, or writing $\,{}^nC_2 = n(n-1)$ instead of $\dfrac{n(n-1)}{2}$.`,
+              r`In the $e^{a\sin^{-1}x}$ question, differentiating before squaring, which brings a square root into every line.`,
+            ] },
+            { kind: 'box', style: 'tip', title: 'Exam tip (MAKAUT)', text: r`"Find $y_n$" and "If $y = \ldots$, show that $(1-x^2)y_{n+2} - \ldots = 0$" are common Group B (5 mark) questions. In Group C (15 marks) the recurrence often comes with a second part: put $x = 0$ to get $y_n(0)$, then write the Maclaurin series.
+Marks are given for each line: the first derivative, the squared equation, the Leibnitz expansion and the final collection. Write each one, even if it feels obvious.` },
+          ],
         },
         {
-          text: String.raw`Leibnitz's theorem gives the $n$th derivative of a product $y = uv$:
-$$(uv)_n = u_n v + {}^nC_1\, u_{n-1} v_1 + {}^nC_2\, u_{n-2} v_2 + \cdots + {}^nC_r\, u_{n-r} v_r + \cdots + u\, v_n.$$
-It looks like the binomial expansion. Tip: take $v$ to be the polynomial, because its derivatives soon become $0$.`,
-        },
-        {
-          text: String.raw`Example: $y = x^2 e^{3x}$. Take $u = e^{3x}$, so $u_k = 3^k e^{3x}$, and $v = x^2$, so $v_1 = 2x$, $v_2 = 2$, $v_3 = 0$. Only three terms survive:
-$$y_n = 3^n e^{3x} x^2 + n \cdot 3^{n-1} e^{3x} \cdot 2x + \frac{n(n-1)}{2}\cdot 3^{n-2} e^{3x}\cdot 2.$$`,
-        },
-        {
-          text: String.raw`Take out $3^{n-2}e^{3x}$: $$y_n = 3^{n-2}e^{3x}\big(9x^2 + 6nx + n(n-1)\big).$$ Check with $n = 1$: $3^{-1}e^{3x}(9x^2 + 6x) = e^{3x}(3x^2 + 2x)$, which is what the product rule gives ✓.`,
-        },
-        {
-          text: String.raw`A classic exam question. If $y = e^{a\sin^{-1}x}$, then $y_1 = e^{a\sin^{-1}x}\cdot\dfrac{a}{\sqrt{1-x^2}} = \dfrac{ay}{\sqrt{1-x^2}}$. So $\sqrt{1-x^2}\,y_1 = ay$. Square both sides: $(1-x^2)y_1^2 = a^2y^2$.`,
-        },
-        {
-          text: String.raw`Differentiate in $x$: $(1-x^2)\cdot 2y_1y_2 - 2x\,y_1^2 = a^2 \cdot 2y\,y_1$. Divide by $2y_1$ (it is not zero for $a \ne 0$): $$(1-x^2)y_2 - x\,y_1 - a^2y = 0.$$`,
-        },
-        {
-          text: String.raw`Now differentiate this $n$ times with Leibnitz. $\big[(1-x^2)y_2\big]_n = (1-x^2)y_{n+2} + n(-2x)y_{n+1} + \dfrac{n(n-1)}{2}(-2)y_n$, and $\big[x\,y_1\big]_n = x\,y_{n+1} + n\,y_n$. Collect terms:
-$$(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - (n^2 + a^2)y_n = 0.$$
-(Because $n(n-1) + n = n^2$.)`,
-        },
-        {
-          text: String.raw`Put $x = 0$: $y_{n+2}(0) = (n^2 + a^2)\,y_n(0)$. With $y(0) = e^0 = 1$ and $y_1(0) = a$ this gives every derivative at $0$. We use it for a Maclaurin series in Lesson 3.`,
+          title: 'Check yourself',
+          blocks: [
+            { kind: 'check', id: 'dc-k1', prompt: r`What is true for $f(x) = |x|$ at $x = 0$?`, choices: [r`Continuous and differentiable`, r`Continuous but not differentiable`, r`Differentiable but not continuous`, r`Neither continuous nor differentiable`], answer: 1, why: r`The graph has no break, so it is continuous. The left slope is $-1$ and the right slope is $+1$, so there is no single derivative.` },
+            { kind: 'check', id: 'dc-k2', prompt: r`$\dfrac{d^n}{dx^n}e^{2x} = $`, choices: [r`$n\,e^{2x}$`, r`$2^n e^{2x}$`, r`$2^n e^{2nx}$`, r`$e^{2x}$`], answer: 1, why: r`Each derivative brings out one factor $2$ and leaves $e^{2x}$, so $n$ derivatives give $2^n e^{2x}$.` },
+            { kind: 'check', id: 'dc-k3', prompt: r`Using Leibnitz on $y = x^3\sin x$ with $v = x^3$, how many terms are not zero?`, choices: [r`$2$`, r`$3$`, r`$4$`, r`$n + 1$`], answer: 2, why: r`$v = x^3$ has $v_1, v_2, v_3$ not zero and $v_4 = 0$. So the terms with $v, v_1, v_2, v_3$ survive: four terms.` },
+          ],
         },
       ],
     },
@@ -68,41 +119,114 @@ $$(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - (n^2 + a^2)y_n = 0.$$
     {
       id: 'dc-mvt',
       title: "Rolle's theorem and the mean value theorems",
-      steps: [
+      sections: [
         {
-          text: String.raw`Rolle's theorem. If (1) $f$ is continuous on the closed interval $[a, b]$, (2) $f$ is differentiable on the open interval $(a, b)$, and (3) $f(a) = f(b)$, then there is at least one $c$ with $a < c < b$ and $f'(c) = 0$. The curve has a flat tangent somewhere between.`,
-          graph: { kind: 'plot', fns: ['x^2 - 5*x + 6'], xRange: [1.5, 3.5], yRange: [-0.5, 1], tangentAt: 2.5, points: [{ x: 2, y: 0, label: '(2, 0)' }, { x: 3, y: 0, label: '(3, 0)' }, { x: 2.5, y: -0.25, label: 'c = 2.5' }], caption: String.raw`$f(2) = f(3) = 0$, and the tangent at $c = \frac{5}{2}$ is flat.` },
+          title: 'A trip on the highway',
+          blocks: [
+            { kind: 'box', style: 'hook', text: r`You drive $120$ km in $2$ hours. Your average speed is $60$ km/h. Even if you sped up and slowed down, at some moment your speedometer must have shown exactly $60$. You can't go from below $60$ to above $60$ without passing it.` },
+            { kind: 'p', text: r`That is the mean value theorem in one sentence: somewhere, the speed at an instant equals the average speed. On a graph, the slope of the tangent equals the slope of the chord.` },
+            { kind: 'p', text: r`A simpler case first. Throw a ball up and catch it at the same height. At the very top, for one instant, its speed is zero. That is Rolle's theorem.` },
+          ],
         },
         {
-          text: String.raw`Example: verify Rolle's theorem for $f(x) = x^2 - 5x + 6$ on $[2, 3]$. It is a polynomial, so it is continuous and differentiable everywhere. $f(2) = 4 - 10 + 6 = 0$ and $f(3) = 9 - 15 + 6 = 0$, so $f(2) = f(3)$.`,
+          title: "First step: Rolle's theorem",
+          blocks: [
+            { kind: 'p', text: r`If a smooth curve starts and ends at the same height, it must turn somewhere in between. Where it turns, the tangent is flat.` },
+            { kind: 'box', style: 'statement', title: "Rolle's theorem", text: r`If
+- $f$ is continuous on $[a, b]$,
+- $f$ is differentiable on $(a, b)$, and
+- $f(a) = f(b)$,
+
+then there is at least one $c$ with $a < c < b$ and $f'(c) = 0$.` },
+            { kind: 'p', text: r`Try it on $f(x) = x^2 - 5x + 6$ on $[2, 3]$. Both ends give $0$. Slide the point and find where the tangent is flat.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['x^2 - 5*x + 6'], xRange: [1.5, 3.5], yRange: [-0.5, 1], tangentAt: 'k', slider: { label: 'c', min: 2, max: 3, step: 0.05, value: 2.2 }, points: [{ x: 2, y: 0, label: '(2, 0)' }, { x: 3, y: 0, label: '(3, 0)' }], legend: [r`y = x^2 - 5x + 6`], caption: r`At $c = 2.5$ the tangent is flat: $f'(x) = 2x - 5 = 0$ gives $c = \frac{5}{2}$.` } },
+            { kind: 'p', text: r`Check the three conditions: it is a polynomial, so continuous and differentiable everywhere; $f(2) = 4 - 10 + 6 = 0$ and $f(3) = 9 - 15 + 6 = 0$. Then $f'(c) = 2c - 5 = 0$ gives $c = \dfrac{5}{2}$, which lies in $(2, 3)$. Verified.` },
+          ],
         },
         {
-          text: String.raw`$f'(x) = 2x - 5$. Set $f'(c) = 0$: $2c - 5 = 0$, so $c = \dfrac{5}{2}$. This lies in $(2, 3)$, so the theorem is verified.`,
+          title: "The main idea: Lagrange's mean value theorem",
+          blocks: [
+            { kind: 'p', text: r`Now tilt the picture: the ends need not be at the same height. Join them with a straight line, the chord. Somewhere between, the tangent is parallel to that chord.` },
+            { kind: 'box', style: 'statement', title: "Lagrange's mean value theorem (LMVT)", text: r`If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there is at least one $c$ in $(a, b)$ with
+$$f'(c) = \frac{f(b) - f(a)}{b - a}.$$` },
+            { kind: 'p', text: r`For $f(x) = x^3$ on $[0, 2]$ the chord goes from $(0, 0)$ to $(2, 8)$, so its slope is $4$. Slide $c$ until the tangent runs parallel to the chord.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['x^3', '4*x'], xRange: [-0.5, 2.5], yRange: [-1, 9], tangentAt: 'k', slider: { label: 'c', min: 0, max: 2, step: 0.05, value: 0.5 }, points: [{ x: 0, y: 0, label: '(0, 0)' }, { x: 2, y: 8, label: '(2, 8)' }], legend: [r`y = x^3`, r`\text{chord } y = 4x`], caption: r`The match is at $c = \frac{2}{\sqrt 3} \approx 1.15$, where $3c^2 = 4$.` } },
+            { kind: 'p', text: r`Rolle's theorem is the special case $f(a) = f(b)$: then the chord is flat, so the tangent is flat too.` },
+            { kind: 'box', style: 'definition', title: 'Another form (put $b = a + h$)', text: r`$$f(a + h) = f(a) + h\,f'(a + \theta h) \quad \text{for some } 0 < \theta < 1.$$ This is the form used to find $\theta$ in exam questions.` },
+          ],
         },
         {
-          text: String.raw`Every condition matters. $f(x) = |x|$ on $[-1, 1]$ has $f(-1) = f(1) = 1$ and is continuous, but it is not differentiable at $0$. Its slope is $-1$ or $+1$, never $0$. So Rolle's theorem does not apply here, and its conclusion is false.`,
+          title: "Cauchy's mean value theorem",
+          blocks: [
+            { kind: 'p', text: r`Cauchy's version compares two functions moving together. Think of a point whose $x$-position is $g(t)$ and $y$-position is $f(t)$.` },
+            { kind: 'box', style: 'statement', title: "Cauchy's mean value theorem", text: r`If $f$ and $g$ are continuous on $[a, b]$, differentiable on $(a, b)$, and $g'(x) \ne 0$ in $(a, b)$, then for some $c$ in $(a, b)$:
+$$\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.$$` },
+            { kind: 'p', text: r`With $g(x) = x$ this becomes LMVT again, so all three theorems are one family: Rolle $\subset$ Lagrange $\subset$ Cauchy.` },
+            { kind: 'example', title: 'Example: $f = x^2$, $g = x^3$ on $[1, 2]$', prompt: r`Find $c$.`, steps: [
+              r`Left side: $\dfrac{4 - 1}{8 - 1} = \dfrac{3}{7}$.`,
+              r`Right side: $\dfrac{f'(c)}{g'(c)} = \dfrac{2c}{3c^2} = \dfrac{2}{3c}$.`,
+              r`$\dfrac{2}{3c} = \dfrac{3}{7}$ gives $9c = 14$, so $c = \dfrac{14}{9} \approx 1.56$, which is in $(1, 2)$ ✓.`,
+            ] },
+          ],
         },
         {
-          text: String.raw`Lagrange's mean value theorem (LMVT). If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then there is at least one $c$ in $(a, b)$ with $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$ Meaning: somewhere the tangent is parallel to the chord joining the two end points.`,
-          graph: { kind: 'plot', fns: ['x^3', '4*x'], xRange: [-0.5, 2.5], yRange: [-1, 9], tangentAt: 1.1547, points: [{ x: 0, y: 0, label: '(0, 0)' }, { x: 2, y: 8, label: '(2, 8)' }], caption: String.raw`Chord of $y = x^3$ from $0$ to $2$ has slope $4$. The tangent at $c = \frac{2}{\sqrt 3} \approx 1.155$ is parallel to it.` },
+          title: 'Where the theorems fail, and why',
+          blocks: [
+            { kind: 'p', text: r`Each condition is there for a reason. Drop one and the conclusion can be false. Examiners like these.` },
+            { kind: 'list', style: 'plain', title: 'Rolle does not apply when', items: [
+              r`$f$ is not differentiable somewhere inside. $f(x) = |x|$ on $[-1, 1]$: $f(-1) = f(1) = 1$, but the slope is only $-1$ or $+1$, never $0$. The corner at $0$ breaks it.`,
+              r`$f$ is not continuous on $[a, b]$. $f(x) = \dfrac{1}{x^2}$ on $[-1, 1]$ is not even defined at $0$.`,
+              r`$f(a) \ne f(b)$. $f(x) = x$ on $[0, 1]$ is smooth, but its slope is always $1$. (LMVT still holds here.)`,
+              r`$f(x) = \tan x$ on $[0, \pi]$: $\tan 0 = \tan\pi = 0$, but $\tan x$ breaks at $x = \dfrac{\pi}{2}$.`,
+            ] },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['abs(x)'], xRange: [-1.5, 1.5], yRange: [-0.5, 1.5], tangentAt: 'k', slider: { label: 'c', min: -1, max: 1, step: 0.1, value: -0.5 }, points: [{ x: -1, y: 1, label: '(-1, 1)' }, { x: 1, y: 1, label: '(1, 1)' }], legend: [r`y = |x|`], caption: r`Same height at both ends, but no flat tangent anywhere: the slope jumps from $-1$ to $+1$.` } },
+            { kind: 'box', style: 'note', text: r`The theorems say "at least one $c$". They do not say where it is or how many there are. Always check that the $c$ you find lies inside $(a, b)$.` },
+          ],
         },
         {
-          text: String.raw`Example: $f(x) = x^3$ on $[0, 2]$. Chord slope $= \dfrac{f(2) - f(0)}{2 - 0} = \dfrac{8 - 0}{2} = 4$. $f'(c) = 3c^2 = 4$, so $c^2 = \dfrac{4}{3}$ and $c = \dfrac{2}{\sqrt 3} \approx 1.155$ (we take the positive root, because $c$ must be in $(0, 2)$).`,
+          title: 'Worked examples',
+          blocks: [
+            { kind: 'example', title: r`Example 1: LMVT for $f(x) = \log x$ on $[1, e]$`, prompt: r`Verify LMVT and find $c$.`, steps: [
+              r`$\log x$ is continuous on $[1, e]$ and differentiable on $(1, e)$, since $x > 0$ there.`,
+              r`Chord slope: $\dfrac{\log e - \log 1}{e - 1} = \dfrac{1 - 0}{e - 1} = \dfrac{1}{e - 1}$.`,
+              r`$f'(c) = \dfrac{1}{c}$, so $\dfrac{1}{c} = \dfrac{1}{e - 1}$ and $c = e - 1 \approx 1.718$.`,
+              r`$1 < 1.718 < e \approx 2.718$, so $c$ is in $(1, e)$. Verified ✓.`,
+            ] },
+            { kind: 'example', title: r`Example 2: $f(x) = x(x-1)(x-2)$ on $\left[0, \frac{1}{2}\right]$ (a twist)`, prompt: r`Find $c$ in LMVT.`, steps: [
+              r`Expand: $f(x) = x^3 - 3x^2 + 2x$, a polynomial, so the conditions hold.`,
+              r`$f(0) = 0$ and $f\!\left(\frac{1}{2}\right) = \frac{1}{2}\cdot\left(-\frac{1}{2}\right)\cdot\left(-\frac{3}{2}\right) = \frac{3}{8}$. Chord slope $= \dfrac{3/8 - 0}{1/2 - 0} = \dfrac{3}{4}$.`,
+              r`$f'(c) = 3c^2 - 6c + 2 = \dfrac{3}{4}$, so $12c^2 - 24c + 5 = 0$.`,
+              r`$c = \dfrac{24 \pm \sqrt{576 - 240}}{24} = 1 \pm \dfrac{\sqrt{21}}{6}$, that is $c \approx 1.764$ or $c \approx 0.236$.`,
+              r`The twist: $1.764$ is outside $\left(0, \frac{1}{2}\right)$, so throw it away. The answer is $c = 1 - \dfrac{\sqrt{21}}{6} \approx 0.236$.`,
+            ] },
+            { kind: 'example', title: 'Example 3: an inequality from LMVT', prompt: r`For $0 < a < b$, show $\dfrac{b - a}{b} < \log\dfrac{b}{a} < \dfrac{b - a}{a}$.`, steps: [
+              r`Apply LMVT to $\log x$ on $[a, b]$: $\log b - \log a = \dfrac{b - a}{c}$ for some $a < c < b$.`,
+              r`From $a < c < b$: $\dfrac{1}{b} < \dfrac{1}{c} < \dfrac{1}{a}$.`,
+              r`Multiply by $b - a > 0$: $\dfrac{b - a}{b} < \log\dfrac{b}{a} < \dfrac{b - a}{a}$ ✓.`,
+            ] },
+          ],
         },
         {
-          text: String.raw`Example: $f(x) = \log x$ on $[1, e]$. Chord slope $= \dfrac{\log e - \log 1}{e - 1} = \dfrac{1}{e - 1}$. $f'(c) = \dfrac{1}{c}$, so $\dfrac{1}{c} = \dfrac{1}{e - 1}$ and $c = e - 1 \approx 1.718$, which is in $(1, e)$ ✓.`,
+          title: 'Common mistakes and the exam',
+          blocks: [
+            { kind: 'list', style: 'mistakes', title: 'Common mistakes', items: [
+              r`Finding $c$ without first checking continuity, differentiability and (for Rolle) $f(a) = f(b)$. The checks carry marks.`,
+              r`Keeping a value of $c$ outside $(a, b)$. Solve, then test every root.`,
+              r`Writing the chord slope upside down: it is $\dfrac{f(b) - f(a)}{b - a}$, rise over run.`,
+              r`Saying Rolle applies to $|x|$ on $[-1, 1]$ because the ends match. It is not differentiable at $0$.`,
+              r`In Cauchy's theorem, forgetting the condition $g'(x) \ne 0$.`,
+            ] },
+            { kind: 'box', style: 'tip', title: 'Exam tip (MAKAUT)', text: r`"Verify Rolle's theorem for ..." and "Verify LMVT and find $c$" are common Group B (5 mark) questions. Lay out your answer in three parts: (1) check each condition in one line, (2) solve for $c$, (3) say whether $c$ lies in the interval.
+In Group C a mean value theorem part is often paired with a Taylor series part. "Does Rolle's theorem apply to $|x|$ on $[-1, 1]$?" is a quick way to earn marks: name the failed condition.` },
+          ],
         },
         {
-          text: String.raw`Rolle's theorem is the special case $f(a) = f(b)$ of LMVT (the chord is then flat). Another way to write LMVT, with $b = a + h$: $$f(a + h) = f(a) + h\,f'(a + \theta h) \quad \text{for some } \theta \text{ with } 0 < \theta < 1.$$`,
-        },
-        {
-          text: String.raw`Using LMVT to prove an inequality. For $0 < a < b$, apply it to $\log x$ on $[a, b]$: $\log b - \log a = \dfrac{b - a}{c}$ with $a < c < b$. Since $\dfrac{1}{b} < \dfrac{1}{c} < \dfrac{1}{a}$, $$\frac{b - a}{b} < \log\frac{b}{a} < \frac{b - a}{a}.$$`,
-        },
-        {
-          text: String.raw`Cauchy's mean value theorem. If $f$ and $g$ are continuous on $[a, b]$, differentiable on $(a, b)$, and $g'(x) \ne 0$ in $(a, b)$, then for some $c$ in $(a, b)$: $$\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.$$ With $g(x) = x$ this is LMVT again.`,
-        },
-        {
-          text: String.raw`Example: $f = x^2$, $g = x^3$ on $[1, 2]$. Left side $= \dfrac{4 - 1}{8 - 1} = \dfrac{3}{7}$. Right side $= \dfrac{2c}{3c^2} = \dfrac{2}{3c}$. So $\dfrac{2}{3c} = \dfrac{3}{7}$, giving $9c = 14$ and $c = \dfrac{14}{9} \approx 1.56$, which is in $(1, 2)$ ✓.`,
+          title: 'Check yourself',
+          blocks: [
+            { kind: 'check', id: 'dc-k4', prompt: r`For $f(x) = x^2 - 4x + 3$ on $[1, 3]$, Rolle's theorem gives $c = $`, choices: [r`$1.5$`, r`$2$`, r`$2.5$`, r`$3$`], answer: 1, why: r`$f(1) = f(3) = 0$, and $f'(c) = 2c - 4 = 0$ gives $c = 2$, inside $(1, 3)$.` },
+            { kind: 'check', id: 'dc-k5', prompt: r`For $f(x) = x^2$ on $[0, 2]$, LMVT gives $c = $`, choices: [r`$0.5$`, r`$1$`, r`$\sqrt 2$`, r`$2$`], answer: 1, why: r`The chord slope is $\dfrac{4 - 0}{2 - 0} = 2$, and $f'(c) = 2c = 2$ gives $c = 1$.` },
+            { kind: 'check', id: 'dc-k6', prompt: r`Why does Rolle's theorem not apply to $f(x) = |x|$ on $[-1, 1]$?`, choices: [r`It is not continuous on $[-1, 1]$`, r`It is not differentiable at $x = 0$`, r`$f(-1) \ne f(1)$`, r`The interval is not closed`], answer: 1, why: r`$|x|$ is continuous and $f(-1) = f(1) = 1$, but it has a corner at $0$, so it is not differentiable on $(-1, 1)$.` },
+          ],
         },
       ],
     },
@@ -111,45 +235,92 @@ $$(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - (n^2 + a^2)y_n = 0.$$
     {
       id: 'dc-taylor',
       title: 'Taylor and Maclaurin series',
-      steps: [
+      sections: [
         {
-          text: String.raw`Idea: near a point, replace a hard function by a polynomial that has the same value, the same slope, the same second derivative, and so on. More terms give a better fit.`,
-          graph: { kind: 'plot', fns: ['sin(x)', 'x - x^3/6', 'x - x^3/6 + x^5/120'], xRange: [-4, 4], yRange: [-2, 2], caption: String.raw`$\sin x$ with its Maclaurin polynomials $x - \frac{x^3}{6}$ and $x - \frac{x^3}{6} + \frac{x^5}{120}$: close near $0$, drifting away further out.` },
+          title: r`How does a calculator know $\sin 0.1$?`,
+          blocks: [
+            { kind: 'box', style: 'hook', text: r`Your calculator has no table of sines inside. It works out $\sin 0.1$ by adding a few simple terms: $0.1 - \dfrac{0.1^3}{6} + \ldots$ It only ever adds, multiplies and divides.` },
+            { kind: 'p', text: r`The trick: near a point, a hard function behaves almost like a polynomial. Zoom in on any smooth curve and it looks like a straight line. Zoom out a little and it looks like a parabola. Each extra power makes the fit better.` },
+            { kind: 'p', text: r`Taylor's series tells us which polynomial to use: one with the same value, the same slope, the same second derivative, and so on, at the chosen point.` },
+          ],
         },
         {
-          text: String.raw`Taylor's theorem (with Lagrange's remainder). If $f^{(n-1)}$ is continuous on $[a, a+h]$ and $f^{(n)}$ exists in $(a, a+h)$, then
-$$f(a+h) = f(a) + h f'(a) + \frac{h^2}{2!}f''(a) + \cdots + \frac{h^{n-1}}{(n-1)!}f^{(n-1)}(a) + R_n,$$
-where $R_n = \dfrac{h^n}{n!}f^{(n)}(a + \theta h)$ for some $\theta$ with $0 < \theta < 1$. With $n = 1$ this is LMVT.`,
+          title: 'First step: the tangent line as an approximation',
+          blocks: [
+            { kind: 'p', text: r`The simplest polynomial is a line. LMVT gave $f(a + h) = f(a) + h\,f'(a + \theta h)$. When $h$ is small, $f'(a + \theta h)$ is close to $f'(a)$.` },
+            { kind: 'box', style: 'statement', title: 'Linear approximation', text: r`$$f(a + h) \approx f(a) + h\,f'(a), \qquad \text{that is,} \qquad f(x) \approx f(a) + (x - a)f'(a).$$` },
+            { kind: 'p', text: r`Slide the point $a$ along $y = e^x$. The tangent line hugs the curve near $a$ and drifts away further out.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['e^x', 'e^k + e^k*(x - k)'], xRange: [-3, 2.5], yRange: [-1, 8], slider: { label: 'a', min: -2, max: 1.5, step: 0.25, value: 0 }, legend: [r`y = e^x`, r`y = e^a + e^a(x - a)`], caption: r`At $a = 0$ the line is $y = 1 + x$: good near $0$, poor at $x = 2$.` } },
+            { kind: 'p', text: r`Example: $e^{0.1} \approx 1 + 0.1 = 1.1$. The true value is $1.10517$. Close, but adding the $x^2$ term will do better.` },
+          ],
         },
         {
-          text: String.raw`Taylor series about $x = a$ (when the remainder $R_n \to 0$): $$f(x) = f(a) + (x-a)f'(a) + \frac{(x-a)^2}{2!}f''(a) + \frac{(x-a)^3}{3!}f'''(a) + \cdots$$ With $a = 0$ it is called the Maclaurin series: $$f(x) = f(0) + x f'(0) + \frac{x^2}{2!}f''(0) + \frac{x^3}{3!}f'''(0) + \cdots$$`,
+          title: "The main idea: Taylor's and Maclaurin's series",
+          blocks: [
+            { kind: 'p', text: r`Keep adding terms that match the second, third, ... derivatives at $a$. The $k$th term has $(x - a)^k$ divided by $k!$, so that its $k$th derivative is exactly $f^{(k)}(a)$.` },
+            { kind: 'box', style: 'statement', title: "Taylor's series about $x = a$", text: r`$$f(x) = f(a) + (x-a)f'(a) + \frac{(x-a)^2}{2!}f''(a) + \frac{(x-a)^3}{3!}f'''(a) + \cdots$$ valid when the remainder $R_n \to 0$ as $n \to \infty$.` },
+            { kind: 'box', style: 'statement', title: "Maclaurin's series ($a = 0$)", text: r`$$f(x) = f(0) + x f'(0) + \frac{x^2}{2!}f''(0) + \frac{x^3}{3!}f'''(0) + \cdots$$` },
+            { kind: 'p', text: r`Watch the match grow. For $\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots$, slide $n$, the number of terms used.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['sin(x)', 'x - (k >= 2 ? 1 : 0)*x^3/6 + (k >= 3 ? 1 : 0)*x^5/120 - (k >= 4 ? 1 : 0)*x^7/5040 + (k >= 5 ? 1 : 0)*x^9/362880'], xRange: [-7, 7], yRange: [-3, 3], slider: { label: 'n', min: 1, max: 5, step: 1, value: 2 }, legend: [r`y = \sin x`, r`\text{first } n \text{ terms}`], caption: r`One term ($y = x$) fits only near $0$. With $5$ terms the polynomial follows $\sin x$ for most of the picture.` } },
+          ],
         },
         {
-          text: String.raw`$e^x$: every derivative is $e^x$, and $e^0 = 1$. So $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \quad (\text{all } x).$$`,
+          title: 'The standard series, and where they stop working',
+          blocks: [
+            { kind: 'box', style: 'statement', title: 'Learn these Maclaurin series', text: r`$$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \quad (\text{all } x)$$
+$$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots, \qquad \cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots \quad (\text{all } x)$$
+$$\log(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \quad (-1 < x \le 1)$$
+$$(1+x)^m = 1 + mx + \frac{m(m-1)}{2!}x^2 + \frac{m(m-1)(m-2)}{3!}x^3 + \cdots \quad (|x| < 1)$$
+$$\tan x = x + \frac{x^3}{3} + \frac{2x^5}{15} + \cdots \quad \left(|x| < \frac{\pi}{2}\right)$$` },
+            { kind: 'p', text: r`Where do these come from? For $\sin x$ the derivatives at $0$ go $0, 1, 0, -1, 0, 1, \ldots$, so only odd powers stay. For $\log(1+x)$: $f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$, giving $x - \dfrac{x^2}{2} + \dfrac{2x^3}{3!}$.` },
+            { kind: 'list', style: 'plain', title: 'Where it fails', items: [
+              r`$\log x$ has no Maclaurin series: $\log 0$ is not defined. Use $\log(1 + x)$, or expand $\log x$ about $a = 1$.`,
+              r`Outside the range, the series does not add up to the function. $\log(1 + x)$ with $x = 2$ gives $2 - 2 + \frac{8}{3} - 4 + \cdots$, which runs away.`,
+              r`The function needs derivatives of every order at $a$. $|x|$ has no Taylor series about $0$.`,
+            ] },
+          ],
         },
         {
-          text: String.raw`$\sin x$: the derivatives are $\sin x, \cos x, -\sin x, -\cos x, \ldots$; at $0$ they are $0, 1, 0, -1, 0, 1, \ldots$. So only odd powers stay: $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots, \qquad \cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots \quad (\text{all } x).$$`,
+          title: 'Worked examples',
+          blocks: [
+            { kind: 'example', title: 'Example 1: powers of $(x - 2)$', prompt: r`Expand $f(x) = x^3 + 2x^2 - x + 1$ in powers of $(x - 2)$.`, steps: [
+              r`$f(2) = 8 + 8 - 2 + 1 = 15$.`,
+              r`$f'(x) = 3x^2 + 4x - 1$, so $f'(2) = 12 + 8 - 1 = 19$.`,
+              r`$f''(x) = 6x + 4$, so $f''(2) = 16$. $f'''(x) = 6$, and every later derivative is $0$.`,
+              r`$f(x) = 15 + 19(x-2) + \dfrac{16}{2!}(x-2)^2 + \dfrac{6}{3!}(x-2)^3 = 15 + 19(x-2) + 8(x-2)^2 + (x-2)^3$.`,
+              r`For a polynomial the series stops, so this is exact, not an approximation.`,
+            ] },
+            { kind: 'example', title: r`Example 2: Maclaurin series of $e^{a\sin^{-1}x}$ (a twist)`, prompt: r`Expand up to $x^4$.`, steps: [
+              r`Differentiating four times by hand is long. The twist: use the recurrence from Lesson 1, $(1-x^2)y_{n+2} - (2n+1)x\,y_{n+1} - (n^2 + a^2)y_n = 0$.`,
+              r`Put $x = 0$: $y_{n+2}(0) = (n^2 + a^2)\,y_n(0)$.`,
+              r`Start values: $y(0) = e^0 = 1$ and $y_1(0) = \dfrac{a\,y(0)}{\sqrt{1 - 0}} = a$.`,
+              r`$n = 0$: $y_2(0) = a^2$. $n = 1$: $y_3(0) = (1 + a^2)a$. $n = 2$: $y_4(0) = (4 + a^2)a^2$.`,
+              r`So $$e^{a\sin^{-1}x} = 1 + ax + \frac{a^2}{2!}x^2 + \frac{a(1+a^2)}{3!}x^3 + \frac{a^2(4+a^2)}{4!}x^4 + \cdots$$`,
+            ] },
+            { kind: 'p', text: r`Quick use: $e^{0.1} \approx 1 + 0.1 + \dfrac{0.01}{2} + \dfrac{0.001}{6} = 1.105167$. The true value is $1.105171$, so four terms give five correct decimals.` },
+          ],
         },
         {
-          text: String.raw`$\log(1+x)$: $f'(x) = \dfrac{1}{1+x}$, $f''(x) = -\dfrac{1}{(1+x)^2}$, $f'''(x) = \dfrac{2}{(1+x)^3}$. At $0$: $f = 0$, $f' = 1$, $f'' = -1$, $f''' = 2$. So $$\log(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots \quad (-1 < x \le 1).$$`,
+          title: 'Common mistakes and the exam',
+          blocks: [
+            { kind: 'list', style: 'mistakes', title: 'Common mistakes', items: [
+              r`Forgetting the factorials: the $x^3$ term is $\dfrac{x^3}{3!}f'''(0)$, not $x^3 f'''(0)$.`,
+              r`Using $x^k$ instead of $(x - a)^k$ in a Taylor series about $a \ne 0$.`,
+              r`Writing a Maclaurin series for $\log x$. It does not exist.`,
+              r`Using $\log(1 + x)$ or $(1+x)^m$ outside $|x| < 1$.`,
+              r`Signs in $\sin x$ and $\cos x$: they alternate $+, -, +, \ldots$`,
+            ] },
+            { kind: 'box', style: 'tip', title: 'Exam tip (MAKAUT)', text: r`"Expand ... in powers of $(x - a)$" and "Find the Maclaurin series of ... up to $x^4$" are common Group B (5 mark) questions. Write a small table of $f, f', f'', f''', \ldots$ and their values at $a$ first; examiners give marks for it.
+In Group C the Leibnitz recurrence (Lesson 1) and the Maclaurin series often come as two parts of one 15-mark question. Part (b) then uses part (a) with $x = 0$.` },
+          ],
         },
         {
-          text: String.raw`Binomial series: $$(1+x)^m = 1 + mx + \frac{m(m-1)}{2!}x^2 + \frac{m(m-1)(m-2)}{3!}x^3 + \cdots \quad (|x| < 1).$$ One more to know: $\tan x = x + \dfrac{x^3}{3} + \dfrac{2x^5}{15} + \cdots$ for $|x| < \dfrac{\pi}{2}$.`,
-        },
-        {
-          text: String.raw`Use 1: approximate values. $e^{0.1} \approx 1 + 0.1 + \dfrac{0.01}{2} + \dfrac{0.001}{6} = 1 + 0.1 + 0.005 + 0.000167 = 1.105167$. The true value is $1.105171$, so four terms already give 5 correct decimals.`,
-        },
-        {
-          text: String.raw`Use 2: Taylor about a point other than $0$. Expand $f(x) = x^3 + 2x^2 - x + 1$ in powers of $(x - 2)$. $f(2) = 8 + 8 - 2 + 1 = 15$. $f'(x) = 3x^2 + 4x - 1$, so $f'(2) = 19$. $f''(x) = 6x + 4$, so $f''(2) = 16$. $f'''(x) = 6$.`,
-        },
-        {
-          text: String.raw`So $f(x) = 15 + 19(x-2) + \dfrac{16}{2!}(x-2)^2 + \dfrac{6}{3!}(x-2)^3 = 15 + 19(x-2) + 8(x-2)^2 + (x-2)^3$. For a polynomial the series stops, so this is exact.`,
-        },
-        {
-          text: String.raw`Use 3: Maclaurin series from a Leibnitz result. For $y = e^{a\sin^{-1}x}$, Lesson 1 gave $y(0) = 1$, $y_1(0) = a$ and $y_{n+2}(0) = (n^2 + a^2)y_n(0)$. So $y_2(0) = a^2 \cdot 1 = a^2$, $y_3(0) = (1 + a^2)a$, $y_4(0) = (4 + a^2)a^2$.`,
-        },
-        {
-          text: String.raw`Put these into Maclaurin's series: $$e^{a\sin^{-1}x} = 1 + ax + \frac{a^2}{2!}x^2 + \frac{a(1+a^2)}{3!}x^3 + \frac{a^2(4+a^2)}{4!}x^4 + \cdots$$`,
+          title: 'Check yourself',
+          blocks: [
+            { kind: 'check', id: 'dc-k7', prompt: r`In the Maclaurin series of $\sin x$, the coefficient of $x^3$ is`, choices: [r`$\dfrac{1}{6}$`, r`$-\dfrac{1}{6}$`, r`$\dfrac{1}{3}$`, r`$-\dfrac{1}{3}$`], answer: 1, why: r`$f'''(x) = -\cos x$, so $f'''(0) = -1$, and the term is $\dfrac{-1}{3!}x^3 = -\dfrac{x^3}{6}$.` },
+            { kind: 'check', id: 'dc-k8', prompt: r`Which function has no Maclaurin series?`, choices: [r`$e^x$`, r`$\cos x$`, r`$\log x$`, r`$\log(1 + x)$`], answer: 2, why: r`A Maclaurin series needs $f(0)$, $f'(0)$, ... and $\log 0$ is not defined.` },
+            { kind: 'check', id: 'dc-k9', prompt: r`Using three terms of the series, $e^{0.2} \approx$`, choices: [r`$1.2$`, r`$1.22$`, r`$1.24$`, r`$1.02$`], answer: 1, why: r`$1 + 0.2 + \dfrac{0.2^2}{2} = 1 + 0.2 + 0.02 = 1.22$. The true value is about $1.2214$.` },
+          ],
         },
       ],
     },
@@ -158,38 +329,93 @@ where $R_n = \dfrac{h^n}{n!}f^{(n)}(a + \theta h)$ for some $\theta$ with $0 < \
     {
       id: 'dc-maxmin',
       title: 'Maxima and minima',
-      steps: [
+      sections: [
         {
-          text: String.raw`$f$ has a local maximum at $c$ if $f(c) \ge f(x)$ for all $x$ near $c$, and a local minimum if $f(c) \le f(x)$ for all $x$ near $c$. If $f$ is differentiable at such a point, the tangent there is flat: $f'(c) = 0$. Points with $f'(c) = 0$ are called stationary points.`,
-          graph: { kind: 'plot', fns: ['x^3 - 6*x^2 + 9*x + 1'], xRange: [-0.5, 4.5], yRange: [-1, 7], points: [{ x: 1, y: 5, label: 'max (1, 5)' }, { x: 3, y: 1, label: 'min (3, 1)' }], caption: String.raw`$f(x) = x^3 - 6x^2 + 9x + 1$: local maximum at $x = 1$, local minimum at $x = 3$.` },
+          title: 'The biggest garden from a fixed fence',
+          blocks: [
+            { kind: 'box', style: 'hook', text: r`You have $20$ m of fence for a rectangular garden. A long thin garden has almost no area. A square-ish one has more. Which shape gives the most? Calculus answers this in four lines.` },
+            { kind: 'p', text: r`Every "best" question, the largest area, the cheapest tin, the shortest path, is a hunt for the highest or lowest point of a graph.` },
+            { kind: 'p', text: r`At the top of a hill the ground is flat for an instant. So we look for points where the slope is zero, then decide whether each one is a top, a bottom, or neither.` },
+          ],
         },
         {
-          text: String.raw`$f'(c) = 0$ is needed, but it is not enough. $f(x) = x^3$ has $f'(0) = 0$, yet $0$ is neither a maximum nor a minimum: the curve keeps rising through it.`,
+          title: 'First step: stationary points',
+          blocks: [
+            { kind: 'box', style: 'definition', title: 'Local maximum and minimum', text: r`$f$ has a local maximum at $c$ if $f(c) \ge f(x)$ for all $x$ near $c$, and a local minimum if $f(c) \le f(x)$ for all $x$ near $c$.` },
+            { kind: 'box', style: 'statement', title: 'The necessary condition', text: r`If $f$ has a local maximum or minimum at $c$ and $f'(c)$ exists, then $f'(c) = 0$. Points with $f'(c) = 0$ are called stationary points.` },
+            { kind: 'p', text: r`Slide the point along $f(x) = x^3 - 6x^2 + 9x + 1$. The tangent goes flat twice: at the hilltop and at the valley floor.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['x^3 - 6*x^2 + 9*x + 1'], xRange: [-0.5, 4.5], yRange: [-1, 7], tangentAt: 'k', slider: { label: 'c', min: 0, max: 4, step: 0.1, value: 0.5 }, points: [{ x: 1, y: 5, label: 'max (1, 5)' }, { x: 3, y: 1, label: 'min (3, 1)' }], legend: [r`y = x^3 - 6x^2 + 9x + 1`], caption: r`The tangent is flat at $c = 1$ and at $c = 3$.` } },
+            { kind: 'p', text: r`But flat is not enough. $f(x) = x^3$ has $f'(0) = 0$, yet the curve keeps rising through $0$. It is neither a top nor a bottom.` },
+          ],
         },
         {
-          text: String.raw`First derivative test at a stationary point $c$: if $f'$ changes from $+$ to $-$ as $x$ passes $c$, it is a maximum; from $-$ to $+$, a minimum; if the sign does not change, neither.`,
+          title: 'The main idea: the derivative tests',
+          blocks: [
+            { kind: 'box', style: 'statement', title: 'First derivative test', text: r`At a stationary point $c$: if $f'$ changes from $+$ to $-$ as $x$ passes $c$, then $c$ is a maximum; from $-$ to $+$, a minimum; if the sign does not change, neither.` },
+            { kind: 'box', style: 'statement', title: 'Second derivative test', text: r`If $f'(c) = 0$ and $f''(c) < 0$, then $c$ is a local maximum. If $f'(c) = 0$ and $f''(c) > 0$, a local minimum. If $f''(c) = 0$, this test says nothing.` },
+            { kind: 'p', text: r`In simple words: $f'' < 0$ means the curve bends down like a cap, so a flat point there is a top. $f'' > 0$ means it bends up like a cup, so a flat point is a bottom.` },
+            { kind: 'p', text: r`See both curves together. Where $f'$ crosses zero going down, $f$ has its hilltop.` },
+            { kind: 'graph', graph: { kind: 'plot', fns: ['x^3 - 6*x^2 + 9*x + 1', '3*x^2 - 12*x + 9'], xRange: [-0.5, 4.5], yRange: [-4, 8], tangentAt: 'k', slider: { label: 'c', min: 0, max: 4, step: 0.1, value: 0.5 }, legend: [r`y = f(x)`, r`y = f'(x)`], caption: r`$f'$ goes $+$ to $-$ at $x = 1$ (maximum of $f$) and $-$ to $+$ at $x = 3$ (minimum).` } },
+          ],
         },
         {
-          text: String.raw`Second derivative test: if $f'(c) = 0$ and $f''(c) < 0$, then $c$ is a local maximum; if $f'(c) = 0$ and $f''(c) > 0$, a local minimum. If $f''(c) = 0$ the test says nothing, so use the first derivative test (or the rule two steps below).`,
+          title: 'When the tests do not decide',
+          blocks: [
+            { kind: 'p', text: r`If $f''(c) = 0$, go further up the derivatives.` },
+            { kind: 'box', style: 'statement', title: 'Higher derivative rule', text: r`Find the first derivative that is not $0$ at $c$. If its order is even, $c$ is a maximum when it is negative and a minimum when it is positive. If its order is odd, $c$ is neither.` },
+            { kind: 'list', style: 'plain', title: 'Watch out for', items: [
+              r`$x^4$ at $0$: $f' = f'' = f''' = 0$ and $f''''(0) = 24 > 0$, even order, so a minimum.`,
+              r`$x^3$ at $0$: $f' = f'' = 0$ and $f'''(0) = 6$, odd order, so neither.`,
+              r`A corner: $|x|$ has its minimum at $0$, where $f'$ does not exist. Check such points by hand.`,
+              r`End points of a closed interval are not stationary points, but the greatest or least value can sit there.`,
+            ] },
+            { kind: 'box', style: 'definition', title: 'Greatest and least values on $[a, b]$', text: r`Work out $f$ at every stationary point inside $(a, b)$ and at both ends $a$ and $b$. The largest is the greatest value and the smallest is the least value.` },
+          ],
         },
         {
-          text: String.raw`Example: $f(x) = x^3 - 6x^2 + 9x + 1$. $f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x - 1)(x - 3)$. Stationary points: $x = 1$ and $x = 3$.`,
+          title: 'Worked examples',
+          blocks: [
+            { kind: 'example', title: 'Example 1: $f(x) = x^3 - 6x^2 + 9x + 1$', prompt: r`Find the local maximum and minimum.`, steps: [
+              r`$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$. Stationary points: $x = 1$ and $x = 3$.`,
+              r`$f''(x) = 6x - 12$.`,
+              r`$f''(1) = -6 < 0$: maximum, value $f(1) = 1 - 6 + 9 + 1 = 5$.`,
+              r`$f''(3) = 6 > 0$: minimum, value $f(3) = 27 - 54 + 27 + 1 = 1$.`,
+            ] },
+            { kind: 'example', title: 'Example 2: the same $f$ on $[0, 4]$ (a twist)', prompt: r`Find the greatest and least values.`, steps: [
+              r`The twist: on a closed interval the ends count too. List the candidates: $x = 0, 1, 3, 4$.`,
+              r`$f(0) = 1$, $f(1) = 5$, $f(3) = 1$, $f(4) = 64 - 96 + 36 + 1 = 5$.`,
+              r`Greatest value $5$, reached at $x = 1$ and at the end $x = 4$.`,
+              r`Least value $1$, reached at $x = 3$ and at the end $x = 0$. Missing the ends would still give the right numbers here, but not the right places.`,
+            ] },
+            { kind: 'example', title: 'Example 3: the garden', prompt: r`A rectangle has perimeter $20$. Find the largest area.`, steps: [
+              r`If one side is $x$, the other is $10 - x$, so $A(x) = x(10 - x) = 10x - x^2$.`,
+              r`$A'(x) = 10 - 2x = 0$ gives $x = 5$.`,
+              r`$A''(x) = -2 < 0$, so it is a maximum.`,
+              r`The sides are $5$ and $5$, a square, and the largest area is $25$.`,
+            ] },
+          ],
         },
         {
-          text: String.raw`$f''(x) = 6x - 12$. At $x = 1$: $f''(1) = -6 < 0$, so a maximum, with value $f(1) = 1 - 6 + 9 + 1 = 5$. At $x = 3$: $f''(3) = 6 > 0$, so a minimum, with value $f(3) = 27 - 54 + 27 + 1 = 1$.`,
+          title: 'Common mistakes and the exam',
+          blocks: [
+            { kind: 'list', style: 'mistakes', title: 'Common mistakes', items: [
+              r`Calling every stationary point a maximum or minimum. Test it.`,
+              r`Mixing up the signs: $f'' < 0$ is a maximum, $f'' > 0$ a minimum.`,
+              r`Stopping when $f''(c) = 0$ and saying "neither". Go to higher derivatives.`,
+              r`Forgetting the end points when asked for greatest and least values on $[a, b]$.`,
+              r`Giving only $x$ when asked for the maximum value. The value is $f(x)$.`,
+            ] },
+            { kind: 'box', style: 'tip', title: 'Exam tip (MAKAUT)', text: r`"Find the maxima and minima of ..." is a common Group B (5 mark) question. Show: $f'(x)$ factorised, the stationary points, $f''$ at each one, and the maximum and minimum values.
+A word problem (largest area, least cost) can appear as one part of a Group C question. Write the function in one variable first; that line carries marks.` },
+          ],
         },
         {
-          text: String.raw`General rule when $f''(c) = 0$: find the first derivative that is not $0$ at $c$. If its order is even, $c$ is a maximum when it is negative and a minimum when it is positive. If its order is odd, $c$ is neither. Example $x^4$ at $0$: $f' = f'' = f''' = 0$, $f''''(0) = 24 > 0$ (even order), so a minimum.`,
-        },
-        {
-          text: String.raw`Absolute (greatest and least) values on a closed interval $[a, b]$: work out $f$ at every stationary point inside and at both ends, then pick the largest and the smallest. For our $f$ on $[0, 4]$: $f(0) = 1$, $f(1) = 5$, $f(3) = 1$, $f(4) = 64 - 96 + 36 + 1 = 5$. Greatest value $5$, least value $1$.`,
-        },
-        {
-          text: String.raw`Word problem: a rectangle has perimeter $20$. Find the largest area. If one side is $x$, the other is $10 - x$, so $A(x) = x(10 - x) = 10x - x^2$.`,
-        },
-        {
-          text: String.raw`$A'(x) = 10 - 2x = 0$ gives $x = 5$. $A''(x) = -2 < 0$, so it is a maximum. The sides are $5$ and $5$ (a square) and the largest area is $25$.`,
-          graph: { kind: 'plot', fns: ['10*x - x^2'], xRange: [-0.5, 10.5], yRange: [-2, 28], points: [{ x: 5, y: 25, label: 'max (5, 25)' }], tangentAt: 5, caption: String.raw`$A(x) = x(10 - x)$ is largest at $x = 5$, where the tangent is flat.` },
+          title: 'Check yourself',
+          blocks: [
+            { kind: 'check', id: 'dc-k10', prompt: r`$f(x) = x^2 - 4x$ has a minimum at $x = $`, choices: [r`$0$`, r`$2$`, r`$4$`, r`$-2$`], answer: 1, why: r`$f'(x) = 2x - 4 = 0$ gives $x = 2$, and $f''(2) = 2 > 0$, so it is a minimum.` },
+            { kind: 'check', id: 'dc-k11', prompt: r`At a point $c$, $f'(c) = 0$, $f''(c) = 0$ and $f'''(c) \ne 0$. Then $c$ is`, choices: [r`a maximum`, r`a minimum`, r`neither a maximum nor a minimum`, r`impossible to say`], answer: 2, why: r`The first derivative that is not $0$ has odd order ($3$), so $c$ is neither, like $x^3$ at $0$.` },
+            { kind: 'check', id: 'dc-k12', prompt: r`The greatest value of $x^2$ on $[-1, 2]$ is`, choices: [r`$0$`, r`$1$`, r`$2$`, r`$4$`], answer: 3, why: r`Candidates: $x = 0$ (stationary) and the ends $-1$ and $2$. Values $0, 1, 4$, so the greatest is $4$, at the end $x = 2$.` },
+          ],
         },
       ],
     },

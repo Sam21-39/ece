@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react';
 import type { Resp } from './grade';
 
 // One timed or untimed run of questions (daily test, chapter test, mock test).
-// r = her answers; results = scores, only when "Show answers" is on (graded here as she goes).
-export type RunState = { ids: string[]; index: number; r: Record<string, Resp>; results: Record<string, number>; seconds: number; finished: boolean; limit?: number; n?: number; sent?: boolean; paused?: boolean };
+// r = her answers; ph = ids of optional working photos per question; results = scores, only when "Show answers" is on (graded here as she goes).
+export type RunState = { ids: string[]; index: number; r: Record<string, Resp>; results: Record<string, number>; seconds: number; finished: boolean; limit?: number; n?: number; sent?: boolean; paused?: boolean; ph?: Record<string, string[]> };
 type Local = {
   pos: Record<string, { lesson: number; step: number }>; // chapter key -> place in Learn
   reached?: Record<string, number[]>; // chapter key -> furthest step reached in each lesson

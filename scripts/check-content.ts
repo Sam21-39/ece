@@ -69,19 +69,43 @@ for (const f of files) {
   if (!f.endsWith(`/${ch.id}.ts`)) errs.push(`${at}: file name must be the chapter id`);
   if (ids.has('ch:' + ch.id)) errs.push(`${at}: duplicate chapter id`); ids.add('ch:' + ch.id);
   const c = { mcq: 0, short: 0, long: 0 }, lv = { easy: 0, medium: 0, hard: 0 } as Record<string, number>;
-  ch.lessons.forEach((l: any) => l.steps.forEach((s: any, i: number) => {
+  const plotCheck = (w: string, g: any) => {
+    if (g?.caption) tex(`${w} caption`, g.caption);
+    if (g?.kind !== 'plot') return;
+    const sl = g.slider;
+    if (g.fns.some((f: string) => /\bk\b/.test(f)) && !(sl && (sl.sym || /^[A-Za-z]$/.test(sl.label))) && !g.legend)
+      errs.push(`${w}: uses k but the slider has no one-letter label, sym or legend, so the legend would show a bare k`);
+    if (sl && Math.abs((sl.value - sl.min) / sl.step - Math.round((sl.value - sl.min) / sl.step)) > 1e-6)
+      errs.push(`${w}: slider value ${sl.value} is not on its step of ${sl.step}`);
+    (g.legend ?? []).forEach((x: string, j: number) => tex(`${w} legend ${j}`, `$${x}$`));
+  };
+  const BOX = ['statement', 'definition', 'tip', 'note', 'hook'];
+  ch.lessons.forEach((l: any) => {
+    if (!!l.steps === !!l.sections) errs.push(`${at}/${l.id}: a lesson needs steps or sections, not both`);
+    (l.sections ?? []).forEach((s: any, si: number) => {
+      const sw = `${at}/${l.id} page ${si + 1}`;
+      tex(sw, s.title);
+      if (!s.blocks?.length) errs.push(`${sw}: empty page`);
+      s.blocks.forEach((b: any, bi: number) => {
+        const w = `${sw} block ${bi + 1} (${b.kind})`;
+        if (b.kind === 'p' || b.kind === 'h') tex(w, b.text);
+        else if (b.kind === 'box') { if (!BOX.includes(b.style)) errs.push(`${w}: bad box style`); if (b.title) tex(w, b.title); tex(w, b.text); }
+        else if (b.kind === 'list') { if (b.title) tex(w, b.title); if (!b.items?.length) errs.push(`${w}: empty list`); b.items.forEach((x: string) => tex(w, x)); }
+        else if (b.kind === 'graph') plotCheck(w, b.graph);
+        else if (b.kind === 'example') { tex(w, b.title); tex(w, b.prompt); if (!b.steps?.length) errs.push(`${w}: no steps`); b.steps.forEach((x: string) => tex(w, x)); }
+        else if (b.kind === 'check') {
+          if (ids.has(b.id)) errs.push(`${w}: duplicate id ${b.id}`); ids.add(b.id);
+          tex(w, b.prompt); b.choices.forEach((x: string) => tex(w, x));
+          if (b.choices.length !== 4 || new Set(b.choices.map((x: string) => x.trim())).size !== 4) errs.push(`${w}: check needs 4 distinct choices`);
+          if (!(Number.isInteger(b.answer) && b.answer >= 0 && b.answer < 4)) errs.push(`${w}: bad check answer`);
+          if (!b.why?.trim()) errs.push(`${w}: check needs a why`); else tex(w, b.why);
+        } else errs.push(`${w}: unknown block`);
+      });
+    });
+  });
+  ch.lessons.forEach((l: any) => (l.steps ?? []).forEach((s: any, i: number) => {
     tex(`${at}/${l.id}#${i}`, s.text);
-    if (s.graph?.caption) tex(`${at}/${l.id}#${i} caption`, s.graph.caption);
-    const g = s.graph;
-    if (g?.kind === 'plot') {
-      const w = `${at}/${l.id}#${i} graph`;
-      const sl = g.slider;
-      if (g.fns.some((f: string) => /\bk\b/.test(f)) && !(sl && (sl.sym || /^[A-Za-z]$/.test(sl.label))) && !g.legend)
-        errs.push(`${w}: uses k but the slider has no one-letter label, sym or legend, so the legend would show a bare k`);
-      if (sl && Math.abs((sl.value - sl.min) / sl.step - Math.round((sl.value - sl.min) / sl.step)) > 1e-6)
-        errs.push(`${w}: slider value ${sl.value} is not on its step of ${sl.step}`);
-      (g.legend ?? []).forEach((x: string, j: number) => tex(`${w} legend ${j}`, `$${x}$`));
-    }
+    if (s.graph) plotCheck(`${at}/${l.id}#${i} graph`, s.graph);
   }));
   for (const q of ch.questions) {
     const w = `${at}/${q.id}`;
@@ -118,7 +142,7 @@ for (const f of files) {
     written(w, e, 3, 8);
   });
   const nCards = ch.revision?.length ?? 0, nExam = ch.examSet?.length ?? 0;
-  console.log(`${at}: ${ch.lessons.length} lessons, ${ch.lessons.reduce((n: number, l: any) => n + l.steps.length, 0)} steps, mcq ${c.mcq}, short ${c.short}, long ${c.long} | easy ${lv.easy}, medium ${lv.medium}, hard ${lv.hard} | cards ${nCards}, exam set ${nExam}`);
+  console.log(`${at}: ${ch.lessons.length} lessons, ${ch.lessons.reduce((n: number, l: any) => n + (l.steps?.length ?? 0), 0)} steps, ${ch.lessons.reduce((n: number, l: any) => n + (l.sections?.length ?? 0), 0)} pages, mcq ${c.mcq}, short ${c.short}, long ${c.long} | easy ${lv.easy}, medium ${lv.medium}, hard ${lv.hard} | cards ${nCards}, exam set ${nExam}`);
   if (c.mcq < 8 || c.short < 8 || c.long < 4) errs.push(`${at}: bank too small (need 8 mcq, 8 short, 4 long)`);
   if (FINAL) {
     for (const l of LV) if (lv[l] < 8) errs.push(`${at}: only ${lv[l]} ${l} questions (need 8)`);

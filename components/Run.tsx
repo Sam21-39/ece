@@ -96,7 +96,7 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
     sending.add(key);
     setSendErr('');
     const g = scored(run, pool, answers);
-    recordAttempt(user.uid, { subject, chapter: slot.chapter, kind: slot.kind, ref: slot.ref, data: { ids: run.ids, r: run.r, seconds: run.seconds } }, answers ? { score: g.score, detail: g.detail } : undefined)
+    recordAttempt(user.uid, { subject, chapter: slot.chapter, kind: slot.kind, ref: slot.ref, data: run.ph && Object.keys(run.ph).length ? { ids: run.ids, r: run.r, seconds: run.seconds, ph: run.ph } : { ids: run.ids, r: run.r, seconds: run.seconds } }, answers ? { score: g.score, detail: g.detail } : undefined)
       .then(() => updateLocal((l) => { const r = l.runs[key]; if (r) r.sent = true; }))
       .catch((e) => setSendErr((e as Error).message))
       .finally(() => sending.delete(key));
@@ -198,9 +198,10 @@ export default function RunView({ subject, slot, pool, onAgain, againLabel }: {
         <Quiz key={`${ident}|${run.finished ? 'done' : 'live'}`} questions={qs} answers={answers} priors={priors} scores={answers ? run.results : {}} index={Math.min(run.index, qs.length - 1)}
           setIndex={(i) => save((r) => { r.index = i; })}
           onDraft={(id, v) => { if (v === null) delete drafts.current[id]; else drafts.current[id] = v; }}
-          onResult={(id, v, sc, pending) => save((r) => {
+          onResult={(id, v, sc, pending, photos) => save((r) => {
             delete drafts.current[id];
             r.r[id] = v;
+            if (photos?.length) r.ph = { ...r.ph, [id]: photos };
             if (sc !== undefined) r.results[id] = sc;
             // A question still waiting for her written-part marks doesn't end the run.
             if (!pending && Object.keys(r.r).length === r.ids.length) finish(r);
