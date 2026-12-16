@@ -61,10 +61,10 @@ export default function Gate({ subject, children }: Props) {
 }
 
 export function NotUploaded() {
-  const { access } = useAuth();
+  const { superAdmin } = useAuth();
   return (
     <p className="locked"><Icon name="file" size={18} />
-      {access === 'admin' ? <span>Lessons aren&apos;t online yet. Upload the content pack on the <a href="/admin">Admin page</a>.</span> : "Lessons aren't uploaded yet. Check back soon."}
+      {superAdmin ? <span>Lessons aren&apos;t online yet. Upload the content pack on the <a href="/admin">Admin page</a>.</span> : "Lessons aren't uploaded yet. Check back soon."}
     </p>
   );
 }

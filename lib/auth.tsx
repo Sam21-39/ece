@@ -2,6 +2,8 @@
 // Signed-in user and what they may see. Signed out, the site shows semester, subject and chapter names only.
 // Access comes from Firestore (rules enforce it; this only decides what to show):
 //   admin   = a read of adminProbe/check succeeds (the rules allow it to admins only)
+//     super admin = the admin email in the rules: the only one who changes anything
+//     view-only admin = roles/{uid}.role is 'admin': sees everything the super admin sees, changes nothing
 //   student = roles/{uid} exists; its answers / feedback / progress switches are set by the admin
 //   feedback = "Right or wrong": practice says whether her answer is right, with no answers or solutions
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
@@ -13,6 +15,7 @@ type AuthState = {
   ready: boolean; // finished checking for an earlier sign-in and reading access
   user: User | null;
   access: Access;
+  superAdmin: boolean; // the one admin who can change roles, switches, marks, papers and content
   canSeeAnswers: boolean;
   canSeeFeedback: boolean; // right or wrong in practice only (true whenever canSeeAnswers is)
   canSeeProgress: boolean;
@@ -20,7 +23,7 @@ type AuthState = {
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
 };
-const Ctx = createContext<AuthState>({ ready: false, user: null, access: 'none', canSeeAnswers: false, canSeeFeedback: false, canSeeProgress: false, error: '', signIn: async () => {}, signOut: async () => {} });
+const Ctx = createContext<AuthState>({ ready: false, user: null, access: 'none', superAdmin: false, canSeeAnswers: false, canSeeFeedback: false, canSeeProgress: false, error: '', signIn: async () => {}, signOut: async () => {} });
 export const useAuth = () => useContext(Ctx);
 
 const HINT = 'ece-signed-in'; // set after a sign-in, so we only load Firebase on startup for people who use it
@@ -49,20 +52,23 @@ function friendly(e: unknown): string {
   }
 }
 
-type Roles = { access: Access; answers: boolean; feedback: boolean; progress: boolean; reset?: number };
-const NONE: Roles = { access: 'none', answers: false, feedback: false, progress: false };
-const ADMIN: Roles = { access: 'admin', answers: true, feedback: true, progress: true };
+type Roles = { access: Access; superAdmin: boolean; answers: boolean; feedback: boolean; progress: boolean; reset?: number };
+const NONE: Roles = { access: 'none', superAdmin: false, answers: false, feedback: false, progress: false };
+const SUPER: Roles = { access: 'admin', superAdmin: true, answers: true, feedback: true, progress: true };
+const VIEWER: Roles = { access: 'admin', superAdmin: false, answers: true, feedback: true, progress: true };
 
+// The super admin has no roles document (the rules don't let anyone write their own), so an account
+// that passes the admin probe without a roles document saying 'admin' is the super admin.
 async function readRoles(uid: string, admin: boolean): Promise<Roles> {
-  if (admin) return ADMIN;
   const { db } = await fb();
   const { doc, getDoc } = await fs();
   const r = await getDoc(doc(db, 'roles', uid));
-  if (!r.exists()) return NONE;
-  const x = r.data();
-  if (x.role === 'admin') return ADMIN;
+  const x = r.exists() ? r.data() : null;
+  if (admin) return x?.role === 'admin' ? VIEWER : SUPER;
+  if (!x) return NONE;
+  if (x.role === 'admin') return VIEWER;
   const reset = typeof x.reset === 'number' ? x.reset : undefined;
-  return { access: x.role === 'student' ? 'student' : 'none', answers: x.answers === true, feedback: x.feedback === true, progress: x.progress === true, reset };
+  return { access: x.role === 'student' ? 'student' : 'none', superAdmin: false, answers: x.answers === true, feedback: x.feedback === true, progress: x.progress === true, reset };
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -161,6 +167,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const value: AuthState = {
     ready, user, error, signIn, signOut,
     access: user ? roles.access : 'none',
+    superAdmin: !!user && roles.access === 'admin' && roles.superAdmin,
     canSeeAnswers: !!user && (roles.access === 'admin' || (roles.access === 'student' && roles.answers)),
     canSeeFeedback: !!user && (roles.access === 'admin' || (roles.access === 'student' && (roles.answers || roles.feedback))),
     canSeeProgress: !!user && (roles.access === 'admin' || (roles.access === 'student' && roles.progress)),

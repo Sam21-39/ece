@@ -1,7 +1,8 @@
 'use client';
 // Admin tools: content upload, who can use the site and what each student may see, papers,
 // marking, students' progress and paper marks. Firestore rules enforce all of this; the page only
-// shows the buttons to the admin.
+// shows the buttons to the admin. The super admin changes things; a view-only admin (roles/{uid}.role
+// 'admin', set by the super admin) sees the same page with every control turned into plain text.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { docId, fb, fs, paperDocId, subjectFromDoc } from '@/lib/firebase';
@@ -17,19 +18,23 @@ import Icon from './Icon';
 
 type Sub = { id: string; sem: number; name: string; icon: string; base: string; papers: string[]; chapters: { id: string; title: string }[] };
 type Person = { uid: string; name: string; email: string; seen: number; role: string | null; answers: boolean; feedback: boolean; progress: boolean };
-type Access = { student: boolean; answers: boolean; feedback: boolean; progress: boolean };
+type Role = '' | 'student' | 'admin';
+type Access = { role: Role; answers: boolean; feedback: boolean; progress: boolean };
+const roleName = (r: string | null) => r === 'admin' ? 'Admin (view only)' : r === 'student' ? 'Student' : 'No access';
+const onOff = (on: boolean) => on ? 'On' : 'Off';
 type PaperRow = { key: string; subject: string; id: string; title: string; unlocked: boolean };
 
 export default function Admin({ subjects }: { subjects: Sub[] }) {
-  const { ready, user, access, signIn } = useAuth();
+  const { ready, user, access, superAdmin, signIn } = useAuth();
   if (!ready) return <main className="page"><p className="muted">Checking sign-in…</p></main>;
   if (!user) return <main className="page"><h1>Admin</h1><button className="primary" onClick={signIn}>Sign in with Google</button></main>;
   if (access !== 'admin') return <main className="page"><h1>Admin</h1><p className="locked">This account ({user.email}) isn&apos;t an admin.</p></main>;
-  return <Panel subjects={subjects} me={user.uid} />;
+  return <Panel subjects={subjects} me={user.uid} edit={superAdmin} />;
 }
 
-function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
+function Panel({ subjects, me, edit }: { subjects: Sub[]; me: string; edit: boolean }) {
   const [people, setPeople] = useState<Person[]>([]);
+  const [superUid, setSuperUid] = useState('');
   const [papers, setPapers] = useState<PaperRow[]>([]);
   const [msg, setMsg] = useState('');
   const [student, setStudent] = useState('');
@@ -42,7 +47,11 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   const refresh = useCallback(async () => {
     try {
       const { db } = await fb();
-      const { collection, getDocs } = await fs();
+      const { collection, doc, getDoc, getDocs, setDoc } = await fs();
+      // The super admin leaves its uid here, so a view-only admin's People list can name it.
+      if (edit) await setDoc(doc(db, 'adminProbe', 'super'), { uid: me }).catch(() => undefined);
+      const sp = await getDoc(doc(db, 'adminProbe', 'super')).catch(() => null);
+      setSuperUid(sp?.exists() ? String(sp.data().uid ?? '') : edit ? me : '');
       const [u, r, p] = await Promise.all([getDocs(collection(db, 'users')), getDocs(collection(db, 'roles')), getDocs(collection(db, 'papers'))]);
       const roles: Record<string, { role: string; answers?: boolean; feedback?: boolean; progress?: boolean }> = {};
       r.forEach((d) => { roles[d.id] = d.data() as { role: string }; });
@@ -56,22 +65,28 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
       p.forEach((d) => { const x = d.data(); pr.push({ key: d.id, subject: x.subject, id: x.id, title: x.title, unlocked: !!x.unlocked }); });
       setPapers(pr.sort((a, b) => a.key.localeCompare(b.key)));
     } catch (e) { setMsg((e as Error).message); }
-  }, []);
+  }, [edit, me]);
   useEffect(() => { void refresh(); }, [refresh]);
 
-  // Student access: the roles doc holds these six fields, plus reset once her progress has been reset
-  // (the rules check them). Merge keeps reset when a switch changes.
+  // Access (super admin only): the roles doc holds these six fields, plus reset once her progress has
+  // been reset (the rules check them). Merge keeps reset when a switch changes. A view-only admin's
+  // switches stay off: they see everything through the admin role, not the switches.
   async function setAccess(p: Person, next: Access) {
+    if (!edit) return;
     const { db } = await fb();
     const { doc, setDoc, deleteDoc } = await fs();
     try {
-      if (next.student) await setDoc(doc(db, 'roles', p.uid), { role: 'student', name: p.name ?? '', email: p.email ?? '', answers: next.answers, feedback: next.feedback, progress: next.progress }, { merge: true });
+      if (next.role) {
+        const st = next.role === 'student';
+        await setDoc(doc(db, 'roles', p.uid), { role: next.role, name: p.name ?? '', email: p.email ?? '', answers: st && next.answers, feedback: st && next.feedback, progress: st && next.progress }, { merge: true });
+      }
       else await deleteDoc(doc(db, 'roles', p.uid));
       await refresh();
     } catch (e) { setMsg((e as Error).message); }
   }
 
   async function upload(file: File) {
+    if (!edit) return;
     setMsg('');
     try {
       const data = JSON.parse(await file.text()) as { format?: string; papers?: (Paper & { subject: string })[] };
@@ -93,6 +108,7 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   }
 
   async function setUnlocked(p: PaperRow, unlocked: boolean) {
+    if (!edit) return;
     const { db } = await fb();
     const { doc, updateDoc } = await fs();
     try { await updateDoc(doc(db, 'papers', p.key), { unlocked }); await refresh(); } catch (e) { setMsg((e as Error).message); }
@@ -102,48 +118,65 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
   return (
     <main className="page wide admin">
       <h1>Admin</h1>
+      {!edit && <p className="notice small" role="status"><Icon name="lock" size={14} /> You can see everything here but can&apos;t change anything. Only the super admin can change access, papers, marks and content.</p>}
       {msg && <p className="notice" role="status">{msg}</p>}
 
-      <ContentCard subjects={subjects} />
+      <ContentCard subjects={subjects} edit={edit} />
 
       <section className="admin-box">
         <h2>People</h2>
-        <p className="muted small">Everyone who has signed in. Student opens the lessons. Right or wrong tells her in practice whether each answer is right, without the answer or the worked solution. Show answers also shows solutions and model answers (and marks her own work straight away). Show progress shows her scores, rings and dashboard. All three are off until you turn them on; her answers are saved either way.</p>
+        <p className="muted small">Everyone who has signed in. Student opens the lessons. Admin (view only) sees this whole page, every student&apos;s progress, answers and marks, but can&apos;t change anything. Only the super admin sets access. Right or wrong tells a student in practice whether each answer is right, without the answer or the worked solution. Show answers also shows solutions and model answers (and marks her own work straight away). Show progress shows her scores, rings and dashboard. All three are off until they are turned on; her answers are saved either way.</p>
         <table className="history">
           <thead><tr><th>Name</th><th>Email</th><th>Last seen</th><th>Access</th><th>Right or wrong</th><th>Show answers</th><th>Show progress</th><th /></tr></thead>
           <tbody>{people.map((p) => {
             const st = p.role === 'student';
-            const set = (patch: Partial<Access>) => setAccess(p, { student: st, answers: p.answers, feedback: p.feedback, progress: p.progress, ...patch });
+            const isSuper = p.uid === superUid;
+            const set = (patch: Partial<Access>) => setAccess(p, { role: (p.role === 'student' || p.role === 'admin' ? p.role : '') as Role, answers: p.answers, feedback: p.feedback, progress: p.progress, ...patch });
+            const view = st && <button className="small" onClick={() => viewStudent(p.uid)}><Icon name="chart" size={15} /> View progress</button>;
             return (
               <tr key={p.uid}>
                 <td>{p.name || '–'}</td><td>{p.email}</td><td>{p.seen ? new Date(p.seen).toLocaleDateString() : '–'}</td>
-                {p.uid === me || p.role === 'admin' ? <td colSpan={5}>{p.uid === me ? 'Admin (you)' : 'Admin'}</td> : (
+                {p.uid === me || isSuper ? <td colSpan={5}>{isSuper ? 'Super admin' : roleName(p.role)}{p.uid === me ? ' (you)' : ''}</td> : !edit ? (
                   <>
-                    <td><label className="toggle"><input type="checkbox" checked={st} onChange={(e) => set({ student: e.target.checked, answers: false, feedback: false, progress: false })} /> Student</label></td>
-                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.feedback || p.answers} onChange={(e) => set({ feedback: e.target.checked })} /> {p.feedback || p.answers ? 'On' : 'Off'}</label></td>
-                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.answers} onChange={(e) => set({ answers: e.target.checked })} /> {p.answers ? 'On' : 'Off'}</label></td>
-                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={p.progress} onChange={(e) => set({ progress: e.target.checked })} /> {p.progress ? 'On' : 'Off'}</label></td>
-                    <td>{st && <button className="small" onClick={() => viewStudent(p.uid)}><Icon name="chart" size={15} /> View progress</button>}</td>
+                    <td>{roleName(p.role)}</td>
+                    <td>{st ? onOff(p.feedback || p.answers) : '–'}</td>
+                    <td>{st ? onOff(p.answers) : '–'}</td>
+                    <td>{st ? onOff(p.progress) : '–'}</td>
+                    <td>{view}</td>
+                  </>
+                ) : (
+                  <>
+                    <td><select className="small" value={st || p.role === 'admin' ? p.role! : ''} onChange={(e) => set({ role: e.target.value as Role, answers: false, feedback: false, progress: false })} aria-label={`Access for ${p.name || p.email}`}>
+                      <option value="">No access</option>
+                      <option value="student">Student</option>
+                      <option value="admin">Admin (view only)</option>
+                    </select></td>
+                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={st && (p.feedback || p.answers)} onChange={(e) => set({ feedback: e.target.checked })} /> {st ? onOff(p.feedback || p.answers) : '–'}</label></td>
+                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={st && p.answers} onChange={(e) => set({ answers: e.target.checked })} /> {st ? onOff(p.answers) : '–'}</label></td>
+                    <td><label className="toggle"><input type="checkbox" disabled={!st} checked={st && p.progress} onChange={(e) => set({ progress: e.target.checked })} /> {st ? onOff(p.progress) : '–'}</label></td>
+                    <td>{view}</td>
                   </>
                 )}
               </tr>
             );
           })}</tbody>
         </table>
-        <ResetProgress uid={me} name="your" self onDone={() => undefined} />
+        {edit && <ResetProgress uid={me} name="your" self onDone={() => undefined} />}
       </section>
 
       <section className="admin-box">
         <h2>Papers</h2>
-        <p className="muted small">Upload the papers file (questions only, no answers). Uploading again updates the questions and keeps each paper open or closed.</p>
-        <input type="file" accept="application/json,.json" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ''; }} />
+        {edit ? <>
+          <p className="muted small">Upload the papers file (questions only, no answers). Uploading again updates the questions and keeps each paper open or closed.</p>
+          <input type="file" accept="application/json,.json" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ''; }} />
+        </> : !papers.length && <p className="muted small">No papers uploaded yet.</p>}
         {papers.length > 0 && (
           <table className="history">
             <thead><tr><th>Subject</th><th>Paper</th><th>Open for students</th></tr></thead>
             <tbody>{papers.map((p) => (
               <tr key={p.key}>
                 <td>{subjects.find((s) => s.id === p.subject)?.name ?? subjectFromDoc(p.subject)}</td><td>{p.title}</td>
-                <td><label className="toggle"><input type="checkbox" checked={p.unlocked} onChange={(e) => setUnlocked(p, e.target.checked)} /> {p.unlocked ? 'Open' : 'Locked'}</label></td>
+                <td>{edit ? <label className="toggle"><input type="checkbox" checked={p.unlocked} onChange={(e) => setUnlocked(p, e.target.checked)} /> {p.unlocked ? 'Open' : 'Locked'}</label> : p.unlocked ? 'Open' : 'Locked'}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -159,7 +192,7 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
               {students.map((s) => <option key={s.uid} value={s.uid}>{s.name || s.email}</option>)}
             </select>
             {student && <h3 className="student-name">{(() => { const x = students.find((s) => s.uid === student); return x?.name || x?.email; })()}</h3>}
-            {student && <StudentView key={student} uid={student} name={(() => { const x = students.find((s) => s.uid === student); return x?.name || x?.email || 'this student'; })()} subjects={subjects} papers={papers} />}
+            {student && <StudentView key={student} uid={student} name={(() => { const x = students.find((s) => s.uid === student); return x?.name || x?.email || 'this student'; })()} subjects={subjects} papers={papers} edit={edit} />}
           </>
         )}
       </section>
@@ -171,7 +204,7 @@ function Panel({ subjects, me }: { subjects: Sub[]; me: string }) {
 type Pack = { format: string; v: number; outline: Record<string, unknown>; content: Record<string, unknown>; keys: Record<string, ChapterKeys> };
 const MAX_DOC = 900_000;
 
-function ContentCard({ subjects }: { subjects: Sub[] }) {
+function ContentCard({ subjects, edit }: { subjects: Sub[]; edit: boolean }) {
   const [now, setNow] = useState<{ v: number; subjects: number; chapters: number } | null | undefined>();
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -188,6 +221,7 @@ function ContentCard({ subjects }: { subjects: Sub[] }) {
   useEffect(() => { void check(); }, [check]);
 
   async function upload(file: File) {
+    if (!edit) return;
     setMsg(''); setBusy(true);
     try {
       const p = JSON.parse(await file.text()) as Pack;
@@ -228,16 +262,16 @@ function ContentCard({ subjects }: { subjects: Sub[] }) {
   return (
     <section className="admin-box">
       <h2>Content</h2>
-      <p className="muted small">Lessons, questions and answers are not in the site&apos;s files. Make the pack with <code>npm run pack -- &lt;file outside the repo&gt;</code> and upload it here after every content change.</p>
+      {edit && <p className="muted small">Lessons, questions and answers are not in the site&apos;s files. Make the pack with <code>npm run pack -- &lt;file outside the repo&gt;</code> and upload it here after every content change.</p>}
       <p className="small">{now === undefined ? 'Checking what is online…' : now === null ? <b>Nothing uploaded yet.</b> : <>Online: version <b>{new Date(now.v).toLocaleString()}</b> · {now.subjects} subjects · {now.chapters} chapters</>}</p>
-      <input type="file" accept="application/json,.json" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ''; }} />
+      {edit && <input type="file" accept="application/json,.json" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ''; }} />}
       {msg && <p className="notice small" role="status">{msg}</p>}
     </section>
   );
 }
 
 // ---- One student ----
-function StudentView({ uid, name, subjects, papers }: { uid: string; name: string; subjects: Sub[]; papers: PaperRow[] }) {
+function StudentView({ uid, name, subjects, papers, edit }: { uid: string; name: string; subjects: Sub[]; papers: PaperRow[]; edit: boolean }) {
   const [marks, setMarks] = useState<Record<string, number>>({});
   const [msg, setMsg] = useState('');
   useEffect(() => {
@@ -252,6 +286,7 @@ function StudentView({ uid, name, subjects, papers }: { uid: string; name: strin
   }, [uid]);
 
   async function saveMark(key: string, v: string) {
+    if (!edit) return;
     const n = Number(v);
     if (v === '' || !Number.isFinite(n) || n < 0 || n > 70) { setMsg('Marks must be a number from 0 to 70.'); return; }
     const { db } = await fb();
@@ -262,8 +297,8 @@ function StudentView({ uid, name, subjects, papers }: { uid: string; name: strin
   return (
     <div className="student-view">
       {msg && <p className="notice">{msg}</p>}
-      <ResetProgress uid={uid} name={name} onDone={() => setMarks({})} />
-      <Marking uid={uid} subjects={subjects} />
+      {edit && <ResetProgress uid={uid} name={name} onDone={() => setMarks({})} />}
+      <Marking uid={uid} subjects={subjects} edit={edit} />
       <h3>Paper marks</h3>
       {subjects.filter((s) => s.papers.length).map((s) => (
         <div key={s.id} className="marks-row">
@@ -271,9 +306,9 @@ function StudentView({ uid, name, subjects, papers }: { uid: string; name: strin
           {s.papers.map((id, i) => {
             const key = paperDocId(s.id, id);
             return (
-              <label key={id} className={papers.some((x) => x.key === key) ? '' : 'dim'}>Paper {i + 1} marks
+              edit ? <label key={id} className={papers.some((x) => x.key === key) ? '' : 'dim'}>Paper {i + 1} marks
                 <input type="number" min={0} max={70} defaultValue={marks[key] ?? ''} onBlur={(e) => { if (e.target.value !== String(marks[key] ?? '')) void saveMark(key, e.target.value); }} />
-              </label>
+              </label> : <span key={id} className={papers.some((x) => x.key === key) ? '' : 'dim'}>Paper {i + 1}: {marks[key] !== undefined ? `${marks[key]} / 70` : 'not marked'}</span>
             );
           })}
         </div>
@@ -327,7 +362,7 @@ function suggest(a: Attempt, b?: Bank): Suggest {
   return { score: ids.length ? ids.reduce((x, id) => x + detail[id], 0) / ids.length : 0, detail, manual, max: ids.length };
 }
 
-function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
+function Marking({ uid, subjects, edit }: { uid: string; subjects: Sub[]; edit: boolean }) {
   const { attempts, results, error } = useLog(uid, true);
   const [bank, setBank] = useState<Record<string, Bank> | null>(null);
   const [msg, setMsg] = useState('');
@@ -345,6 +380,7 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
   const [busy, setBusy] = useState(false);
 
   async function gradeAll(list = auto) {
+    if (!edit) return;
     setMsg(''); setBusy(true);
     try {
       for (const { a, s } of list) await saveResult(uid, a.id, { score: s.score, detail: JSON.stringify(s.detail), at: Date.now(), by: 'auto' });
@@ -355,7 +391,7 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
   // Answers with a fixed key (choices, numbers, short text) are marked as soon as the admin opens her,
   // so her progress and charts show real scores. Written answers still wait for the admin.
   const autoKey = ready ? auto.map((x) => x.a.id).join(',') : '';
-  useEffect(() => { if (autoKey && !busy) void gradeAll(); }, [autoKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (edit && autoKey && !busy) void gradeAll(); }, [autoKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return <p className="error">Couldn&apos;t load her answers: {error}</p>;
   if (!attempts || !results) return <p className="muted">Loading attempts…</p>;
@@ -366,10 +402,10 @@ function Marking({ uid, subjects }: { uid: string; subjects: Sub[] }) {
       {msg && <p className="notice small">{msg}</p>}
       {!pending.length ? <p className="muted small">Nothing waiting for marking.</p> : !ready ? <p className="muted small">Loading questions and answers…</p> : (
         <>
-          <p className="small">{pending.length} waiting: {auto.length} can be marked automatically, {manual.length} need you.
-            {auto.length > 0 && <> <button className="primary small" disabled={busy} onClick={() => gradeAll()}><Icon name="check" size={15} /> {busy ? 'Marking…' : `Mark ${auto.length} automatically`}</button></>}
+          <p className="small">{pending.length} waiting: {auto.length} can be marked automatically, {manual.length} need {edit ? 'you' : 'the super admin'}.
+            {edit && auto.length > 0 && <> <button className="primary small" disabled={busy} onClick={() => gradeAll()}><Icon name="check" size={15} /> {busy ? 'Marking…' : `Mark ${auto.length} automatically`}</button></>}
           </p>
-          <ol className="marking-list">{manual.map(({ a, s }) => <MarkRow key={a.id} uid={uid} a={a} s={s} bank={bank![a.subject]} title={`${name(a.subject)} · ${what(a)}`} />)}</ol>
+          <ol className="marking-list">{manual.map(({ a, s }) => <MarkRow key={a.id} uid={uid} a={a} s={s} edit={edit} bank={bank![a.subject]} title={`${name(a.subject)} · ${what(a)}`} />)}</ol>
         </>
       )}
       <h3>Recent activity</h3>
@@ -408,11 +444,12 @@ function PhotoView({ uid, id, n }: { uid: string; id: string; n: number }) {
 }
 
 // One attempt that needs a person: her written text, the model answer, and a marks box.
-function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Suggest; bank: Bank; title: string }) {
+function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s: Suggest; bank: Bank; title: string; edit: boolean }) {
   const d = parse(a);
   const [v, setV] = useState(a.kind === 'exam' ? '' : String(Math.round(s.score * s.max * 10) / 10));
   const [err, setErr] = useState('');
   const save = async () => {
+    if (!edit) return;
     const n = Number(v);
     if (v.trim() === '' || !Number.isFinite(n) || n < 0 || n > s.max) { setErr(`Marks must be from 0 to ${s.max}.`); return; }
     try { await saveResult(uid, a.id, { score: n / s.max, detail: JSON.stringify(s.detail), at: Date.now(), by: 'admin' }); } catch (e) { setErr((e as Error).message); }
@@ -447,12 +484,12 @@ function MarkRow({ uid, a, s, bank, title }: { uid: string; a: Attempt; s: Sugge
           </>}
         </div>
       ))}
-      <div className="marks-row">
+      {!edit ? <p className="muted small">Waiting for the super admin to mark (out of {s.max}).</p> : <div className="marks-row">
         <label>Marks (0 to {s.max}){a.kind !== 'exam' && <span className="muted small"> · auto-marked parts give {Math.round(s.score * s.max * 10) / 10}</span>}
           <input type="number" min={0} max={s.max} step={0.5} value={v} onChange={(e) => setV(e.target.value)} />
         </label>
         <button className="primary small" onClick={save}>Save marks</button>
-      </div>
+      </div>}
       {err && <p className="error small">{err}</p>}
     </li>
   );
