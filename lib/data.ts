@@ -111,7 +111,7 @@ export function useChapters(subject: string, ids: string[]) {
 }
 
 // ---- Attempts and results ----
-export type Kind = 'q' | 'test' | 'daily' | 'mock' | 'exam';
+export type Kind = 'q' | 'test' | 'daily' | 'mock' | 'exam' | 'paper'; // paper: photos of a whole 70-mark paper
 export type Attempt = { id: string; subject: string; chapter: string; kind: Kind; ref: string; n: number; redo: boolean; at: number; data: string };
 export type Result = { score: number; detail: string; at: number; by: 'auto' | 'admin' };
 export const refKey = (kind: Kind, ref: string) => `${kind}|${ref}`;
@@ -271,7 +271,7 @@ export function buildProgress(list: Attempt[], res: Record<string, Result>): Pro
       const st = ((a.kind === 'q' ? s.q : s.exam)[a.ref] ??= { first: null, latest: null, tries: 0 });
       if (++st.tries === 1) st.first = score;
       st.latest = score;
-    } else {
+    } else if (a.kind !== 'paper') {
       let seconds = 0;
       try { seconds = Number(JSON.parse(a.data).seconds) || 0; } catch { /* keep 0 */ }
       s.runs.push({ id: a.id, subject: a.subject, kind: a.kind, ref: a.ref, chapter: a.chapter, n: a.n, at: a.at, redo: a.redo, score, seconds });
