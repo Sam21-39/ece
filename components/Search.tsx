@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { allSubjects, subjectId } from '@/content/catalog';
+import { lessonText } from '@/content/types';
 import { useAuth } from '@/lib/auth';
 import { loadBody, loadOutline } from '@/lib/data';
 import Icon from './Icon';
@@ -25,7 +26,7 @@ const loadDeep = () => (deep ??= Promise.all(allSubjects.map(async (s) => {
     const href = `/sem-${s.sem}/${s.key}/${c.id}`;
     return [
       { t: c.title, w: where, h: href, x: plain(c.blurb) },
-      ...c.lessons.map((l) => ({ t: l.title, w: `${where} · ${c.title}`, h: href, x: plain(l.steps.map((st) => st.text).join(' ')) })),
+      ...c.lessons.map((l) => ({ t: l.title, w: `${where} · ${c.title}`, h: href, x: plain(lessonText(l)) })),
       ...(c.revision ?? []).map((r) => ({ t: plain(r.front).slice(0, 90), w: `${where} · ${c.title} · card`, h: `${href}#revise`, x: plain(r.back) })),
     ];
   });
