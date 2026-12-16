@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div id="main">{children}</div>
           <footer className="site-footer no-print">
             <span>ECE Study · B.Tech Electronics and Communication Engineering, MAKAUT</span>
+            <span className="site-version" title="Site version">v{process.env.NEXT_PUBLIC_VERSION}{process.env.NEXT_PUBLIC_BUILD ? ` · ${process.env.NEXT_PUBLIC_BUILD}` : ''}</span>
             <nav><Link href="/">Home</Link><Link href="/dashboard">Dashboard</Link><Link href="/search">Search</Link></nav>
           </footer>
           <BottomNav subjects={allSubjects.map((x) => ({ href: `/sem-${x.sem}/${x.key}`, short: x.short, icon: x.icon }))} />
