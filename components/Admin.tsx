@@ -342,6 +342,7 @@ const parse = (a: Attempt) => { try { return JSON.parse(a.data) as { r?: Resp; i
 function suggest(a: Attempt, b?: Bank): Suggest {
   const d = parse(a);
   if (a.kind === 'exam') return { score: 0, detail: {}, manual: true, max: b?.exam.get(a.ref)?.marks ?? 10 };
+  if (a.kind === 'paper') return { score: 0, detail: {}, manual: true, max: 70 };
   if (a.kind === 'q') {
     const q = b?.q.get(a.ref);
     if (!q) return { score: 0, detail: {}, manual: true, max: 1, note: 'question not in the uploaded content' };
@@ -371,7 +372,7 @@ function Marking({ uid, subjects, edit }: { uid: string; subjects: Sub[]; edit: 
   useEffect(() => { if (need) loadBank(need.split(',')).then(setBank).catch((e) => setMsg((e as Error).message)); }, [need]);
   const name = (s: string) => subjects.find((x) => x.id === s)?.name ?? s;
   const chapterTitle = (s: string, c: string) => subjects.find((x) => x.id === s)?.chapters.find((x) => x.id === c)?.title ?? c;
-  const what = (a: Attempt) => a.kind === 'q' ? `Practice · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'exam' ? `Exam set · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'test' ? `Chapter test · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'daily' ? `Daily test ${a.ref.slice(6)}` : 'Mock test';
+  const what = (a: Attempt) => a.kind === 'q' ? `Practice · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'exam' ? `Exam set · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'test' ? `Chapter test · ${chapterTitle(a.subject, a.chapter)}` : a.kind === 'daily' ? `Daily test ${a.ref.slice(6)}` : a.kind === 'paper' ? `70-mark paper ${a.ref.split('__').pop()?.replace('paper-', '')}` : 'Mock test';
 
   const ready = !!bank && need.split(',').every((s) => !s || bank[s]);
   const rows = useMemo(() => pending.map((a) => ({ a, s: suggest(a, bank?.[a.subject]) })), [pending, bank]);
@@ -446,17 +447,22 @@ function PhotoView({ uid, id, n }: { uid: string; id: string; n: number }) {
 // One attempt that needs a person: her written text, the model answer, and a marks box.
 function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s: Suggest; bank: Bank; title: string; edit: boolean }) {
   const d = parse(a);
-  const [v, setV] = useState(a.kind === 'exam' ? '' : String(Math.round(s.score * s.max * 10) / 10));
+  const [v, setV] = useState(a.kind === 'exam' || a.kind === 'paper' ? '' : String(Math.round(s.score * s.max * 10) / 10));
   const [err, setErr] = useState('');
   const save = async () => {
     if (!edit) return;
     const n = Number(v);
     if (v.trim() === '' || !Number.isFinite(n) || n < 0 || n > s.max) { setErr(`Marks must be from 0 to ${s.max}.`); return; }
-    try { await saveResult(uid, a.id, { score: n / s.max, detail: JSON.stringify(s.detail), at: Date.now(), by: 'admin' }); } catch (e) { setErr((e as Error).message); }
+    try {
+      await saveResult(uid, a.id, { score: n / s.max, detail: JSON.stringify(s.detail), at: Date.now(), by: 'admin' });
+      // A 70-mark paper's marks also show on her papers list, like marks typed under Paper marks.
+      if (a.kind === 'paper') { const { db } = await fb(); const { doc, setDoc } = await fs(); await setDoc(doc(db, 'users', uid, 'marks', a.ref), { marks: n, outOf: 70, at: Date.now() }); }
+    } catch (e) { setErr((e as Error).message); }
   };
   // Questions to show: the one question, or in a test the ones with written parts.
-  const shown: { q?: Question; e?: ExamQ; r?: Resp; text?: string; photos?: string[] }[] =
-    a.kind === 'exam' ? [{ e: bank.exam.get(a.ref), text: d.text, photos: d.photos }]
+  const shown: { q?: Question; e?: ExamQ; r?: Resp; text?: string; photos?: string[]; sheets?: string[] }[] =
+    a.kind === 'paper' ? [{ sheets: d.photos ?? [] }]
+    : a.kind === 'exam' ? [{ e: bank.exam.get(a.ref), text: d.text, photos: d.photos }]
       : a.kind === 'q' ? [{ q: bank.q.get(a.ref), r: d.r as Resp }]
         : (d.ids ?? []).map((id) => ({ q: bank.q.get(id), r: (d.r as Record<string, Resp> | undefined)?.[id] })).filter((x) => x.q?.type === 'long' && x.q.parts.some(isWrittenPart) && x.r !== undefined);
   return (
@@ -465,6 +471,10 @@ function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s:
       {s.note && <p className="error small">{s.note}</p>}
       {shown.map((x, i) => (
         <div key={i} className="mark-q">
+          {x.sheets && <>
+            <p className="small">Her answer sheets for the whole paper ({x.sheets.length} page{x.sheets.length === 1 ? '' : 's'}). Tap a page to open it full size. The answer key is kept off the site.</p>
+            <ul className="photo-list">{x.sheets.map((id, k) => <PhotoView key={id} uid={uid} id={id} n={k + 1} />)}</ul>
+          </>}
           {x.e && <>
             <Tex text={x.e.prompt} className="prompt" />
             {x.photos?.length ? <ul className="photo-list">{x.photos.map((id, k) => <PhotoView key={id} uid={uid} id={id} n={k + 1} />)}</ul> : null}
@@ -485,7 +495,7 @@ function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s:
         </div>
       ))}
       {!edit ? <p className="muted small">Waiting for the super admin to mark (out of {s.max}).</p> : <div className="marks-row">
-        <label>Marks (0 to {s.max}){a.kind !== 'exam' && <span className="muted small"> · auto-marked parts give {Math.round(s.score * s.max * 10) / 10}</span>}
+        <label>Marks (0 to {s.max}){a.kind !== 'exam' && a.kind !== 'paper' && <span className="muted small"> · auto-marked parts give {Math.round(s.score * s.max * 10) / 10}</span>}
           <input type="number" min={0} max={s.max} step={0.5} value={v} onChange={(e) => setV(e.target.value)} />
         </label>
         <button className="primary small" onClick={save}>Save marks</button>
