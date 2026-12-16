@@ -288,9 +288,9 @@ function Practice({ subject, ch, answers, stats, sum }: { subject: string; ch: C
 
   // The try just saved for each question, so self-marks on its written parts update that same try.
   const sent = useRef<Record<string, Attempt>>({});
-  const onResult = async (id: string, r: Resp, score?: number) => {
+  const onResult = async (id: string, r: Resp, score?: number, _pending?: boolean, photos?: string[]) => {
     if (!user) throw new Error('Signed out. Sign in again.');
-    const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: { r } }, answers && score !== undefined ? { score } : undefined);
+    const a = await recordAttempt(user.uid, { subject, chapter: ch.id, kind: 'q', ref: id, data: photos?.length ? { r, photos } : { r } }, answers && score !== undefined ? { score } : undefined);
     sent.current[id] = a;
     setSession((s) => ({ ...s, [id]: { r, score, n: a.n } }));
     if (a.n === 1 && score !== undefined) setFirstNow((f) => ({ ...f, [id]: score }));

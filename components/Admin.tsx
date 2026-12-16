@@ -338,7 +338,7 @@ async function loadBank(subjects: string[]): Promise<Record<string, Bank>> {
 }
 
 type Suggest = { score: number; detail: Record<string, number>; manual: boolean; max: number; note?: string };
-const parse = (a: Attempt) => { try { return JSON.parse(a.data) as { r?: Resp; ids?: string[]; text?: string; photos?: string[]; seconds?: number } & { r?: Record<string, Resp> }; } catch { return {}; } };
+const parse = (a: Attempt) => { try { return JSON.parse(a.data) as { r?: Resp; ids?: string[]; text?: string; photos?: string[]; ph?: Record<string, string[]>; seconds?: number } & { r?: Record<string, Resp> }; } catch { return {}; } };
 function suggest(a: Attempt, b?: Bank): Suggest {
   const d = parse(a);
   if (a.kind === 'exam') return { score: 0, detail: {}, manual: true, max: b?.exam.get(a.ref)?.marks ?? 10 };
@@ -346,7 +346,7 @@ function suggest(a: Attempt, b?: Bank): Suggest {
     const q = b?.q.get(a.ref);
     if (!q) return { score: 0, detail: {}, manual: true, max: 1, note: 'question not in the uploaded content' };
     const g = autoGrade(q, d.r as Resp);
-    return { ...g, detail: {}, max: q.type === 'long' ? q.parts.length : 1 };
+    return { ...g, manual: g.manual || !!d.photos?.length, detail: {}, max: q.type === 'long' ? q.parts.length : 1 };
   }
   const ids = d.ids ?? [];
   const rs = (d.r ?? {}) as Record<string, Resp>;
@@ -358,6 +358,7 @@ function suggest(a: Attempt, b?: Bank): Suggest {
     const g = autoGrade(q, rs[id]);
     detail[id] = g.score;
     if (g.manual && rs[id] !== undefined) manual = true;
+    if (d.ph?.[id]?.length) manual = true;
   }
   return { score: ids.length ? ids.reduce((x, id) => x + detail[id], 0) / ids.length : 0, detail, manual, max: ids.length };
 }
@@ -457,8 +458,9 @@ function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s:
   // Questions to show: the one question, or in a test the ones with written parts.
   const shown: { q?: Question; e?: ExamQ; r?: Resp; text?: string; photos?: string[] }[] =
     a.kind === 'exam' ? [{ e: bank.exam.get(a.ref), text: d.text, photos: d.photos }]
-      : a.kind === 'q' ? [{ q: bank.q.get(a.ref), r: d.r as Resp }]
-        : (d.ids ?? []).map((id) => ({ q: bank.q.get(id), r: (d.r as Record<string, Resp> | undefined)?.[id] })).filter((x) => x.q?.type === 'long' && x.q.parts.some(isWrittenPart) && x.r !== undefined);
+      : a.kind === 'q' ? [{ q: bank.q.get(a.ref), r: d.r as Resp, photos: d.photos }]
+        : (d.ids ?? []).map((id) => ({ q: bank.q.get(id), r: (d.r as Record<string, Resp> | undefined)?.[id], photos: d.ph?.[id] }))
+          .filter((x) => (x.q?.type === 'long' && x.q.parts.some(isWrittenPart) && x.r !== undefined) || !!x.photos?.length);
   return (
     <li className="qcard mark-row">
       <div className="qtype">{title}{a.redo && <span className="redo-tag">Redo · attempt {a.n}</span>}<span className="marks-tag">{new Date(a.at).toLocaleString()}</span></div>
@@ -481,6 +483,7 @@ function MarkRow({ uid, a, s, bank, title, edit }: { uid: string; a: Attempt; s:
                   : <p className="muted small">Expected: {(p as { answer: string }).answer}</p>}
               </div>
             )) : <pre className="her-text">{String(x.r ?? '(blank)')}</pre>}
+            {x.photos?.length ? <><p className="muted small">Photos of her working:</p><ul className="photo-list">{x.photos.map((id, k) => <PhotoView key={id} uid={uid} id={id} n={k + 1} />)}</ul></> : null}
           </>}
         </div>
       ))}

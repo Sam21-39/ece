@@ -739,6 +739,8 @@ textarea.answer-text { margin-top: 6px; min-height: 5.5em; resize: vertical; lin
 /* Exam set: photos of written answers */
 .photo-box { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
 .photo-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.q-photo { margin: .75rem 0; }
+.q-photo > button { display: inline-flex; align-items: center; gap: .35rem; }
 .photo-list li { display: flex; flex-direction: column; gap: 6px; }
 .photo-page { font-size: .8rem; font-weight: 600; color: var(--muted); }
 .photo-list img, .photo-wait { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-2, var(--surface)); }
