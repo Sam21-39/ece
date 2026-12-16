@@ -7,7 +7,7 @@ A release is a pull request from `dev` into `main`: bump the version in that PR 
 
 Numbers: the middle number goes up for new features, the last one for fixes only.
 
-## 1.1.0 (Unreleased, on dev)
+## 1.1.0 (2026-12-16)
 
 - Learn pages become book-style chapters: a hook, the build-up with graphs, the exact exam
   statement, where it fails, worked examples, common mistakes, a MAKAUT tip and three checks.
