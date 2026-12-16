@@ -53,6 +53,8 @@ for (const s of allSubjects) {
     deepStrictEqual(merge(JSON.parse(JSON.stringify(body)), JSON.parse(JSON.stringify(keys))), JSON.parse(JSON.stringify(c)), `merge(split(c)) differs for ${c.id}`);
     const leak = JSON.stringify([body.questions, body.examSet ?? []]).match(/"(answer|solution|accept|tol|upToConstant|model|points)":/);
     if (leak) throw new Error(`${c.id}: "${leak[1]}" left in the body`);
+    const checkLeak = JSON.stringify(body.lessons).match(/"(answer|why)":/);
+    if (checkLeak) throw new Error(`${c.id}: "${checkLeak[1]}" left in a lesson check`);
     const ck = `${sk}__${c.id}`;
     sizeOk(`content/${ck}`, body);
     sizeOk(`keys/${ck}`, keys);

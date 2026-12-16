@@ -8,7 +8,7 @@ import { allSubjects, semesters } from '@/content/catalog';
 
 export const metadata: Metadata = {
   title: { default: 'ECE Study', template: '%s · ECE Study' },
-  description: 'B.Tech ECE (MAKAUT) study site: lessons in small steps, practice at three levels, revision cards, tests and exam papers for every semester.',
+  description: 'B.Tech ECE (MAKAUT) study site: book-style lessons, practice at three levels, revision cards, tests and exam papers for every semester.',
 };
 export const viewport: Viewport = {
   themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f5f6fa' }, { media: '(prefers-color-scheme: dark)', color: '#0a0f1d' }],
